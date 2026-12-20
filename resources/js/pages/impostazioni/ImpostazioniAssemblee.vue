@@ -48,31 +48,31 @@ const astenuti = computed({
     set: (acceso: boolean) => { scelte.value.voto_discorde_comproprietari = acceso ? 'astenuti' : 'decide_il_presidente'; },
 });
 const valoreDi = (g: { valore: number }) => g.valore;
-const GIORNI = Array.from({ length: 10 }, (_, i) => ({ valore: i + 1, etichetta: i === 0 ? '1 giorno lavorativo' : `${i + 1} giorni lavorativi` }));
+const GIORNI = Array.from({ length: 10 }, (_, i) => ({ valore: i + 1, etichetta: i === 0 ? '1 día hábil' : `${i + 1} días hábiles` }));
 
 const RIGHE = {
     posta: {
-        titolo: 'Giorni di posta per una raccomandata',
-        esempio: 'Per esempio: con tre giorni, una raccomandata spedita giovedì arriva il martedì dopo; il sabato, la domenica e le feste non contano.',
-        spiegazione: 'Quanti giorni lavorativi conti per l\'arrivo, per proporre entro quando spedire le raccomandate della convocazione.',
+        titolo: 'Días de correo postal para una carta certificada',
+        esempio: 'Por ejemplo: con tres días, una carta certificada enviada el jueves llega el martes siguiente; sábados, domingos y festivos no cuentan.',
+        spiegazione: 'Cuántos días hábiles calculas para la entrega, para proponer hasta cuándo enviar las cartas certificadas de la convocatoria.',
     },
     quinto: {
-        titolo: 'La delega oltre il quinto si rifiuta',
-        esempio: 'Per esempio: 26 condòmini, Bianchi Giorgio ha già le deleghe di tre condòmini con 125,70 millesimi, e Rossi Mario (98,30) gli dà la sua: sarebbero 224,00 su 200,00.',
-        spiegazione: 'Acceso: il programma la rifiuta e scrive l\'articolo. Spento: avvisa, e decide il presidente con il motivo.',
-        acceso: 'Adesso: con più di venti condòmini, la delega che porta il delegato oltre un quinto dei condòmini o del valore si registra rifiutata, con l\'art. 67 c. 1 disp. att. Di serie.',
-        spento: 'Adesso: la delega oltre il quinto la decide il presidente: in sala la accetta con il suo motivo, e una delega ricevuta prima la decide all\'apertura.',
+        titolo: 'La delegación que supera la quinta parte se rechaza',
+        esempio: 'Por ejemplo: 26 propietarios, Bianchi Giorgio ya tiene las delegaciones de tres propietarios con 125,70 milésimas, y Rossi Mario (98,30) le da la suya: serían 224,00 sobre 200,00.',
+        spiegazione: 'Activado: el programa la rechaza y anota el artículo. Desactivado: avisa, y decide el presidente indicando el motivo.',
+        acceso: 'Ahora: con más de veinte propietarios, la delegación que hace superar al delegado una quinta parte de los propietarios o del valor se registra como rechazada, según el art. 67 ap. 1 disp. att. Por defecto.',
+        spento: 'Ahora: la delegación que supera la quinta parte la decide el presidente: en sala la acepta con su motivo, y una delegación recibida antes la decide en la apertura.',
     },
     discorde: {
-        titolo: 'Il voto discorde dei comproprietari conta astenuto',
-        esempio: 'Per esempio: Russo Anna vota a favore e Russo Marco contro, sull\'Int. 5 che hanno in comproprietà.',
-        spiegazione: 'Acceso: l\'unità conta astenuta. Spento: decide il presidente quale voto vale, con il motivo.',
-        acceso: 'Adesso: se i comproprietari di un\'unità presenti votano in modo diverso, l\'unità conta astenuta, con i suoi millesimi. Di serie.',
-        spento: 'Adesso: se i comproprietari votano in modo diverso, il presidente sceglie come conta il voto dell\'unità, e il verbale lo scrive.',
+        titolo: 'El voto discordante de los copropietarios cuenta como abstención',
+        esempio: 'Por ejemplo: Russo Anna vota a favor y Russo Marco en contra, por la unidad Int. 5 que tienen en copropiedad.',
+        spiegazione: 'Activado: la unidad cuenta como abstención. Desactivado: decide el presidente qué voto vale, indicando el motivo.',
+        acceso: 'Ahora: si los copropietarios presentes de una unidad votan de forma diferente, la unidad cuenta como abstención con sus milésimas. Por defecto.',
+        spento: 'Ahora: si los copropietarios votan de forma diferente, el presidente elige cómo cuenta el voto de la unidad y el acta lo registra.',
     },
 };
-const adessoDellaPosta = computed(() => `Adesso: il programma conta ${GIORNI[scelte.value.giorni_di_posta - 1]?.etichetta ?? `${scelte.value.giorni_di_posta} giorni lavorativi`}`
-    + ' di posta, dal lunedì al venerdì e senza le feste, per proporre entro quando spedire.' + (scelte.value.giorni_di_posta === 3 ? ' Di serie.' : ''));
+const adessoDellaPosta = computed(() => `Ahora: el programa calcula ${GIORNI[scelte.value.giorni_di_posta - 1]?.etichetta ?? `${scelte.value.giorni_di_posta} días hábiles`}`
+    + ' de correo postal, de lunes a viernes y sin festivos, para proponer hasta cuándo enviar.' + (scelte.value.giorni_di_posta === 3 ? ' Por defecto.' : ''));
 
 function salva() {
     if (!cambiate.value || inCorso.value) return;
@@ -80,12 +80,12 @@ function salva() {
     router.patch(route('impostazioni.assemblee.update'), { ...scelte.value }, { preserveScroll: true, onFinish: () => { inCorso.value = false; } });
 }
 
-const breadcrumbs = [{ title: 'Impostazioni', href: '/impostazioni' }, { title: 'Le assemblee', href: '/impostazioni/assemblee' }];
+const breadcrumbs = [{ title: 'Configuración', href: '/impostazioni' }, { title: 'Asambleas', href: '/impostazioni/assemblee' }];
 const pageGuides = [
-    { title: 'Per tutto lo studio', description: 'Valgono per tutti i condomini. Le cambia solo l\'amministratore, e ogni cambio resta nel registro delle modifiche.', icon: Gavel,
+    { title: 'Para toda la administración', description: 'Aplican a todos los condominios. Solo las cambia el administrador y cada cambio queda en el historial de cambios.', icon: Gavel,
         colorVariant: 'blue' as const },
-    { title: 'Decide il presidente', description: 'Spenti, il programma avvisa e il presidente sceglie in sala, con il motivo nel verbale.', icon: Users, colorVariant: 'amber' as const },
-    { title: 'Di serie', description: 'Senza toccare niente: tre giorni di posta, la delega oltre il quinto rifiutata, il voto discorde astenuto.', icon: Settings2,
+    { title: 'Decide el presidente', description: 'Desactivadas, el programa avisa y el presidente decide en sala, dejando el motivo en el acta.', icon: Users, colorVariant: 'amber' as const },
+    { title: 'Por defecto', description: 'Sin cambiar nada: tres días de correo postal, delegación sobre la quinta parte rechazada y voto discordante como abstención.', icon: Settings2,
         colorVariant: 'emerald' as const },
 ];
 const riga = 'flex flex-col justify-between gap-4 rounded-lg border p-4 sm:flex-row sm:items-center dark:border-slate-800';
@@ -93,14 +93,14 @@ const adessoClasse = 'mt-2 rounded-md bg-slate-50 px-2.5 py-1.5 text-xs leading-
 </script>
 
 <template>
-    <Head title="Le assemblee" />
+    <Head title="Asambleas" />
     <!-- La testa come nelle altre pagine delle impostazioni (le stampe, il cron): il percorso nella testa della pagina, «Impostazioni» per tornare, l'icona e
          la «Storia» delle impostazioni delle assemblee; la barra in alto senza percorso. -->
     <AppLayout :breadcrumbs="[]">
         <div class="space-y-6 px-4 py-6">
-            <PageHeaderGuide page-title="Le assemblee"
-                page-subtitle="Valgono per tutti i condomini dello studio. Le cambia solo l'amministratore, e ogni cambio resta nel registro delle modifiche."
-                :icon="Gavel" :guides="pageGuides" :breadcrumbs="breadcrumbs" back-url="/impostazioni" back-text="Impostazioni"
+            <PageHeaderGuide page-title="Asambleas"
+                page-subtitle="Aplican a todos los condominios de la administración. Solo las cambia el administrador y cada cambio queda en el historial de cambios."
+                :icon="Gavel" :guides="pageGuides" :breadcrumbs="breadcrumbs" back-url="/impostazioni" back-text="Configuración"
                 :storia="{ tipo: 'impostazioni_assemblee' }" :video-url="null" />
 
             <div v-if="flashMessage"><Alert :message="flashMessage.message" :type="flashMessage.type" /></div>
@@ -147,11 +147,11 @@ const adessoClasse = 'mt-2 rounded-md bg-slate-50 px-2.5 py-1.5 text-xs leading-
 
                 <div class="flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
                     <ul class="list-disc pl-4 text-xs text-slate-500 dark:text-slate-400">
-                        <li>Valgono da quando salvi. Una sala già aperta tiene le scelte della sua apertura, fino alla chiusura.</li>
-                        <li>Il conto delle teste (una testa o due teste si sceglie in ogni condominio) è nelle impostazioni del condominio.</li>
+                        <li>Aplican desde que guardas. Una sala ya abierta mantiene las opciones de su apertura hasta el cierre.</li>
+                        <li>El recuento de votos por cabeza (uno o dos votos se elige en cada condominio) está en la configuración del condominio.</li>
                     </ul>
                     <Button size="sm" class="h-9 w-full sm:w-auto" :disabled="!cambiate || inCorso" data-testid="salva" @click="salva">
-                        <Loader2 v-if="inCorso" class="mr-1 h-4 w-4 animate-spin" /> Salva
+                        <Loader2 v-if="inCorso" class="mr-1 h-4 w-4 animate-spin" /> Guardar
                     </Button>
                 </div>
             </section>

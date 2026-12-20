@@ -36,8 +36,8 @@ const props = defineProps<{
 const mostraGuida = ref(false);
 const chiaveDellaConservazione = ref(0);
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Impostazioni', href: '/impostazioni' },
-    { title: 'Registro delle modifiche', href: '/impostazioni/registro-modifiche' },
+    { title: 'Configuración', href: '/impostazioni' },
+    { title: 'Registro de cambios', href: '/impostazioni/registro-modifiche' },
 ];
 
 /** La stampa: la finestra parte dai filtri della pagina, con il condominio fra i filtri e senza «L'esercizio» (lo studio non ne ha uno). */
@@ -48,21 +48,21 @@ const stampa = computed<StampaDelRegistro>(() => ({
     scelte: props.scelte,
     esercizio: null,
     delloStudio: true,
-    luogo: 'Tutti i condomini e lo studio',
+    luogo: 'Todos los condominios y la administración',
 }));
 </script>
 
 <template>
-    <Head title="Registro delle modifiche" />
+    <Head title="Registro de cambios" />
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="space-y-4 px-4 py-6">
             <PageHeaderGuide
-                page-title="Registro delle modifiche"
-                page-subtitle="Chi ha cambiato che cosa e quando, in tutti i condomini e nello studio. Nessuno lo può modificare o cancellare."
+                page-title="Registro de cambios"
+                page-subtitle="Quién cambió qué y cuándo, en todos los condominios y en la administración. Nadie puede modificarlo ni borrarlo."
                 :guides="cardDelRegistro(true)"
                 :video-url="null"
                 has-text-guide
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 una-fila
                 @open-text-guide="mostraGuida = true"
             >

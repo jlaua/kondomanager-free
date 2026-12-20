@@ -79,7 +79,7 @@ const breadcrumbs = computed(() => [
                 back-url="/impostazioni"
                 :back-text="trans('impostazioni.label.settings')"
                 has-text-guide
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 una-fila
                 @open-text-guide="guidaAperta = true"
             />
@@ -91,12 +91,12 @@ const breadcrumbs = computed(() => [
             <!-- Le tre card: la posta, la PEC, gli invii del mese (proposta 12). Lo stato delle caselle si dice qui, e le due card aprono la loro scheda. -->
             <div class="grid grid-cols-1 gap-3.5 md:grid-cols-3">
                 <button type="button" :class="cardCliccabile" data-testid="card-posta" @click="apriScheda('posta')">
-                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Mail class="h-3.5 w-3.5" /> La posta dello studio</span>
+                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Mail class="h-3.5 w-3.5" /> Correo de la administración</span>
                     <span class="mt-1 block text-lg font-bold md:text-xl" :class="classiValore(caselle.posta.stato)">{{ caselle.posta.card.valore }}</span>
                     <span class="mt-0.5 block text-xs text-slate-500 [overflow-wrap:anywhere] dark:text-slate-400">{{ caselle.posta.card.sotto }}</span>
                 </button>
                 <button type="button" :class="cardCliccabile" data-testid="card-pec" @click="apriScheda('pec')">
-                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><MailCheck class="h-3.5 w-3.5" /> La casella PEC</span>
+                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><MailCheck class="h-3.5 w-3.5" /> Correo certificado (PEC)</span>
                     <span class="mt-1 block text-lg font-bold md:text-xl" :class="classiValore(caselle.pec.stato)">{{ caselle.pec.card.valore }}</span>
                     <span class="mt-0.5 block text-xs text-slate-500 [overflow-wrap:anywhere] dark:text-slate-400">{{ caselle.pec.card.sotto }}</span>
                 </button>
@@ -105,7 +105,7 @@ const breadcrumbs = computed(() => [
                     <p class="mt-1 text-lg font-bold tabular-nums text-slate-900 md:text-xl dark:text-slate-100">{{ invii.valore }}</p>
                     <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                         {{ invii.sotto }} ·
-                        <Link :href="invii.url" class="text-slate-700 underline underline-offset-2 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Apri lo storico</Link>
+                        <Link :href="invii.url" class="text-slate-700 underline underline-offset-2 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">Ver historial</Link>
                     </p>
                 </div>
             </div>
@@ -113,11 +113,11 @@ const breadcrumbs = computed(() => [
             <!-- Le caselle dello studio, una scheda per volta. Niente `overflow-hidden`: la barra in fondo alla scheda deve potersi fermare in fondo allo schermo. -->
             <div class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" data-testid="elenco-caselle">
                 <div id="le-schede" class="border-b border-slate-100 px-4 py-3 sm:px-5 dark:border-slate-800">
-                    <div class="flex gap-1 rounded-lg bg-slate-100 p-1 sm:w-fit dark:bg-slate-900" role="tablist" aria-label="Le caselle dello studio">
+                    <div class="flex gap-1 rounded-lg bg-slate-100 p-1 sm:w-fit dark:bg-slate-900" role="tablist" aria-label="Buzones de la administración">
                         <button id="scheda-posta" type="button" role="tab" :aria-selected="scheda === 'posta'" aria-controls="pannello-posta" :class="linguetta(scheda === 'posta')"
-                            data-testid="scheda-posta" @click="scheda = 'posta'">La posta dello studio</button>
+                            data-testid="scheda-posta" @click="scheda = 'posta'">Correo de la administración</button>
                         <button id="scheda-pec" type="button" role="tab" :aria-selected="scheda === 'pec'" aria-controls="pannello-pec" :class="linguetta(scheda === 'pec')"
-                            data-testid="scheda-pec" @click="scheda = 'pec'">La casella PEC</button>
+                            data-testid="scheda-pec" @click="scheda = 'pec'">Correo certificado (PEC)</button>
                     </div>
                 </div>
                 <div v-show="scheda === 'posta'" id="pannello-posta" role="tabpanel" aria-labelledby="scheda-posta">

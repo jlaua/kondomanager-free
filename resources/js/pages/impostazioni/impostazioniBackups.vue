@@ -1018,7 +1018,7 @@ const statusBadgeClass = (status: string) => {
 
             <div v-if="backups.links && backups.links.length > 3" class="flex items-center justify-between border-t border-slate-100 px-4 py-3 dark:border-slate-800">
               <div class="text-xs text-muted-foreground">
-                Pag. {{ backups.current_page }} di {{ backups.last_page }}
+                Pág. {{ backups.current_page }} de {{ backups.last_page }}
               </div>
               <div class="flex gap-1">
                 <Button

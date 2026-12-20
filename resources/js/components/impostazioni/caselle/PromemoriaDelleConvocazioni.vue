@@ -34,15 +34,15 @@ function cambia(v: boolean) {
 <template>
     <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" data-testid="promemoria-convocazioni">
         <div class="border-b border-slate-100 px-4 py-3.5 sm:px-5 dark:border-slate-800">
-            <h3 class="text-[15px] font-semibold text-slate-900 dark:text-slate-100">I promemoria per email</h3>
-            <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Il programma ti ricorda per email ciò che hai da fare entro un giorno; il compito resta
-                nell'Action inbox.</p>
+            <h3 class="text-[15px] font-semibold text-slate-900 dark:text-slate-100">Recordatorios por correo electrónico</h3>
+            <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">El programa te recuerda por correo electrónico lo que tienes que hacer antes de una fecha; la tarea permanece
+                en la bandeja de acciones.</p>
         </div>
         <div class="flex items-start justify-between gap-4 px-4 py-3.5 sm:px-5">
             <div class="min-w-0 flex-1">
-                <label for="interruttore-promemoria" class="text-sm font-medium text-slate-900 dark:text-slate-100">Promemoria per email delle convocazioni da spedire</label>
-                <p class="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Esempio: con le raccomandate da spedire entro giovedì 03/12, l'email arriva
-                    martedì 01/12 e giovedì 03/12, la mattina.</p>
+                <label for="interruttore-promemoria" class="text-sm font-medium text-slate-900 dark:text-slate-100">Recordatorio por correo de las convocatorias por enviar</label>
+                <p class="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Ejemplo: si las cartas certificadas deben enviarse antes del jueves 03/12, el correo llega
+                    el martes 01/12 y el jueves 03/12 por la mañana.</p>
                 <p class="mt-2 rounded-md bg-slate-50 px-2.5 py-1.5 text-xs leading-snug text-slate-700 dark:bg-slate-800/50 dark:text-slate-300" data-testid="adesso-promemoria">
                     {{ promemoria.adesso }}</p>
             </div>

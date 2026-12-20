@@ -45,8 +45,8 @@ const form = useForm({
 });
 
 const CIFRATURE = [
-    { valore: 'ssl', etichetta: 'SSL', nota: 'con la porta 465' },
-    { valore: 'tls', etichetta: 'TLS', nota: 'con la porta 587' },
+    { valore: 'ssl', etichetta: 'SSL', nota: 'con el puerto 465' },
+    { valore: 'tls', etichetta: 'TLS', nota: 'con el puerto 587' },
 ];
 
 // L'utente e l'indirizzo della prova seguono l'indirizzo finché non li si cambia a mano (proposte 8 e 10).
@@ -167,50 +167,50 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva, utenteScritto, d
 <template>
     <div data-testid="casella-pec">
         <div class="px-4 pt-4 sm:px-5">
-            <p class="text-sm text-slate-500 dark:text-slate-400">Per le convocazioni delle assemblee e le lettere a chi è in ritardo che scegli di mandare per PEC (sollecito, diffida, messa in mora). Le email normali non partono mai da qui.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Para las convocatorias de asambleas y las cartas a morosos que elijas enviar por PEC (aviso, requerimiento, notificación formal). Los correos habituales nunca salen desde aquí.</p>
         </div>
 
         <form data-testid="modulo-pec" @submit.prevent="salva">
             <div class="flex flex-col gap-3.5 px-4 pt-3.5 pb-4 sm:px-5">
                 <div v-if="passwordIlleggibile" class="flex flex-col gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
                     <p class="flex items-start gap-1.5" role="status" data-testid="password-illeggibile">
-                        <TriangleAlert class="mt-0.5 h-3.5 w-3.5 shrink-0" /> La password salvata non si legge più: la chiave di questa installazione è cambiata. Scrivila di nuovo e salva.
+                        <TriangleAlert class="mt-0.5 h-3.5 w-3.5 shrink-0" /> La contraseña guardada ya no se puede leer: la clave de esta instalación ha cambiado. Escríbela de nuevo y guarda.
                     </p>
-                    <Button type="button" size="sm" variant="outline" class="h-8 shrink-0" data-testid="riscrivi-password-pec" @click="correggi('password')">Riscrivi la password</Button>
+                    <Button type="button" size="sm" variant="outline" class="h-8 shrink-0" data-testid="riscrivi-password-pec" @click="correggi('password')">Volver a escribir la contraseña</Button>
                 </div>
 
                 <EsitoDellaProva v-if="nonAndata && !esito && casella.ultima_prova" casella="pec" :andata="false" :quando="casella.ultima_prova.quando"
                     :destinatario="casella.ultima_prova.destinatario" :motivo="casella.ultima_prova.motivo" :testo="casella.ultima_prova.testo"
                     :puo-riprovare="!!destinatario" @correggi="correggi" @riprova="provaLInvio" />
-                <p v-if="nonAndata && !esito" class="text-xs text-slate-500 dark:text-slate-400">La prova non andata è anche una riga dello storico delle email,
-                    in «Registri», scheda «Email», con il testo del server.</p>
+                <p v-if="nonAndata && !esito" class="text-xs text-slate-500 dark:text-slate-400">La prueba fallida también figura en el historial de correos,
+                    en «Registros», pestaña «Correos», con la respuesta del servidor.</p>
 
                 <div>
-                    <EtichettaConEsempio per="pec-indirizzo" testo="Indirizzo PEC"
-                        esempio="Esempio: andrea.costa@pec.studiocosta.it. È il mittente delle convocazioni e delle lettere per PEC: il condòmino lo vede nella PEC che riceve." />
+                    <EtichettaConEsempio per="pec-indirizzo" testo="Dirección PEC"
+                        esempio="Ejemplo: andrea.costa@pec.estudiocosta.es. Es el remitente de las convocatorias y cartas por PEC: el propietario lo ve en la PEC que recibe." />
                     <Input id="pec-indirizzo" v-model="form.indirizzo" type="email" autocomplete="off" class="bg-white text-sm dark:bg-slate-950" />
                     <InputError :message="form.errors.indirizzo" />
                     <p class="mt-1 text-xs text-slate-500 dark:text-slate-400" data-testid="pec-indirizzo-nota">
-                        <template v-if="dallaCarta">Preso dalla carta dello studio (Impostazioni › Stampe). È il mittente delle convocazioni e delle lettere per PEC.</template>
-                        <template v-else>È il mittente delle convocazioni e delle lettere per PEC.</template>
+                        <template v-if="dallaCarta">Tomada de la ficha de la administración (Configuración › Impresiones). Es el remitente de las convocatorias y cartas por PEC.</template>
+                        <template v-else>Es el remitente de las convocatorias y cartas por PEC.</template>
                     </p>
                 </div>
                 <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                     <div>
-                        <EtichettaConEsempio per="pec-server" testo="Server di posta in uscita"
-                            esempio="Esempio: smtps.pec.ilgestore.it. Lo trovi nelle istruzioni del gestore PEC, alla voce «posta in uscita» o «SMTP»." />
+                        <EtichettaConEsempio per="pec-server" testo="Servidor de correo saliente"
+                            esempio="Ejemplo: smtps.pec.proveedor.es. Lo encontrarás en las instrucciones de tu proveedor PEC, en el apartado «correo saliente» o «SMTP»." />
                         <Input id="pec-server" v-model="form.server" type="text" autocomplete="off" class="bg-white text-sm dark:bg-slate-950" />
                         <InputError :message="form.errors.server" />
                     </div>
                     <div>
-                        <EtichettaConEsempio per="pec-porta" testo="Porta" esempio="Esempio: quasi tutti i gestori PEC usano la 465 con SSL. Se il tuo gestore dice 587, scegli TLS." />
+                        <EtichettaConEsempio per="pec-porta" testo="Puerto" esempio="Ejemplo: casi todos los proveedores PEC usan el 465 con SSL. Si el tuyo indica 587, elige TLS." />
                         <Input id="pec-porta" v-model="form.porta" inputmode="numeric" class="bg-white text-sm tabular-nums dark:bg-slate-950" />
                         <InputError :message="form.errors.porta" />
                     </div>
                 </div>
                 <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <div class="menu-campo menu-casella">
-                        <EtichettaConEsempio per="pec-cifratura" testo="Cifratura" esempio="Esempio: la 465 con SSL. La PEC non parte senza cifratura: per questo «Nessuna» non c'è." />
+                        <EtichettaConEsempio per="pec-cifratura" testo="Cifrado" esempio="Ejemplo: 465 con SSL. La PEC no se envía sin cifrado: por eso no aparece la opción «Ninguno»." />
                         <v-select input-id="pec-cifratura" :options="CIFRATURE" label="etichetta" :reduce="(c: { valore: string }) => c.valore" :searchable="false"
                             :clearable="false" :model-value="form.cifratura" class="w-full bg-white text-sm dark:bg-slate-950" data-testid="cifratura-pec"
                             @update:model-value="cifraturaScelta">
@@ -221,21 +221,21 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva, utenteScritto, d
                         <InputError :message="form.errors.cifratura" />
                     </div>
                     <div>
-                        <EtichettaConEsempio per="pec-utente" testo="Utente" esempio="Esempio: di solito è l'indirizzo PEC intero, andrea.costa@pec.studiocosta.it." />
+                        <EtichettaConEsempio per="pec-utente" testo="Usuario" esempio="Ejemplo: suele ser la dirección PEC completa, andrea.costa@pec.estudiocosta.es." />
                         <Input id="pec-utente" :model-value="form.utente" type="text" autocomplete="off" class="bg-white text-sm dark:bg-slate-950"
                             @update:model-value="utenteScritto" />
                         <InputError :message="form.errors.utente" />
-                        <p v-if="form.utente !== '' && form.utente === form.indirizzo" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Si propone uguale all'indirizzo.</p>
+                        <p v-if="form.utente !== '' && form.utente === form.indirizzo" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Se propone igual a la dirección.</p>
                     </div>
                 </div>
                 <div>
-                    <EtichettaConEsempio per="pec-password" testo="Password" />
+                    <EtichettaConEsempio per="pec-password" testo="Contraseña" />
                     <div class="relative">
                         <Input id="pec-password" v-model="form.password" :type="mostraPassword ? 'text' : 'password'" autocomplete="new-password"
                             :class="['bg-white pr-10 text-sm dark:bg-slate-950', passwordRifiutata || passwordDaRiscrivere ? 'border-rose-500 ring-2 ring-rose-200 dark:ring-rose-900' : '']"
-                            :placeholder="casella.password_impostata && !passwordRifiutata ? 'Lascia vuoto per tenere quella salvata' : 'Scrivi la password della casella PEC'" />
+                            :placeholder="casella.password_impostata && !passwordRifiutata ? 'Déjalo vacío para mantener la guardada' : 'Escribe la contraseña del buzón PEC'" />
                         <button type="button" class="absolute top-2.5 right-3 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-                            :aria-label="mostraPassword ? 'Nascondi la password' : 'Mostra la password'" @click="mostraPassword = !mostraPassword">
+                            :aria-label="mostraPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'" @click="mostraPassword = !mostraPassword">
                             <EyeOff v-if="mostraPassword" class="h-4 w-4" /><Eye v-else class="h-4 w-4" />
                         </button>
                     </div>
@@ -244,13 +244,13 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva, utenteScritto, d
                         <span :class="casella.password_impostata
                             ? 'inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
                             : 'inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300'">
-                            <KeyRound class="h-3 w-3" /> {{ casella.password_impostata ? 'Impostata' : passwordIlleggibile ? 'Da riscrivere' : 'Da impostare' }}
+                            <KeyRound class="h-3 w-3" /> {{ casella.password_impostata ? 'Configurada' : passwordIlleggibile ? 'Por reescribir' : 'Por configurar' }}
                         </span>
-                        <span v-if="passwordRifiutata">Quella salvata non è stata accettata: scrivine una nuova.</span>
+                        <span v-if="passwordRifiutata">La guardada no fue aceptada: escribe una nueva.</span>
                         <span v-else-if="passwordDaRiscrivere" class="text-rose-700 dark:text-rose-300" data-testid="password-da-riscrivere">
-                            Hai cambiato server, porta o cifratura: riscrivi la password.
+                            Has cambiado servidor, puerto o cifrado: vuelve a escribir la contraseña.
                         </span>
-                        <span v-else-if="casella.password_impostata">Non si rilegge mai. Se cambi server, porta o cifratura, va riscritta.</span>
+                        <span v-else-if="casella.password_impostata">Nunca se vuelve a mostrar. Si cambias servidor, puerto o cifrado, deberás escribirla de nuevo.</span>
                     </div>
                 </div>
                 <div v-if="esito" ref="riquadroEsito" class="scroll-mb-40">
@@ -260,7 +260,7 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva, utenteScritto, d
 
                 <div v-if="!daImpostare || passwordIlleggibile">
                     <Button type="button" variant="ghost" class="h-9 gap-2 px-2 text-rose-700 hover:text-rose-800 dark:text-rose-300" :disabled="togliendo"
-                        data-testid="togli-pec" @click="confermaTogli = true"><Trash2 class="h-4 w-4" /> Togli la casella PEC</Button>
+                        data-testid="togli-pec" @click="confermaTogli = true"><Trash2 class="h-4 w-4" /> Quitar buzón PEC</Button>
                 </div>
             </div>
 
@@ -269,22 +269,22 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva, utenteScritto, d
                 data-testid="barra-pec">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <div class="shrink-0 [&>*]:mb-0">
-                        <EtichettaConEsempio per="pec-prova" testo="Prova l'invio a"
-                            esempio="Esempio: la stessa casella PEC. Ci arrivano la ricevuta di accettazione e quella di consegna, e vedi che il gestore ha preso la prova." />
+                        <EtichettaConEsempio per="pec-prova" testo="Probar envío a"
+                            esempio="Ejemplo: el mismo buzón PEC. Recibirás el acuse de aceptación y el de entrega, comprobando que el proveedor aceptó la prueba." />
                     </div>
-                    <Input id="pec-prova" :model-value="destinatario" type="email" aria-label="Indirizzo della prova" class="bg-white text-sm sm:max-w-xs dark:bg-slate-950"
+                    <Input id="pec-prova" :model-value="destinatario" type="email" aria-label="Dirección de prueba" class="bg-white text-sm sm:max-w-xs dark:bg-slate-950"
                         @update:model-value="destinatarioScritto" @keydown.enter.prevent="provaLInvio" />
                     <Button type="button" variant="outline" class="h-9 shrink-0 gap-2" :disabled="inProva || !destinatario" data-testid="prova-pec" @click="provaLInvio">
-                        <Loader2 v-if="inProva" class="h-4 w-4 animate-spin" /><Send v-else class="h-4 w-4" /> Prova l'invio
+                        <Loader2 v-if="inProva" class="h-4 w-4 animate-spin" /><Send v-else class="h-4 w-4" /> Probar envío
                     </Button>
-                    <Button type="submit" class="h-9 shrink-0 gap-2 sm:ml-auto" :disabled="form.processing" data-testid="salva-pec"><Save class="h-4 w-4" /> Salva la casella PEC</Button>
+                    <Button type="submit" class="h-9 shrink-0 gap-2 sm:ml-auto" :disabled="form.processing" data-testid="salva-pec"><Save class="h-4 w-4" /> Guardar buzón PEC</Button>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Di serie la prova va alla stessa casella PEC. Usa i valori che vedi, anche se non li hai salvati, e non li salva.
-                    Le convocazioni e le lettere per PEC usano questa casella da quando salvi.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Por defecto la prueba se envía al mismo buzón PEC. Usa los valores que ves, aunque no los hayas guardado, y no los guarda.
+                    Las convocatorias y cartas por PEC usan este buzón desde que guardas.</p>
             </div>
         </form>
-        <ConfirmDialog v-model="confermaTogli" title="Togliere la casella PEC dello studio?" confirm-text="Togli la casella PEC" cancel-text="Annulla" variant="destructive"
-            description="La casella torna «Da impostare»: le convocazioni e le lettere per PEC non partono, e «Manda le PEC» lo dice, finché non la imposti di nuovo. Le PEC già partite e le loro ricevute restano. Il cambio è una riga della «Storia»."
+        <ConfirmDialog v-model="confermaTogli" title="¿Quitar el buzón PEC de la administración?" confirm-text="Quitar buzón PEC" cancel-text="Cancelar" variant="destructive"
+            description="El buzón volverá a «Por configurar»: las convocatorias y cartas por PEC no se enviarán, y «Enviar PEC» lo indicará, hasta que lo configures de nuevo. Las PEC ya enviadas y sus recibos se conservan. El cambio queda registrado en el «Historial»."
             @confirm="togli" />
     </div>
 </template>

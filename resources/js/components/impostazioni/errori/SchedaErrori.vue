@@ -104,51 +104,51 @@ function scegliAl(v: unknown) {
         <!-- I filtri -->
         <div class="grid grid-cols-1 items-end gap-2.5 border-t border-slate-100 pt-3 dark:border-slate-800 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
             <div class="space-y-1">
-                <label for="errori-cerca" class="text-xs font-medium text-muted-foreground">Codice o testo</label>
+                <label for="errori-cerca" class="text-xs font-medium text-muted-foreground">Código o texto</label>
                 <div class="relative w-full">
                     <Search class="absolute left-2.5 top-2 h-4 w-4 text-muted-foreground" />
-                    <Input id="errori-cerca" v-model="cerca" data-testid="errori-cerca" placeholder="Per esempio K7M2QX" class="h-8 bg-white pl-8 text-xs dark:bg-gray-950" />
+                    <Input id="errori-cerca" v-model="cerca" data-testid="errori-cerca" placeholder="Por ejemplo K7M2QX" class="h-8 bg-white pl-8 text-xs dark:bg-gray-950" />
                 </div>
             </div>
             <div class="menu-campo space-y-1 text-xs">
-                <label for="errori-stato" class="text-xs font-medium text-muted-foreground">Stato</label>
+                <label for="errori-stato" class="text-xs font-medium text-muted-foreground">Estado</label>
                 <v-select input-id="errori-stato" :options="STATI" label="etichetta" :reduce="(o: { valore: string }) => o.valore" :searchable="false"
                     :clearable="false" :model-value="stato" class="w-full bg-white dark:bg-slate-950" data-testid="errori-stato"
                     @update:model-value="(v: FiltriErrori['stato']) => { stato = v; filtra(); }" />
             </div>
             <div class="space-y-1">
-                <label class="text-xs font-medium text-muted-foreground">Dal</label>
+                <label class="text-xs font-medium text-muted-foreground">Desde</label>
                 <Popover v-model:open="apertoDal">
                     <PopoverTrigger as-child>
                         <button type="button" class="flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1 text-start text-xs tabular-nums"
                             :class="!dal && 'text-muted-foreground'">
-                            <span class="truncate">{{ dal ? breve(dal) : 'gg/mm/aaaa' }}</span>
+                            <span class="truncate">{{ dal ? breve(dal) : 'dd/mm/aaaa' }}</span>
                             <CalendarIcon class="ml-1.5 h-3.5 w-3.5 shrink-0 opacity-50" />
                         </button>
                     </PopoverTrigger>
                     <PopoverContent class="w-auto p-0" align="start">
-                        <Calendar :model-value="giorno(dal)" locale="it-IT" initial-focus @update:model-value="scegliDal" />
+                        <Calendar :model-value="giorno(dal)" locale="es-ES" initial-focus @update:model-value="scegliDal" />
                     </PopoverContent>
                 </Popover>
             </div>
             <div class="space-y-1">
-                <label class="text-xs font-medium text-muted-foreground">Al</label>
+                <label class="text-xs font-medium text-muted-foreground">Hasta</label>
                 <Popover v-model:open="apertoAl">
                     <PopoverTrigger as-child>
                         <button type="button" class="flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1 text-start text-xs tabular-nums"
                             :class="!al && 'text-muted-foreground'">
-                            <span class="truncate">{{ al ? breve(al) : 'gg/mm/aaaa' }}</span>
+                            <span class="truncate">{{ al ? breve(al) : 'dd/mm/aaaa' }}</span>
                             <CalendarIcon class="ml-1.5 h-3.5 w-3.5 shrink-0 opacity-50" />
                         </button>
                     </PopoverTrigger>
                     <PopoverContent class="w-auto p-0" align="start">
-                        <Calendar :model-value="giorno(al)" locale="it-IT" initial-focus @update:model-value="scegliAl" />
+                        <Calendar :model-value="giorno(al)" locale="es-ES" initial-focus @update:model-value="scegliAl" />
                     </PopoverContent>
                 </Popover>
             </div>
         </div>
         <div v-if="haFiltri" class="flex justify-end">
-            <button type="button" class="text-xs font-medium text-slate-500 underline-offset-2 hover:underline" data-testid="errori-azzera" @click="azzera">Azzera i filtri</button>
+            <button type="button" class="text-xs font-medium text-slate-500 underline-offset-2 hover:underline" data-testid="errori-azzera" @click="azzera">Limpiar filtros</button>
         </div>
 
         <!-- Il codice che non c'è: perché, e dove cercarlo -->
@@ -157,20 +157,20 @@ function scegliAl(v: unknown) {
             <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-700 dark:bg-slate-900">
                 <SearchX class="h-5 w-5" />
             </span>
-            <p class="text-sm font-semibold text-slate-900 dark:text-white">Nessun errore con il codice {{ codiceNonTrovato }}</p>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">Ningún error con el código {{ codiceNonTrovato }}</p>
             <p class="max-w-lg text-sm text-slate-500 dark:text-slate-400">
-                Un codice manca da qui se l'errore è di più di 90 giorni fa, o se è successo con il database fermo. Allora è solo nel registro del server, il
-                file storage/logs/laravel.log: cerca {{ codiceNonTrovato }}.
+                Un código falta aquí si el error ocurrió hace más de 90 días o si ocurrió con la base de datos detenida. En ese caso solo está en el registro del servidor, el
+                archivo storage/logs/laravel.log: busca {{ codiceNonTrovato }}.
             </p>
             <button type="button" class="mt-1 inline-flex h-8 items-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium shadow-sm dark:border-slate-700 dark:bg-slate-900" @click="azzera">
-                Azzera la ricerca
+                Limpiar búsqueda
             </button>
         </div>
 
         <!-- L'elenco: la tabella dal computer, una scheda per errore al telefono -->
         <div v-else class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
             <div class="hidden h-10 grid-cols-[7rem_minmax(0,1fr)_minmax(0,20rem)_4rem_7.5rem_5rem] items-center gap-3.5 border-b border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 md:grid">
-                <span>Stato</span><span>Errore</span><span>Pagina o lavoro</span><span class="text-right">Volte</span><span class="text-right">Ultima volta</span><span></span>
+                <span>Estado</span><span>Error</span><span>Página o tarea</span><span class="text-right">Veces</span><span class="text-right">Última vez</span><span></span>
             </div>
             <div v-for="r in errori.data" :key="r.id" data-testid="riga-errore"
                 class="grid grid-cols-1 gap-1.5 border-b border-slate-100 px-4 py-3 last:border-b-0 dark:border-slate-800 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,20rem)_4rem_7.5rem_5rem] md:items-center md:gap-3.5"
@@ -184,7 +184,7 @@ function scegliAl(v: unknown) {
                 <div class="min-w-0">
                     <p class="line-clamp-2 break-words text-sm font-medium text-slate-900 dark:text-white md:truncate md:line-clamp-none" :title="r.messaggio">{{ r.messaggio }}</p>
                     <p class="truncate text-xs text-slate-500 dark:text-slate-400">
-                        <span class="font-semibold tracking-wider text-slate-800 dark:text-slate-200">{{ r.codice }}</span> · {{ r.classe }}<span class="md:hidden"> · {{ testoVolte(r.volte) }}</span><template v-if="r.avvisato_da"> · ti ha avvisato {{ r.avvisato_da }}</template>
+                        <span class="font-semibold tracking-wider text-slate-800 dark:text-slate-200">{{ r.codice }}</span> · {{ r.classe }}<span class="md:hidden"> · {{ testoVolte(r.volte) }}</span><template v-if="r.avvisato_da"> · te avisó {{ r.avvisato_da }}</template>
                     </p>
                 </div>
                 <p class="hidden min-w-0 text-xs text-slate-600 dark:text-slate-300 md:block md:line-clamp-2 [overflow-wrap:anywhere]" :title="doveESuccesso(r).testo">
@@ -194,21 +194,21 @@ function scegliAl(v: unknown) {
                 <span class="hidden text-right text-sm tabular-nums md:block">{{ dataBreve(r.ultima_volta_il) }}</span>
                 <div class="md:text-right">
                     <button type="button" data-testid="apri-errore" class="inline-flex h-8 w-full items-center justify-center rounded-md border border-slate-200 bg-white px-3 text-xs font-semibold shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 md:w-16"
-                        @click="emit('apri', r.id)">Apri</button>
+                        @click="emit('apri', r.id)">Abrir</button>
                 </div>
             </div>
             <div v-if="errori.data.length === 0" class="flex flex-col items-center gap-2 px-4 py-10 text-center text-sm text-muted-foreground" data-testid="nessun-errore">
                 <Bug class="h-8 w-8 opacity-20" />
-                <span>{{ haFiltri ? 'Nessun errore con questi filtri.' : 'Nessun errore registrato: il programma non ne ha incontrati negli ultimi 90 giorni.' }}</span>
+                <span>{{ haFiltri ? 'Ningún error con estos filtros.' : 'Ningún error registrado: el programa no ha encontrado ninguno en los últimos 90 días.' }}</span>
             </div>
         </div>
 
         <!-- Quanti, le righe per pagina, la paginazione -->
         <div v-if="!codiceNonTrovato" class="flex flex-col items-center justify-between gap-3 text-xs text-muted-foreground sm:flex-row">
             <div class="flex items-center gap-3">
-                <span class="tabular-nums">{{ errori.total === 1 ? '1 errore' : `${errori.total} errori` }}</span>
+                <span class="tabular-nums">{{ errori.total === 1 ? '1 error' : `${errori.total} errores` }}</span>
                 <div class="menu-campo menu-campo-piccolo flex items-center gap-1.5">
-                    <span>Righe:</span>
+                    <span>Filas:</span>
                     <v-select :options="RIGHE_PER_PAGINA" label="etichetta" :reduce="(o: { valore: number }) => o.valore" :searchable="false" :clearable="false"
                         :model-value="perPage" class="w-20 bg-white dark:bg-slate-950" @update:model-value="(v: number) => { perPage = v; filtra(); }" />
                 </div>

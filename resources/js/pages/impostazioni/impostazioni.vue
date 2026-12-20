@@ -22,7 +22,7 @@ interface SystemUpdateData {
 
 const breadcrumbs: BreadcrumbItem[] = [
   {
-    title: 'Impostazioni',
+    title: 'Configuración',
     href: '/impostazioni',
   },
 ]
@@ -137,7 +137,7 @@ const apps = computed(() => [
     name: 'impostazioni.dialogs.updates_title',
     logo: RefreshCw,
     desc: avvisoVersione.value
-        ? `È uscita la ${avvisoVersione.value.versione}: aggiorna l'immagine`
+        ? `Ha salido la versión ${avvisoVersione.value.versione}: actualiza la imagen`
         : updateAvailable.value
         ? trans('impostazioni.dialogs.updates_desc_available', { version: newVersion.value })
         : trans('impostazioni.dialogs.updates_desc_latest'),
@@ -207,7 +207,7 @@ const apps = computed(() => [
                 v-if="app.comingSoon"
                 class="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10 dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/30"
               >
-                In arrivo
+                Próximamente
               </span>
               <span
                 v-else-if="app.disabled"
@@ -236,7 +236,7 @@ const apps = computed(() => [
               size="sm"
               class="h-8 text-xs font-semibold opacity-50 cursor-not-allowed"
             >
-              {{ app.comingSoon ? 'Prossimamente' : trans('impostazioni.label.manage') }}
+              {{ app.comingSoon ? 'Próximamente' : trans('impostazioni.label.manage') }}
             </Button>
 
             <Button 

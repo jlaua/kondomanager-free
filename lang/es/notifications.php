@@ -325,12 +325,12 @@ return [
         'password_cambiata' => [
             'subject'   => 'La contraseña de tu cuenta ha cambiado',
             'line_1'    => 'El :data a las :ora se cambió la contraseña de tu cuenta en :appName.',
-            'consiglio' => 'Si no has hecho tú este cambio, restablece ya la contraseña con «Password dimenticata?» en la página de acceso y avisa al administrador.',
+            'consiglio' => 'Si no has hecho tú este cambio, restablece ya la contraseña con «¿Olvidaste tu contraseña?» en la página de acceso y avisa al administrador.',
         ],
         'password_reimpostata' => [
             'subject'   => 'La contraseña de tu cuenta se ha restablecido',
-            'line_1'    => 'El :data a las :ora se restableció la contraseña de tu cuenta en :appName con el enlace «Password dimenticata?».',
-            'consiglio' => 'Si no has hecho tú este cambio, restablece ya la contraseña con «Password dimenticata?» en la página de acceso y avisa al administrador.',
+            'line_1'    => 'El :data a las :ora se restableció la contraseña de tu cuenta en :appName con el enlace «¿Olvidaste tu contraseña?».',
+            'consiglio' => 'Si no has hecho tú este cambio, restablece ya la contraseña con «¿Olvidaste tu contraseña?» en la página de acceso y avisa al administrador.',
         ],
         'email_cambiata' => [
             'subject'   => 'La dirección de email de tu cuenta ha cambiado',
@@ -375,7 +375,7 @@ return [
 
         'action' => 'Abrir el error',
 
-        'line_dettaglio' => 'El detalle, la nota y el informe están en la pestaña «Errori» de la configuración: no están en este correo.',
+        'line_dettaglio' => 'El detalle, la nota y el informe están en la pestaña «Errores» de la configuración: no están en este correo.',
 
     ],
 

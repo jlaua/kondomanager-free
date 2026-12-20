@@ -4,5 +4,5 @@
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
 
 return [
-    'condomini_registrati'    => "Registered buildings",
+    'condomini_registrati'    => "Condominios registrados",
 ];

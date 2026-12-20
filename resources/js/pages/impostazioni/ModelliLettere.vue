@@ -55,20 +55,20 @@ const flashMessage = computed(() => page.props?.flash?.message);
 
 // Le impostazioni e le stampe sono di chi gestisce le impostazioni di stampa: per gli altri niente briciole né ritorno verso di loro.
 const breadcrumbs = computed(() => (props.puo_modificare ? [
-    { title: 'Impostazioni', href: '/impostazioni' },
-    { title: 'Stampe', href: '/impostazioni/stampe' },
-    { title: 'Modelli delle lettere', href: '/impostazioni/stampe/modelli-lettere' },
+    { title: 'Configuración', href: '/impostazioni' },
+    { title: 'Impresiones', href: '/impostazioni/stampe' },
+    { title: 'Plantillas de cartas', href: '/impostazioni/stampe/modelli-lettere' },
 ] : []));
-const guide = [{ title: 'Modelli delle lettere', description: FRASE_PAGINA, icon: FileText, colorVariant: 'blue' as const }];
+const guide = [{ title: 'Plantillas de cartas', description: FRASE_PAGINA, icon: FileText, colorVariant: 'blue' as const }];
 
 // ── I filtri ─────────────────────────────────────────────────────────
 const filtroTipo = ref('');
 /** Vuoto: tutti i modelli; 'tutti': solo quelli per tutti i condomini; l'id di un condominio: quelli validi lì (suoi e per tutti). */
 const filtroCondominio = ref<string | null>(null);
 interface Scelta { valore: string; nome: string }
-const scelteDelFiltro = computed<Scelta[]>(() => [{ valore: 'tutti', nome: 'Solo quelli per tutti i condomini' },
-    ...props.condomini.map((c) => ({ valore: String(c.id), nome: `Validi per ${c.nome}` }))]);
-const scelteValePer = computed<Scelta[]>(() => [{ valore: 'tutti', nome: 'Tutti i condomini' }, ...props.condomini.map((c) => ({ valore: String(c.id), nome: c.nome }))]);
+const scelteDelFiltro = computed<Scelta[]>(() => [{ valore: 'tutti', nome: 'Solo las de todos los condominios' },
+    ...props.condomini.map((c) => ({ valore: String(c.id), nome: `Válidas para ${c.nome}` }))]);
+const scelteValePer = computed<Scelta[]>(() => [{ valore: 'tutti', nome: 'Todos los condominios' }, ...props.condomini.map((c) => ({ valore: String(c.id), nome: c.nome }))]);
 const valoreDi = (s: Scelta) => s.valore;
 const tipiVisibili = computed(() => props.tipi.filter((t) => filtroTipo.value === '' || t.tipo === filtroTipo.value));
 const passaIlFiltro = (m: ModelloDellaPagina) => (!filtroCondominio.value ? true
@@ -140,11 +140,11 @@ function elimina() {
 
 <template>
     <AppLayout :breadcrumbs="[]">
-        <Head title="Modelli delle lettere" />
+        <Head title="Plantillas de cartas" />
 
         <div class="px-4 py-6 space-y-6">
-            <PageHeaderGuide page-title="Modelli delle lettere" :guides="guide" :breadcrumbs="breadcrumbs" :back-url="puo_modificare ? '/impostazioni/stampe' : null"
-                back-text="Stampe" :video-url="null" />
+            <PageHeaderGuide page-title="Plantillas de cartas" :guides="guide" :breadcrumbs="breadcrumbs" :back-url="puo_modificare ? '/impostazioni/stampe' : null"
+                back-text="Impresiones" :video-url="null" />
 
             <div v-if="flashMessage" class="py-2"><Alert :message="flashMessage.message" :type="flashMessage.type" /></div>
 
@@ -154,17 +154,17 @@ function elimina() {
                 <label class="space-y-1">
                     <span class="block text-xs text-slate-500 dark:text-slate-400">Tipo</span>
                     <select v-model="filtroTipo" class="h-9 rounded-md border px-2 bg-transparent" data-testid="filtro-tipo">
-                        <option value="">Tutti i tipi</option>
+                        <option value="">Todos los tipos</option>
                         <option v-for="t in tipi" :key="t.tipo" :value="t.tipo">{{ t.nome }}</option>
-                        <option v-if="verbale" value="verbale">Il verbale dell'assemblea</option>
+                        <option v-if="verbale" value="verbale">El acta de la asamblea</option>
                     </select>
                 </label>
                 <label class="space-y-1">
                     <span class="block text-xs text-slate-500 dark:text-slate-400">Condominio</span>
-                    <v-select v-model="filtroCondominio" :options="scelteDelFiltro" label="nome" :reduce="valoreDi" placeholder="Tutti i modelli: cerca un condominio…"
+                    <v-select v-model="filtroCondominio" :options="scelteDelFiltro" label="nome" :reduce="valoreDi" placeholder="Todas las plantillas: busca un condominio…"
                         class="w-72 max-w-full" data-testid="filtro-condominio" />
                 </label>
-                <Button v-if="puo_modificare" class="ml-auto" data-testid="nuovo-modello" @click="nuovo">Nuovo modello</Button>
+                <Button v-if="puo_modificare" class="ml-auto" data-testid="nuovo-modello" @click="nuovo">Nueva plantilla</Button>
             </div>
 
             <section v-for="t in tipiVisibili" :key="t.tipo" class="space-y-2" :data-testid="`tipo-${t.tipo}`">
@@ -172,9 +172,9 @@ function elimina() {
 
                 <div class="rounded-lg border border-dashed p-3 space-y-2 bg-slate-50/60 dark:bg-slate-900/30" :data-testid="`programma-${t.tipo}`">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-sm font-medium">Testo del programma</span>
-                        <span class="rounded border px-1.5 text-[11px] text-slate-500 dark:text-slate-400">Non si modifica</span>
-                        <Button v-if="puo_modificare" size="sm" variant="outline" class="ml-auto h-7 text-xs" @click="duplicaDalProgramma(t.tipo)">Duplica</Button>
+                        <span class="text-sm font-medium">Texto del programa</span>
+                        <span class="rounded border px-1.5 text-[11px] text-slate-500 dark:text-slate-400">No editable</span>
+                        <Button v-if="puo_modificare" size="sm" variant="outline" class="ml-auto h-7 text-xs" @click="duplicaDalProgramma(t.tipo)">Duplicar</Button>
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400">{{ FRASE_PROGRAMMA }}</p>
                     <p class="whitespace-pre-line text-sm">{{ testi_del_programma[t.tipo] }}</p>
@@ -187,9 +187,9 @@ function elimina() {
                         <span class="text-xs text-slate-500 dark:text-slate-400">{{ testoValePer(m.condominio) }}</span>
                         <span v-if="testoCambiato(m)" class="text-xs text-slate-500 dark:text-slate-400">· {{ testoCambiato(m) }}</span>
                         <div v-if="puo_modificare" class="ml-auto flex gap-1">
-                            <Button size="sm" variant="outline" class="h-7 text-xs" @click="modifica(m)">Modifica</Button>
-                            <Button size="sm" variant="outline" class="h-7 text-xs" @click="duplica(m)">Duplica</Button>
-                            <Button size="sm" variant="ghost" class="h-7 text-xs text-red-700 dark:text-red-400" @click="daEliminare = m">Elimina</Button>
+                            <Button size="sm" variant="outline" class="h-7 text-xs" @click="modifica(m)">Editar</Button>
+                            <Button size="sm" variant="outline" class="h-7 text-xs" @click="duplica(m)">Duplicar</Button>
+                            <Button size="sm" variant="ghost" class="h-7 text-xs text-red-700 dark:text-red-400" @click="daEliminare = m">Eliminar</Button>
                         </div>
                     </div>
                     <p class="whitespace-pre-line text-sm">{{ m.testo }}</p>
@@ -204,51 +204,51 @@ function elimina() {
         <Dialog :open="modulo.aperto" @update:open="(v: boolean) => { if (!v) modulo = chiuso(); }">
             <DialogContent class="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>{{ modulo.id === null ? 'Nuovo modello' : 'Modifica il modello' }}</DialogTitle>
-                    <DialogDescription>Il testo si riempie per ogni persona con i campi; nella finestra resta modificabile.</DialogDescription>
+                    <DialogTitle>{{ modulo.id === null ? 'Nueva plantilla' : 'Editar plantilla' }}</DialogTitle>
+                    <DialogDescription>El texto se completa automáticamente para cada persona con los campos; en la ventana sigue siendo editable.</DialogDescription>
                 </DialogHeader>
                 <div class="space-y-3 text-sm">
                     <div class="grid gap-3 sm:grid-cols-2">
                         <label class="space-y-1">
                             <span class="block text-xs text-slate-500 dark:text-slate-400">Tipo</span>
                             <select v-model="modulo.tipo" :disabled="modulo.id !== null" class="h-9 w-full rounded-md border px-2 bg-transparent" data-testid="form-tipo">
-                                <option value="" disabled>Scegli il tipo</option>
+                                <option value="" disabled>Elige el tipo</option>
                                 <option v-for="t in tipi" :key="t.tipo" :value="t.tipo">{{ t.nome }}</option>
                             </select>
                             <span v-if="errori.tipo" class="block text-xs text-red-600">{{ errori.tipo }}</span>
                         </label>
                         <label class="space-y-1">
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">Vale per</span>
+                            <span class="block text-xs text-slate-500 dark:text-slate-400">Aplica a</span>
                             <v-select v-model="modulo.valePer" :options="scelteValePer" label="nome" :reduce="valoreDi" :clearable="false"
-                                placeholder="Scegli: tutti i condomini, o cerca un condominio…" class="w-full" data-testid="form-vale-per" />
+                                placeholder="Elige: todos los condominios, o busca uno…" class="w-full" data-testid="form-vale-per" />
                             <span v-if="errori.condominio_id" class="block text-xs text-red-600">{{ errori.condominio_id }}</span>
                         </label>
                     </div>
                     <label class="block space-y-1">
-                        <span class="block text-xs text-slate-500 dark:text-slate-400">Nome del modello</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400">Nombre de la plantilla</span>
                         <Input v-model="modulo.nome" maxlength="120" data-testid="form-nome" />
                         <span v-if="errori.nome" class="block text-xs text-red-600">{{ errori.nome }}</span>
                     </label>
                     <label class="block space-y-1">
-                        <span class="block text-xs text-slate-500 dark:text-slate-400">Testo</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400">Texto</span>
                         <Textarea v-model="modulo.testo" rows="8" data-testid="form-testo" />
                         <span v-if="errori.testo" class="block text-xs text-red-600">{{ errori.testo }}</span>
                     </label>
                     <div class="space-y-1">
-                        <span class="block text-xs text-slate-500 dark:text-slate-400">I campi, che si riempiono per ogni persona</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400">Campos que se completan para cada persona</span>
                         <ul class="text-xs" data-testid="form-campi">
                             <li v-for="(descrizione, campo) in campiDelModulo" :key="campo">{{ campo }}: {{ descrizione }}</li>
                         </ul>
                     </div>
                     <p v-if="fraseFissaDi(modulo.tipo)" class="text-xs text-slate-600 dark:text-slate-300" data-testid="form-frase-fissa">{{ fraseFissaDi(modulo.tipo) }}</p>
                     <div v-if="modulo.testo.trim()" class="space-y-1">
-                        <span class="block text-xs text-slate-500 dark:text-slate-400">Anteprima, con valori d'esempio</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400">Vista previa con valores de ejemplo</span>
                         <p class="whitespace-pre-line rounded-md border bg-slate-50 p-2 text-sm dark:bg-slate-900/40" data-testid="form-anteprima">{{ anteprima }}</p>
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button variant="ghost" @click="modulo = chiuso()">Annulla</Button>
-                    <Button :disabled="!salvabile || inCorso" data-testid="form-salva" @click="salva">Salva il modello</Button>
+                    <Button variant="ghost" @click="modulo = chiuso()">Cancelar</Button>
+                    <Button :disabled="!salvabile || inCorso" data-testid="form-salva" @click="salva">Guardar plantilla</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -256,12 +256,12 @@ function elimina() {
         <Dialog :open="daEliminare !== null" @update:open="(v: boolean) => { if (!v) daEliminare = null; }">
             <DialogContent class="sm:max-w-md" data-testid="conferma-elimina">
                 <DialogHeader>
-                    <DialogTitle>Eliminare «{{ daEliminare?.nome }}»?</DialogTitle>
+                    <DialogTitle>¿Eliminar «{{ daEliminare?.nome }}»?</DialogTitle>
                     <DialogDescription>{{ FRASE_ELIMINA }}</DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
-                    <Button variant="ghost" @click="daEliminare = null">Annulla</Button>
-                    <Button variant="destructive" data-testid="elimina-conferma" :disabled="eliminando" @click="elimina">Elimina il modello</Button>
+                    <Button variant="ghost" @click="daEliminare = null">Cancelar</Button>
+                    <Button variant="destructive" data-testid="elimina-conferma" :disabled="eliminando" @click="elimina">Eliminar plantilla</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

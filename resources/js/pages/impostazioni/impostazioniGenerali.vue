@@ -169,53 +169,53 @@ const controlliPerAndareOnline = computed<ControlloPerAndareOnline[]>(() => page
 const INSTALLAZIONE = {
   /** La registrazione la chiude anche il portale spento (`CheckUserRegistration`): l'interruttore lo dice. */
   registrazione: {
-    spenta_dal_portale: 'Adesso: registrazione chiusa, perché il portale dei condòmini è spento. Quando il portale è acceso, torna a valere la tua scelta.',
+    spenta_dal_portale: 'Ahora: registro cerrado, porque el portal de propietarios está desactivado. Cuando el portal esté activado, volverá a aplicarse tu elección.',
   },
   portale: {
-    titolo: 'Portale dei condòmini',
-    esempio: 'Per esempio: lavori da solo sul portatile, all\'indirizzo «kondomanager.test». Spento, la comunicazione «Assemblea del 12/12» resta nell\'archivio come bozza e nessun condòmino riceve un\'email con un link che da fuori non si apre.',
-    spiegazione: 'Acceso: i condòmini entrano nel portale, ricevono gli inviti e le comunicazioni. Spento: per chi usa il programma da solo, senza accessi da fuori.',
-    acceso: 'Adesso: acceso. I condòmini entrano nel portale, si invitano e ricevono le comunicazioni pubblicate.',
-    spento: 'Adesso: spento. Una comunicazione si salva come bozza e non parte nessuna email.',
+    titolo: 'Portal de propietarios',
+    esempio: 'Por ejemplo: trabajas solo en tu portátil, en la dirección «kondomanager.test». Desactivado, el comunicado «Asamblea del 12/12» queda en el archivo como borrador y ningún propietario recibe un correo con un enlace que desde fuera no se abre.',
+    spiegazione: 'Activado: los propietarios acceden al portal y reciben invitaciones y comunicados. Desactivado: para quien usa el programa solo, sin accesos externos.',
+    acceso: 'Ahora: activado. Los propietarios acceden al portal, reciben invitaciones y los comunicados publicados.',
+    spento: 'Ahora: desactivado. Los comunicados se guardan como borrador y no se envía ningún correo.',
   },
   pianificatore: {
-    titolo: 'Pianificatore interno',
-    esempio: 'Per esempio: registri una fattura con scadenza il 10/12. Acceso, la scadenza arriva nell\'Action inbox alla pagina dopo; spento e senza un cron, non arriva.',
-    spiegazione: 'Acceso: scadenze, promemoria e controllo degli aggiornamenti partono mentre usi il programma; quelli saltati a computer spento partono alla prima pagina del pannello che apri. Con «Automazione cloud» accesa non serve. Spento: li fa partire il cron del server.',
-    acceso: 'Adesso: acceso. I lavori partono mentre usi il programma, senza un cron.',
-    spento: 'Adesso: spento. Scadenze, promemoria e controllo degli aggiornamenti partono solo con il cron del server.',
-    contenitore: 'Qui il pianificatore lo fa girare il contenitore: non serve accenderlo.',
+    titolo: 'Programador interno',
+    esempio: 'Por ejemplo: registras una factura con vencimiento el 10/12. Activado, el vencimiento llega a la bandeja de acciones en la siguiente página; desactivado y sin cron, no llega.',
+    spiegazione: 'Activado: vencimientos, recordatorios y comprobación de actualizaciones se ejecutan mientras usas el programa; los omitidos con el equipo apagado se ejecutan al abrir la primera página del panel. Con «Automatización en la nube» activada no es necesario. Desactivado: los ejecuta el cron del servidor.',
+    acceso: 'Ahora: activado. Las tareas se ejecutan mientras usas el programa, sin necesidad de cron.',
+    spento: 'Ahora: desactivado. Vencimientos, recordatorios y comprobación de actualizaciones se ejecutan solo con el cron del servidor.',
+    contenitore: 'Aquí el programador lo ejecuta el contenedor: no es necesario activarlo.',
   },
 }
 
 /** «1 minuto fa», «12 minuti fa», «meno di un minuto fa». */
 function quantoFa(iso: string): string {
   const minuti = Math.floor((Date.now() - new Date(iso).getTime()) / 60000)
-  if (minuti < 1) return 'meno di un minuto fa'
+  if (minuti < 1) return 'hace menos de un minuto'
 
-  return minuti === 1 ? '1 minuto fa' : `${minuti} minuti fa`
+  return minuti === 1 ? 'hace 1 minuto' : `hace ${minuti} minutos`
 }
 
 /** Le card in alto dicono lo stato salvato, non quello del modulo ancora da salvare. */
 const cardDelPortale = computed(() => page.props.portale_condomini === false
-  ? { valore: 'Spento', nota: 'inviti e registrazione non si vedono' }
-  : { valore: 'Acceso', nota: 'inviti, registrazione e comunicazioni partono' })
+  ? { valore: 'Desactivado', nota: 'invitaciones y registro no se muestran' }
+  : { valore: 'Activado', nota: 'invitaciones, registro y comunicados activos' })
 
 const cardDelPianificatore = computed(() => {
   const giro = page.props.ultimo_giro_del_pianificatore
-  if (modoPianificatore.value === 'contenitore') return { valore: 'Non serve', nota: 'lo fa girare il contenitore' }
-  if (modoPianificatore.value === 'installazione') return { valore: 'Non serve', nota: 'lo fa girare chi gestisce l\'installazione' }
-  if (page.props.pianificatore_interno) return { valore: 'Acceso', nota: giro ? `ultimo giro ${quantoFa(giro)}` : 'gira alla prossima pagina che apri' }
+  if (modoPianificatore.value === 'contenitore') return { valore: 'No necesario', nota: 'lo ejecuta el contenedor' }
+  if (modoPianificatore.value === 'installazione') return { valore: 'No necesario', nota: 'lo ejecuta quien gestiona la instalación' }
+  if (page.props.pianificatore_interno) return { valore: 'Activado', nota: giro ? `última ejecución ${quantoFa(giro)}` : 'se ejecutará al abrir la próxima página' }
 
-  return { valore: 'Spento', nota: giro ? `il cron gira: ultimo giro ${quantoFa(giro)}` : 'nessun cron fa partire i lavori' }
+  return { valore: 'Desactivado', nota: giro ? `el cron funciona: última ejecución ${quantoFa(giro)}` : 'ningún cron ejecuta las tareas' }
 })
 
 const cardDeiLavori = computed(() => {
   const stato = page.props.lavori_in_attesa ?? { quanti: 0, arretrato: false }
-  if (stato.quanti === 0) return { quanti: 0, nota: 'niente è rimasto indietro' }
-  if (stato.gira === false) return { quanti: stato.quanti, nota: 'aspettano il pianificatore, che non gira' }
+  if (stato.quanti === 0) return { quanti: 0, nota: 'no hay tareas pendientes' }
+  if (stato.gira === false) return { quanti: stato.quanti, nota: 'esperan al programador, que está detenido' }
 
-  return { quanti: stato.quanti, nota: stato.arretrato ? 'aspettano da tempo: non partono' : 'partono fra poco' }
+  return { quanti: stato.quanti, nota: stato.arretrato ? 'llevan tiempo esperando: no arrancan' : 'se ejecutarán pronto' }
 })
 
 /** Arrivando con «#portale-condomini» o «#pianificatore-interno» (dalla riga di un'altra pagina) la riga dell'interruttore si fa vedere per qualche secondo. */
@@ -286,7 +286,7 @@ const submit = () => {
         :back-text="trans('impostazioni.label.settings')"
         :video-url="null"
         has-text-guide
-        text-guide-title="Guida"
+        text-guide-title="Guía"
         @open-text-guide="mostraGuida = true"
       />
       <ImpostazioniGeneraliGuide v-model:open="mostraGuida" />
@@ -298,17 +298,17 @@ const submit = () => {
       <!-- Le card in alto: lo stato salvato di questa installazione. -->
       <div class="grid gap-3 sm:grid-cols-3" data-testid="card-installazione">
         <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950" data-card="portale">
-          <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Users class="h-3.5 w-3.5" aria-hidden="true" /> Portale dei condòmini</p>
+          <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Users class="h-3.5 w-3.5" aria-hidden="true" /> Portal de propietarios</p>
           <p class="mt-1 text-lg font-bold text-slate-900 dark:text-white">{{ cardDelPortale.valore }}</p>
           <p class="text-xs text-slate-600 dark:text-slate-400">{{ cardDelPortale.nota }}</p>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950" data-card="pianificatore">
-          <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><RefreshCw class="h-3.5 w-3.5" aria-hidden="true" /> Pianificatore interno</p>
+          <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><RefreshCw class="h-3.5 w-3.5" aria-hidden="true" /> Programador interno</p>
           <p class="mt-1 text-lg font-bold text-slate-900 dark:text-white">{{ cardDelPianificatore.valore }}</p>
           <p class="text-xs text-slate-600 dark:text-slate-400">{{ cardDelPianificatore.nota }}</p>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950" data-card="lavori">
-          <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Clock class="h-3.5 w-3.5" aria-hidden="true" /> Lavori in attesa</p>
+          <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Clock class="h-3.5 w-3.5" aria-hidden="true" /> Tareas pendientes</p>
           <p class="mt-1 text-lg font-bold tabular-nums" :class="cardDeiLavori.quanti === 0 ? 'text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'">{{ cardDeiLavori.quanti }}</p>
           <p class="text-xs text-slate-600 dark:text-slate-400">{{ cardDeiLavori.nota }}</p>
         </div>
@@ -317,8 +317,8 @@ const submit = () => {
       <form @submit.prevent="submit" class="space-y-6">
         <!-- QUESTA INSTALLAZIONE: i due interruttori, ognuno con la riga «Adesso: …» -->
         <section class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950" data-testid="sezione-installazione">
-          <h2 class="text-base font-semibold text-slate-900 dark:text-white">Questa installazione</h2>
-          <p class="mb-4 text-sm text-muted-foreground">Come lavora KondoManager dove l'hai installato. Cambiano con «Salva impostazioni».</p>
+          <h2 class="text-base font-semibold text-slate-900 dark:text-white">Esta instalación</h2>
+          <p class="mb-4 text-sm text-muted-foreground">Cómo funciona KondoManager donde lo has instalado. Se aplican con «Guardar configuración».</p>
 
           <div class="space-y-4">
             <div id="portale-condomini" data-impostazione="portale_condomini"
@@ -360,14 +360,14 @@ const submit = () => {
           <!-- PER ANDARE ONLINE: da acceso, i controlli; accenderlo non si blocca, si avvisa. -->
           <div v-if="form.portale_condomini && controlliPerAndareOnline.length" class="mt-4 rounded-lg border dark:border-slate-800" data-testid="per-andare-online">
             <div class="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Per andare online</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-400">I controlli prima di aprire il portale ai condòmini. Si può tenere acceso lo stesso: decidi tu.</p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Para publicar en línea</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Comprobaciones antes de abrir el portal a los propietarios. Puedes mantenerlo activado igualmente: tú decides.</p>
             </div>
             <ul class="divide-y divide-slate-100 dark:divide-slate-800">
               <li v-for="c in controlliPerAndareOnline" :key="c.chiave" :data-controllo="c.chiave"
                 class="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex min-w-0 flex-wrap items-center gap-2.5">
-                  <span :class="[BADGE, CLASSI_DEL_BADGE[c.a_posto ? 'verde' : 'ambra']]">{{ c.a_posto ? 'A posto' : 'Da sistemare' }}</span>
+                  <span :class="[BADGE, CLASSI_DEL_BADGE[c.a_posto ? 'verde' : 'ambra']]">{{ c.a_posto ? 'Correcto' : 'Por configurar' }}</span>
                   <span class="text-sm text-slate-700 dark:text-slate-300">{{ c.frase }}</span>
                 </div>
                 <Link v-if="c.azione" :href="c.azione.url"

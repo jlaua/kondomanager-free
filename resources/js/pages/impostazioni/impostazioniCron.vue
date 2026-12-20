@@ -102,37 +102,37 @@ const cardDelPianificatore = computed(() => {
         const conChe = conCheCosaGira(props.stato.sorgente ?? null);
         const giro = quantoFa(daData(props.stato.battito) ?? adesso.value, adesso.value);
 
-        return { valore: 'Attivo', nota: `ultimo giro ${giro}${conChe ? `, ${conChe}` : ''}` };
+        return { valore: 'Activo', nota: `última ejecución ${giro}${conChe ? `, ${conChe}` : ''}` };
     }
     // Con il pianificatore interno acceso il server non lo dice fermo: gira a ogni pagina di chi lavora.
-    if (props.stato.pianificatore_interno) return { valore: 'Attivo', nota: 'parte alla prossima pagina che apri (pianificatore interno)' };
+    if (props.stato.pianificatore_interno) return { valore: 'Activo', nota: 'se ejecuta al abrir la próxima página (programador interno)' };
 
     const ultimo = daData(props.stato.ultimo_battito ?? props.stato.battito);
 
-    return { valore: 'Fermo', nota: ultimo ? `ultimo giro ${quantoFa(ultimo, adesso.value)}` : 'non ha mai girato' };
+    return { valore: 'Detenido', nota: ultimo ? `última ejecución ${quantoFa(ultimo, adesso.value)}` : 'nunca se ha ejecutado' };
 });
 
 const cardDeiLavori = computed(() => {
     const quanti = Number(props.stato.lavori_in_attesa ?? 0);
-    if (quanti === 0) return { quanti, nota: 'niente è rimasto indietro' };
+    if (quanti === 0) return { quanti, nota: 'no hay tareas pendientes' };
 
     const uno = quanti === 1;
     const vecchio = daData(props.stato.lavoro_piu_vecchio);
-    const piuVecchio = vecchio ? `; il più vecchio ${daQuando(vecchio, adesso.value)}` : '';
+    const piuVecchio = vecchio ? `; la más antigua ${daQuando(vecchio, adesso.value)}` : '';
     if (!props.stato.vivo && !props.stato.pianificatore_interno) {
-        return { quanti, nota: `${uno ? 'aspetta' : 'aspettano'} il pianificatore, che non gira${piuVecchio}` };
+        return { quanti, nota: `${uno ? 'espera' : 'esperan'} al programador, que está detenido${piuVecchio}` };
     }
-    if (props.stato.arretrato) return { quanti, nota: `${uno ? 'aspetta da tempo: non parte' : 'aspettano da tempo: non partono'}${piuVecchio}` };
+    if (props.stato.arretrato) return { quanti, nota: `${uno ? 'lleva tiempo esperando: no arranca' : 'llevan tiempo esperando: no arrancan'}${piuVecchio}` };
 
-    return { quanti, nota: uno ? 'parte fra poco' : 'partono fra poco' };
+    return { quanti, nota: uno ? 'se ejecutará pronto' : 'se ejecutarán pronto' };
 });
 
 const cardDelleEmailFerme = computed(() => {
     const quanti = Number(props.stato.email_ferme ?? 0);
-    if (quanti === 0) return { quanti, nota: 'nessuna email ferma' };
+    if (quanti === 0) return { quanti, nota: 'ningún correo retenido' };
     const dal = daData(props.stato.email_ferme_dal);
 
-    return { quanti, nota: `da decidere nell'Action inbox${dal ? `, ${daQuando(dal, adesso.value)}` : ''}` };
+    return { quanti, nota: `por decidir en la bandeja de acciones${dal ? `, ${daQuando(dal, adesso.value)}` : ''}` };
 });
 
 /** Lo zero in grigio: non c'è niente da fare. */
@@ -152,24 +152,24 @@ const coloreDelNumero = (quanti) => (quanti === 0 ? 'text-slate-400 dark:text-sl
                 back-url="/impostazioni"
                 :back-text="trans('impostazioni.label.settings')"
                 has-text-guide
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 @open-text-guide="mostraGuida = true"
             />
 
             <!-- Le card in alto: lo stato di adesso, riletto ogni 15 secondi. -->
             <div class="grid gap-3 sm:grid-cols-3" data-testid="stato-del-pianificatore">
                 <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950" data-card="pianificatore">
-                    <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><RefreshCw class="h-3.5 w-3.5" aria-hidden="true" /> Pianificatore</p>
-                    <p class="mt-1 text-lg font-bold" :class="cardDelPianificatore.valore === 'Fermo' ? 'text-amber-700 dark:text-amber-400' : 'text-slate-900 dark:text-white'" data-valore>{{ cardDelPianificatore.valore }}</p>
+                    <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><RefreshCw class="h-3.5 w-3.5" aria-hidden="true" /> Programador</p>
+                    <p class="mt-1 text-lg font-bold" :class="cardDelPianificatore.valore === 'Detenido' ? 'text-amber-700 dark:text-amber-400' : 'text-slate-900 dark:text-white'" data-valore>{{ cardDelPianificatore.valore }}</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400">{{ cardDelPianificatore.nota }}</p>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950" data-card="lavori">
-                    <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Clock class="h-3.5 w-3.5" aria-hidden="true" /> Lavori in attesa</p>
+                    <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Clock class="h-3.5 w-3.5" aria-hidden="true" /> Tareas pendientes</p>
                     <p class="mt-1 text-lg font-bold tabular-nums" :class="coloreDelNumero(cardDeiLavori.quanti)" data-valore>{{ cardDeiLavori.quanti }}</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400">{{ cardDeiLavori.nota }}</p>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950" data-card="email">
-                    <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Mail class="h-3.5 w-3.5" aria-hidden="true" /> Email ferme</p>
+                    <p class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Mail class="h-3.5 w-3.5" aria-hidden="true" /> Correos retenidos</p>
                     <p class="mt-1 text-lg font-bold tabular-nums" :class="coloreDelNumero(cardDelleEmailFerme.quanti)" data-valore>{{ cardDelleEmailFerme.quanti }}</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400">{{ cardDelleEmailFerme.nota }}</p>
                 </div>

@@ -216,16 +216,16 @@ function formattaDataBreve(iso: string): string {
 }
 
 const etichettaStato = computed(() => {
-    if (status.value === 'sent') return 'Inviata';
-    if (status.value === 'logged') return 'Non partita';
-    if (status.value === 'failed') return 'Fallita';
-    return 'Tutti gli stati';
+    if (status.value === 'sent') return 'Enviado';
+    if (status.value === 'logged') return 'No enviado';
+    if (status.value === 'failed') return 'Fallido';
+    return 'Todos los estados';
 });
 
 const etichettaMailer = computed(() => {
-    if (mailer.value === 'phpmail') return 'Posta dell\'hosting';
+    if (mailer.value === 'phpmail') return 'Correo del hosting';
     if (mailer.value !== 'tutti') return mailer.value.toUpperCase();
-    return 'Tutti i driver';
+    return 'Todos los controladores';
 });
 
 // Breadcrumbs e Guide
@@ -235,7 +235,7 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => [
         href: '/impostazioni',
     },
     {
-        title: 'Registri',
+        title: 'Registros',
         href: '/logs',
     },
 ]);
@@ -243,20 +243,20 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => [
 // Le tre card in alto seguono la scheda (bozza, scena 7): con «Errori» il codice, gli avvisi e il rapporto.
 const guideDegliErrori: GuideItem[] = [
     {
-        title: 'Il codice',
-        description: 'Sei caratteri, uguali sulla pagina d\'errore e qui: scrivilo nella ricerca e l\'errore si apre.',
+        title: 'El código',
+        description: 'Seis caracteres, iguales en la página de error y aquí: escríbelo en la búsqueda y el error se abrirá.',
         icon: SearchIcon,
         colorVariant: 'blue',
     },
     {
-        title: 'Gli avvisi',
-        description: 'Un condòmino o un collaboratore ti avvisa dalla pagina d\'errore: lo trovi qui e nella Action inbox.',
+        title: 'Los avisos',
+        description: 'Un propietario o colaborador te avisa desde la página de error: lo encuentras aquí y en la bandeja de acciones.',
         icon: Send,
         colorVariant: 'amber',
     },
     {
-        title: 'Il rapporto',
-        description: 'Copialo o scaricalo per chi ti assiste. Senza password, senza i dati dei moduli e i valori delle query; i nomi scritti nei messaggi possono restare: rileggilo prima di mandarlo.',
+        title: 'El informe',
+        description: 'Cópialo o descárgalo para quien te dé soporte. Sin contraseñas, sin datos de formularios ni valores de consultas; los nombres en los mensajes pueden permanecer: revísalo antes de enviarlo.',
         icon: ShieldCheck,
         colorVariant: 'emerald',
     },
@@ -264,20 +264,20 @@ const guideDegliErrori: GuideItem[] = [
 
 const pageGuides = computed<GuideItem[]>(() => props.scheda === 'errori' ? guideDegliErrori : [
     {
-        title: 'Registro invii',
-        description: 'Traccia tutte le email generate dal programma verso condòmini e collaboratori.',
+        title: 'Registro de envíos',
+        description: 'Registra todos los correos generados por el programa hacia propietarios y colaboradores.',
         icon: Mail,
         colorVariant: 'blue' as const,
     },
     {
-        title: 'Diagnosi invii falliti',
-        description: 'Se un\'email non parte o il server rifiuta la connessione, il motivo è indicato sotto il destinatario.',
+        title: 'Diagnóstico de envíos fallidos',
+        description: 'Si un correo no sale o el servidor rechaza la conexión, el motivo aparece debajo del destinatario.',
         icon: AlertCircle,
         colorVariant: 'amber' as const,
     },
     {
-        title: 'Stato di consegna',
-        description: 'Verifica se i messaggi sono stati inviati (sent) o solo registrati su log in assenza di server SMTP.',
+        title: 'Estado de entrega',
+        description: 'Verifica si los mensajes fueron enviados (sent) o solo registrados en el log al no haber servidor SMTP.',
         icon: CheckCircle2,
         colorVariant: 'emerald' as const,
     },
@@ -295,12 +295,12 @@ const formatDate = (dateString: string) => {
 
 <template>
     <AppLayout :breadcrumbs="[]">
-        <Head title="Registri" />
+        <Head title="Registros" />
 
         <div class="px-4 py-6 space-y-6">
             <PageHeaderGuide
-                page-title="Registri"
-                page-subtitle="Le email che il programma ha mandato, con il motivo di quelle non partite, e gli errori che ha incontrato, con il codice per ritrovarli."
+                page-title="Registros"
+                page-subtitle="Los correos que ha enviado el programa, con el motivo de los no enviados, y los errores registrados, con el código para localizarlos."
                 :icon="Activity"
                 :guides="pageGuides"
                 :breadcrumbs="breadcrumbs"
@@ -325,7 +325,7 @@ const formatDate = (dateString: string) => {
                             @click="vaiAllaScheda('email')"
                         >
                             <Mail class="h-4 w-4" :class="props.scheda === 'email' ? 'text-primary' : ''" />
-                            Email
+                            Correos
                             <Badge variant="secondary" class="ml-1 h-5 px-1.5 text-xs pointer-events-none tabular-nums">
                                 {{ props.mailLogs?.total ?? 0 }}
                             </Badge>
@@ -338,7 +338,7 @@ const formatDate = (dateString: string) => {
                             @click="vaiAllaScheda('errori')"
                         >
                             <Bug class="h-4 w-4" :class="props.scheda === 'errori' ? 'text-primary' : ''" />
-                            Errori
+                            Errores
                             <span v-if="cartellinoNuovi" data-testid="errori-nuovi"
                                 class="ml-1 inline-flex h-5 items-center rounded-md border border-rose-200 bg-rose-50 px-1.5 text-xs font-medium tabular-nums text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
                                 {{ cartellinoNuovi }}
@@ -346,7 +346,7 @@ const formatDate = (dateString: string) => {
                         </Button>
                     </nav>
 
-                    <span v-if="props.scheda === 'errori'" class="text-xs text-muted-foreground">Si tengono 90 giorni.</span>
+                    <span v-if="props.scheda === 'errori'" class="text-xs text-muted-foreground">Se conservan 90 días.</span>
 
                     <Button
                         v-if="props.scheda === 'email' && haFiltriAttivi"
@@ -357,7 +357,7 @@ const formatDate = (dateString: string) => {
                         @click="azzeraFiltri"
                     >
                         <RotateCcw class="w-3.5 h-3.5" />
-                        <span>Azzera filtri</span>
+                        <span>Limpiar filtros</span>
                     </Button>
                 </div>
 
@@ -367,12 +367,12 @@ const formatDate = (dateString: string) => {
                 <div v-if="props.scheda === 'email'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-end pt-2 border-t border-slate-100 dark:border-slate-800">
                     <!-- Destinatario o oggetto -->
                     <div class="space-y-1">
-                        <label class="text-xs font-medium text-muted-foreground">Destinatario o oggetto</label>
+                        <label class="text-xs font-medium text-muted-foreground">Destinatario o asunto</label>
                         <div class="relative w-full">
                             <Search class="absolute left-2.5 top-2 h-4 w-4 text-muted-foreground" />
                             <Input 
                                 v-model="search" 
-                                placeholder="Cerca..." 
+                                placeholder="Buscar..." 
                                 class="pl-8 h-8 text-xs bg-white dark:bg-gray-950" 
                             />
                         </div>
@@ -380,33 +380,33 @@ const formatDate = (dateString: string) => {
 
                     <!-- Stato -->
                     <div class="space-y-1">
-                        <label class="text-xs font-medium text-muted-foreground">Stato</label>
+                        <label class="text-xs font-medium text-muted-foreground">Estado</label>
                         <Select :model-value="status" @update:model-value="cambioStato">
                             <SelectTrigger class="w-full h-8 text-xs">
                                 <SelectValue>{{ etichettaStato }}</SelectValue>
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="tutti">Tutti gli stati</SelectItem>
-                                <SelectItem value="sent">Inviata</SelectItem>
-                                <SelectItem value="logged">Non partita (log)</SelectItem>
-                                <SelectItem value="failed">Fallita</SelectItem>
+                                <SelectItem value="tutti">Todos los estados</SelectItem>
+                                <SelectItem value="sent">Enviado</SelectItem>
+                                <SelectItem value="logged">No enviado (log)</SelectItem>
+                                <SelectItem value="failed">Fallido</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
 
                     <!-- Driver / Mailer -->
                     <div class="space-y-1">
-                        <label class="text-xs font-medium text-muted-foreground">Driver</label>
+                        <label class="text-xs font-medium text-muted-foreground">Controlador</label>
                         <Select :model-value="mailer" @update:model-value="cambioMailer">
                             <SelectTrigger class="w-full h-8 text-xs">
                                 <SelectValue>{{ etichettaMailer }}</SelectValue>
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="tutti">Tutti i driver</SelectItem>
+                                <SelectItem value="tutti">Todos los controladores</SelectItem>
                                 <SelectItem value="smtp">SMTP</SelectItem>
                                 <SelectItem value="log">LOG</SelectItem>
                                 <SelectItem value="sendmail">SENDMAIL</SelectItem>
-                                <SelectItem value="phpmail">Posta dell'hosting</SelectItem>
+                                <SelectItem value="phpmail">Correo del hosting</SelectItem>
                                 <template v-for="m in props.availableMailers" :key="m">
                                     <SelectItem v-if="!['smtp', 'log', 'sendmail', 'phpmail'].includes(m.toLowerCase())" :value="m">
                                         {{ m.toUpperCase() }}
@@ -418,7 +418,7 @@ const formatDate = (dateString: string) => {
 
                     <!-- Dal -->
                     <div class="space-y-1">
-                        <label class="text-xs font-medium text-muted-foreground">Dal</label>
+                        <label class="text-xs font-medium text-muted-foreground">Desde</label>
                         <Popover v-model:open="apertoDal">
                             <PopoverTrigger as-child>
                                 <button
@@ -426,14 +426,14 @@ const formatDate = (dateString: string) => {
                                     class="flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1 text-xs ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-start tabular-nums"
                                     :class="!dateFrom && 'text-muted-foreground'"
                                 >
-                                    <span class="truncate">{{ dateFrom ? formattaDataBreve(dateFrom) : 'gg/mm/aaaa' }}</span>
+                                    <span class="truncate">{{ dateFrom ? formattaDataBreve(dateFrom) : 'dd/mm/aaaa' }}</span>
                                     <CalendarIcon class="h-3.5 w-3.5 opacity-50 shrink-0 ml-1.5" />
                                 </button>
                             </PopoverTrigger>
                             <PopoverContent class="w-auto p-0" align="start">
                                 <Calendar
                                     :model-value="parseIsoDate(dateFrom)"
-                                    locale="it-IT"
+                                    locale="es-ES"
                                     initial-focus
                                     @update:model-value="selezionaDal"
                                 />
@@ -443,7 +443,7 @@ const formatDate = (dateString: string) => {
 
                     <!-- Al -->
                     <div class="space-y-1">
-                        <label class="text-xs font-medium text-muted-foreground">Al</label>
+                        <label class="text-xs font-medium text-muted-foreground">Hasta</label>
                         <Popover v-model:open="apertoAl">
                             <PopoverTrigger as-child>
                                 <button
@@ -451,14 +451,14 @@ const formatDate = (dateString: string) => {
                                     class="flex h-8 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-1 text-xs ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-start tabular-nums"
                                     :class="!dateTo && 'text-muted-foreground'"
                                 >
-                                    <span class="truncate">{{ dateTo ? formattaDataBreve(dateTo) : 'gg/mm/aaaa' }}</span>
+                                    <span class="truncate">{{ dateTo ? formattaDataBreve(dateTo) : 'dd/mm/aaaa' }}</span>
                                     <CalendarIcon class="h-3.5 w-3.5 opacity-50 shrink-0 ml-1.5" />
                                 </button>
                             </PopoverTrigger>
                             <PopoverContent class="w-auto p-0" align="start">
                                 <Calendar
                                     :model-value="parseIsoDate(dateTo)"
-                                    locale="it-IT"
+                                    locale="es-ES"
                                     initial-focus
                                     @update:model-value="selezionaAl"
                                 />
@@ -477,11 +477,11 @@ const formatDate = (dateString: string) => {
                         <Table>
                             <TableHeader>
                                 <TableRow class="bg-muted/50">
-                                    <TableHead class="w-[60px] text-center">Stato</TableHead>
+                                    <TableHead class="w-[60px] text-center">Estado</TableHead>
                                     <TableHead>Destinatario</TableHead>
-                                    <TableHead class="hidden md:table-cell">Oggetto</TableHead>
-                                    <TableHead class="hidden lg:table-cell">Driver</TableHead>
-                                    <TableHead class="text-right whitespace-nowrap">Data Invio</TableHead>
+                                    <TableHead class="hidden md:table-cell">Asunto</TableHead>
+                                    <TableHead class="hidden lg:table-cell">Controlador</TableHead>
+                                    <TableHead class="text-right whitespace-nowrap">Fecha de envío</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -489,20 +489,20 @@ const formatDate = (dateString: string) => {
                                     <TableCell class="text-center p-2">
                                         <!-- La posta dell'hosting (Coda 720): l'hosting dice solo se ha preso l'email, non se è arrivata. -->
                                         <div v-if="log.status === 'sent' && log.mailer === 'phpmail'" data-presa-dall-hosting
-                                             title="L'hosting ha preso l'email: non si sa se è arrivata."
+                                             title="El hosting aceptó el correo: no se sabe si llegó al destinatario."
                                              class="inline-flex flex-col items-center justify-center rounded-full text-green-600">
                                             <CheckCircle2 class="w-4 h-4" />
-                                            <span class="text-xs leading-tight">Presa dall'hosting</span>
+                                            <span class="text-xs leading-tight">Aceptado por el hosting</span>
                                         </div>
                                         <div v-else-if="log.status === 'sent'" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-green-600">
                                             <CheckCircle2 class="w-4 h-4" />
                                         </div>
                                         <!-- Senza un server di posta (trasporto log) il messaggio non è partito: lo dice il registro, come la guida della posta. -->
                                         <div v-else-if="log.status === 'logged'" data-non-partita
-                                             title="Nessun server di posta configurato: il messaggio è stato solo registrato, non è partito."
+                                             title="No hay ningún servidor de correo configurado: el mensaje solo se registró, no se envió."
                                              class="inline-flex flex-col items-center justify-center rounded-full text-blue-600">
                                             <FileText class="w-4 h-4" />
-                                            <span class="text-xs leading-tight">Non partita</span>
+                                            <span class="text-xs leading-tight">No enviado</span>
                                         </div>
                                         <div v-else class="inline-flex items-center justify-center w-8 h-8 rounded-full text-red-600">
                                             <AlertCircle class="w-4 h-4" />
@@ -520,7 +520,7 @@ const formatDate = (dateString: string) => {
                                         <div class="truncate" :title="log.subject">{{ log.subject }}</div>
                                     </TableCell>
                                     <TableCell class="hidden lg:table-cell">
-                                        <Badge variant="outline" :class="['text-xs', log.mailer === 'phpmail' ? '' : 'uppercase']">{{ log.mailer === 'phpmail' ? 'Posta dell\'hosting' : log.mailer }}</Badge>
+                                        <Badge variant="outline" :class="['text-xs', log.mailer === 'phpmail' ? '' : 'uppercase']">{{ log.mailer === 'phpmail' ? 'Correo del hosting' : log.mailer }}</Badge>
                                     </TableCell>
                                     <TableCell class="text-right text-xs text-muted-foreground whitespace-nowrap tabular-nums">
                                         {{ formatDate(log.sent_at) }}
@@ -531,7 +531,7 @@ const formatDate = (dateString: string) => {
                                     <TableCell colspan="5" class="h-32 text-center text-muted-foreground">
                                         <div class="flex flex-col items-center gap-2">
                                             <Mail class="w-8 h-8 opacity-20" />
-                                            <span>Nessun log email trovato</span>
+                                            <span>No se encontraron registros de correo</span>
                                         </div>
                                     </TableCell>
                                 </TableRow>
@@ -543,13 +543,13 @@ const formatDate = (dateString: string) => {
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                         <div class="flex items-center gap-3 text-xs text-muted-foreground">
                             <span v-if="mailLogs.links && mailLogs.links.length > 3">
-                                Pag. {{ mailLogs.current_page }} di {{ mailLogs.last_page }}
+                                Pág. {{ mailLogs.current_page }} de {{ mailLogs.last_page }}
                             </span>
                             <span v-if="mailLogs.total !== undefined" class="tabular-nums">
-                                ({{ mailLogs.total }} {{ mailLogs.total === 1 ? 'email' : 'email' }})
+                                ({{ mailLogs.total }} {{ mailLogs.total === 1 ? 'correo' : 'correos' }})
                             </span>
                             <div class="flex items-center gap-1.5 ml-2">
-                                <span>Righe:</span>
+                                <span>Filas:</span>
                                 <Select :model-value="perPage" @update:model-value="cambioPerPage">
                                     <SelectTrigger class="h-7 w-16 text-xs tabular-nums">
                                         <SelectValue>{{ perPage }}</SelectValue>

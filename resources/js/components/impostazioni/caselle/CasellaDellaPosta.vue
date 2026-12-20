@@ -53,15 +53,15 @@ const form = useForm({
 });
 
 const CIFRATURE = [
-    { valore: 'tls', etichetta: 'TLS', nota: 'con la porta 587' },
-    { valore: 'ssl', etichetta: 'SSL', nota: 'con la porta 465' },
-    { valore: 'null', etichetta: 'Nessuna', nota: 'solo su una rete interna' },
+    { valore: 'tls', etichetta: 'TLS', nota: 'con el puerto 587' },
+    { valore: 'ssl', etichetta: 'SSL', nota: 'con el puerto 465' },
+    { valore: 'null', etichetta: 'Ninguno', nota: 'solo en una red interna' },
 ];
 
 const MODI = [
-    { valore: 'smtp', titolo: 'Un server di posta (SMTP)', testo: 'Consigliato: il server della tua casella, con utente e password.', icona: Server },
-    { valore: 'phpmail', titolo: 'La posta dell\'hosting', testo: 'Per Altervista e simili, che bloccano i server esterni.', icona: Globe },
-    { valore: 'sendmail', titolo: 'La posta del server (Sendmail)', testo: 'Solo su un server dedicato, con la posta già preparata da chi lo gestisce.', icona: Terminal },
+    { valore: 'smtp', titolo: 'Un servidor de correo (SMTP)', testo: 'Recomendado: el servidor de tu buzón, con usuario y contraseña.', icona: Server },
+    { valore: 'phpmail', titolo: 'Correo del hosting', testo: 'Para Altervista y similares, que bloquean servidores externos.', icona: Globe },
+    { valore: 'sendmail', titolo: 'Correo del servidor (Sendmail)', testo: 'Solo en un servidor dedicado, con el correo ya configurado por quien lo gestiona.', icona: Terminal },
 ];
 
 const mostraPassword = ref(false);
@@ -80,8 +80,8 @@ const passwordRifiutata = computed(() => !esito.value && nonAndata.value && prop
 /** La password da scrivere di nuovo si dice solo dove c'è un campo per farlo: casella accesa e server SMTP. */
 const passwordDaScrivereDiNuovo = computed(() => !!props.passwordIlleggibile && form.mail_enabled && smtp.value);
 const adessoDelloInterruttore = computed(() => form.mail_enabled
-    ? 'Adesso: accesa. Le email partono da questa casella.'
-    : 'Adesso: spenta. Le email partono con la posta preparata sul server, se c\'è; se non c\'è, restano scritte nel registro del programma.');
+    ? 'Ahora: activado. Los correos salen desde este buzón.'
+    : 'Ahora: desactivado. Los correos salen con el correo configurado en el servidor, si existe; si no, quedan anotados en el registro del programa.');
 
 const ID_DEL_CAMPO: Record<string, string> = {
     password: 'posta-password', porta: 'posta-porta', server: 'posta-server', utente: 'posta-utente', cifratura: 'posta-cifratura',
@@ -140,7 +140,7 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
 <template>
     <div data-testid="casella-posta">
         <div class="flex flex-col gap-2.5 px-4 pt-4 sm:px-5">
-            <p class="text-sm text-slate-500 dark:text-slate-400">Per le email normali: avvisi di rata, solleciti, ricevute, comunicazioni, inviti al portale.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Para los correos habituales: avisos de cuotas, recordatorios de pago, recibos, comunicados, invitaciones al portal.</p>
             <p v-if="casella.sola_lettura" class="mb-4 rounded-md bg-slate-100 px-3 py-2 text-sm leading-snug text-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
                 data-testid="posta-pronta">{{ casella.adesso }}</p>
             <p v-else-if="casella.consiglio" class="flex items-start gap-1.5 rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-xs leading-snug text-sky-900 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200"
@@ -151,9 +151,9 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
             <div class="flex flex-col gap-3.5 px-4 pt-3.5 pb-4 sm:px-5">
                 <div v-if="passwordDaScrivereDiNuovo" class="flex flex-col gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
                     <p class="flex items-start gap-1.5" role="status" data-testid="password-illeggibile">
-                        <TriangleAlert class="mt-0.5 h-3.5 w-3.5 shrink-0" /> La password salvata non si legge più: la chiave di questa installazione è cambiata. Scrivila di nuovo e salva.
+                        <TriangleAlert class="mt-0.5 h-3.5 w-3.5 shrink-0" /> La contraseña guardada ya no se puede leer: la clave de esta instalación ha cambiado. Escríbela de nuevo y guarda.
                     </p>
-                    <Button type="button" size="sm" variant="outline" class="h-8 shrink-0" data-testid="riscrivi-password-posta" @click="correggi('password')">Riscrivi la password</Button>
+                    <Button type="button" size="sm" variant="outline" class="h-8 shrink-0" data-testid="riscrivi-password-posta" @click="correggi('password')">Volver a escribir la contraseña</Button>
                 </div>
 
                 <EsitoDellaProva v-if="nonAndata && !esito && casella.ultima_prova" casella="posta" :andata="false" :quando="casella.ultima_prova.quando"
@@ -162,10 +162,10 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
 
                 <div class="flex items-start gap-3.5 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950">
                     <div class="min-w-0 flex-1">
-                        <EtichettaConEsempio per="posta-accesa" testo="Manda la posta da questa casella"
-                            esempio="Esempio: spenta su un'installazione nuova, un avviso di rata non parte e resta scritto nel registro del programma; utile finché fai le prove." />
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Spenta, il programma usa la posta preparata sul server da chi l'ha installato, se c'è; se non c'è,
-                            le email non partono e restano scritte nel registro del programma.</p>
+                        <EtichettaConEsempio per="posta-accesa" testo="Enviar correo desde este buzón"
+                            esempio="Ejemplo: desactivado en una instalación nueva, un aviso de cuota no se envía y queda anotado en el registro del programa; útil mientras haces pruebas." />
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Desactivado, el programa usa el correo configurado en el servidor por quien lo instaló, si existe; si no existe,
+                            los correos no salen y quedan anotados en el registro del programa.</p>
                         <p class="mt-2 rounded-md bg-slate-100 px-2.5 py-1.5 text-xs leading-snug text-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
                             data-testid="adesso-interruttore">{{ adessoDelloInterruttore }}</p>
                     </div>
@@ -174,7 +174,7 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
 
                 <template v-if="form.mail_enabled">
                     <div>
-                        <EtichettaConEsempio testo="Come si manda" esempio="Esempio: con una casella del tuo dominio, come segreteria@studiocosta.it, scegli «Un server di posta»." />
+                        <EtichettaConEsempio testo="Cómo se envía" esempio="Ejemplo: con un buzón de tu dominio, como secretaria@estudiocosta.es, elige «Un servidor de correo»." />
                         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                             <button v-for="m in MODI" :key="m.valore" type="button" :data-testid="`modo-${m.valore}`"
                                 :class="['flex items-start gap-2.5 rounded-lg border bg-white px-3 py-2.5 text-left text-sm dark:bg-slate-950',
@@ -192,30 +192,30 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
                     <template v-if="smtp">
                         <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                             <div>
-                                <EtichettaConEsempio per="posta-server" testo="Server di posta in uscita"
-                                    esempio="Esempio: smtp.studiocosta.it. Lo trovi nelle istruzioni della tua casella, alla voce «posta in uscita» o «SMTP»." />
+                                <EtichettaConEsempio per="posta-server" testo="Servidor de correo saliente"
+                                    esempio="Ejemplo: smtp.estudiocosta.es. Lo encontrarás en las instrucciones de tu buzón, en el apartado «correo saliente» o «SMTP»." />
                                 <Input id="posta-server" v-model="form.mail_host" type="text" autocomplete="off" class="bg-white text-sm dark:bg-slate-950" />
                                 <InputError :message="form.errors.mail_host" />
                             </div>
                             <div>
-                                <EtichettaConEsempio per="posta-porta" testo="Porta" esempio="Esempio: 587 con TLS, oppure 465 con SSL." />
+                                <EtichettaConEsempio per="posta-porta" testo="Puerto" esempio="Ejemplo: 587 con TLS, o 465 con SSL." />
                                 <Input id="posta-porta" v-model="form.mail_port" inputmode="numeric" class="bg-white text-sm tabular-nums dark:bg-slate-950" />
                                 <InputError :message="form.errors.mail_port" />
                             </div>
                         </div>
                         <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                             <div>
-                                <EtichettaConEsempio per="posta-utente" testo="Utente" esempio="Esempio: di solito è l'indirizzo intero, segreteria@studiocosta.it." />
+                                <EtichettaConEsempio per="posta-utente" testo="Usuario" esempio="Ejemplo: suele ser la dirección completa, secretaria@estudiocosta.es." />
                                 <Input id="posta-utente" v-model="form.mail_username" type="text" autocomplete="off" class="bg-white text-sm dark:bg-slate-950" />
                             </div>
                             <div>
-                                <EtichettaConEsempio per="posta-password" testo="Password" />
+                                <EtichettaConEsempio per="posta-password" testo="Contraseña" />
                                 <div class="relative">
                                     <Input id="posta-password" v-model="form.mail_password" :type="mostraPassword ? 'text' : 'password'" autocomplete="new-password"
                                         :class="['bg-white pr-10 text-sm dark:bg-slate-950', passwordRifiutata ? 'border-rose-500 ring-2 ring-rose-200 dark:ring-rose-900' : '']"
-                                        :placeholder="passwordSet ? 'Lascia vuoto per tenere quella salvata' : 'Scrivi la password della casella'" />
+                                        :placeholder="passwordSet ? 'Déjalo vacío para mantener la guardada' : 'Escribe la contraseña del buzón'" />
                                     <button type="button" class="absolute top-2.5 right-3 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-                                        :aria-label="mostraPassword ? 'Nascondi la password' : 'Mostra la password'" @click="mostraPassword = !mostraPassword">
+                                        :aria-label="mostraPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'" @click="mostraPassword = !mostraPassword">
                                         <EyeOff v-if="mostraPassword" class="h-4 w-4" /><Eye v-else class="h-4 w-4" />
                                     </button>
                                 </div>
@@ -224,16 +224,16 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
                                     <span :class="passwordSet
                                         ? 'inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
                                         : 'inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300'">
-                                        <KeyRound class="h-3 w-3" /> {{ passwordSet ? 'Impostata' : passwordIlleggibile ? 'Da riscrivere' : 'Da impostare' }}
+                                        <KeyRound class="h-3 w-3" /> {{ passwordSet ? 'Configurada' : passwordIlleggibile ? 'Por reescribir' : 'Por configurar' }}
                                     </span>
-                                    <span v-if="passwordRifiutata">Quella salvata non è stata accettata: scrivine una nuova.</span>
-                                    <span v-else-if="passwordSet">Non si rilegge mai: per cambiarla, scrivine una nuova.</span>
+                                    <span v-if="passwordRifiutata">La guardada no fue aceptada: escribe una nueva.</span>
+                                    <span v-else-if="passwordSet">Nunca se vuelve a mostrar: para cambiarla, escribe una nueva.</span>
                                 </div>
                             </div>
                         </div>
                         <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                             <div class="menu-campo menu-casella">
-                                <EtichettaConEsempio per="posta-cifratura" testo="Cifratura" esempio="Esempio: con la porta 587 si sceglie TLS, con la 465 SSL." />
+                                <EtichettaConEsempio per="posta-cifratura" testo="Cifrado" esempio="Ejemplo: con el puerto 587 se elige TLS, con el 465 SSL." />
                                 <v-select input-id="posta-cifratura" :options="CIFRATURE" label="etichetta" :reduce="(c: { valore: string }) => c.valore" :searchable="false"
                                     :clearable="false" :model-value="form.mail_encryption ?? 'null'" class="w-full bg-white text-sm dark:bg-slate-950"
                                     data-testid="cifratura-posta" @update:model-value="(v: string) => (form.mail_encryption = v)">
@@ -243,8 +243,8 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
                                 </v-select>
                             </div>
                             <div>
-                                <EtichettaConEsempio per="posta-mittente" testo="Indirizzo del mittente"
-                                    esempio="Esempio: segreteria@studiocosta.it. È l'indirizzo che il condòmino vede quando riceve l'avviso di rata." />
+                                <EtichettaConEsempio per="posta-mittente" testo="Dirección del remitente"
+                                    esempio="Ejemplo: secretaria@estudiocosta.es. Es la dirección que ve el propietario cuando recibe el aviso de cuota." />
                                 <Input id="posta-mittente" v-model="form.mail_from_address" type="email" class="bg-white text-sm dark:bg-slate-950" />
                                 <InputError :message="form.errors.mail_from_address" />
                             </div>
@@ -252,29 +252,29 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
                     </template>
                     <div v-else-if="hosting">
                         <p class="mb-3.5 rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-xs leading-snug text-sky-900 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-200"
-                            data-testid="avviso-hosting">L'hosting dice se ha preso l'email, non se è arrivata. Altervista vi aggiunge l'indirizzo IP di chi l'ha fatta partire.</p>
-                        <EtichettaConEsempio per="posta-mittente" testo="Indirizzo del mittente"
-                            esempio="Esempio: nomedeltuosito@altervista.org, che attivi nel pannello di Altervista alla voce «Alias Mail»." />
+                            data-testid="avviso-hosting">El hosting indica si aceptó el correo, no si llegó al destinatario. Altervista añade la dirección IP de quien lo envió.</p>
+                        <EtichettaConEsempio per="posta-mittente" testo="Dirección del remitente"
+                            esempio="Ejemplo: nombredetusitio@altervista.org, que activas en el panel de Altervista en el apartado «Alias Mail»." />
                         <Input id="posta-mittente" v-model="form.mail_from_address" type="email" class="bg-white text-sm dark:bg-slate-950" />
                         <InputError :message="form.errors.mail_from_address" />
                         <p v-if="fuoriDalSito" class="mt-1 flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400" data-testid="mittente-fuori-dal-sito">
-                            <TriangleAlert class="mt-px h-3.5 w-3.5 shrink-0" /> Con un indirizzo che non è del sito le email rischiano lo spam o di essere scartate.
+                            <TriangleAlert class="mt-px h-3.5 w-3.5 shrink-0" /> Con una dirección que no pertenece al sitio, los correos corren el riesgo de ir a spam o ser rechazados.
                         </p>
                         <p v-else class="mt-1 text-xs text-slate-500 dark:text-slate-400" data-testid="riga-mittente-hosting">
-                            Quello del tuo sito, per esempio nomedeltuosito@altervista.org.
-                            {{ casella.risposte_allo_studio ? 'Le risposte vanno allo studio.' : 'Per le risposte allo studio, scrivi la sua email in Impostazioni › Stampe.' }}
+                            La de tu sitio, por ejemplo nombredetusitio@altervista.org.
+                            {{ casella.risposte_allo_studio ? 'Las respuestas llegan a la administración.' : 'Para recibir las respuestas en la administración, escribe su correo en Configuración › Impresiones.' }}
                         </p>
                     </div>
                     <div v-else>
-                        <EtichettaConEsempio per="posta-mittente" testo="Indirizzo del mittente"
-                            esempio="Esempio: segreteria@studiocosta.it. È l'indirizzo che il condòmino vede quando riceve l'avviso di rata." />
+                        <EtichettaConEsempio per="posta-mittente" testo="Dirección del remitente"
+                            esempio="Ejemplo: secretaria@estudiocosta.es. Es la dirección que ve el propietario cuando recibe el aviso de cuota." />
                         <Input id="posta-mittente" v-model="form.mail_from_address" type="email" class="bg-white text-sm dark:bg-slate-950" />
                         <InputError :message="form.errors.mail_from_address" />
                     </div>
 
                     <div>
-                        <EtichettaConEsempio per="posta-nome" testo="Nome del mittente"
-                            esempio="Esempio: «Studio Costa, amministrazioni». È il nome che il condòmino vede accanto all'indirizzo." />
+                        <EtichettaConEsempio per="posta-nome" testo="Nombre del remitente"
+                            esempio="Ejemplo: «Estudio Costa, administraciones». Es el nombre que ve el propietario junto a la dirección." />
                         <Input id="posta-nome" v-model="form.mail_from_name" type="text" class="bg-white text-sm dark:bg-slate-950" />
                     </div>
 
@@ -290,15 +290,15 @@ defineExpose({ form, esito, destinatario, provaLInvio, inProva });
                 data-testid="barra-posta">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <template v-if="form.mail_enabled">
-                        <label for="posta-prova" class="shrink-0 text-sm font-medium text-slate-700 dark:text-slate-300">Prova l'invio a</label>
+                        <label for="posta-prova" class="shrink-0 text-sm font-medium text-slate-700 dark:text-slate-300">Probar envío a</label>
                         <Input id="posta-prova" v-model="destinatario" type="email" class="bg-white text-sm sm:max-w-xs dark:bg-slate-950" @keydown.enter.prevent="provaLInvio" />
                         <Button type="button" variant="outline" class="h-9 shrink-0 gap-2" :disabled="inProva || !destinatario" data-testid="prova-posta" @click="provaLInvio">
-                            <Loader2 v-if="inProva" class="h-4 w-4 animate-spin" /><Send v-else class="h-4 w-4" /> Prova l'invio
+                            <Loader2 v-if="inProva" class="h-4 w-4 animate-spin" /><Send v-else class="h-4 w-4" /> Probar envío
                         </Button>
                     </template>
-                    <Button type="submit" class="h-9 shrink-0 gap-2 sm:ml-auto" :disabled="form.processing" data-testid="salva-posta"><Save class="h-4 w-4" /> Salva la posta</Button>
+                    <Button type="submit" class="h-9 shrink-0 gap-2 sm:ml-auto" :disabled="form.processing" data-testid="salva-posta"><Save class="h-4 w-4" /> Guardar correo</Button>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">{{ form.mail_enabled ? 'La prova usa i valori che vedi, anche se non li hai salvati, e non li salva. ' : '' }}Le modifiche valgono da quando salvi{{ smtp && form.mail_enabled ? '; la password salvata parte solo verso questo server' : '' }}.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">{{ form.mail_enabled ? 'La prueba usa los valores que ves, aunque no los hayas guardado, y no los guarda. ' : '' }}Los cambios se aplican al guardar{{ smtp && form.mail_enabled ? '; la contraseña guardada solo se envía a este servidor' : '' }}.</p>
             </div>
         </form>
     </div>

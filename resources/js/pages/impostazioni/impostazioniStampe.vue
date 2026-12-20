@@ -108,15 +108,15 @@ const form = useForm({
 
 /** I campi dello studio: in testa alle stampe, accanto al condominio. */
 const campiStudio = [
-  { campo: 'studio_nome', etichetta: 'Nome dello studio', tipo: 'text' },
-  { campo: 'studio_indirizzo', etichetta: 'Indirizzo', tipo: 'text' },
-  { campo: 'studio_partita_iva', etichetta: 'Partita IVA (11 cifre)', tipo: 'text' },
-  { campo: 'studio_codice_fiscale', etichetta: 'Codice fiscale', tipo: 'text' },
-  { campo: 'studio_email', etichetta: 'Email', tipo: 'email', nota: 'Qui arrivano le risposte a lettere, ricevute, avvisi di compensazione, conguagli e promemoria delle assemblee.' },
+  { campo: 'studio_nome', etichetta: 'Nombre de la administración', tipo: 'text' },
+  { campo: 'studio_indirizzo', etichetta: 'Dirección', tipo: 'text' },
+  { campo: 'studio_partita_iva', etichetta: 'NIF / IVA (11 dígitos)', tipo: 'text' },
+  { campo: 'studio_codice_fiscale', etichetta: 'Código fiscal', tipo: 'text' },
+  { campo: 'studio_email', etichetta: 'Correo electrónico', tipo: 'email', nota: 'Aquí llegan las respuestas a cartas, recibos, avisos de compensación, liquidaciones y recordatorios de asambleas.' },
   { campo: 'studio_pec', etichetta: 'PEC', tipo: 'email' },
-  { campo: 'studio_telefono', etichetta: 'Telefono', tipo: 'text' },
-  { campo: 'studio_sito', etichetta: 'Sito', tipo: 'text' },
-  { campo: 'studio_comune', etichetta: 'Comune (accanto all\'indirizzo e nel luogo delle lettere; se è vuoto, vale quello del condominio)', tipo: 'text' },
+  { campo: 'studio_telefono', etichetta: 'Teléfono', tipo: 'text' },
+  { campo: 'studio_sito', etichetta: 'Sitio web', tipo: 'text' },
+  { campo: 'studio_comune', etichetta: 'Municipio (junto a la dirección y en el lugar de las cartas; si está vacío, se usa el del condominio)', tipo: 'text' },
 ] as const
 
 const showGuide = ref(false)
@@ -216,7 +216,7 @@ const submit = () => {
         <template #actions>
           <Button variant="outline" size="sm" @click="showGuide = true" class="bg-white gap-2 text-indigo-700 hover:bg-indigo-50 hover:text-indigo-800 border-indigo-200">
             <FileText class="w-4 h-4" />
-            Guida delle stampe
+            Guía de impresiones
           </Button>
         </template>
       </PageHeaderGuide>
@@ -318,11 +318,11 @@ const submit = () => {
 
             <div class="pt-4 space-y-3" data-testid="studio-delle-stampe">
               <div>
-                <h3 class="text-sm font-medium text-gray-700 dark:text-gray-200">Lo studio, in testa alle stampe</h3>
+                <h3 class="text-sm font-medium text-gray-700 dark:text-gray-200">La administración en el encabezado de las impresiones</h3>
                 <p class="text-sm text-muted-foreground">
-                  In testa a tutte le stampe, tranne il modello F24, con una carta a campi: a sinistra il logo e lo studio con i suoi dati, a destra il condominio.
-                  Nelle lettere, nelle ricevute e negli avvisi lo studio sta in alto a sinistra e sotto il condominio, perché a destra c'è il destinatario (nelle ricevute, quando vanno per posta); con la
-                  carta intestata, lo studio è quello stampato sulla carta. Senza il nome dello studio la testata delle stampe a campi è quella del solo condominio.
+                  En el encabezado de todas las impresiones, excepto el modelo F24, con plantilla de campos: a la izquierda el logotipo y los datos de la administración, a la derecha el condominio.
+                  En cartas, recibos y avisos la administración aparece arriba a la izquierda y debajo el condominio, porque a la derecha va el destinatario (en los recibos, cuando se envían por correo); con
+                  papel membretado, la administración es la que ya figura impresa en el papel. Sin el nombre de la administración, el encabezado muestra solo el condominio.
                 </p>
               </div>
               <div class="grid gap-3 sm:grid-cols-2">
@@ -334,28 +334,28 @@ const submit = () => {
                 </label>
               </div>
               <div class="space-y-1">
-                <span class="block text-xs text-slate-500 dark:text-slate-400">Logo dello studio</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400">Logotipo de la administración</span>
                 <div class="flex items-center gap-4">
                   <div
                     class="relative h-16 w-40 border-2 border-dashed rounded-lg flex items-center justify-center bg-gray-50 overflow-hidden"
                     :class="{'border-gray-300': !anteprimaLogo, 'border-emerald-500': anteprimaLogo}"
                   >
                     <img v-if="anteprimaLogo" :src="anteprimaLogo" class="max-h-full max-w-full object-contain" data-testid="anteprima-logo" />
-                    <span v-else class="text-xs text-gray-500">Nessun logo</span>
+                    <span v-else class="text-xs text-gray-500">Sin logotipo</span>
                   </div>
                   <div class="flex flex-col gap-2">
                     <input type="file" id="logo-stampe-upload" accept="image/jpeg,image/png" class="hidden" @change="caricaLogo" />
                     <label for="logo-stampe-upload" class="cursor-pointer inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring border border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">
-                      Carica il logo
+                      Subir logotipo
                     </label>
                     <Button v-if="anteprimaLogo" type="button" variant="destructive" size="sm" @click="rimuoviLogo" class="w-full" data-testid="rimuovi-logo">
                       <Trash class="w-4 h-4 mr-2" />
-                      Rimuovi il logo
+                      Eliminar logotipo
                     </Button>
                   </div>
                 </div>
                 <p class="text-sm text-muted-foreground">
-                  PNG o JPG, fino a {{ limiteFirma }}. Si stampa accanto al nome dello studio, alto al massimo 14 mm e largo al massimo 40 mm; uno sfondo trasparente resta trasparente.
+                  PNG o JPG, hasta {{ limiteFirma }}. Se imprime junto al nombre de la administración, con un máximo de 14 mm de alto y 40 mm de ancho; los fondos transparentes se conservan.
                 </p>
                 <p v-if="form.errors.logo_stampe" class="text-sm text-red-500">{{ form.errors.logo_stampe }}</p>
               </div>
@@ -365,13 +365,13 @@ const submit = () => {
             <div class="pt-4" data-testid="riquadro-modelli-lettere">
               <div class="flex flex-wrap items-center gap-3 rounded-lg border p-4">
                 <div class="min-w-0 flex-1">
-                  <h3 class="text-sm font-medium text-gray-700 dark:text-gray-200">Modelli delle lettere</h3>
+                  <h3 class="text-sm font-medium text-gray-700 dark:text-gray-200">Plantillas de cartas</h3>
                   <p class="text-sm text-muted-foreground">
-                    I modelli delle lettere (promemoria, solleciti, diffide e messe in mora), per tutti i condomini o per uno: nella finestra della lettera li scegli, e il testo resta modificabile per ogni invio.
+                    Plantillas de cartas (recordatorios, avisos de cobro, requerimientos y notificaciones formales), para todos los condominios o uno específico: se eligen en la ventana de la carta y el texto sigue siendo editable en cada envío.
                   </p>
                 </div>
                 <Link :href="route('impostazioni.stampe.modelli-lettere')" class="inline-flex h-9 items-center rounded-md border px-4 text-sm font-medium hover:bg-accent">
-                  Apri i modelli delle lettere
+                  Abrir plantillas de cartas
                 </Link>
               </div>
             </div>

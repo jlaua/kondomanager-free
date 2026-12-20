@@ -29,7 +29,7 @@ defineProps<Props>();
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Impostazioni profilo',
+        title: 'Configuración del perfil',
         href: '/settings/profile',
     },
 ];

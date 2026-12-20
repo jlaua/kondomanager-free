@@ -272,7 +272,7 @@ function selectEsercizio(esercizioId: number | string) {
           @click="isMobileMenuOpen = !isMobileMenuOpen"
           class="md:hidden inline-flex h-8 items-center justify-between gap-2 px-3 w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
         >
-          <span class="flex items-center gap-2"><Menu class="w-3.5 h-3.5" /> Opzioni</span>
+          <span class="flex items-center gap-2"><Menu class="w-3.5 h-3.5" /> Opciones</span>
           <ChevronDown class="w-3.5 h-3.5 transition-transform" :class="{'rotate-180': isMobileMenuOpen}" />
         </button>
 
@@ -286,11 +286,11 @@ function selectEsercizio(esercizioId: number | string) {
         <Link
             v-if="backUrl"
             :href="backUrl"
-            :title="unaFilaColPercorso ? (backText || 'Indietro') : undefined"
+            :title="unaFilaColPercorso ? (backText || 'Volver') : undefined"
             class="inline-flex h-8 items-center justify-center gap-2 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
         >
             <ArrowLeft class="w-3.5 h-3.5 text-slate-500" />
-            <span ref="testoIndietro" :class="unaFilaColPercorso && !indietroColTesto ? 'md:sr-only' : ''">{{ backText || 'Indietro' }}</span>
+            <span ref="testoIndietro" :class="unaFilaColPercorso && !indietroColTesto ? 'md:sr-only' : ''">{{ backText || 'Volver' }}</span>
         </Link>
 
         <template v-if="condominio">
@@ -319,7 +319,7 @@ function selectEsercizio(esercizioId: number | string) {
                 class="inline-flex h-8 items-center justify-center gap-2 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 <Calendar class="w-3.5 h-3.5 text-slate-400" />
-                <span data-testid="nome-esercizio">{{ nomeDellEsercizio(selectedEsercizio?.nome, selectedEsercizio?.nome.toLowerCase() ?? 'Seleziona esercizio') }}</span>
+                <span data-testid="nome-esercizio">{{ nomeDellEsercizio(selectedEsercizio?.nome, selectedEsercizio?.nome.toLowerCase() ?? 'Seleccionar ejercicio') }}</span>
                 <ChevronDown class="w-3.5 h-3.5 text-slate-400" />
               </DropdownMenuTrigger>
               <DropdownMenuPortal>
@@ -340,19 +340,19 @@ function selectEsercizio(esercizioId: number | string) {
 
         <a v-if="videoUrl" :href="videoUrl" target="_blank" class="inline-flex h-8 items-center gap-2 text-xs font-bold px-3 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 border border-red-100 transition-colors dark:bg-red-950/30 dark:text-red-400">
           <PlayCircle class="w-3.5 h-3.5" />
-          Video guida
+          Videoguía
         </a>
 
         <!-- Menu Guide Multiple -->
         <DropdownMenu v-if="textGuides && textGuides.length > 0">
           <DropdownMenuTrigger class="inline-flex h-8 items-center gap-2 text-xs font-bold px-3 py-2 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 border border-indigo-100 transition-colors dark:bg-indigo-950/30 dark:text-indigo-400 outline-none">
             <BookOpen class="w-3.5 h-3.5" />
-            Guide
+            Guías
             <ChevronDown class="w-3.5 h-3.5 opacity-70" />
           </DropdownMenuTrigger>
           <DropdownMenuPortal>
             <DropdownMenuContent align="end" class="min-w-[200px]">
-              <DropdownMenuLabel class="text-xs font-bold text-slate-500 uppercase tracking-wider">Guide disponibili</DropdownMenuLabel>
+              <DropdownMenuLabel class="text-xs font-bold text-slate-500 uppercase tracking-wider">Guías disponibles</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 v-for="guide in textGuides"
@@ -367,7 +367,7 @@ function selectEsercizio(esercizioId: number | string) {
         </DropdownMenu>
 
         <!-- Bottone singola guida (legacy support) -->
-        <PulsanteGuida v-else-if="hasTextGuide" :testo="textGuideTitle || 'Guida'" @click="$emit('open-text-guide')" />
+        <PulsanteGuida v-else-if="hasTextGuide" :testo="textGuideTitle || 'Guía'" @click="$emit('open-text-guide')" />
 
         <StoriaDellaScheda v-if="storia" :tipo="storia.tipo" :id="storia.id ?? null" />
 
@@ -379,7 +379,7 @@ function selectEsercizio(esercizioId: number | string) {
             class="inline-flex h-8 items-center justify-center gap-2 px-3 rounded-lg bg-slate-900 dark:bg-slate-700 border border-slate-800 shadow-sm text-xs font-medium text-white hover:bg-slate-800 dark:hover:bg-slate-600 transition-colors"
           >
             <CornerLeftUp class="w-3.5 h-3.5 text-green-500" />
-            Dashboard social
+            Panel social
           </Link>
         </template>
 

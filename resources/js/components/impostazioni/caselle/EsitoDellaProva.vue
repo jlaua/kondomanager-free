@@ -34,11 +34,11 @@ defineEmits<{ (e: 'correggi', campo: CampoDaCorreggere): void; (e: 'riprova'): v
     <div v-if="andata" class="flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
         data-testid="prova-andata">
         <Check class="mt-0.5 h-[18px] w-[18px] shrink-0" />
-        <p v-if="casella === 'pec'" class="[overflow-wrap:anywhere]">La prova è partita {{ quando }} e il gestore l'ha accettata. Nella casella PEC arrivano la ricevuta di
-            accettazione e, poco dopo, quella di consegna: guardale lì.</p>
-        <p v-else-if="hosting" class="[overflow-wrap:anywhere]" data-testid="prova-presa-dall-hosting">L'hosting ha preso la prova {{ quando }}. Guarda in {{ destinatario }},
-            anche nello spam: se fra 10 minuti non c'è, è stata scartata.</p>
-        <p v-else class="[overflow-wrap:anywhere]">La prova è partita {{ quando }} verso {{ destinatario }}.</p>
+        <p v-if="casella === 'pec'" class="[overflow-wrap:anywhere]">La prueba se envió {{ quando }} y el proveedor la aceptó. Al buzón PEC llegarán el acuse de
+            aceptación y, poco después, el de entrega: revísalos allí.</p>
+        <p v-else-if="hosting" class="[overflow-wrap:anywhere]" data-testid="prova-presa-dall-hosting">El hosting aceptó la prueba {{ quando }}. Revisa {{ destinatario }},
+            también en spam: si en 10 minutos no llega, fue rechazada.</p>
+        <p v-else class="[overflow-wrap:anywhere]">La prueba se envió {{ quando }} a {{ destinatario }}.</p>
     </div>
     <div v-else class="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300"
         data-testid="prova-non-andata">
@@ -54,11 +54,11 @@ defineEmits<{ (e: 'correggi', campo: CampoDaCorreggere): void; (e: 'riprova'): v
                 </Button>
                 <Button v-if="puoRiprovare" type="button" variant="outline" size="sm" class="h-7 gap-1.5 bg-white text-xs text-slate-700 dark:bg-slate-950 dark:text-slate-200"
                     data-testid="riprova" @click="$emit('riprova')">
-                    <RotateCw class="h-3.5 w-3.5" /> Riprova
+                    <RotateCw class="h-3.5 w-3.5" /> Reintentar
                 </Button>
             </div>
             <p v-if="testo" class="mt-1.5 text-xs opacity-90 [overflow-wrap:anywhere]" data-testid="testo-del-server">
-                Il testo del server, per chi ti assiste:
+                Respuesta del servidor, para soporte técnico:
                 <code class="rounded-md border border-rose-200 bg-white px-1.5 [font-family:inherit] dark:border-rose-900 dark:bg-slate-950">{{ testo }}</code>
             </p>
         </div>

@@ -89,7 +89,7 @@ const funzioniOrdinate = computed(() => [
         :back-text="trans('impostazioni.label.settings')"
         :video-url="null"
         :has-text-guide="!!ultimo_avvio"
-        text-guide-title="Guida"
+        text-guide-title="Guía"
         @open-text-guide="mostraGuida = true"
       />
 

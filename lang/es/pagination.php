@@ -16,8 +16,8 @@ return [
     |
     */
 
-    'previous' => '&laquo; Previous',
-    'next' => 'Next &raquo;',
+    'previous' => '&laquo; Anterior',
+    'next' => 'Siguiente &raquo;',
 
 
     // Las etiquetas siguientes son las de los botones de la interfaz (las dos de arriba son de
