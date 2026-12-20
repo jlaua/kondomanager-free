@@ -274,7 +274,7 @@ const deleteDebito = (id: number) => {
           </div>
 
           <div class="space-y-1.5">
-            <Label class="text-[11px] font-black uppercase text-slate-500">Importe bruto (€)</Label>
+            <Label class="text-[11px] font-black uppercase text-slate-500">Importe bruto ({{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }})</Label>
             <div class="relative">
               <Euro class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <MoneyInput v-model="form.importo" :money-options="moneyOptions" class="pl-10 font-black text-xl h-12" placeholder="0,00" />

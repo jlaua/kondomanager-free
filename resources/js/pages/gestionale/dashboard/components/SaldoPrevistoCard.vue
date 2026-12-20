@@ -21,7 +21,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import AzioniConsigliate from './AzioniConsigliate.vue';
 import {
-    SCENARI, SCENARIO_DI_SERIE, descrizioneDelGrafico, righeDellaTabella, scenarioDi, testoInTesta, type SaldoPrevisto, type Scenario,
+    SCENARI, SCENARIO_DI_SERIE, descrizioneDelGrafico, euroSegno, righeDellaTabella, scenarioDi, testoInTesta, type SaldoPrevisto, type Scenario,
 } from '@/lib/gestionale/tesoreria/saldoPrevisto';
 import { azioniConsigliate, testoDelPulsante, type DatiDelleAzioni, type Recupero } from '@/lib/gestionale/tesoreria/azioniConsigliate';
 
@@ -43,7 +43,7 @@ const props = withDefaults(defineProps<{
 const scenario = defineModel<Scenario>('scenario', { default: SCENARIO_DI_SERIE });
 
 const inTesta = computed(() => testoInTesta(props.saldoPrevisto, scenario.value));
-const sottoZero = computed(() => inTesta.value !== 'mai sotto zero');
+const sottoZero = computed(() => inTesta.value !== 'nunca bajo cero');
 const descrizione = computed(() => descrizioneDelGrafico(props.saldoPrevisto, scenario.value));
 const righe = computed(() => righeDellaTabella(props.saldoPrevisto, scenario.value));
 const giorniAperti = ref(false);
@@ -58,15 +58,15 @@ const cassettoAperto = ref(false);
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/50 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/50">
             <div class="flex items-center gap-1.5">
                 <ChartLine class="w-4 h-4 text-slate-400" />
-                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Saldo previsto</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Saldo proyectado</h3>
                 <TooltipProvider>
                     <Tooltip>
-                        <TooltipTrigger aria-label="Che cosa dice il grafico"><Info class="w-3.5 h-3.5 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
+                        <TooltipTrigger aria-label="Qué muestra el gráfico"><Info class="w-3.5 h-3.5 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
                         <TooltipContent side="bottom" class="max-w-xs">
-                            <p class="text-xs">Ogni gradino è un giorno: il saldo a fine giornata. «Senza le rate» conta solo le fatture e i movimenti già registrati; «Con le rate
-                                in scadenza» anche le rate che scadono nei 30 giorni, al loro giorno; «Se pagano tutti» anche quelle già scadute, da oggi. Per esempio: con
-                                € 1.462,03 oggi e € 3.830,80 di fatture il 20/11, senza le rate il saldo va sotto zero il 20/11; se il 30/11 scadono € 2.400,00 di rate, con le
-                                rate in scadenza torna sopra zero il 30/11.</p>
+                            <p class="text-xs">Cada escalón es un día: el saldo al cierre del día. «Sin cuotas» cuenta solo las facturas y los movimientos ya registrados; «Con cuotas
+                                por vencer» suma las cuotas que vencen en los 30 días, en su fecha; «Si pagan todos» suma también las ya vencidas, desde hoy. Por ejemplo: con
+                                {{ euroSegno(146203) }} hoy y {{ euroSegno(383080) }} en facturas el 20/11, sin cuotas el saldo cae bajo cero el 20/11; si el 30/11 vencen {{ euroSegno(240000) }} en cuotas, con
+                                cuotas por vencer vuelve sobre cero el 30/11.</p>
                         </TooltipContent>
                     </Tooltip>
                 </TooltipProvider>
@@ -74,14 +74,9 @@ const cassettoAperto = ref(false);
             <span class="text-xs font-semibold" :class="sottoZero ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'" data-testid="in-testa">{{ inTesta }}</span>
         </div>
         <div class="space-y-2 p-4">
-            <p class="text-xs text-slate-500 dark:text-slate-400">Il saldo a fine giornata, giorno per giorno, nei prossimi 30 giorni.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">El saldo al cierre del día, día por día, en los próximos 30 días.</p>
 
-            <!--
-                I tre scenari: un gruppo di pulsanti, non un menu. Il semaforo della tesoreria non segue la scelta. Ogni pulsante è largo quanto il suo testo, su una
-                riga sola: tre colonne uguali mandavano «Con le rate in scadenza» su due righe. A 1.440 e a 1.280 pixel la card è larga 398–403 pixel e i tre testi a
-                12 pixel ne chiedono al più 332 con il margine; dove la card è più stretta (al telefono) il terzo pulsante va intero sulla riga sotto.
-            -->
-            <div role="group" aria-label="Lo scenario del grafico" data-testid="scenari"
+            <div role="group" aria-label="Escenario del gráfico" data-testid="scenari"
                 class="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1 text-xs dark:bg-slate-800">
                 <button v-for="s in SCENARI" :key="s.chiave" type="button" data-testid="scenario" :aria-pressed="scenario === s.chiave ? 'true' : 'false'"
                     class="flex-auto whitespace-nowrap rounded-md px-2 py-1.5 text-center leading-tight transition-colors"
@@ -98,7 +93,7 @@ const cassettoAperto = ref(false);
                 <GraficoSaldoPrevisto :saldo-previsto="saldoPrevisto" :scenario="scenario" />
             </div>
             <div class="flex justify-end">
-                <Button variant="ghost" size="sm" class="h-8 px-2 text-xs text-primary" data-testid="vedi-i-giorni" @click="giorniAperti = true">Vedi i giorni</Button>
+                <Button variant="ghost" size="sm" class="h-8 px-2 text-xs text-primary" data-testid="vedi-i-giorni" @click="giorniAperti = true">Ver los días</Button>
             </div>
             <button v-if="pulsante" type="button" data-testid="apri-azioni"
                 class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 text-sm font-bold text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-950/70"
@@ -112,15 +107,15 @@ const cassettoAperto = ref(false);
         <Dialog v-model:open="giorniAperti">
             <DialogContent class="sm:max-w-lg max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle>Saldo previsto, giorno per giorno</DialogTitle>
+                    <DialogTitle>Saldo proyectado, día por día</DialogTitle>
                     <DialogDescription>{{ descrizione }}</DialogDescription>
                 </DialogHeader>
                 <table class="w-full table-fixed text-sm">
                     <thead>
                         <tr class="border-b border-slate-200 text-left text-xs font-medium text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                            <th class="w-24 py-1.5 font-medium whitespace-nowrap">Giorno</th>
+                            <th class="w-24 py-1.5 font-medium whitespace-nowrap">Día</th>
                             <th class="w-28 py-1.5 pr-3 text-right font-medium whitespace-nowrap">Saldo</th>
-                            <th class="py-1.5 font-medium whitespace-nowrap">Che cosa</th>
+                            <th class="py-1.5 font-medium whitespace-nowrap">Detalle</th>
                         </tr>
                     </thead>
                     <tbody>

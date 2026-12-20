@@ -217,22 +217,22 @@ function emetti() {
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex min-w-0 items-center gap-2">
                         <div class="shrink-0 rounded-lg bg-indigo-100 p-1.5 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300"><Receipt class="h-4 w-4" /></div>
-                        <DialogTitle class="text-lg font-bold text-slate-900 dark:text-white">Emetti le rate</DialogTitle>
+                        <DialogTitle class="text-lg font-bold text-slate-900 dark:text-white">Emitir cuotas</DialogTitle>
                     </div>
                     <DialogClose data-testid="chiudi-finestra"
                         class="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200">
-                        <X class="h-4 w-4" /> Chiudi
+                        <X class="h-4 w-4" /> Cerrar
                     </DialogClose>
                 </div>
                 <DialogDescription class="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    Le rate spuntate vanno a giornale con la data di emissione, come dalla pagina del piano e con gli stessi controlli.
+                    Las cuotas seleccionadas se contabilizan con la fecha de emisión, igual que desde la página del plan y con las mismas validaciones.
                 </DialogDescription>
             </DialogHeader>
 
             <div class="space-y-5 px-5 py-5 sm:px-6">
                 <!-- Il piano. -->
                 <section>
-                    <Label class="text-xs font-semibold text-slate-700 dark:text-slate-200">Il piano rate</Label>
+                    <Label class="text-xs font-semibold text-slate-700 dark:text-slate-200">Plan de cuotas</Label>
                     <div class="menu-piano mt-1.5" data-testid="menu-piano">
                         <v-select
                             :model-value="pianoScelto"
@@ -246,44 +246,43 @@ function emetti() {
                             @update:model-value="cambiaPiano"
                         />
                     </div>
-                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Gli altri piani del condominio con rate da emettere si scelgono da qui.</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Los demás planes del condominio con cuotas por emitir se eligen desde aquí.</p>
                 </section>
 
                 <!-- Le rate del piano. -->
                 <section>
                     <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Le rate non ancora emesse</h3>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Cuotas aún no emitidas</h3>
                         <div v-if="piano" class="flex items-center gap-1.5 text-xs">
-                            <button type="button" class="font-semibold text-indigo-600 hover:underline dark:text-indigo-400" data-testid="tutte" @click="tutte">Tutte</button>
+                            <button type="button" class="font-semibold text-indigo-600 hover:underline dark:text-indigo-400" data-testid="tutte" @click="tutte">Todas</button>
                             <span class="text-slate-300 dark:text-slate-600">·</span>
-                            <button type="button" class="font-semibold text-indigo-600 hover:underline dark:text-indigo-400" data-testid="nessuna" @click="nessuna">Nessuna</button>
+                            <button type="button" class="font-semibold text-indigo-600 hover:underline dark:text-indigo-400" data-testid="nessuna" @click="nessuna">Ninguna</button>
                         </div>
                     </div>
                     <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400" data-testid="spuntate-di-serie">
-                        Spuntate di serie le rate già scadute e quelle che scadono entro il {{ fino ? giornoIntero(fino) : '…' }}, come nell'azione.
+                        Seleccionadas por defecto las cuotas ya vencidas y las que vencen hasta el {{ fino ? giornoIntero(fino) : '…' }}, como en la acción.
                     </p>
 
                     <div v-if="caricamento" class="mt-2 space-y-1.5" data-testid="caricamento" aria-busy="true">
                         <div v-for="i in 3" :key="i" class="h-10 animate-pulse rounded-md bg-slate-100 dark:bg-slate-800"></div>
                     </div>
-                    <p v-else-if="nonLetti" class="mt-2 text-xs text-red-700 dark:text-red-300" data-testid="non-letti">Non è stato possibile leggere le rate: chiudi la finestra e riaprila.</p>
-                    <p v-else-if="!piano" class="mt-2 text-xs text-slate-500 dark:text-slate-400" data-testid="niente-da-emettere">Nei piani approvati di questo condominio non ci sono rate da emettere.</p>
-                    <div v-else class="mt-2 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800" role="table" aria-label="Le rate non ancora emesse">
-                        <!-- Colonne fisse: la casella, la rata, la scadenza, i condòmini, la cifra; al telefono la scadenza va sotto la rata e i condòmini non ci sono. -->
+                    <p v-else-if="nonLetti" class="mt-2 text-xs text-red-700 dark:text-red-300" data-testid="non-letti">No se pudieron cargar las cuotas: cierra la ventana y vuélvela a abrir.</p>
+                    <p v-else-if="!piano" class="mt-2 text-xs text-slate-500 dark:text-slate-400" data-testid="niente-da-emettere">En los planes aprobados de este condominio no hay cuotas pendientes de emitir.</p>
+                    <div v-else class="mt-2 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800" role="table" aria-label="Cuotas aún no emitidas">
                         <div role="row" class="grid grid-cols-[1rem_minmax(0,1fr)_6.5rem] items-center gap-3 whitespace-nowrap bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500 dark:bg-slate-800/50 dark:text-slate-400 sm:grid-cols-[1rem_minmax(0,1fr)_8.5rem_5.5rem_7rem]">
-                            <span role="columnheader"><span class="sr-only">Scelta</span></span>
-                            <span role="columnheader">Rata</span>
-                            <span role="columnheader" class="hidden sm:block">Scadenza</span>
-                            <span role="columnheader" class="hidden text-right sm:block">Condòmini</span>
-                            <span role="columnheader" class="text-right">Cifra</span>
+                            <span role="columnheader"><span class="sr-only">Selección</span></span>
+                            <span role="columnheader">Cuota</span>
+                            <span role="columnheader" class="hidden sm:block">Vencimiento</span>
+                            <span role="columnheader" class="hidden text-right sm:block">Propietarios</span>
+                            <span role="columnheader" class="text-right">Importe</span>
                         </div>
                         <ul class="max-h-[38dvh] overflow-y-auto">
                             <li v-for="r in righe" :key="r.rataId" role="row" data-testid="rata-finestra" :data-rata="r.rataId"
                                 class="grid grid-cols-[1rem_minmax(0,1fr)_6.5rem] items-center gap-3 border-t border-slate-100 px-3 py-2 dark:border-slate-800 sm:grid-cols-[1rem_minmax(0,1fr)_8.5rem_5.5rem_7rem]">
-                                <Checkbox :model-value="spuntate.includes(r.rataId)" :aria-label="`Rata ${r.numero}`"
+                                <Checkbox :model-value="spuntate.includes(r.rataId)" :aria-label="`Cuota ${r.numero}`"
                                     @update:model-value="(v: boolean | 'indeterminate') => alterna(r.rataId, v === true)" />
                                 <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Rata {{ r.numero }}</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Cuota {{ r.numero }}</p>
                                     <p class="text-xs sm:hidden"><span class="tabular-nums text-slate-600 dark:text-slate-300">{{ r.data }}</span> · <span :class="r.tono">{{ r.quando }}</span></p>
                                 </div>
                                 <div class="hidden text-xs sm:block">
@@ -300,14 +299,14 @@ function emetti() {
                 <!-- La data e la descrizione. -->
                 <section class="grid gap-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
                     <div class="space-y-1.5">
-                        <Label for="emissione-data" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Data di emissione</Label>
+                        <Label for="emissione-data" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Fecha de emisión</Label>
                         <Input id="emissione-data" v-model="dataEmissione" type="date" class="h-9 text-sm" data-testid="data-emissione" />
-                        <p class="text-xs text-slate-500 dark:text-slate-400">La data della scrittura in prima nota.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">La fecha del asiento en el libro diario.</p>
                     </div>
                     <div class="space-y-1.5">
-                        <Label for="emissione-descrizione" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Descrizione (facoltativa)</Label>
-                        <Input id="emissione-descrizione" v-model="descrizione" type="text" maxlength="255" class="h-9 text-sm" placeholder="Per esempio: Rate di primavera" data-testid="descrizione" />
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Vuota, la scrittura dice «Emissione» e il nome della rata.</p>
+                        <Label for="emissione-descrizione" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Descripción (opcional)</Label>
+                        <Input id="emissione-descrizione" v-model="descrizione" type="text" maxlength="255" class="h-9 text-sm" placeholder="Por ejemplo: Cuotas de primavera" data-testid="descrizione" />
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Si queda vacía, el asiento dirá «Emisión» y el nombre de la cuota.</p>
                     </div>
                 </section>
 
@@ -336,14 +335,14 @@ function emetti() {
 
                 <!-- Il riepilogo delle rate spuntate. -->
                 <section class="rounded-lg bg-slate-50 px-4 py-3 dark:bg-slate-800/40" data-testid="riepilogo">
-                    <p v-if="conti.rate > 0" class="text-sm text-slate-700 dark:text-slate-200">Emetti <b class="tabular-nums text-slate-900 dark:text-white" data-testid="riepilogo-cifre">{{ testoDelRiepilogo(conti) }}</b>.</p>
-                    <p v-else class="text-sm text-slate-500 dark:text-slate-400" data-testid="nessuna-spunta">Spunta almeno una rata.</p>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">La cifra è, per ogni condòmino, la sua parte ancora da pagare delle rate spuntate.</p>
+                    <p v-if="conti.rate > 0" class="text-sm text-slate-700 dark:text-slate-200">Emitir <b class="tabular-nums text-slate-900 dark:text-white" data-testid="riepilogo-cifre">{{ testoDelRiepilogo(conti) }}</b>.</p>
+                    <p v-else class="text-sm text-slate-500 dark:text-slate-400" data-testid="nessuna-spunta">Selecciona al menos una cuota.</p>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">El importe corresponde, para cada propietario, a la parte aún pendiente de pago de las cuotas seleccionadas.</p>
                 </section>
 
                 <!-- Il rifiuto del server, l'esito senza rate emesse, gli errori della richiesta: la finestra resta. -->
                 <section v-if="rifiuto" role="alert" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200" data-testid="rifiuto">
-                    <p class="font-bold">Le rate non sono state emesse</p>
+                    <p class="font-bold">Las cuotas no fueron emitidas</p>
                     <div v-for="(capoverso, i) in capoversiDelRifiuto" :key="i" class="mt-1.5 space-y-1">
                         <template v-for="(blocco, j) in capoverso" :key="j">
                             <p v-if="blocco.tipo === 'testo'">{{ blocco.testo }}</p>
@@ -364,7 +363,7 @@ function emetti() {
             <DialogFooter class="flex-col-reverse gap-2 border-t border-slate-100 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <Link v-if="indirizzoDelPiano" :href="indirizzoDelPiano" data-testid="apri-il-piano"
                     class="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
-                    Apri il piano<ArrowRight class="h-3.5 w-3.5" />
+                    Abrir el plan<ArrowRight class="h-3.5 w-3.5" />
                 </Link>
                 <span v-else></span>
                 <Button class="h-9 text-xs font-bold" :disabled="conti.rate === 0 || inCorso || caricamento" data-testid="emetti" @click="emetti">

@@ -82,16 +82,16 @@ function registra() {
         <DialogContent class="sm:max-w-lg" @open-auto-focus.prevent>
             <DialogHeader>
                 <DialogTitle class="flex items-center gap-2">
-                    <CheckCircle2 class="h-5 w-5 text-emerald-600" /> Fatto: esercizio {{ annoDi(esercizio.nome) }}
+                    <CheckCircle2 class="h-5 w-5 text-emerald-600" /> Hecho: ejercicio {{ annoDi(esercizio.nome) }}
                 </DialogTitle>
-                <DialogDescription>Registri che hai agito per le persone spuntate.</DialogDescription>
+                <DialogDescription>Registras que actuaste para las personas seleccionadas.</DialogDescription>
             </DialogHeader>
 
             <div class="space-y-3 text-sm">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <div class="relative flex-1">
                         <Search class="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                        <Input v-model="cerca" placeholder="Cerca per nome" class="h-8 pl-7 text-xs" data-testid="cerca" />
+                        <Input v-model="cerca" placeholder="Buscar por nombre" class="h-8 pl-7 text-xs" data-testid="cerca" />
                     </div>
                     <div class="menu-situazione sm:w-48" data-testid="filtro-situazione">
                         <v-select
@@ -106,9 +106,9 @@ function registra() {
                     </div>
                 </div>
                 <div class="flex items-center gap-1 text-xs">
-                    <Button variant="link" size="sm" class="h-auto p-0 text-xs" data-testid="tutte" @click="tutte">Tutte</Button>
+                    <Button variant="link" size="sm" class="h-auto p-0 text-xs" data-testid="tutte" @click="tutte">Todas</Button>
                     <span class="text-slate-300">·</span>
-                    <Button variant="link" size="sm" class="h-auto p-0 text-xs" data-testid="nessuna" @click="nessuna">Nessuna</Button>
+                    <Button variant="link" size="sm" class="h-auto p-0 text-xs" data-testid="nessuna" @click="nessuna">Ninguna</Button>
                 </div>
 
                 <ul class="max-h-[50vh] overflow-y-auto rounded-md border border-slate-100 px-2 dark:border-slate-800">
@@ -121,7 +121,7 @@ function registra() {
                         </div>
                         <span class="shrink-0 text-sm font-bold tabular-nums text-slate-800 dark:text-slate-100">{{ euroTesto(p.cifra) }}</span>
                     </li>
-                    <li v-if="!mostrate.length" class="py-3 text-xs text-slate-500">Nessuna persona con questa ricerca.</li>
+                    <li v-if="!mostrate.length" class="py-3 text-xs text-slate-500">Ninguna persona con esta búsqueda.</li>
                 </ul>
                 <p class="text-xs text-slate-500 dark:text-slate-400" data-testid="conteggio">
                     {{ testoSpuntate(spuntate.length, persone.length) }}<template v-if="nascosteSpuntate > 0"> · {{ testoNascoste(nascosteSpuntate) }}</template>
@@ -129,24 +129,24 @@ function registra() {
 
                 <div class="grid gap-3 sm:grid-cols-[10rem_1fr]">
                     <div class="space-y-1.5">
-                        <Label for="fatto-giorno" class="text-xs">Il giorno</Label>
+                        <Label for="fatto-giorno" class="text-xs">Fecha</Label>
                         <Input id="fatto-giorno" v-model="giorno" type="date" :max="oggi" class="h-8 text-xs" />
                     </div>
                     <div class="space-y-1.5">
-                        <Label for="fatto-nota" class="text-xs">Che cosa hai fatto</Label>
+                        <Label for="fatto-nota" class="text-xs">Qué acción realizaste</Label>
                         <Textarea id="fatto-nota" v-model="nota" rows="2" class="min-h-[60px] resize-none text-sm"
-                            placeholder="Per esempio: diffide mandate per raccomandata il 12/05/2026." />
+                            placeholder="Por ejemplo: requerimientos enviados por correo certificado el 12/05/2026." />
                     </div>
                 </div>
-                <p v-if="qualcunoFuori" class="text-xs text-slate-600 dark:text-slate-300">Chi non spunti resta nel riquadro, e il compito resta aperto per lui.</p>
+                <p v-if="qualcunoFuori" class="text-xs text-slate-600 dark:text-slate-300">Quien no selecciones permanecerá en el recuadro y la tarea seguirá abierta para esa persona.</p>
                 <ul v-if="errori && Object.keys(errori).length" class="list-disc pl-4 text-xs text-rose-700 dark:text-rose-300">
                     <li v-for="(m, k) in errori" :key="k">{{ m }}</li>
                 </ul>
             </div>
 
             <DialogFooter class="items-center gap-2">
-                <span v-if="nessunaSpunta" class="text-xs text-slate-500">Spunta almeno una persona.</span>
-                <Button variant="outline" size="sm" @click="emit('update:open', false)">Annulla</Button>
+                <span v-if="nessunaSpunta" class="text-xs text-slate-500">Selecciona al menos una persona.</span>
+                <Button variant="outline" size="sm" @click="emit('update:open', false)">Cancelar</Button>
                 <Button size="sm" :disabled="nessunaSpunta || inCorso" data-testid="registra-fatto" @click="registra">{{ testoRegistraPer(spuntate.length) }}</Button>
             </DialogFooter>
         </DialogContent>

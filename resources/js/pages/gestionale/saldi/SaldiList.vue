@@ -6,7 +6,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
 <script setup lang="ts">
 
 import { computed, nextTick, onMounted, ref } from "vue";
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import GestionaleLayout from '@/layouts/GestionaleLayout.vue';
 import StrutturaLayout from '@/layouts/gestionale/StrutturaLayout.vue';
 import { usePermission } from "@/composables/permissions";
@@ -40,7 +40,7 @@ const props = defineProps<{
 }>();
 
 // «Rendi incassabili questi saldi»: un saldo si incassa solo dentro una rata. Il pulsante apre la creazione del piano già compilata.
-const euro = (cents: number) => `€ ${(cents / 100).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const euro = (cents: number) => `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'} ${(cents / 100).toLocaleString((usePage().props as any).regional_tax?.formato_locale ?? 'es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const fraseDeiSaldiLiberi = (numero: number, totale: number) => numero === 1
   ? `1 saldo non è ancora in un piano rate: ${euro(totale)} da incassare.`
   : `${numero} saldi non sono ancora in un piano rate: ${euro(totale)} da incassare.`;

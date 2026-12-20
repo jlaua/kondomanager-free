@@ -16,6 +16,7 @@
  */
 
 import { centesimiDaImporto, totaliDaImportiInEuro, type VoceDiUnCampo } from '@/lib/gestionale/pianiRate/totaliPerTipo';
+import { getCurrencySymbol } from '@/composables/useFormat';
 
 export interface StatoDelPianoNuovo {
     tipo: string;
@@ -36,21 +37,23 @@ export interface StatoDelPianoNuovo {
 export function motivoPianoAZero(stato: StatoDelPianoNuovo): string | null {
     if (!stato.gestione || stato.caricamento || stato.conSaldi) return null;
 
+    const sym = getCurrencySymbol();
+
     if (stato.tipo === 'straordinario') {
         if (stato.fattureScelte.length === 0) return null;
         const totale = stato.fattureScelte.reduce((somma, f) => somma + centesimiDaImporto(f.importo_suggerito), 0);
 
-        return totale > 0 ? null : 'Il piano verrebbe a € 0,00: le fatture scelte hanno l\'importo da mettere a rate a zero. Scrivi quanto chiedere per ognuna.';
+        return totale > 0 ? null : `Il piano verrebbe a ${sym} 0,00: le fatture scelte hanno l'importo da mettere a rate a zero. Scrivi quanto chiedere per ognuna.`;
     }
 
     if (stato.vociScelte.length > 0) {
         return totaliDaImportiInEuro(stato.vociScelte).daRipartire > 0 ? null
-            : 'Il piano verrebbe a € 0,00: le voci scelte non chiedono niente. Scrivi l\'importo da richiedere per ognuna, o scegli altre voci.';
+            : `Il piano verrebbe a ${sym} 0,00: le voci scelte non chiedono niente. Scrivi l'importo da richiedere per ognuna, o scegli altre voci.`;
     }
 
     const qualcosaDaChiedere = stato.vociDisponibili.some((v) => !v.disabled && (v.residuo ?? 0) > 0);
 
     return qualcosaDaChiedere ? null
-        : `Il piano verrebbe a € 0,00: nessuna voce di «${stato.gestione}» ha ancora qualcosa da mettere a rate. Le voci esaurite, o già in un altro piano, `
+        : `Il piano verrebbe a ${sym} 0,00: nessuna voce di «${stato.gestione}» ha ancora qualcosa da mettere a rate. Le voci esaurite, o già in un altro piano, `
             + 'sono spente nel menu «Voci di bilancio incluse».';
 }

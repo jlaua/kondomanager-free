@@ -38,13 +38,13 @@ const altri = computed<Passo[]>(() => props.passo.possibili.filter((p) => props.
             </Button>
             <DropdownMenu>
                 <DropdownMenuTrigger as-child>
-                    <Button size="sm" class="h-8 w-8 shrink-0 rounded-l-none border-l border-primary-foreground/30 px-0" aria-label="Le altre azioni" data-testid="freccia-passi">
+                    <Button size="sm" class="h-8 w-8 shrink-0 rounded-l-none border-l border-primary-foreground/30 px-0" aria-label="Otras acciones" data-testid="freccia-passi">
                         <ChevronDown class="h-3.5 w-3.5" />
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" class="w-60">
                     <DropdownMenuItem class="text-xs font-medium" @select="emit('scegli', proposta)">
-                        {{ NOMI_DEI_PASSI[proposta] }}<span class="ml-auto text-xs font-normal text-slate-400">suggerita</span>
+                        {{ NOMI_DEI_PASSI[proposta] }}<span class="ml-auto text-xs font-normal text-slate-400">sugerida</span>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator v-if="altri.length" />
                     <DropdownMenuItem v-for="p in altri" :key="p" class="text-xs" @select="emit('scegli', p)">{{ NOMI_DEI_PASSI[p] }}</DropdownMenuItem>
@@ -54,7 +54,7 @@ const altri = computed<Passo[]>(() => props.passo.possibili.filter((p) => props.
         <DropdownMenu v-else>
             <DropdownMenuTrigger as-child>
                 <Button size="sm" variant="outline" class="h-8 w-full gap-1 px-3 text-xs" data-testid="scegli-passo">
-                    Scegli l'azione <ChevronDown class="h-3.5 w-3.5" data-testid="freccia-passi" />
+                    Elegir acción <ChevronDown class="h-3.5 w-3.5" data-testid="freccia-passi" />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" class="w-60">

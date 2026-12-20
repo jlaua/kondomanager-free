@@ -146,7 +146,7 @@ const hasHistory = computed(() => relevantMovements.value.length > 0);
                         size="sm"
                         class="h-6 px-2 text-[10px] text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:text-red-400 dark:hover:bg-red-950/40"
                         :disabled="stornandoId === move.id"
-                        :title="`Restituisce € ${(move.amount / 100).toFixed(2).replace('.', ',')} a ${move.source_conto?.nome ?? 'chi li aveva ceduti'}, con un movimento uguale e contrario. L'originale resta nello storico`"
+                        :title="`Restituisce ${($page.props as any).regional_tax?.moneda_simbolo ?? 'S/'} ${(move.amount / 100).toFixed(2).replace('.', ',')} a ${move.source_conto?.nome ?? 'chi li aveva ceduti'}, con un movimento uguale e contrario. L'originale resta nello storico`"
                         @click="storna(move.id)"
                     >
                         <Undo2 class="w-2.5 h-2.5 mr-1" />

@@ -14,7 +14,7 @@ export function usePaymentDistribution() {
     const parseMoney = (val: any) => { 
         if (typeof val === 'number') return val;
         if (!val) return 0;
-        let str = String(val).replace('€', '').trim();
+        let str = String(val).replace(/[€]|S\//g, '').trim();
         if (str.includes(',')) {
             str = str.replace(/\./g, '');
             str = str.replace(',', '.');

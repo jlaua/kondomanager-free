@@ -222,7 +222,7 @@ const bordoErroreMenu = '[&_[class*=dropdown-toggle]]:border-rose-500!';
                             <label class="block min-w-0">
                                 <span :class="etichetta"><span data-testid="etichetta-importo">{{ conUnita.length > 1 ? 'Importo per persona' : 'Importo' }}</span><span class="sr-only"> in euro</span></span>
                                 <span class="relative block">
-                                    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 dark:text-slate-400" aria-hidden="true">€</span>
+                                    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 dark:text-slate-400" aria-hidden="true">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                                     <Input v-model="modulo.importo" inputmode="decimal" autocomplete="off" class="h-9 pl-7 text-sm" :class="errori.importo ? bordoErrore : ''"
                                         :aria-invalid="!!errori.importo" data-testid="importo" />
                                 </span>

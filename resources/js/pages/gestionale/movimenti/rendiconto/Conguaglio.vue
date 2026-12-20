@@ -107,7 +107,7 @@ const giorniDellaRiga = (r: Riga): string | null =>
         : r.giorni === null ? null : quanti(r.giorni);
 
 /** Le cifre del conguaglio e del saldo con il più quando sono a debito, dopo il simbolo come il meno («€ +1,48», «€ -1,48»); «non disponibile» quando il programma non le ha. */
-const conSegno = (v: number | null) => (v === null ? 'non disponibile' : v > 0 ? euro(v).replace(/^€(\s*)/, '€$1+') : euro(v));
+const conSegno = (v: number | null) => (v === null ? 'non disponibile' : v > 0 ? euro(v, { forcePlus: true }) : euro(v));
 const cella = (v: number | null) => (v === null ? 'non disponibile' : v === 0 ? '' : euro(v));
 const nomeGestione = (id: number) => (id === 0 ? k.value.da_altre_gestioni.nome : (k.value.gestioni.find((g) => g.id === id)?.nome ?? ''));
 const gestione = (id: number) => k.value.gestioni.find((g) => g.id === id);

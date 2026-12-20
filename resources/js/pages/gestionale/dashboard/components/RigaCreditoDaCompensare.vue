@@ -41,10 +41,10 @@ defineProps<{ credito: CreditoDaCompensare }>();
         <p class="mt-0.5 text-xs leading-snug" :class="credito.compensabile_cents > 0 ? 'text-blue-800/80 dark:text-blue-200/80' : 'text-slate-500 dark:text-slate-400 italic'">{{ credito.copre }}</p>
         <div class="mt-1.5 grid grid-cols-2 gap-1.5">
             <Link v-if="credito.azionabile" :href="credito.url" class="w-full" data-testid="compensa">
-                <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">Compensa</Button>
+                <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">Compensar</Button>
             </Link>
             <Link v-if="credito.url_estratto_conto" :href="credito.url_estratto_conto" class="w-full" :class="{ 'col-start-2': !credito.azionabile }" data-testid="rimborsa">
-                <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">Rimborsa</Button>
+                <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">Reembolsar</Button>
             </Link>
         </div>
     </div>

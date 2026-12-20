@@ -30,7 +30,7 @@ const memo = ref(false);
 
 /** Salvato il memo, il messaggio; e la card «Per la prossima assemblea» si rilegge, perché il punto nuovo ci compaia. */
 function salvato(frase: string) {
-    toast({ title: 'Da portare in assemblea', description: frase });
+    toast({ title: 'Llevar a asamblea', description: frase });
     router.reload({ only: ['prossimaAssemblea'] });
 }
 
@@ -42,12 +42,12 @@ const classePulsante = 'inline-flex h-8 items-center justify-center gap-2 whites
         <DropdownMenu :modal="false">
             <DropdownMenuTrigger as-child>
                 <button type="button" :class="classePulsante" data-testid="menu-azioni">
-                    <Zap class="h-3.5 w-3.5 text-slate-500" /> Azioni <ChevronDown class="h-3.5 w-3.5 text-slate-400" />
+                    <Zap class="h-3.5 w-3.5 text-slate-500" /> Acciones <ChevronDown class="h-3.5 w-3.5 text-slate-400" />
                 </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" class="w-60">
                 <DropdownMenuItem class="text-xs" data-testid="azione-da-portare" @select="memo = true">
-                    <CalendarPlus class="h-3.5 w-3.5" /> Da portare in assemblea
+                    <CalendarPlus class="h-3.5 w-3.5" /> Llevar a asamblea
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

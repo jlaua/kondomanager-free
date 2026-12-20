@@ -88,13 +88,13 @@ const errore = (s: SpesaAssegnata) => props.errori?.[`spese_assegnate.${s.riga_f
                             <span v-if="st.valore === 'a_mano'" class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
                                 <span class="flex items-center gap-2 text-[13px] text-slate-700 dark:text-slate-300">
                                     {{ s.uscente }}
-                                    <Input :model-value="di(s).importo_uscente" inputmode="decimal" placeholder="€ 0,00" class="h-8 w-28 text-sm" data-testid="importo-uscente"
+                                    <Input :model-value="di(s).importo_uscente" inputmode="decimal" :placeholder="`${($page.props as any).regional_tax?.moneda_simbolo ?? 'S/'} 0,00`" class="h-8 w-28 text-sm" data-testid="importo-uscente"
                                         @focus="di(s).scelta !== 'a_mano' && cambia(s, 'scelta', 'a_mano')"
                                         @update:model-value="(v) => cambia(s, 'importo_uscente', String(v))" />
                                 </span>
                                 <span class="flex items-center gap-2 text-[13px] text-slate-700 dark:text-slate-300">
                                     {{ s.entrante }}
-                                    <Input :model-value="di(s).importo_entrante" inputmode="decimal" placeholder="€ 0,00" class="h-8 w-28 text-sm" data-testid="importo-entrante"
+                                    <Input :model-value="di(s).importo_entrante" inputmode="decimal" :placeholder="`${($page.props as any).regional_tax?.moneda_simbolo ?? 'S/'} 0,00`" class="h-8 w-28 text-sm" data-testid="importo-entrante"
                                         @focus="di(s).scelta !== 'a_mano' && cambia(s, 'scelta', 'a_mano')"
                                         @update:model-value="(v) => cambia(s, 'importo_entrante', String(v))" />
                                 </span>

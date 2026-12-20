@@ -53,9 +53,9 @@ export const eUnMemoDellAssemblea = (c: Pick<CompitoConRisposte, 'type'>): boole
  * dalla sua pagina: niente «Fatto».
  */
 const VOCI_DELLE_DELIBERE: Record<string, { tipo: VoceDelCompito; etichetta: string }[]> = {
-    delibera_da_eseguire: [{ tipo: 'fatto', etichetta: 'Segna eseguita, con una nota' }, { tipo: 'ricordamelo', etichetta: 'Ricordamelo il…' },
-        { tipo: 'non_serve', etichetta: 'Non serve più, con il motivo' }],
-    delibera_respinta: [{ tipo: 'non_serve', etichetta: 'Chiudi con il motivo' }, { tipo: 'ricordamelo', etichetta: 'Ricordamelo il…' }],
+    delibera_da_eseguire: [{ tipo: 'fatto', etichetta: 'Marcar ejecutado, con nota' }, { tipo: 'ricordamelo', etichetta: 'Recuérdamelo el…' },
+        { tipo: 'non_serve', etichetta: 'Ya no aplica, con motivo' }],
+    delibera_respinta: [{ tipo: 'non_serve', etichetta: 'Cerrar con motivo' }, { tipo: 'ricordamelo', etichetta: 'Recuérdamelo el…' }],
 };
 
 export function vociDelMenu(c: CompitoConRisposte): { tipo: VoceDelCompito; etichetta: string; spenta?: string }[] {
@@ -63,16 +63,16 @@ export function vociDelMenu(c: CompitoConRisposte): { tipo: VoceDelCompito; etic
     const voci: { tipo: VoceDelCompito; etichetta: string; spenta?: string }[] = VOCI_DELLE_DELIBERE[c.type] ? [...apri, ...VOCI_DELLE_DELIBERE[c.type]]
         // Le email ferme: il compito si chiude da solo quando sono decise (la riga apre la finestra).
         : eUnaSegnalazioneDiGuasto(c) || c.type === 'email_ferme'
-        ? [{ tipo: 'ricordamelo', etichetta: 'Ricordamelo il…' }]
+        ? [{ tipo: 'ricordamelo', etichetta: 'Recuérdamelo el…' }]
         : eUnMemoDellAssemblea(c)
-            ? [...apri, { tipo: 'ricordamelo', etichetta: 'Ricordamelo il…' }, { tipo: 'non_serve', etichetta: 'Non serve più' }]
+            ? [...apri, { tipo: 'ricordamelo', etichetta: 'Recuérdamelo el…' }, { tipo: 'non_serve', etichetta: 'Ya no aplica' }]
             : [
-                { tipo: 'fatto', etichetta: 'Fatto, con una nota', ...(c.fatto_spento ? { spenta: c.fatto_spento } : {}) },
-                { tipo: 'non_serve', etichetta: eUnBonificoSegnalato(c) ? 'Non serve: rifiuta la segnalazione' : 'Non serve, con il motivo' },
-                { tipo: 'ricordamelo', etichetta: 'Ricordamelo il…' },
+                { tipo: 'fatto', etichetta: 'Hecho, con nota', ...(c.fatto_spento ? { spenta: c.fatto_spento } : {}) },
+                { tipo: 'non_serve', etichetta: eUnBonificoSegnalato(c) ? 'No aplica: rechazar reporte' : 'No aplica, con motivo' },
+                { tipo: 'ricordamelo', etichetta: 'Recuérdamelo el…' },
             ];
     if (c.risposta?.registro?.length) {
-        voci.push({ tipo: 'registro', etichetta: 'Il registro' });
+        voci.push({ tipo: 'registro', etichetta: 'Historial' });
     }
 
     return voci;
@@ -81,10 +81,10 @@ export function vociDelMenu(c: CompitoConRisposte): { tipo: VoceDelCompito; etic
 /** Il nome di un gesto nel registro; «Ricordamelo» con il giorno scelto. */
 export function testoDelGestoDelCompito(tipo: string, dati?: Record<string, unknown>): string {
     if (tipo === 'ricordamelo' && typeof dati?.giorno === 'string') {
-        return `Ricordamelo il ${giornoItaliano(dati.giorno)}`;
+        return `Recuérdamelo el ${giornoItaliano(dati.giorno)}`;
     }
 
-    return ({ fatto: 'Fatto', non_serve: 'Non serve', ricordamelo: 'Ricordamelo' } as Record<string, string>)[tipo] ?? tipo;
+    return ({ fatto: 'Hecho', non_serve: 'No aplica', ricordamelo: 'Recuérdamelo' } as Record<string, string>)[tipo] ?? tipo;
 }
 
 /** «30/06/2026» da «2026-06-30», senza passare dal calendario del browser. */
@@ -92,15 +92,15 @@ export const giornoItaliano = (giorno: string): string => giorno.slice(0, 10).sp
 
 /** Che cosa dice la finestra di «Ricordamelo» sul promemoria a parte, secondo il tipo del compito. */
 export function fraseDelPromemoriaAParte(tipo: string): string {
-    if (tipo === 'commento') return 'Torna prima se arriva un commento nuovo. Il promemoria è un evento a parte, nell\'agenda.';
-    if (tipo === 'allegato') return 'Torna prima se arriva un allegato nuovo. Il promemoria è un evento a parte, nell\'agenda.';
-    if (tipo === 'segnalazione_guasto') return 'La segnalazione resta aperta dal giorno in cui è arrivata: il promemoria è un evento a parte, nell\'agenda.';
-    if (tipo === 'email_ferme') return 'Il compito resta al giorno dell\'email ferma più vecchia: il promemoria è un evento a parte, nell\'agenda.';
-    if (tipo === 'verifica_pagamento') return 'Il bonifico resta segnalato dal giorno in cui è arrivato: il promemoria è un evento a parte, nell\'agenda.';
+    if (tipo === 'commento') return 'Vuelve antes si llega un comentario nuevo. El recordatorio es un evento aparte en la agenda.';
+    if (tipo === 'allegato') return 'Vuelve antes si llega un adjunto nuevo. El recordatorio es un evento aparte en la agenda.';
+    if (tipo === 'segnalazione_guasto') return 'La incidencia sigue abierta desde el día en que llegó: el recordatorio es un evento aparte en la agenda.';
+    if (tipo === 'email_ferme') return 'La tarea permanece en la fecha del correo pendiente más antiguo: el recordatorio es un evento aparte en la agenda.';
+    if (tipo === 'verifica_pagamento') return 'La transferencia sigue reportada desde el día en que llegó: el recordatorio es un evento aparte en la agenda.';
 
-    return 'Il compito resta nell\'agenda al suo giorno (la scadenza): il promemoria è un evento a parte.';
+    return 'La tarea permanece en la agenda en su fecha (el vencimiento): el recordatorio es un evento aparte.';
 }
 
 /** Il giorno scelto viene dopo la scadenza: fino a quel giorno il compito non si vede. */
 export const fraseDopoLaScadenza = (scadenza: string): string =>
-    `Il giorno scelto viene dopo la scadenza del ${giornoItaliano(scadenza)}: fino a quel giorno il compito non è nell'Inbox.`;
+    `El día elegido es posterior al vencimiento del ${giornoItaliano(scadenza)}: hasta ese día la tarea no aparecerá en la Bandeja.`;

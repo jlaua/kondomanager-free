@@ -40,7 +40,7 @@ watch(() => props.riga, (r) => {
 }, { immediate: true });
 
 const scritto = computed(() => centesimiDaImporto(importo.value));
-const conSegno = (v: number) => (v > 0 ? euro(v).replace(/^€(\s*)/, '€$1+') : euro(v));
+const conSegno = (v: number) => (v > 0 ? euro(v, { forcePlus: true }) : euro(v));
 /** «Luca e Mara», se salvando cambia la loro proposta; vuoto se non cambia quella di nessuno. */
 const cambiaAnche = computed(() => {
     const nomi = props.riga ? propostaCheCambia(props.riga, scelta.value, scritto.value, nota.value) : [];
@@ -90,7 +90,7 @@ const salva = () => {
                         <label class="space-y-1 text-xs">
                             <span :class="TITOLO_GRUPPO">A {{ riga.inquilino }}, dal condominio</span>
                             <span class="relative block">
-                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 dark:text-slate-400">€</span>
+                                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 dark:text-slate-400">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                                 <Input v-model="importo" inputmode="decimal" autocomplete="off" class="h-9 pl-7 text-sm tabular-nums" :disabled="riga.chiuso" data-testid="importo-inquilino" />
                             </span>
                             <span v-if="errori.importo_inquilino || erroreImporto" class="block text-xs text-rose-600" data-testid="errore-importo">{{ erroreImporto ?? errori.importo_inquilino }}</span>

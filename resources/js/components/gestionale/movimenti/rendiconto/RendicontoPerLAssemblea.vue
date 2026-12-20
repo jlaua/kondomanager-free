@@ -76,7 +76,7 @@ const formatOra = (s: string) => `${formatData(s)} alle ${s.slice(11, 16)}`;
 const nomeParte = (p: string) => (p === 'fascicolo' ? 'Il fascicolo' : p === 'caricato' ? 'Il PDF caricato' : (props.nomiParti[p] ?? p));
 // Le migliaia sempre col punto: `toLocaleString` dell'italiano non lo mette sotto i 10.000 («1716,12»).
 const cifra = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions);
-const euro = (c: number | null | undefined) => (c === null || c === undefined ? '—' : `€\u00a0${cifra.format(c / 100)}`);
+const euro = (c: number | null | undefined) => (c === null || c === undefined ? '—' : `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'}\u00a0${cifra.format(c / 100)}`);
 /** Una coppia di cifre uguali, allora e oggi: grigia, e lo dice; quella che è cambiata resta in chiaro. */
 const uguali = (a: number | null | undefined, b: number | null | undefined) => (a ?? null) === (b ?? null);
 const cosaDi = { nuova: 'nuova', cambiata: 'cambiata', tolta: 'tolta' } as Record<string, string>;

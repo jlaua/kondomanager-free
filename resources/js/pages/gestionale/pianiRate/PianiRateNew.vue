@@ -133,7 +133,7 @@ const props = defineProps<{
   precompilato?: { origine: 'saldi'; gestione_id: number; nome: string; numero_rate: number; metodo_distribuzione: string; totale: number } | null
 }>()
 
-const euroDeiSaldi = (cents: number) => `€ ${(cents / 100).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+const euroDeiSaldi = (cents: number) => `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'} ${(cents / 100).toLocaleString((usePage().props as any).regional_tax?.formato_locale ?? 'es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 const permessi = usePermission()
 const { generateRoute, generatePath } = permessi
@@ -1601,7 +1601,7 @@ const submit = () => {
                     </div>
                     <div class="flex items-center gap-3 shrink-0">
                       <div class="w-32 relative">
-                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">€</span>
+                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                         <MoneyInput 
                           v-model="cap.importo_da_usare" 
                           :money-options="moneyOptions"
@@ -1759,7 +1759,7 @@ const submit = () => {
                 <div class="space-y-1.5">
                   <Label for="ripianamento_importo" class="text-xs">Quanto mettere a rate</Label>
                   <div class="relative">
-                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">€</span>
+                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                     <MoneyInput id="ripianamento_importo" v-model="ripianamentoImporto" :money-options="moneyOptions" :lazy="true"
                       class="h-9 pl-6 text-right text-sm" @update:model-value="form.clearErrors('ripianamento.importo' as any)" />
                   </div>
@@ -1903,7 +1903,7 @@ const submit = () => {
                     <div class="flex items-center justify-between gap-2 pl-7 sm:pl-0 sm:flex-col sm:items-end sm:justify-start sm:gap-1 shrink-0">
                       <span class="text-xs font-bold text-amber-600">Da finanziare: {{ euro(fat.residuo_da_finanziare) }}</span>
                       <div class="w-32 relative" v-if="fat.selezionata">
-                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">€</span>
+                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                         <MoneyInput 
                           v-model="fat.importo_suggerito" 
                           :money-options="moneyOptions"
@@ -2315,7 +2315,7 @@ const submit = () => {
                     <div v-for="(rip, rIndex) in saldo.ripartizioni_custom" :key="rIndex" class="flex items-center gap-2">
                       <v-select :options="anagraficheDisponibili" label="nome" v-model="rip.anagrafica_id" :reduce="(a: any) => a.id" class="min-w-0 flex-1 bg-white text-sm" placeholder="Scegli la persona…" />
                       <div class="relative w-32 shrink-0">
-                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">€</span>
+                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                         <MoneyInput
                             v-model="rip.importo"
                             :money-options="moneyOptions"

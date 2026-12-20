@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
+
+import { getCurrencySymbol } from '@/composables/useFormat';
 /**
  * Le parole delle lettere ai condòmini (promemoria, sollecito, diffida, messa in mora): i tipi, i canali, l'ultima lettera di una persona,
  * gli stati del registro, le frasi della finestra. Le regole stanno nel server (`EmissioneLettere`, `RegistroLettere`): qui c'è quello che
@@ -491,10 +493,10 @@ export function testiSegnapostiAZero(testo: string, aZero: { interessi_a_zero?: 
     const frasi: string[] = [];
     const persone = (n: number) => (n === 1 ? '1 persona' : `${n} persone`);
     if (testo.includes('[interessi]') && (aZero.interessi_a_zero ?? 0) > 0) {
-        frasi.push(`Per ${persone(aZero.interessi_a_zero!)} [interessi] è € 0,00: fra le righe della lettera non hanno interessi di mora registrati.`);
+        frasi.push(`Per ${persone(aZero.interessi_a_zero!)} [interessi] è ${getCurrencySymbol()} 0,00: fra le righe della lettera non hanno interessi di mora registrati.`);
     }
     if (testo.includes('[spese]') && (aZero.spese_a_zero ?? 0) > 0) {
-        frasi.push(`Per ${persone(aZero.spese_a_zero!)} [spese] è € 0,00: fra le righe della lettera non hanno spese per il ritardo registrate.`);
+        frasi.push(`Per ${persone(aZero.spese_a_zero!)} [spese] è ${getCurrencySymbol()} 0,00: fra le righe della lettera non hanno spese per il ritardo registrate.`);
     }
 
     return frasi;

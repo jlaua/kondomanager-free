@@ -98,7 +98,7 @@ const hrefRiepilogo = generatePath('gestionale/:condominio/esercizi/:esercizio/r
 const hrefConguaglio = generatePath('gestionale/:condominio/esercizi/:esercizio/rendiconto/conguaglio', base);
 const hrefNota = generatePath('gestionale/:condominio/esercizi/:esercizio/rendiconto/nota', base);
 /** Il conguaglio con il più quando è a debito. */
-const conSegno = (v: number) => (v > 0 ? euro(v).replace(/^€(\s*)/, '€$1+') : euro(v));
+const conSegno = (v: number) => (v > 0 ? euro(v, { forcePlus: true }) : euro(v));
 
 /* ─── Il fascicolo: le parti a spunta, l'ordine resta quello fisso; la scelta si ricorda in questo browser, per chi lavora ─── */
 const nomiParti: Record<string, string> = {

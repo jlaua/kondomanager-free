@@ -15,19 +15,19 @@ export function dataDellaRiga(r: { gruppo: Gruppo; giorno: string; giorni: numbe
     const data = giornoItaliano(r.giorno);
     switch (r.gruppo) {
         case 'scaduti':
-            return `scaduto il ${data} · ${testoQuando(r.giorni)}`;
+            return `vencida el ${data} · ${testoQuando(r.giorni)}`;
         case 'segnalazioni':
-            return `aperta il ${data} · ${testoQuando(r.giorni)}`;
+            return `abierta el ${data} · ${testoQuando(r.giorni)}`;
         case 'bonifici':
-            return `segnalato il ${data} · ${testoQuando(r.giorni)}`;
+            return `reportado el ${data} · ${testoQuando(r.giorni)}`;
         case 'da_decidere':
         case 'da_moderare':
-            return `dal ${data} · ${testoQuando(r.giorni)}`;
+            return `desde el ${data} · ${testoQuando(r.giorni)}`;
         default:
-            if (r.giorni === 0) return 'scade oggi';
-            if (r.giorni === 1) return 'scade domani';
+            if (r.giorni === 0) return 'vence hoy';
+            if (r.giorni === 1) return 'vence mañana';
 
-            return `scade il ${data} · ${testoQuando(r.giorni)}`;
+            return `vence el ${data} · ${testoQuando(r.giorni)}`;
     }
 }
 
@@ -37,13 +37,13 @@ export const coloreDellaData = (r: { gruppo: Gruppo }): string => (r.gruppo === 
 /** Le schede dell'Inbox operativa: la chiave è il filtro dell'indirizzo (`?inbox=`), «Tutte» senza filtro. */
 export type SchedaDellaInbox = 'tutti' | 'scaduti' | 'in_arrivo';
 export const SCHEDE_DELLA_INBOX: ReadonlyArray<{ chiave: SchedaDellaInbox; etichetta: string }> = [
-    { chiave: 'tutti', etichetta: 'Tutte' },
-    { chiave: 'scaduti', etichetta: 'Scadute' },
-    { chiave: 'in_arrivo', etichetta: 'In arrivo' },
+    { chiave: 'tutti', etichetta: 'Todas' },
+    { chiave: 'scaduti', etichetta: 'Vencidas' },
+    { chiave: 'in_arrivo', etichetta: 'Próximas' },
 ];
 
-/** Un numero all'italiana, con il punto delle migliaia anche a quattro cifre: «1.250». */
-export const cifraItaliana = (n: number): string => new Intl.NumberFormat('it-IT', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
+/** Un numero formattato con separatore di migliaia. */
+export const cifraItaliana = (n: number): string => new Intl.NumberFormat('es-PE', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
 const numero = cifraItaliana;
 
 /** I compiti dei sei mesi di una scheda: con la data passata in «Scadute», da oggi in poi in «In arrivo» (un compito di oggi non è scaduto), tutti in «Tutte». */
@@ -58,8 +58,8 @@ export function compitiDellaScheda<T extends { giorni: number }>(compiti: readon
 export function testoFuoriDalleSchede(scheda: SchedaDellaInbox, quanti: number): string | null {
     if (scheda === 'tutti' || quanti <= 0) return null;
 
-    return `Le segnalazioni, i bonifici segnalati e ciò che è da moderare o da decidere non hanno una scadenza: ${quanti === 1 ? '1 è' : `${numero(quanti)} sono`} in «Tutte».`;
+    return `Las incidencias, transferencias reportadas y lo pendiente de moderar o decidir no tienen vencimiento: ${quanti === 1 ? '1 está' : `${numero(quanti)} están`} en «Todas».`;
 }
 
-/** La scheda «Scadute» o «In arrivo» senza compiti. */
-export const testoSchedaVuota = (scheda: SchedaDellaInbox): string => (scheda === 'scaduti' ? 'Nessuna attività scaduta.' : 'Nessuna attività in arrivo.');
+/** La scheda «Vencidas» o «Próximas» sin tareas. */
+export const testoSchedaVuota = (scheda: SchedaDellaInbox): string => (scheda === 'scaduti' ? 'Ninguna actividad vencida.' : 'Ninguna actividad próxima.');

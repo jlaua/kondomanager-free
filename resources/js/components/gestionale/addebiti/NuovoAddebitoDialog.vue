@@ -344,7 +344,7 @@ const bordoErroreMenu = '[&_[class*=dropdown-toggle]]:border-rose-500!';
                                     <Checkbox :model-value="v.scelta" :disabled="v.resta_cents === 0" :aria-label="`Addebita: ${v.causale}`" @update:model-value="(x: any) => (v.scelta = !!x)" />
                                     <span class="min-w-0 flex-1">{{ v.causale }}</span>
                                     <span class="relative block">
-                                        <span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">€</span>
+                                        <span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                                         <Input v-model="v.importo" inputmode="decimal" autocomplete="off" :disabled="!v.scelta" class="h-8 w-[110px] pl-6 text-xs" aria-label="Importo da addebitare" />
                                     </span>
                                 </div>
@@ -442,7 +442,7 @@ const bordoErroreMenu = '[&_[class*=dropdown-toggle]]:border-rose-500!';
                             <label class="block min-w-0">
                                 <span :class="etichetta">Importo<span class="sr-only"> in euro</span></span>
                                 <span class="relative block">
-                                    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 dark:text-slate-400" aria-hidden="true">€</span>
+                                    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 dark:text-slate-400" aria-hidden="true">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                                     <Input v-model="modulo.importo" inputmode="decimal" autocomplete="off" class="h-9 pl-7 text-sm" :class="errori.importo ? bordoErrore : ''"
                                         :aria-invalid="!!errori.importo" data-testid="importo" />
                                 </span>

@@ -2,6 +2,8 @@
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
 
+import { getCurrencySymbol } from '@/composables/useFormat';
+
 /**
  * Decisioni 489, 493 e 494: gli interessi sul debito ereditato nella pagina. Le otto scelte dell'amministratore (in «Recupero dei crediti» e, per una sola
  * successione, nella pagina del passaggio), le frasi della finestra della proposta sulle righe ereditate e sulla riga del defunto, e le cifre cambiate prima
@@ -57,7 +59,7 @@ export interface Ereditata {
  * finestra: al server va la stringa, e i centesimi li fa lui, una volta sola.
  */
 export function centesimiScritti(testo: string): number | null {
-    const t = testo.replace(/€/g, '').replace(/\s/g, '');
+    const t = testo.replace(/[€]|S\//g, '').replace(/\s/g, '');
     if (!/^\d{1,7}([.,]\d{1,2})?$/.test(t)) {
         return null;
     }
@@ -222,7 +224,7 @@ export function perchéNonVaIlTasso(testo: string, tratti: Array<{ capitale: num
         return `Più del tasso delle regole no: per questa riga è ${etichettaDelTasso(massimo)}. Per un tasso diverso su tutte le righe cambia la regola in «Recupero dei crediti».`;
     }
     if (interessiAlTasso(tratti, e4) <= 0) {
-        return 'Con questo tasso la riga dà € 0,00: per non chiedere niente, togli la riga.';
+        return `Con questo tasso la riga dà ${getCurrencySymbol()} 0,00: per non chiedere niente, togli la riga.`;
     }
 
     return null;

@@ -49,8 +49,8 @@ function rispondi(tipo: RichiestaDiRisposta['tipo']) {
                         <span class="flex items-center gap-1" :class="passata ? 'text-red-500' : 'text-amber-600'">
                             <span class="w-1.5 h-1.5 rounded-full" :class="passata ? 'bg-red-500 animate-pulse' : 'bg-amber-500'"></span> {{ cartellinoDelCompito(compito.giorni) }}
                         </span>
-                        <Link v-if="rendiconto && compito.agenda" :href="indirizzoAgenda" data-testid="in-agenda" title="Apri l'agenda"
-                            class="normal-case font-medium text-emerald-700 hover:underline dark:text-emerald-400">In agenda il {{ giorno(compito.agenda.giorno) }}</Link>
+                        <Link v-if="rendiconto && compito.agenda" :href="indirizzoAgenda" data-testid="in-agenda" title="Abrir agenda"
+                            class="normal-case font-medium text-emerald-700 hover:underline dark:text-emerald-400">En agenda el {{ giorno(compito.agenda.giorno) }}</Link>
                     </div>
                 </div>
             </div>
@@ -61,23 +61,23 @@ function rispondi(tipo: RichiestaDiRisposta['tipo']) {
                     :class="passata
                         ? 'border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-900/30'
                         : 'border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-indigo-700 hover:border-indigo-300 dark:border-slate-700 dark:text-slate-200 dark:hover:text-indigo-400'">
-                    {{ rendiconto ? 'Apri il rendiconto' : 'Apri le persone' }} <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+                    {{ rendiconto ? 'Abrir rendición' : 'Ver personas' }} <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
                 </a>
                 <DropdownMenu v-if="puoRispondere">
                     <DropdownMenuTrigger as-child>
-                        <button type="button" title="Le risposte" aria-label="Le risposte" data-testid="menu-risposte"
+                        <button type="button" title="Respuestas" aria-label="Respuestas" data-testid="menu-risposte"
                             class="inline-flex items-center justify-center w-7 h-7 rounded-md border border-slate-200 text-slate-400 bg-white hover:text-slate-700 hover:border-slate-300 hover:bg-slate-50 shadow-sm transition-all dark:bg-slate-800 dark:border-slate-700 dark:hover:text-slate-200">
                             <MoreHorizontal class="w-4 h-4" />
                         </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" class="w-56">
-                        <DropdownMenuItem class="text-xs" @select="rispondi('fatto')">Fatto, con una nota</DropdownMenuItem>
-                        <DropdownMenuItem class="text-xs" @select="rispondi('non_serve')">Non serve, con il motivo</DropdownMenuItem>
-                        <DropdownMenuItem class="text-xs" @select="rispondi('ricordamelo')">Ricordamelo il…</DropdownMenuItem>
+                        <DropdownMenuItem class="text-xs" @select="rispondi('fatto')">Hecho, con nota</DropdownMenuItem>
+                        <DropdownMenuItem class="text-xs" @select="rispondi('non_serve')">No aplica, con motivo</DropdownMenuItem>
+                        <DropdownMenuItem class="text-xs" @select="rispondi('ricordamelo')">Recuérdamelo el…</DropdownMenuItem>
                         <template v-if="rendiconto">
                             <DropdownMenuSeparator />
                             <DropdownMenuItem class="text-xs" @select="rispondi('in_agenda')">
-                                {{ compito.agenda ? `In agenda il ${giorno(compito.agenda.giorno)}` : 'Mettilo in agenda' }}
+                                {{ compito.agenda ? `En agenda el ${giorno(compito.agenda.giorno)}` : 'Poner en agenda' }}
                             </DropdownMenuItem>
                         </template>
                     </DropdownMenuContent>

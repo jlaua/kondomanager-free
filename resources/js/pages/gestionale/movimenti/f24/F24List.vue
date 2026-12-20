@@ -108,7 +108,7 @@ const sogliaEuro = (cents: number) =>
     // Simbolo DAVANTI al numero, come fa `useCurrencyFormatter` in tutto il gestionale.
     // `Intl` con `style: 'currency'` e locale italiana lo mette in coda («500 €»), che è la
     // convenzione tipografica italiana ma non quella di questa applicazione.
-    `€ ${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 }).format(cents / 100)}`;
+    `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'} ${new Intl.NumberFormat((usePage().props as any).regional_tax?.formato_locale ?? 'es-PE', { maximumFractionDigits: 0 }).format(cents / 100)}`;
 
 const pageGuides = computed(() => [
     {

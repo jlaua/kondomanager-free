@@ -20,7 +20,7 @@ export interface PezzoDiFrase {
  * L'importo come lo scrive `MoneyHelper::format`: il simbolo, le migliaia con il punto e due decimali. Il meno è tollerato: finché la 251-c non ha
  * chiuso ogni punto, qualche frase dice ancora «€ -127,04». Il punto, la virgola o la parentesi che seguono la cifra restano fuori.
  */
-const IMPORTO = /€\s?-?\d{1,3}(?:\.\d{3})*,\d{2}/g;
+const IMPORTO = /(?:€|S\/|\$)\s?-?\d{1,3}(?:[.,]\d{3})*[.,]\d{2}/g;
 
 /** Divide una frase in pezzi di testo e importi; uniti, rifanno la frase di partenza parola per parola. */
 export function spezzaPerImporti(testo: string): PezzoDiFrase[] {

@@ -2,6 +2,8 @@
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
 
+import { getCurrencySymbol } from '@/composables/useFormat';
+
 /**
  * Coda 743 (decisioni 655 e 676 (1)): il debito ereditato da ripianare nel nuovo piano, come lo propone il server (`RipianamentoDelDeficit::proposta()`), in
  * centesimi. Il ripianamento si scrive solo quando si salva il piano: qui si decide che cosa la pagina mostra e che cosa manda. Il massimo è il minore fra lo
@@ -49,7 +51,7 @@ export interface RipianamentoDaInviare {
 /** «€ 1.200,00»: il simbolo prima, la virgola per i decimali. */
 export function euroDaCentesimi(centesimi: number): string {
     const [interi, decimali] = (Math.abs(centesimi) / 100).toFixed(2).split('.');
-    return `${centesimi < 0 ? '−' : ''}€ ${interi.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${decimali}`;
+    return `${centesimi < 0 ? '−' : ''}${getCurrencySymbol()} ${interi.replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${decimali}`;
 }
 
 /** Il riquadro si vede sulla scheda «Spese fuori preventivo» e sulla gestione della pregressa: su un'altra gestione il ripianamento non si fa. */

@@ -2,6 +2,8 @@
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
 
+import { getCurrencySymbol } from '@/composables/useFormat';
+
 /**
  * Le parole della pagina «Rate scadute»: il totale e la differenza con la Tesoreria, le rate non ancora emesse, la data dell'elenco, le due
  * date dei sei mesi con i loro casi, la dispensa, il ritardo. Le date arrivano dal server come `Y-m-d`: qui si formattano e basta.
@@ -30,7 +32,7 @@ export const giorno = (d: string | null | undefined): string => (d ? d.slice(0, 
 
 /** «€ 1.744,10»: il punto delle migliaia anche con quattro cifre (l'italiano di `Intl`, di serie, scrive «1744,10»). */
 export function euroTesto(centesimi: number): string {
-    return `€ ${new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions).format(centesimi / 100)}`;
+    return `${getCurrencySymbol()} ${new Intl.NumberFormat('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions).format(centesimi / 100)}`;
 }
 
 /** Sotto il titolo: perché la Tesoreria della dashboard dà una cifra più bassa. */

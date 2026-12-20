@@ -6,7 +6,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
 <script setup lang="ts">
 
 import { ref, computed, watch, nextTick } from 'vue';
-import { useForm, Head, router, Link } from '@inertiajs/vue3';
+import { useForm, Head, router, Link, usePage } from '@inertiajs/vue3';
 import GestionaleLayout from '@/layouts/GestionaleLayout.vue';
 import PageHeaderGuide from '@/components/PageHeaderGuide.vue';
 import { Button } from '@/components/ui/button';
@@ -47,15 +47,15 @@ const { generateRoute, hasPermission } = usePermission();
 // modulo non offre il collegamento che risponderebbe 403.
 const puoModificareFornitori = computed(() => hasPermission([Permission.EDIT_ANAGRAFICHE]));
 
-const moneyOptions = ref({
-    prefix: '€ ',
+const moneyOptions = computed(() => ({
+    prefix: `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'} `,
     suffix: '',
     thousands: '.',
     decimal: ',',
     precision: 2,
     allowBlank: false,
     masked: false
-});
+}));
 
 interface Fornitore {
     id: number;
@@ -1280,7 +1280,7 @@ const pageGuides = [
                             </div>
                             <div v-else class="flex justify-between text-xs pt-1 border-t border-slate-800">
                                 <span class="text-slate-500 italic">Nessuna Ritenuta</span>
-                                <span class="text-slate-500">€ 0,00</span>
+                                <span class="text-slate-500">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }} 0,00</span>
                             </div>
 
                             <div class="flex justify-between items-baseline pt-3 border-t border-slate-700">

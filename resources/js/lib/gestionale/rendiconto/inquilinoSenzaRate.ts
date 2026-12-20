@@ -2,6 +2,8 @@
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
 
+import { getCurrencySymbol } from '@/composables/useFormat';
+
 /**
  * L'inquilino senza rate a suo nome nella scheda «Conguaglio»: le quattro scelte, la frase sotto la barra e la cifra del piede della finestra. Le cifre
  * arrivano dal server in centesimi; qui si sceglie solo che cosa mostrare.
@@ -76,8 +78,9 @@ export function conguaglioDiChiHaLeRate(x: Pick<SenzaRate, 'base_a_chi' | 'parte
 /** «Due importi» con la parte a debito: un importo fuori da zero e la parte si dice prima di salvare, con le parole del server. */
 export function erroreDellImporto(s: SceltaSenzaRate, parte: number, scritto: number): string | null {
     if (s !== 'due_importi' || parte < 0 || (scritto >= 0 && scritto <= parte)) return null;
-    const euro = (c: number) => '€ ' + (c / 100).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return `Da € 0,00 a ${euro(parte)}, la sua parte.`;
+    const sym = getCurrencySymbol();
+    const euro = (c: number) => `${sym} ` + (c / 100).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `Da ${sym} 0,00 a ${euro(parte)}, la sua parte.`;
 }
 
 /** La proposta degli anni dopo è l'ultima scelta salvata: cambiandola qui, cambia anche lì dove non è salvata. */

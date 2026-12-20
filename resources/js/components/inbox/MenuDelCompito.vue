@@ -52,7 +52,7 @@ function scegli(v: VoceDelCompito) {
 <template>
     <DropdownMenu>
         <DropdownMenuTrigger as-child>
-            <button type="button" title="Le risposte al compito" aria-label="Le risposte al compito" data-testid="menu-del-compito"
+            <button type="button" title="Respuestas a la tarea" aria-label="Respuestas a la tarea" data-testid="menu-del-compito"
                 class="inline-flex shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-400 shadow-sm transition-all hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:hover:text-slate-200"
                 :class="grande ? 'w-8 h-8' : 'w-7 h-7'">
                 <MoreHorizontal class="w-4 h-4" />
@@ -70,10 +70,10 @@ function scegli(v: VoceDelCompito) {
             </template>
             <template v-if="portalo">
                 <DropdownMenuSeparator />
-                <DropdownMenuItem class="text-xs" data-testid="voce-assemblea" @select="finestraDelMemo = true">Portalo in assemblea</DropdownMenuItem>
+                <DropdownMenuItem class="text-xs" data-testid="voce-assemblea" @select="finestraDelMemo = true">Llevar a asamblea</DropdownMenuItem>
             </template>
         </DropdownMenuContent>
     </DropdownMenu>
     <FinestraDelMemo v-if="portalo" v-model:open="finestraDelMemo" :condominio-id="compito.condominio_id!" origine-tipo="compito" :origine-id="compito.id"
-        @salvato="(frase: string) => toast({ title: 'Da portare in assemblea', description: frase })" />
+        @salvato="(frase: string) => toast({ title: 'Llevar a asamblea', description: frase })" />
 </template>

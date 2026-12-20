@@ -54,56 +54,56 @@ export interface Disponibile {
 /** Fino a 8 righe si mostrano tutte; oltre, le prime 5 e la riga di fondo (lo decide il server). */
 export const TUTTE_FINO_A = 8;
 
-export const FRASE_ESTRATTO = 'Secondo le registrazioni fino a oggi: non è il saldo dell\'estratto conto della banca.';
-export const FRASE_FONDI = 'I fondi sono parti del conto corrente: l\'estratto della banca li comprende.';
-export const FRASE_PERSONE = 'Lo scaduto di ognuno, senza togliere il suo credito: il credito è scritto sotto il nome.';
+export const FRASE_ESTRATTO = 'Según los registros hasta hoy: no es el saldo del estado de cuenta bancario.';
+export const FRASE_FONDI = 'Los fondos son parte de la cuenta corriente: el estado de cuenta del banco los incluye.';
+export const FRASE_PERSONE = 'El saldo vencido de cada uno, sin descontar su saldo a favor: el crédito se indica debajo del nombre.';
 
 const plurale = (n: number, uno: string, tanti: string) => (n === 1 ? `1 ${uno}` : `${n} ${tanti}`);
 
-/** «Qui le 5 con la scadenza più vicina; mancano 4 fatture, € 2.300,00»; null quando ci sono tutte. */
+/** «Aquí las 5 con el vencimiento más cercano; faltan 4 facturas, S/ 2,300.00»; null quando ci sono tutte. */
 export function testoMancanoFatture(mancano: { quante: number; cifra: number } | null, mostrate: number): string | null {
     if (!mancano || mancano.quante <= 0) return null;
 
-    return `Qui le ${mostrate} con la scadenza più vicina; ${mancano.quante === 1 ? 'manca' : 'mancano'} ${plurale(mancano.quante, 'fattura', 'fatture')}, ${euroSegno(mancano.cifra)}`;
+    return `Aquí las ${mostrate} con el vencimiento más cercano; ${mancano.quante === 1 ? 'falta' : 'faltan'} ${plurale(mancano.quante, 'factura', 'facturas')}, ${euroSegno(mancano.cifra)}`;
 }
 
-/** «Qui le 5 con lo scaduto più alto; mancano 4 persone, € 415,20»; null quando ci sono tutte. */
+/** «Aquí las 5 con el saldo vencido más alto; faltan 4 personas, S/ 415.20»; null quando ci sono tutte. */
 export function testoMancanoPersone(altri: number, cifra: number, mostrate: number): string | null {
     if (altri <= 0) return null;
 
-    return `Qui le ${mostrate} con lo scaduto più alto; ${altri === 1 ? 'manca' : 'mancano'} ${plurale(altri, 'persona', 'persone')}, ${euroSegno(cifra)}`;
+    return `Aquí las ${mostrate} con el saldo vencido más alto; ${altri === 1 ? 'falta' : 'faltan'} ${plurale(altri, 'persona', 'personas')}, ${euroSegno(cifra)}`;
 }
 
-/** La testata di un cassetto: «Fatture in scadenza · 3 · € 2.300,00», «Rate scadute dei condòmini · 6 persone · € 1.240,00». */
+/** La testata di un cassetto: «Facturas por vencer · 3 · S/ 2,300.00», «Cuotas vencidas de propietarios · 6 personas · S/ 1,240.00». */
 export function testoCassetto(quale: 'fatture' | 'persone', quante: number, cifra: number): string {
     return quale === 'fatture'
-        ? `Fatture in scadenza · ${quante} · ${euroSegno(cifra)}`
-        : `Rate scadute dei condòmini · ${plurale(quante, 'persona', 'persone')} · ${euroSegno(cifra)}`;
+        ? `Facturas por vencer · ${quante} · ${euroSegno(cifra)}`
+        : `Cuotas vencidas de propietarios · ${plurale(quante, 'persona', 'personas')} · ${euroSegno(cifra)}`;
 }
 
 /** Lo stato della tesoreria: la scritta del badge, la frase che lo spiega, il tono dei colori. */
 export function statoDellaTesoreria(livello: Livello): { etichetta: string; frase: string; tono: Livello } {
     switch (livello) {
         case 'rosso':
-            return { etichetta: 'Le uscite non sono coperte', frase: 'Nei prossimi 30 giorni il saldo va sotto zero anche se arrivano le entrate attese.', tono: 'rosso' };
+            return { etichetta: 'Los egresos no están cubiertos', frase: 'En los próximos 30 días el saldo cae bajo cero incluso si llegan los ingresos esperados.', tono: 'rosso' };
         case 'giallo':
-            return { etichetta: 'Coperte solo con le entrate attese', frase: 'Senza le entrate attese il saldo va sotto zero nei prossimi 30 giorni.', tono: 'giallo' };
+            return { etichetta: 'Cubiertos solo con ingresos esperados', frase: 'Sin los ingresos esperados el saldo cae bajo cero en los próximos 30 días.', tono: 'giallo' };
         default:
-            return { etichetta: 'Le uscite sono coperte', frase: 'Il disponibile di oggi copre le uscite previste dei prossimi 30 giorni, giorno per giorno.', tono: 'verde' };
+            return { etichetta: 'Los egresos están cubiertos', frase: 'El disponible de hoy cubre los egresos previstos de los próximos 30 días, día por día.', tono: 'verde' };
     }
 }
 
-/** «scade il 20/11/2026», «scaduta il 02/11/2026». */
+/** «vence el 20/11/2026», «vencida el 02/11/2026». */
 export function testoScadenzaFattura(f: { dataScadenza: string | null; scaduta?: boolean }): string {
     if (!f.dataScadenza) return '';
 
-    return `${f.scaduta ? 'scaduta' : 'scade'} il ${giornoIntero(f.dataScadenza)}`;
+    return `${f.scaduta ? 'vencida' : 'vence'} el ${giornoIntero(f.dataScadenza)}`;
 }
 
 export const FASCE: Array<{ chiave: '1_30' | '31_90' | 'oltre_90'; etichetta: string }> = [
-    { chiave: '1_30', etichetta: '1–30 giorni' },
-    { chiave: '31_90', etichetta: '31–90 giorni' },
-    { chiave: 'oltre_90', etichetta: 'oltre 90 giorni' },
+    { chiave: '1_30', etichetta: '1–30 días' },
+    { chiave: '31_90', etichetta: '31–90 días' },
+    { chiave: 'oltre_90', etichetta: 'más de 90 días' },
 ];
 
 /** Le tre fasce dello scaduto in proporzione: la larghezza in percentuale, spente a zero, la più vecchia in rosso. */
@@ -140,19 +140,18 @@ export function azioniDellaPersona(m: { passo?: PassoDellaRiga | null }, suggeri
 
 /** Il nome di una riga di «Da dove viene», con il suo tipo. */
 export function nomeDellaRiga(r: Pick<RigaDelDenaro, 'voce' | 'tipo' | 'attiva'>): string {
-    const disattivata = r.attiva ? '' : ', disattivata';
+    const disattivata = r.attiva ? '' : ', desactivada';
     switch (r.tipo) {
         case 'banca':
-            // Il nome che dice già il tipo non lo ripete, come per i contanti: «Conto corrente (conto corrente)» si leggeva due volte.
-            return /conto corrente/i.test(r.voce) ? (r.attiva ? r.voce : `${r.voce} (disattivata)`) : `${r.voce} (conto corrente${disattivata})`;
+            return /cuenta corriente|conto corrente/i.test(r.voce) ? (r.attiva ? r.voce : `${r.voce} (desactivada)`) : `${r.voce} (cuenta corriente${disattivata})`;
         case 'contanti':
-            return /contant/i.test(r.voce) && r.attiva ? r.voce : `${r.voce} (contanti${disattivata})`;
+            return /efectivo|contant/i.test(r.voce) && r.attiva ? r.voce : `${r.voce} (efectivo${disattivata})`;
         case 'virtuale':
-            return /virtuale/i.test(r.voce) ? (r.attiva ? r.voce : `${r.voce} (disattivata)`) : `${r.voce} (cassa virtuale${disattivata})`;
+            return /virtual/i.test(r.voce) ? (r.attiva ? r.voce : `${r.voce} (desactivada)`) : `${r.voce} (caja virtual${disattivata})`;
         case 'senza_cassa':
-            return `${r.voce} (conto senza cassa)`;
+            return `${r.voce} (cuenta sin caja)`;
         default:
-            return r.attiva ? r.voce : `${r.voce} (disattivata)`;
+            return r.attiva ? r.voce : `${r.voce} (desactivada)`;
     }
 }
 
@@ -160,15 +159,15 @@ export function nomeDellaRiga(r: Pick<RigaDelDenaro, 'voce' | 'tipo' | 'attiva'>
 export function testoFuturi(f: MovimentiDopoOggi | null | undefined): string | null {
     if (!f || f.quanti <= 0 || !f.primo) return null;
     const uno = f.quanti === 1;
-    const testa = `${plurale(f.quanti, 'movimento', 'movimenti')} con una data dopo oggi, ${euroSegno(f.cifra)} (${uno ? 'il' : 'il primo il'} ${giornoIntero(f.primo)}): `
-        + `${uno ? 'non è' : 'non sono'} nella cifra di oggi`;
-    if (f.nel_flusso_quanti === f.quanti) return `${testa}; ${uno ? 'entra nel saldo previsto al suo giorno' : 'entrano nel saldo previsto al loro giorno'}.`;
-    if (f.nel_flusso_quanti === 0) return `${testa}, e ${uno ? 'cade' : 'cadono'} dopo i 30 giorni del saldo previsto.`;
+    const testa = `${plurale(f.quanti, 'movimiento', 'movimientos')} con fecha posterior a hoy, ${euroSegno(f.cifra)} (${uno ? 'el' : 'el primero el'} ${giornoIntero(f.primo)}): `
+        + `${uno ? 'no está' : 'no están'} en el saldo de hoy`;
+    if (f.nel_flusso_quanti === f.quanti) return `${testa}; ${uno ? 'entra en el saldo proyectado en su fecha' : 'entran en el saldo proyectado en sus fechas'}.`;
+    if (f.nel_flusso_quanti === 0) return `${testa}, y ${uno ? 'cae' : 'caen'} después de los 30 días del saldo proyectado.`;
 
-    return `${testa}; ${f.nel_flusso_quanti}, ${euroSegno(f.nel_flusso_cifra)}, ${f.nel_flusso_quanti === 1 ? 'entra' : 'entrano'} nel saldo previsto al loro giorno.`;
+    return `${testa}; ${f.nel_flusso_quanti}, ${euroSegno(f.nel_flusso_cifra)}, ${f.nel_flusso_quanti === 1 ? 'entra' : 'entran'} en el saldo proyectado en su fecha.`;
 }
 
 /** Il saldo dell'estratto conto della banca scritto nella nota del rendiconto, con la sua data. */
 export function testoNotaBanca(b: { cassa: string; data: string; saldo: number; esercizio: string }): string {
-    return `Nella nota del rendiconto «${b.esercizio}» hai scritto il saldo dell'estratto conto di «${b.cassa}» al ${giornoIntero(b.data)}: ${euroSegno(b.saldo)}.`;
+    return `En la nota de la rendición «${b.esercizio}» anotaste el saldo del estado de cuenta de «${b.cassa}» al ${giornoIntero(b.data)}: ${euroSegno(b.saldo)}.`;
 }

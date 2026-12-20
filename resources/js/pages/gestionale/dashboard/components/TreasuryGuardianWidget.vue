@@ -145,7 +145,7 @@ const registratiNelFlusso = computed(() => {
     const f = t.value.disponibile?.futuri;
     if (!f || f.nel_flusso_quanti <= 0) return null;
 
-    return `Nel saldo previsto ci ${f.nel_flusso_quanti === 1 ? 'è anche 1 movimento già registrato' : `sono anche ${f.nel_flusso_quanti} movimenti già registrati`} con una data nei prossimi 30 giorni: ${euroSegno(f.nel_flusso_cifra)}.`;
+    return `En el saldo proyectado ${f.nel_flusso_quanti === 1 ? 'hay también 1 movimiento ya registrado' : `hay también ${f.nel_flusso_quanti} movimientos ya registrados`} con fecha en los próximos 30 días: ${euroSegno(f.nel_flusso_cifra)}.`;
 });
 const pregresse = computed(() => t.value.azioniSuggerite.find((a) => a.tipo === 'gestione_pregressi') ?? null);
 
@@ -175,7 +175,7 @@ const incasso = (m: PersonaConRateScadute) => {
 const noteDi = (m: PersonaConRateScadute) => m.passo?.note ?? [];
 const neiSeiMesi = (m: PersonaConRateScadute) => `#${props.righeSeiMesi?.[m.anagraficaId] ?? 'sei-mesi-per-agire'}`;
 const ritardo = (m: PersonaConRateScadute) =>
-    m.ritardoTesto ?? (m.giorniRitardo === null ? '' : `in ritardo di ${m.giorniRitardo} ${m.giorniRitardo === 1 ? 'giorno' : 'giorni'}`);
+    m.ritardoTesto ?? (m.giorniRitardo === null ? '' : `con atraso de ${m.giorniRitardo} ${m.giorniRitardo === 1 ? 'día' : 'días'}`);
 
 // La finestra delle lettere, per una persona: con il sollecito che la regola suggerisce, o senza un tipo con «Scelgo io la prossima azione».
 const lettera = ref<{ aperta: boolean; persona: { id: number; nome: string } | null; tipo: TipoLettera | null }>({ aperta: false, persona: null, tipo: null });
@@ -196,20 +196,20 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/50 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/50 sm:px-5">
             <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <WalletCards class="w-4 h-4 text-slate-400" />
-                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Tesoreria a 30 giorni</h3>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Tesorería a 30 días</h3>
                 <TooltipProvider>
                     <Tooltip>
-                        <TooltipTrigger aria-label="Che cosa fa la tesoreria"><Info class="w-3.5 h-3.5 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
+                        <TooltipTrigger aria-label="Qué hace la tesorería"><Info class="w-3.5 h-3.5 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
                         <TooltipContent side="bottom" class="max-w-xs">
-                            <p class="text-xs">Il denaro di oggi e le uscite e le entrate dei prossimi 30 giorni, giorno per giorno. Per esempio: con € 4.480,38 oggi e una fattura
-                                di € 5.000,00 che scade il 18/11, il saldo previsto va sotto zero il 18/11.</p>
+                            <p class="text-xs">El dinero disponible hoy y los egresos e ingresos de los próximos 30 días, día por día. Por ejemplo: con {{ euroSegno(448038) }} hoy y una factura
+                                de {{ euroSegno(500000) }} que vence el 18/11, el saldo proyectado cae bajo cero el 18/11.</p>
                         </TooltipContent>
                     </Tooltip>
                 </TooltipProvider>
                 <Popover v-if="t.disponibile">
                     <PopoverTrigger as-child>
                         <button type="button" class="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline" data-testid="apri-da-dove-viene">
-                            <Info class="w-3.5 h-3.5" /> Da dove viene
+                            <Info class="w-3.5 h-3.5" /> De dónde viene
                         </button>
                     </PopoverTrigger>
                     <!-- Largo abbastanza perché il tipo di un fondo stia su una riga; all'apertura nessun fuoco sul primo collegamento (il riquadro grigio intorno). -->
@@ -224,25 +224,25 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
         </div>
 
         <div class="space-y-4 p-4 sm:p-5">
-            <p class="text-xs text-slate-500 dark:text-slate-400">Il disponibile di oggi, le uscite previste e le entrate attese dei prossimi 30 giorni. Il saldo giorno per giorno è nel grafico «Saldo previsto».</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">El disponible de hoy, los egresos previstos y los ingresos esperados de los próximos 30 días. El saldo día por día está en el gráfico «Saldo proyectado».</p>
 
             <!-- Le quattro cifre, su due righe. -->
             <div class="grid grid-cols-2 gap-3">
                 <div class="rounded-lg border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-800/30" data-testid="cifra-tesoreria">
-                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Disponibile oggi</p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Disponible hoy</p>
                     <p class="mt-1 text-base font-bold leading-tight tabular-nums sm:text-lg" :class="colore(t.liquiditaDisponibileCents)" data-testid="valore">{{ euroSegno(t.liquiditaDisponibileCents) }}</p>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">si può usare<template v-if="soloContiCorrenti"> · sul conto corrente</template></p>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">se puede usar<template v-if="soloContiCorrenti"> · en cuenta corriente</template></p>
                 </div>
                 <div class="rounded-lg border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-800/30" data-testid="cifra-tesoreria">
                     <p class="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                        Entrate attese
+                        Ingresos esperados
                         <TooltipProvider>
                             <Tooltip>
-                                <TooltipTrigger aria-label="Che cosa sono le entrate attese"><Info class="w-3 h-3 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
+                                <TooltipTrigger aria-label="Qué son los ingresos esperados"><Info class="w-3 h-3 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
                                 <TooltipContent class="max-w-xs">
-                                    <p class="text-xs">Le rate dei condòmini già scadute ({{ euroSegno(t.incassiScadutiCents) }}) e quelle che scadono nei 30 giorni
-                                        ({{ euroSegno(t.incassiInScadenzaCents) }}), al netto del credito di ognuno nella stessa gestione. Non sono nel saldo previsto: se arrivano,
-                                        fra 30 giorni il saldo è {{ euroSegno(fra30ConEntrate) }}.</p>
+                                    <p class="text-xs">Las cuotas de los propietarios ya vencidas ({{ euroSegno(t.incassiScadutiCents) }}) y las que vencen en 30 días
+                                        ({{ euroSegno(t.incassiInScadenzaCents) }}), descontando el saldo a favor de cada uno en la misma gestión. No están en el saldo proyectado: si llegan,
+                                        en 30 días el saldo es {{ euroSegno(fra30ConEntrate) }}.</p>
                                 </TooltipContent>
                             </Tooltip>
                         </TooltipProvider>
@@ -250,17 +250,17 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                     <p class="mt-1 text-base font-bold leading-tight tabular-nums sm:text-lg" :class="colore(t.incassiAttesiCents, 'text-emerald-700 dark:text-emerald-400')" data-testid="valore">
                         {{ t.incassiAttesiCents > 0 ? '+' : '' }}{{ euroSegno(t.incassiAttesiCents) }}
                     </p>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">rate dei condòmini, se arrivano</p>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">cuotas de propietarios, si ingresan</p>
                 </div>
                 <div class="rounded-lg border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-800/30" data-testid="cifra-tesoreria">
                     <p class="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                        Uscite previste
+                        Egresos previstos
                         <TooltipProvider>
                             <Tooltip>
-                                <TooltipTrigger aria-label="Che cosa sono le uscite previste"><Info class="w-3 h-3 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
+                                <TooltipTrigger aria-label="Qué son los egresos previstos"><Info class="w-3 h-3 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
                                 <TooltipContent class="max-w-xs">
-                                    <p class="text-xs">Le fatture da pagare che scadono nei 30 giorni, comprese quelle già scadute, che contano da oggi. Le fatture pregresse scadute
-                                        stanno a parte, qui sotto.</p>
+                                    <p class="text-xs">Las facturas por pagar que vencen en los 30 días, incluidas las ya vencidas, que cuentan desde hoy. Las facturas anteriores vencidas
+                                        figuran aparte, aquí abajo.</p>
                                 </TooltipContent>
                             </Tooltip>
                         </TooltipProvider>
@@ -268,26 +268,26 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                     <p class="mt-1 text-base font-bold leading-tight tabular-nums sm:text-lg" :class="t.uscitePredittiveCents > 0 ? 'text-rose-700 dark:text-rose-400' : 'text-slate-400'" data-testid="valore">
                         {{ euroSegno(-t.uscitePredittiveCents) }}
                     </p>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">fatture dei fornitori</p>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">facturas de proveedores</p>
                 </div>
                 <div class="rounded-lg border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-800/30" data-testid="cifra-tesoreria">
-                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Fra 30 giorni</p>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">En 30 días</p>
                     <p class="mt-1 text-base font-bold leading-tight tabular-nums sm:text-lg" :class="colore(fra30)" data-testid="valore">{{ euroSegno(fra30) }}</p>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400" data-testid="scenario-fra-30">«{{ scenarioDi(scenario).etichetta }}», come il grafico</p>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400" data-testid="scenario-fra-30">«{{ scenarioDi(scenario).etichetta }}», como el gráfico</p>
                 </div>
             </div>
 
             <!-- Lo stato in una frase: da quando il saldo va sotto zero, e che cosa fare se non ci sono entrate attese. -->
             <div class="rounded-lg border p-3 text-xs" :class="toni.avviso" data-testid="avviso-tesoreria">
                 <p v-if="sottoZeroDal && t.livello !== 'verde'">
-                    <strong class="font-semibold">Sotto zero dal {{ giornoIntero(sottoZeroDal) }}</strong>: fino a {{ euroSegno(minimo) }} senza le entrate attese.
-                    {{ t.livello === 'giallo' ? 'Con le entrate attese, se arrivano in tempo, il saldo resta sopra zero.' : 'Anche con le entrate attese il saldo non basta.' }}
+                    <strong class="font-semibold">Bajo cero desde el {{ giornoIntero(sottoZeroDal) }}</strong>: hasta {{ euroSegno(minimo) }} sin los ingresos esperados.
+                    {{ t.livello === 'giallo' ? 'Con los ingresos esperados, si llegan a tiempo, el saldo se mantiene sobre cero.' : 'Incluso con los ingresos esperados el saldo no alcanza.' }}
                 </p>
                 <p v-else>{{ stato.frase }}</p>
                 <p v-if="registratiNelFlusso" class="mt-1" data-testid="registrati-nel-flusso">{{ registratiNelFlusso }}</p>
                 <p v-if="t.livello !== 'verde' && emissione && daServer(emissione)" class="mt-1">
-                    Non ci sono entrate attese che coprano le uscite: le rate si emettono dai piani rate.
-                    <Link :href="daServer(emissione)!" class="font-medium underline underline-offset-2">Apri i piani rate →</Link>
+                    No hay ingresos esperados que cubran los egresos: las cuotas se emiten desde los planes de cuotas.
+                    <Link :href="daServer(emissione)!" class="font-medium underline underline-offset-2">Abrir planes de cuotas →</Link>
                 </p>
             </div>
 
@@ -300,21 +300,21 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                 </button>
                 <div v-if="fattureAperte" class="space-y-1.5 border-t border-slate-100 px-3 py-3 dark:border-slate-800">
                     <div class="hidden gap-3 px-2 text-xs font-medium text-slate-400 whitespace-nowrap sm:grid sm:grid-cols-[minmax(0,1fr)_9.5rem_7rem_6rem]">
-                        <span>Fornitore e numero</span><span>Scadenza</span><span class="text-right">Da pagare</span><span>Prossima azione</span>
+                        <span>Proveedor y número</span><span>Vencimiento</span><span class="text-right">Por pagar</span><span>Próxima acción</span>
                     </div>
                     <div v-for="f in t.fattureInScadenza" :key="f.id ?? f.numero" data-testid="riga-fattura"
                         class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-lg border border-slate-100 bg-slate-50/50 px-2 py-2 text-sm dark:border-slate-800 dark:bg-slate-800/30 sm:grid-cols-[minmax(0,1fr)_9.5rem_7rem_6rem]">
-                        <span class="min-w-0 truncate text-slate-700 dark:text-slate-200">{{ f.fornitore }} — n. {{ f.numero }}</span>
+                        <span class="min-w-0 truncate text-slate-700 dark:text-slate-200">{{ f.fornitore }} — n.° {{ f.numero }}</span>
                         <span class="text-xs sm:order-none order-3" :class="f.scaduta ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'" data-testid="scadenza">{{ testoScadenzaFattura(f) }}</span>
                         <span class="text-right font-semibold tabular-nums whitespace-nowrap text-slate-800 dark:text-slate-100 order-2 sm:order-none">{{ euroSegno(f.importoCents) }}</span>
                         <Link v-if="f.id && rotta('pagamenti-fornitori.create', { fattura_id: f.id })" :href="rotta('pagamenti-fornitori.create', { fattura_id: f.id })!"
                             class="order-4 sm:order-none" data-testid="azione-paga">
-                            <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">Paga</Button>
+                            <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">Pagar</Button>
                         </Link>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 text-xs" data-testid="fondo-fatture">
                         <span v-if="fondoFatture" class="text-slate-500 dark:text-slate-400">{{ fondoFatture }}</span>
-                        <Link v-if="fattureDaPagare" :href="fattureDaPagare" class="ml-auto font-medium text-primary hover:underline">Vedi le fatture da pagare →</Link>
+                        <Link v-if="fattureDaPagare" :href="fattureDaPagare" class="ml-auto font-medium text-primary hover:underline">Ver facturas por pagar →</Link>
                     </div>
                 </div>
             </div>
@@ -329,7 +329,7 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                 <div v-if="personeAperte" class="space-y-2 border-t border-slate-100 px-3 py-3 dark:border-slate-800">
                     <p class="text-xs text-slate-500 dark:text-slate-400">{{ FRASE_PERSONE }}</p>
                     <div class="hidden gap-3 px-2 text-xs font-medium text-slate-400 whitespace-nowrap sm:grid sm:grid-cols-[minmax(0,1fr)_7rem_11rem]">
-                        <span>Persona e a che punto è</span><span class="text-right">Scaduto</span><span>Prossima azione</span>
+                        <span>Persona y situación</span><span class="text-right">Vencido</span><span>Próxima acción</span>
                     </div>
                     <div v-for="m in t.morositaImpattanti" :key="m.anagraficaId" data-testid="riga-persona"
                         class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 rounded-lg border border-slate-100 bg-slate-50/50 px-2 py-2 dark:border-slate-800 dark:bg-slate-800/30 sm:grid-cols-[minmax(0,1fr)_7rem_11rem]">
@@ -339,23 +339,23 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                             <p v-if="ritardo(m)" class="text-xs text-slate-500 dark:text-slate-400">{{ ritardo(m) }}</p>
                             <p v-if="m.passo?.frase" class="text-xs text-slate-600 dark:text-slate-300">{{ m.passo.frase }}</p>
                             <p v-for="(n, i) in noteDi(m)" :key="i" class="text-xs text-slate-500 dark:text-slate-400">{{ n }}</p>
-                            <p v-if="(m.creditoCents ?? 0) > 0" class="text-xs text-sky-700 dark:text-sky-300">credito {{ euroSegno(m.creditoCents ?? 0) }}</p>
-                            <a v-if="azioni(m).neiSeiMesi" :href="neiSeiMesi(m)" class="inline-block text-xs font-medium text-primary hover:underline" data-testid="nei-sei-mesi">La prossima azione è nei sei mesi ↓</a>
+                            <p v-if="(m.creditoCents ?? 0) > 0" class="text-xs text-sky-700 dark:text-sky-300">crédito {{ euroSegno(m.creditoCents ?? 0) }}</p>
+                            <a v-if="azioni(m).neiSeiMesi" :href="neiSeiMesi(m)" class="inline-block text-xs font-medium text-primary hover:underline" data-testid="nei-sei-mesi">La próxima acción está en los seis meses ↓</a>
                         </div>
                         <span class="text-right text-sm font-bold tabular-nums whitespace-nowrap text-slate-800 dark:text-slate-100">{{ euroSegno(m.importoCents) }}</span>
                         <div class="col-span-2 grid grid-cols-2 gap-1.5 sm:col-span-1 sm:grid-cols-1">
                             <Link v-if="incasso(m)" :href="incasso(m)!" data-testid="azione-incasso" class="w-full">
-                                <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">{{ azioni(m).incasso === 'compensa' ? 'Compensa' : 'Registra l\'incasso' }}</Button>
+                                <Button size="sm" variant="outline" class="h-8 w-full px-2 text-xs" tabindex="-1">{{ azioni(m).incasso === 'compensa' ? 'Compensar' : 'Registrar cobro' }}</Button>
                             </Link>
-                            <Button v-if="azioni(m).lettera === 'sollecito'" size="sm" variant="outline" class="h-8 w-full px-2 text-xs" data-testid="azione-sollecito" @click="scrivi(m, 'sollecito')">Manda un sollecito</Button>
-                            <Button v-else-if="azioni(m).lettera === 'scrivi'" size="sm" variant="outline" class="h-8 w-full px-2 text-xs" data-testid="azione-scrivi" @click="scrivi(m, null)">Scrivi una lettera</Button>
+                            <Button v-if="azioni(m).lettera === 'sollecito'" size="sm" variant="outline" class="h-8 w-full px-2 text-xs" data-testid="azione-sollecito" @click="scrivi(m, 'sollecito')">Enviar recordatorio</Button>
+                            <Button v-else-if="azioni(m).lettera === 'scrivi'" size="sm" variant="outline" class="h-8 w-full px-2 text-xs" data-testid="azione-scrivi" @click="scrivi(m, null)">Escribir carta</Button>
                         </div>
                     </div>
 
                     <!-- Il fondo della lista: lo scaduto in tutto, la barra delle fasce, le tre fasce, la riga di fondo. -->
                     <div class="space-y-2 border-t border-slate-100 px-2 pt-2 dark:border-slate-800">
                         <div class="flex items-baseline justify-between gap-3 text-sm" data-testid="scaduto-in-tutto">
-                            <span class="font-medium text-slate-700 dark:text-slate-200">Scaduto in tutto · {{ quantePersone === 1 ? '1 persona' : `${quantePersone} persone` }}</span>
+                            <span class="font-medium text-slate-700 dark:text-slate-200">Total vencido · {{ quantePersone === 1 ? '1 persona' : `${quantePersone} personas` }}</span>
                             <span class="font-bold tabular-nums text-slate-800 dark:text-slate-100">{{ euroSegno(scadutoInTutto) }}</span>
                         </div>
                         <div class="flex h-2 w-full overflow-hidden rounded bg-slate-100 dark:bg-slate-800" data-testid="barra-fasce" aria-hidden="true">
@@ -370,7 +370,7 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 text-xs" data-testid="fondo-persone">
                             <span v-if="fondoPersone" class="text-slate-500 dark:text-slate-400">{{ fondoPersone }}</span>
-                            <Link v-if="elencoRateScadute" :href="elencoRateScadute" class="ml-auto font-medium text-primary hover:underline">Vedi tutte le rate scadute →</Link>
+                            <Link v-if="elencoRateScadute" :href="elencoRateScadute" class="ml-auto font-medium text-primary hover:underline">Ver todas las cuotas vencidas →</Link>
                         </div>
                     </div>
                 </div>
@@ -382,9 +382,9 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                 <AlertTriangle class="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
                 <div class="min-w-0 text-xs">
                     <p class="font-semibold text-orange-700 dark:text-orange-300">
-                        {{ t.fattureSenzaScadenza.length }} fattur{{ t.fattureSenzaScadenza.length === 1 ? 'a' : 'e' }} senza data di scadenza
+                        {{ t.fattureSenzaScadenza.length }} factur{{ t.fattureSenzaScadenza.length === 1 ? 'a' : 'as' }} sin fecha de vencimiento
                     </p>
-                    <p class="text-orange-700/80 dark:text-orange-300/80">Non entrano nelle uscite previste: scrivi la scadenza nella fattura per una previsione giusta.</p>
+                    <p class="text-orange-700/80 dark:text-orange-300/80">No entran en los egresos previstos: indica el vencimiento en la factura para una proyección exacta.</p>
                 </div>
             </div>
 
@@ -394,9 +394,9 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                 <div class="flex min-w-0 items-start gap-2">
                     <TrendingDown class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                     <div class="min-w-0 text-xs">
-                        <p class="font-semibold text-slate-700 dark:text-slate-200">Fatture pregresse non pagate</p>
-                        <p class="text-slate-500 dark:text-slate-400">Debiti verso i fornitori, scaduti da prima: non sono nelle uscite previste.</p>
-                        <Link v-if="daServer(pregresse)" :href="daServer(pregresse)!" class="font-medium text-primary hover:underline">Apri le fatture pregresse →</Link>
+                        <p class="font-semibold text-slate-700 dark:text-slate-200">Facturas anteriores impagas</p>
+                        <p class="text-slate-500 dark:text-slate-400">Deudas con proveedores vencidas anteriormente: no están en los egresos previstos.</p>
+                        <Link v-if="daServer(pregresse)" :href="daServer(pregresse)!" class="font-medium text-primary hover:underline">Abrir facturas anteriores →</Link>
                     </div>
                 </div>
                 <span class="text-sm font-bold tabular-nums text-slate-800 dark:text-slate-100">{{ euroSegno(t.debitiPregressiScadutiCents) }}</span>
@@ -407,8 +407,8 @@ const fondiVuoti = computed(() => !!t.value.hasFondoRiserva && (t.value.disponib
                 class="flex items-start gap-2 rounded-lg border border-indigo-100 bg-indigo-50/50 p-3 text-xs dark:border-indigo-800/30 dark:bg-indigo-900/10">
                 <Lock class="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
                 <p class="text-indigo-700 dark:text-indigo-300">
-                    <span class="font-semibold">Il fondo riserva non ha somme accantonate</span>: il disponibile non ne toglie niente. Le somme versate nel fondo con un giroconto si
-                    vedono in «Da dove viene».
+                    <span class="font-semibold">El fondo de reserva no tiene montos acumulados</span>: el disponible no descuenta nada. Los montos transferidos al fondo se
+                    ven en «De dónde viene».
                 </p>
             </div>
         </div>

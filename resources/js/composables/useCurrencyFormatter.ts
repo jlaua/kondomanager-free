@@ -2,8 +2,11 @@
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
 
+import { usePage } from '@inertiajs/vue3';
+
 interface EuroFormatOptions {
   locale?: string;
+  symbol?: string;
   minimumFractionDigits?: number;
   maximumFractionDigits?: number;
   spacing?: "normal" | "none" | "nbsp";
@@ -16,9 +19,23 @@ interface EuroFormatOptions {
   showSpaceAfterSign?: boolean;
 }
 
+function readRegionalTax() {
+  try {
+    const rt = (usePage().props as any)?.regional_tax;
+    if (rt) {
+      return {
+        locale: rt.formato_locale || 'es-PE',
+        symbol: rt.moneda_simbolo || 'S/',
+      };
+    }
+  } catch {
+    // Fallback when invoked outside Vue/Inertia setup
+  }
+  return { locale: 'es-PE', symbol: 'S/' };
+}
+
 export const useCurrencyFormatter = (globalOptions: EuroFormatOptions = {}) => {
   const baseConfig: EuroFormatOptions = {
-    locale: "it-IT",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
     spacing: "nbsp", // Spazio non divisibile (consigliato)
@@ -32,7 +49,13 @@ export const useCurrencyFormatter = (globalOptions: EuroFormatOptions = {}) => {
     // Gestione valori null/undefined
     if (amount === undefined || amount === null) return '-';
 
-    const config = { ...baseConfig, ...opts };
+    const regional = readRegionalTax();
+    const config = {
+      locale: regional.locale,
+      symbol: regional.symbol,
+      ...baseConfig,
+      ...opts,
+    };
 
     // 1. Calcolo valore reale (se fromCents è true, dividiamo per 100)
     const rawValue = config.fromCents ? amount / 100 : amount;
@@ -42,7 +65,7 @@ export const useCurrencyFormatter = (globalOptions: EuroFormatOptions = {}) => {
     const numberString = new Intl.NumberFormat(config.locale, {
       minimumFractionDigits: config.minimumFractionDigits,
       maximumFractionDigits: config.maximumFractionDigits,
-      useGrouping: true, // <--- [FIX IMPORTANTE] Forza il punto delle migliaia (1.000)
+      useGrouping: true,
     }).format(absValue);
 
     // 3. Gestione Spazi
@@ -59,8 +82,8 @@ export const useCurrencyFormatter = (globalOptions: EuroFormatOptions = {}) => {
 
     const signPart = sign ? `${sign}${signSpace}` : "";
 
-    // 5. Output: €[spazio]segno[spazio]numero
-    return `€${symbolSpace}${signPart}${numberString}`;
+    // 5. Output: <simbolo>[spazio]segno[spazio]numero
+    return `${config.symbol}${symbolSpace}${signPart}${numberString}`;
   };
 
   return {

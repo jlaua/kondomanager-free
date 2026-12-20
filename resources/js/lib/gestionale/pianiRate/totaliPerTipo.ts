@@ -82,16 +82,16 @@ export function totaliDaImportiInEuro(voci: VoceDiUnCampo[]): TotaliPerTipo {
     return totaliPerTipo(voci.map((voce) => ({ tipo: voce.tipo, importo: centesimiDaImporto(voce.importo_da_usare) })));
 }
 
-/** La frase del totale: «Totale richiesto» senza entrate, il netto «Da ripartire» con la sua origine quando ci sono. */
+/** La frase del totale: «Total requerido» sin ingresos, el neto «A repartir» con su origen cuando los hay. */
 export function fraseDaRipartire(totali: TotaliPerTipo, euro: (centesimi: number) => string): string {
     if (totali.entrate === 0) {
-        return `Totale richiesto: ${euro(totali.daRipartire)}`;
+        return `Total requerido: ${euro(totali.daRipartire)}`;
     }
 
-    return `Da ripartire: ${euro(totali.daRipartire)} (spese ${euro(totali.spese)}, entrate ${euro(totali.entrate)})`;
+    return `A repartir: ${euro(totali.daRipartire)} (gastos ${euro(totali.spese)}, ingresos ${euro(totali.entrate)})`;
 }
 
-/** Il nome del riquadro del cruscotto: «Da ripartire» dove ci sono entrate, «Fabbisogno Condiviso» come prima dove non ci sono. */
+/** Il nome del riquadro del cruscotto: «A repartir» donde hay ingresos, «Requerimiento compartido» donde no los hay. */
 export function etichettaFabbisogno(entrate: number): string {
-    return entrate > 0 ? 'Da ripartire' : 'Fabbisogno Condiviso';
+    return entrate > 0 ? 'A repartir' : 'Requerimiento compartido';
 }

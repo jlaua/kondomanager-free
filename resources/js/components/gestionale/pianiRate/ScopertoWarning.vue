@@ -215,7 +215,7 @@ const handleProcedi = () => {
           <strong>{{ senzaMillesimo.length }} {{ senzaMillesimo.length === 1 ? 'unità senza millesimo' : 'unità senza millesimo' }}</strong>:
           {{ senzaMillesimo.length === 1 ? 'ha' : 'hanno' }} una riga nella tabella millesimale ma il valore
           è ancora vuoto. Se procedi, {{ senzaMillesimo.length === 1 ? 'quell\'unità sparisce' : 'quelle unità spariscono' }}
-          dal piano — non {{ senzaMillesimo.length === 1 ? 'riceve' : 'ricevono' }} nemmeno una riga da € 0,00 —
+          dal piano — non {{ senzaMillesimo.length === 1 ? 'riceve' : 'ricevono' }} nemmeno una riga da {{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }} 0,00 —
           e <strong>la {{ senzaMillesimo.length === 1 ? 'sua quota la pagano' : 'loro quota la pagano' }} gli altri condòmini</strong>.
         </p>
 

@@ -2,6 +2,8 @@
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
 
+import { getCurrencySymbol } from '@/composables/useFormat';
+
 /**
  * La fattura che una nota di credito del fornitore rettifica (Coda 165, 1.11.0-beta.36; decisione 26, punto 6 in
  * `docs/subentro_e_competenza_temporale.md` §9).
@@ -63,7 +65,7 @@ export function euro(cents: number): string {
     const [interi, decimali] = (Math.abs(cents) / 100).toFixed(2).split('.');
     const conPunti = interi.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-    return `€ ${negativo ? '-' : ''}${conPunti},${decimali}`;
+    return `${getCurrencySymbol()} ${negativo ? '-' : ''}${conPunti},${decimali}`;
 }
 
 /** `2025-12-22` → `22/12/2025`; quello che non riconosce lo lascia com'è. */

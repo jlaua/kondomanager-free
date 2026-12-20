@@ -241,10 +241,10 @@ const datiDellaData = (task: CompitoDellInbox) => ({ gruppo: gruppoDi(task), gio
 const PULSANTE_AZIONE = 'inline-flex h-7 items-center justify-center gap-1 whitespace-nowrap rounded-md border bg-white px-3 text-xs font-bold shadow-sm transition-all dark:bg-slate-800';
 
 const pageGuides = [
-  { title: 'Copertura del bilancio', description: 'Il preventivo e gli sfori autorizzati confrontati con le rate emesse e i fondi deliberati: dice se il piano rate copre le spese.', icon: Zap, colorVariant: 'blue' as const },
+  { title: 'Cobertura del presupuesto', description: 'El presupuesto y los excesos autorizados comparados con las cuotas emitidas y los fondos aprobados: indica si el plan de cuotas cubre los gastos.', icon: Zap, colorVariant: 'blue' as const },
   // La tesoreria a 30 giorni: la fila con il disponibile, i due cassetti e il grafico del saldo previsto.
-  { title: 'Tesoreria a 30 giorni', description: 'Il disponibile di oggi, con «Da dove viene»; le fatture in scadenza e le rate scadute dei condòmini in due cassetti, ognuna con la sua prossima azione; accanto, il saldo previsto giorno per giorno, con il giorno in cui va sotto zero.', icon: ShieldAlert, colorVariant: 'amber' as const },
-  { title: 'Inbox operativa', description: 'I compiti aperti di questo condominio, ognuno con la sua prossima azione; dal menu «Fatto», «Non serve» e «Ricordamelo».', icon: Inbox, colorVariant: 'emerald' as const }
+  { title: 'Tesorería a 30 días', description: 'El disponible de hoy, con «De dónde viene»; las facturas por vencer y las cuotas vencidas de los propietarios en dos desplegables, cada una con su próxima acción; al lado, el saldo proyectado día por día, indicando el día en que cae bajo cero.', icon: ShieldAlert, colorVariant: 'amber' as const },
+  { title: 'Bandeja operativa', description: 'Las tareas abiertas de este condominio, cada una con su próxima acción; desde el menú «Hecho», «No aplica» y «Recuérdamelo».', icon: Inbox, colorVariant: 'emerald' as const }
 ];
 
 type StatoCopertura = 'loading' | 'misaligned' | 'deficit' | 'documented' | 'surplus' | 'integrated' | 'aligned';
@@ -296,12 +296,12 @@ const statoCopertura = computed<StatoCopertura>(() => {
 
 const tooltipStato = computed(() => {
     switch (statoCopertura.value) {
-        case 'misaligned':  return "URGENTE: Uno o più piani rate non sono più allineati con il preventivo.";
-        case 'deficit':     return "Attenzione: Le rate emesse non coprono il fabbisogno reale. Rischio mancanza liquidità.";
-        case 'documented':  return "Fabbisogno scoperto documentato: l'amministratore ha registrato la motivazione. Verificare le anagrafiche mancanti.";
-        case 'surplus':     return "Stai incassando più del fabbisogno reale (preventivo + fatture). Verifica arrotondamenti.";
-        case 'integrated':  return "Ottimo lavoro. Hai emesso rate integrative o usato fondi sufficienti a coprire gli sforamenti di budget registrati.";
-        case 'aligned':     return "Il piano rate copre esattamente il preventivo di spesa originale.";
+        case 'misaligned':  return "URGENTE: Uno o más planes de cuotas ya no están alineados con el presupuesto.";
+        case 'deficit':     return "Atención: Las cuotas emitidas no cubren el requerimiento real. Riesgo de falta de liquidez.";
+        case 'documented':  return "Déficit descubierto documentado: el administrador registró el motivo. Verifica los registros faltantes.";
+        case 'surplus':     return "Estás recaudando más del requerimiento real (presupuesto + facturas). Verifica redondeos.";
+        case 'integrated':  return "Buen trabajo. Has emitido cuotas integrativas o usado fondos suficientes para cubrir los excesos de presupuesto registrados.";
+        case 'aligned':     return "El plan de cuotas cubre exactamente el presupuesto de gastos original.";
         default: return "";
     }
 });
@@ -309,17 +309,17 @@ const tooltipStato = computed(() => {
 const suggerimentoOperativo = computed(() => {
     if (statoCopertura.value === 'deficit') {
         if (props.copertura?.scoperto_count && props.copertura.scoperto_count > 0) {
-            return "Hai voci di spesa non associate. Aggiungile a un piano rate esistente o creane uno nuovo.";
+            return "Tienes partidas de gasto sin asociar. Agrégalas a un plan de cuotas existente o crea uno nuevo.";
         } else {
-            return "Il preventivo è aumentato. Apri il piano rate e premi «Ricalcola» per aggiornare le rate. Se le rate sono già emesse, crea una nuova voce di spesa per la differenza.";
+            return "El presupuesto ha aumentado. Abre el plan de cuotas y presiona «Recalcular» para actualizar las cuotas. Si las cuotas ya fueron emitidas, crea una nueva partida de gasto por la diferencia.";
         }
     }
     if (statoCopertura.value === 'documented') {
         // D143: niente «conguaglio» né «addebito manuale», che il programma non ha. Le strade sono quelle della pagina del piano.
-        return "Il fabbisogno scoperto è stato registrato con motivazione. Censisci l'anagrafica mancante e ricalcola il piano; se le rate sono già emesse, prima vanno annullate le emissioni (e prima ancora stornati gli incassi). La quota di un'unità si può anche addebitare a una persona, dal riquadro delle quote non assegnate del piano.";
+        return "El déficit descubierto ha sido registrado con motivo. Registra el propietario faltante y recalcula el plan; si las cuotas ya fueron emitidas, primero deben anularse las emisiones (y antes revertir los cobros). La cuota de una unidad también se puede asignar a una persona desde el recuadro de cuotas sin asignar del plan.";
     }
     if (statoCopertura.value === 'surplus') {
-        return "Stai incassando più del necessario. Verifica se ci sono arrotondamenti eccessivi o voci duplicate nei piani rate. Se hai modificato il preventivo, ricorda di ricalcolare le rate per allineare tutto.";
+        return "Estás recaudando más de lo necesario. Verifica si hay redondeos excesivos o partidas duplicadas en los planes de cuotas. Si modificaste el presupuesto, recuerda recalcular las cuotas para alinear todo.";
     }
     return null;
 });
@@ -333,8 +333,8 @@ const nomeRiquadroFabbisogno = computed(() => etichettaFabbisogno(props.copertur
 const suggerimentoFabbisogno = computed(() => {
     const entrate = props.copertura?.entrate ?? 0;
     return entrate > 0
-        ? `Fabbisogno reale condominiale (preventivo + sfori autorizzati), al netto delle entrate di ${euro(entrate)}. Esclude categoricamente le spese ad personam.`
-        : 'Fabbisogno reale condominiale (preventivo + sfori autorizzati). Esclude categoricamente le spese ad personam.';
+        ? `Requerimiento real del condominio (presupuesto + excesos autorizados), neto de los ingresos de ${euro(entrate)}. Excluye categóricamente los gastos individuales.`
+        : 'Requerimiento real del condominio (presupuesto + excesos autorizados). Excluye categóricamente los gastos individuales.';
 });
 
 const percentualeFormattata = computed(() => {
@@ -390,7 +390,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <Head title="Dashboard gestionale" />
+    <Head title="Panel de gestión" />
 
     <GestionaleLayout :breadcrumbs="[]">
         <div class="px-6 py-8 space-y-6">
@@ -401,8 +401,8 @@ onUnmounted(() => {
             </div>
 
             <PageHeaderGuide
-                page-title="Dashboard gestionale"
-                page-subtitle="Monitora la salute contabile e fiscale del condominio in tempo reale."
+                page-title="Panel de gestión"
+                page-subtitle="Monitorea la salud contable y financiera del condominio en tiempo real."
                 :guides="pageGuides"
                 :breadcrumbs="[]" 
                 :condominio="props.condominio"
@@ -410,7 +410,7 @@ onUnmounted(() => {
                 :esercizio="props.esercizio"
                 :esercizi="props.esercizi"
                 :has-text-guide="true"
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 :una-fila="true"
                 :una-fila-sempre="true"
                 :esercizio-breve="true"
@@ -446,11 +446,11 @@ onUnmounted(() => {
                             <div class="flex items-center justify-between mb-4">
                                 <div class="flex items-center gap-1.5">
                                     <LayoutDashboard class="w-4 h-4 text-slate-400" />
-                                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Copertura bilancio</h3>
+                                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Cobertura del presupuesto</h3>
                                     <TooltipProvider>
                                         <Tooltip>
                                             <TooltipTrigger><Info class="w-3.5 h-3.5 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
-                                            <TooltipContent side="right"><p class="text-xs max-w-[200px]">Rapporto tra il fabbisogno condiviso del condominio e le coperture attive (rate e fondi).</p></TooltipContent>
+                                            <TooltipContent side="right"><p class="text-xs max-w-[200px]">Relación entre el requerimiento compartido del condominio y las coberturas activas (cuotas y fondos).</p></TooltipContent>
                                         </Tooltip>
                                     </TooltipProvider>
                                 </div>
@@ -468,12 +468,12 @@ onUnmounted(() => {
                                                 }">
                                                 <span class="flex h-1.5 w-1.5 rounded-full" 
                                                     :class="{'bg-red-500 animate-pulse': statoCopertura === 'misaligned', 'bg-amber-500 animate-pulse': statoCopertura === 'deficit', 'bg-slate-400': statoCopertura === 'documented', 'bg-blue-500': statoCopertura === 'surplus', 'bg-indigo-500': statoCopertura === 'integrated', 'bg-emerald-500': statoCopertura === 'aligned'}"></span>
-                                                <span v-if="statoCopertura === 'misaligned'">Disallineato</span>
-                                                <span v-else-if="statoCopertura === 'deficit'">Fabbisogno scoperto</span>
-                                                <span v-else-if="statoCopertura === 'documented'">Scoperto documentato</span>
-                                                <span v-else-if="statoCopertura === 'surplus'">Eccedenza</span>
-                                                <span v-else-if="statoCopertura === 'integrated'">Integrato</span>
-                                                <span v-else>Allineato</span>
+                                                <span v-if="statoCopertura === 'misaligned'">Desalineado</span>
+                                                <span v-else-if="statoCopertura === 'deficit'">Déficit descubierto</span>
+                                                <span v-else-if="statoCopertura === 'documented'">Déficit documentado</span>
+                                                <span v-else-if="statoCopertura === 'surplus'">Excedente</span>
+                                                <span v-else-if="statoCopertura === 'integrated'">Integrado</span>
+                                                <span v-else>Alineado</span>
                                             </div>
                                         </TooltipTrigger>
                                         <TooltipContent><p class="text-xs">{{ tooltipStato }}</p></TooltipContent>
@@ -502,12 +502,12 @@ onUnmounted(() => {
                                     <div class="bg-slate-50/50 dark:bg-slate-800/30 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 flex flex-col justify-center">
     
                                         <div class="flex items-center gap-1.5 mb-1.5">
-                                            <p class="text-[11px] text-slate-400 uppercase font-black tracking-widest">Coperture attive</p>
+                                            <p class="text-[11px] text-slate-400 uppercase font-black tracking-widest">Coberturas activas</p>
                                             <TooltipProvider>
                                                 <Tooltip>
                                                     <TooltipTrigger><Info class="w-3 h-3 text-slate-300" /></TooltipTrigger>
                                                     <TooltipContent>
-                                                        <p class="text-xs max-w-[200px]">Somma delle rate emesse e degli stanziamenti extra (fondi o conguaglio) deliberati per coprire il fabbisogno.</p>
+                                                        <p class="text-xs max-w-[200px]">Suma de las cuotas emitidas y las asignaciones extra (fondos o ajuste) aprobadas para cubrir el requerimiento.</p>
                                                     </TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
@@ -515,7 +515,7 @@ onUnmounted(() => {
 
                                         <div class="space-y-2">
                                             <div class="flex justify-between items-center gap-1.5 w-full">
-                                                <p class="text-[11px] text-slate-500 uppercase font-bold truncate">Rate</p>
+                                                <p class="text-[11px] text-slate-500 uppercase font-bold truncate">Cuotas</p>
                                                 <p class="text-sm font-black text-slate-900 dark:text-white shrink-0 whitespace-nowrap leading-none" 
                                                 :class="{'text-blue-600': statoCopertura === 'surplus', 'text-red-600': statoCopertura === 'misaligned'}">
                                                     {{ euro(copertura.pianificato) }}
@@ -527,13 +527,13 @@ onUnmounted(() => {
                                                 restano insieme); quando la card è stretta (al telefono, fra 768 e 1.023 pixel) la cifra va sotto, a destra.
                                             -->
                                             <div v-if="copertura.virtuale > 0" class="flex flex-wrap justify-between items-center gap-x-1.5 gap-y-1 w-full pt-2 border-t border-slate-200 dark:border-slate-700/50">
-                                                <div data-testid="etichetta-fondi-extra" class="flex-1 text-[11px] leading-tight text-emerald-600/90 uppercase font-bold">Fondi/<wbr><span class="inline-flex items-center gap-1 whitespace-nowrap"><span data-testid="parola-extra">Extra</span><TooltipProvider>
+                                                <div data-testid="etichetta-fondi-extra" class="flex-1 text-[11px] leading-tight text-emerald-600/90 uppercase font-bold">Fondos/<wbr><span class="inline-flex items-center gap-1 whitespace-nowrap"><span data-testid="parola-extra">Extra</span><TooltipProvider>
                                                         <Tooltip>
                                                             <TooltipTrigger as-child>
                                                                 <Info class="w-3 h-3 text-emerald-500/60 cursor-help outline-none shrink-0" />
                                                             </TooltipTrigger>
                                                             <TooltipContent>
-                                                                <p class="text-xs">Sfori senza una rata: coperti da un fondo di riserva, o lasciati al conguaglio per persona, calcolato nel rendiconto.</p>
+                                                                <p class="text-xs">Excesos sin cuota: cubiertos por un fondo de reserva o dejados al ajuste por persona, calculado en la rendición.</p>
                                                             </TooltipContent>
                                                         </Tooltip>
                                                     </TooltipProvider></span></div>
@@ -547,10 +547,10 @@ onUnmounted(() => {
 
                                 <div class="mt-4">
                                     <div class="flex justify-between items-center mb-1.5 px-0.5">
-                                        <span class="text-[11px] font-black uppercase text-slate-400 tracking-widest">Avanzamento delle coperture condivise</span>
+                                        <span class="text-[11px] font-black uppercase text-slate-400 tracking-widest">Avance de coberturas compartidas</span>
                                         <span class="text-xs font-bold tabular-nums"
                                             :class="{'text-red-600': statoCopertura === 'misaligned', 'text-amber-600': statoCopertura === 'deficit', 'text-blue-600': statoCopertura === 'surplus', 'text-indigo-600': statoCopertura === 'integrated', 'text-emerald-600': statoCopertura === 'aligned'}">
-                                            {{ percentualeFormattata.replace('.', ',') }} %
+                                            {{ percentualeFormattata }} %
                                         </span>
                                     </div>
                                     <div class="relative h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner">
@@ -563,11 +563,11 @@ onUnmounted(() => {
                             </div>
 
                             <div class="mb-4 pt-4 border-t border-dashed border-slate-200 dark:border-slate-800">
-                                <h4 class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2.5">Proiezione delle uscite (mastro C/C)</h4>
+                                <h4 class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2.5">Proyección de egresos (libro C/C)</h4>
                                 
                                 <div class="space-y-1">
                                     <div class="flex justify-between items-center px-1">
-                                        <span class="text-xs font-medium text-slate-500">Fatturato condiviso</span>
+                                        <span class="text-xs font-medium text-slate-500">Facturación compartida</span>
                                         <span class="text-xs font-bold text-slate-600">
                                             {{ euro(copertura.uscite_totali - copertura.addebiti_personali) }}
                                         </span>
@@ -576,11 +576,11 @@ onUnmounted(() => {
                                     <div v-if="copertura.addebiti_personali > 0" class="flex justify-between items-center bg-amber-50/50 dark:bg-amber-900/10 px-2 py-1.5 rounded-md border border-amber-100 dark:border-amber-800/50 mt-1.5">
                                         <div class="flex items-center gap-1.5">
                                             <User class="w-3 h-3 text-amber-500" />
-                                            <span class="text-[11px] font-bold text-amber-700 dark:text-amber-500 uppercase tracking-wide">Addebiti diretti (art. 63)</span>
+                                            <span class="text-[11px] font-bold text-amber-700 dark:text-amber-500 uppercase tracking-wide">Cargos directos (individuales)</span>
                                             <TooltipProvider>
                                                 <Tooltip>
                                                     <TooltipTrigger><Info class="w-3 h-3 text-amber-600/70" /></TooltipTrigger>
-                                                    <TooltipContent><p class="text-xs">Spese fatturate al condominio ma addebitate esclusivamente ai singoli proprietari.</p></TooltipContent>
+                                                    <TooltipContent><p class="text-xs">Gastos facturados al condominio pero cargados exclusivamente a propietarios individuales.</p></TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
                                         </div>
@@ -589,11 +589,11 @@ onUnmounted(() => {
                                     
                                     <div class="flex justify-between items-center pt-2 mt-2 border-t border-slate-100 dark:border-slate-800 px-1">
                                         <div class="flex items-center gap-1.5">
-                                            <span class="text-xs font-black uppercase text-slate-800 dark:text-slate-200 tracking-wider">Totale da pagare (Fornitori)</span>
+                                            <span class="text-xs font-black uppercase text-slate-800 dark:text-slate-200 tracking-wider">Total a pagar (Proveedores)</span>
                                             <TooltipProvider>
                                                 <Tooltip>
                                                     <TooltipTrigger><Info class="w-3 h-3 text-slate-300" /></TooltipTrigger>
-                                                    <TooltipContent><p class="text-xs max-w-[200px]">Totale delle uscite lorde attese sul conto corrente. Questo importo corrisponde esattamente al totale indicato nel Piano dei Conti.</p></TooltipContent>
+                                                    <TooltipContent><p class="text-xs max-w-[200px]">Total de egresos brutos esperados en la cuenta corriente. Este importe coincide exactamente con el total indicado en el Plan de Cuentas.</p></TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
                                         </div>
@@ -606,7 +606,7 @@ onUnmounted(() => {
                                 <div class="flex items-center gap-2 mb-2 pb-2 border-b border-red-200/50">
                                     <ShieldAlert class="w-4 h-4 text-red-600" />
                                     <span class="text-xs font-black text-red-700 uppercase tracking-widest">
-                                        Ricalcolo necessario
+                                        Recálculo necesario
                                     </span>
                                 </div>
                                 
@@ -615,7 +615,7 @@ onUnmounted(() => {
                                   che non si ricalcolano più (rate emesse, incassi) e piani scostati per un'altra ragione. I piani in «quota aperta» non ci sono.
                                 -->
                                 <p class="text-xs text-red-800/80 dark:text-red-400 leading-tight mb-3">
-                                    Le rate di questi piani non corrispondono a quello che il piano chiede. Apri il piano: «Copertura spese» dice di quanto, e il pulsante «Ricalcola» dice se si ricalcola ancora.
+                                    Las cuotas de estos planes no coinciden con lo que requiere el plan. Abre el plan: «Cobertura de gastos» indica por cuánto, y el botón «Recalcular» indica si aún se puede recalcular.
                                 </p>
 
                                 <div class="space-y-1.5">
@@ -623,11 +623,11 @@ onUnmounted(() => {
                                          class="flex items-center justify-between bg-white dark:bg-slate-800 p-2 rounded border border-red-100 dark:border-red-800">
                                         <div class="flex flex-col">
                                             <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate max-w-[120px]" :title="piano.nome">{{ piano.nome }}</span>
-                                            <span class="text-[11px] font-medium text-red-600">Differenza: {{ piano.delta > 0 ? '+' : '' }}{{ euro(piano.delta) }}</span>
+                                            <span class="text-[11px] font-medium text-red-600">Diferencia: {{ piano.delta > 0 ? '+' : '' }}{{ euro(piano.delta) }}</span>
                                         </div>
                                         <Link :href="generatePath('gestionale/:condominio/esercizi/:esercizio/piani-rate/:pianoRate', { condominio: condominio.id, esercizio: esercizio.id, pianoRate: piano.id })">
                                             <Button size="sm" class="h-6 text-[11px] px-2 bg-red-600 hover:bg-red-700 text-white font-bold">
-                                                Apri
+                                                Abrir
                                             </Button>
                                         </Link>
                                     </div>
@@ -637,9 +637,9 @@ onUnmounted(() => {
                             <div v-else-if="statoCopertura === 'deficit'" class="bg-amber-50/50 dark:bg-amber-900/10 border border-amber-100 dark:border-amber-900/30 rounded-lg p-3 mt-4">
                                 <div class="flex justify-between items-center mb-2">
                                     <span class="text-xs font-bold text-amber-700 uppercase flex items-center gap-1">
-                                        <AlertTriangle class="w-3 h-3" /> Fabbisogno scoperto: {{ euro(totaleScopertoOperativo) }}
+                                        <AlertTriangle class="w-3 h-3" /> Déficit descubierto: {{ euro(totaleScopertoOperativo) }}
                                     </span>
-                                    <span class="text-[11px] text-amber-600/70" v-if="copertura.scoperto_count > 0">{{ copertura.scoperto_count }} voci</span>
+                                    <span class="text-[11px] text-amber-600/70" v-if="copertura.scoperto_count > 0">{{ copertura.scoperto_count }} partidas</span>
                                 </div>
                                 <div class="text-xs text-slate-600 dark:text-slate-400 leading-tight mb-2">
                                     {{ suggerimentoOperativo }}
@@ -649,7 +649,7 @@ onUnmounted(() => {
                             <div v-else-if="statoCopertura === 'documented'" class="bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-lg p-3 mt-4">
                                 <div class="flex items-center gap-2 mb-2">
                                     <BookOpen class="w-3.5 h-3.5 text-slate-500" />
-                                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Scoperto documentato</span>
+                                    <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Déficit documentado</span>
                                 </div>
                                 <div class="text-xs text-slate-600 dark:text-slate-400 leading-tight">
                                     {{ suggerimentoOperativo }}
@@ -657,19 +657,19 @@ onUnmounted(() => {
                             </div>
 
                             <div v-else-if="statoCopertura === 'surplus'" class="bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 rounded-lg p-3 flex flex-col justify-center text-blue-700 mt-4">
-                                <div class="flex items-center gap-2 mb-1"><Lightbulb class="w-4 h-4" /><span class="text-xs font-bold uppercase">Verifica l'eccedenza</span></div>
-                                <p class="text-xs opacity-90 leading-tight">Stai incassando più del fabbisogno reale. Se non è voluto (es. arrotondamenti), verifica i piani rate.</p>
+                                <div class="flex items-center gap-2 mb-1"><Lightbulb class="w-4 h-4" /><span class="text-xs font-bold uppercase">Verifica el excedente</span></div>
+                                <p class="text-xs opacity-90 leading-tight">Estás recaudando más del requerimiento real. Si no es intencional (ej. redondeos), revisa los planes de cuotas.</p>
                             </div>
 
                             <div v-else-if="statoCopertura === 'integrated'" class="bg-indigo-50/50 dark:bg-indigo-900/10 border border-indigo-100 dark:border-indigo-900/30 rounded-lg p-3 flex flex-col justify-center text-indigo-700 mt-4">
-                                <div class="flex items-center gap-2 mb-1"><CheckCircle2 class="w-4 h-4" /><span class="text-xs font-bold uppercase">Sforo recuperato</span></div>
-                                <p class="text-xs opacity-90 leading-tight">Ottimo lavoro. Hai integrato il piano rate coprendo con successo gli extra costi registrati in contabilità.</p>
+                                <div class="flex items-center gap-2 mb-1"><CheckCircle2 class="w-4 h-4" /><span class="text-xs font-bold uppercase">Exceso cubierto</span></div>
+                                <p class="text-xs opacity-90 leading-tight">Buen trabajo. Has integrado el plan de cuotas cubriendo con éxito los costos adicionales registrados en contabilidad.</p>
                             </div>
                         </div>
 
                         <div class="mt-auto border-t border-slate-100 dark:border-slate-800 px-4 py-3 bg-slate-50/50 dark:bg-slate-800/50 flex items-center justify-between">
                         <span class="text-xs text-slate-400 font-medium">
-                            {{ statoCopertura === 'misaligned' ? 'Azione critica' : statoCopertura === 'deficit' ? 'Azione richiesta' : statoCopertura === 'documented' ? 'Ricorda di recuperarla' : statoCopertura === 'surplus' ? 'Verifica consigliata' : 'Tutto in ordine' }}
+                            {{ statoCopertura === 'misaligned' ? 'Acción crítica' : statoCopertura === 'deficit' ? 'Acción requerida' : statoCopertura === 'documented' ? 'Recuerda recuperarlo' : statoCopertura === 'surplus' ? 'Revisión recomendada' : 'Todo en orden' }}
                         </span>
                         
                         <Button
@@ -679,7 +679,7 @@ onUnmounted(() => {
                             size="sm"
                             class="h-7 text-xs font-bold uppercase border-amber-200 text-amber-600 hover:bg-amber-50 hover:border-amber-300 gap-1.5"
                         >
-                            Analizza voci <ArrowRight class="w-3 h-3" />
+                            Analizar partidas <ArrowRight class="w-3 h-3" />
                         </Button>
                         <Link v-else :href="generatePath('gestionale/:condominio/esercizi/:esercizio/piani-rate', { condominio: condominio.id, esercizio: esercizio.id })">
                             <Button
@@ -688,7 +688,7 @@ onUnmounted(() => {
                                 :variant="statoCopertura === 'surplus' || statoCopertura === 'integrated' ? 'outline' : 'default'"
                                 :class="{'border-blue-200 text-blue-600 hover:bg-blue-50 hover:border-blue-300': statoCopertura === 'surplus', 'border-indigo-200 text-indigo-600 hover:bg-indigo-50 hover:border-indigo-300': statoCopertura === 'integrated', 'bg-red-600 hover:bg-red-700 text-white': statoCopertura === 'misaligned'}"
                             >
-                                {{ statoCopertura === 'deficit' || statoCopertura === 'misaligned' || statoCopertura === 'documented' ? 'Gestisci piani rate' : 'Vai ai piani rate' }}
+                                {{ statoCopertura === 'deficit' || statoCopertura === 'misaligned' || statoCopertura === 'documented' ? 'Gestionar planes de cuotas' : 'Ir a planes de cuotas' }}
                                 <ArrowRight class="w-3 h-3" />
                             </Button>
                         </Link>
@@ -713,11 +713,11 @@ onUnmounted(() => {
                             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                 <div class="flex min-h-8 items-center gap-2">
                                     <Inbox class="w-4 h-4 text-slate-400" />
-                                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Inbox operativa</h3>
-                                    <Loader2 v-if="schedaInArrivo" class="h-3.5 w-3.5 animate-spin text-slate-400" data-testid="inbox-in-caricamento" aria-label="Carico la scheda" />
+                                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Bandeja operativa</h3>
+                                    <Loader2 v-if="schedaInArrivo" class="h-3.5 w-3.5 animate-spin text-slate-400" data-testid="inbox-in-caricamento" aria-label="Cargando pestaña" />
                                 </div>
                                 <div v-if="totaleAttivita > 0" class="flex w-full flex-wrap rounded-lg bg-slate-100 p-1 text-xs dark:bg-slate-800 sm:inline-flex sm:w-auto sm:flex-nowrap" role="group"
-                                    aria-label="Le schede dell'Inbox operativa" :aria-busy="schedaInArrivo ? 'true' : 'false'" data-testid="schede-inbox">
+                                    aria-label="Pestañas de la Bandeja operativa" :aria-busy="schedaInArrivo ? 'true' : 'false'" data-testid="schede-inbox">
                                     <button v-for="s in SCHEDE_DELLA_INBOX" :key="s.chiave" type="button" :data-testid="`scheda-inbox-${s.chiave}`"
                                         :aria-pressed="schedaInbox === s.chiave ? 'true' : 'false'" class="flex-auto rounded-md px-2 py-1.5 whitespace-nowrap sm:flex-none sm:px-2.5"
                                         :class="schedaInbox === s.chiave ? 'bg-white font-bold text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'"
@@ -790,13 +790,13 @@ onUnmounted(() => {
                                                         :href="(task.azione?.url ?? task.action_url)!" v-bind="eDelSito((task.azione?.url ?? task.action_url)!) ? { prefetch: true } : {}"
                                                         data-testid="prossima-azione" :class="PULSANTE_AZIONE"
                                                         class="border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-indigo-700 hover:border-indigo-300 dark:border-slate-700 dark:text-slate-200 dark:hover:text-indigo-400">
-                                                        {{ task.azione?.testo ?? 'Apri il compito' }} <ArrowRight class="w-3.5 h-3.5" />
+                                                        {{ task.azione?.testo ?? 'Abrir tarea' }} <ArrowRight class="w-3.5 h-3.5" />
                                                     </component>
                                                     <button v-else type="button" data-testid="prossima-azione" :disabled="!puoChiudereCompiti" :class="PULSANTE_AZIONE"
-                                                        :title="puoChiudereCompiti ? undefined : 'Serve il permesso «Modifica scadenza in agenda».'"
+                                                        :title="puoChiudereCompiti ? undefined : 'Requiere el permiso «Editar vencimiento en agenda».'"
                                                         class="border-slate-200 text-slate-600 enabled:hover:border-indigo-300 enabled:hover:text-indigo-700 disabled:opacity-60 dark:border-slate-700 dark:text-slate-300"
                                                         @click="rispondiAlCompito('fatto', task)">
-                                                        <Check class="w-3.5 h-3.5" /> {{ task.azione?.testo ?? 'Segna come fatto' }}
+                                                        <Check class="w-3.5 h-3.5" /> {{ task.azione?.testo ?? 'Marcar como hecho' }}
                                                     </button>
                                                     <MenuDelCompito v-if="puoChiudereCompiti" :compito="task" @scegli="(v) => rispondiAlCompito(v, task)" />
                                                 </div>
@@ -816,7 +816,7 @@ onUnmounted(() => {
                             </div>
                             <div v-else-if="!compitiSeiMesi.length" class="h-full flex flex-col items-center justify-center p-12 text-center">
                                 <CheckCircle2 class="w-12 h-12 text-emerald-500/20 mb-4" />
-                                <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest">Inbox vuota</h3>
+                                <h3 class="text-sm font-black text-slate-400 uppercase tracking-widest">Bandeja vacía</h3>
                             </div>
                         </div>
                     </div>
@@ -886,8 +886,8 @@ onUnmounted(() => {
                 <div class="w-full max-w-4xl overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col max-h-[85vh]">
                     <div class="flex items-center justify-between border-b p-6 shrink-0">
                         <div>
-                            <h3 class="text-lg font-black text-slate-900 dark:text-white">Spese scoperte</h3>
-                            <p class="text-xs text-slate-500 uppercase font-bold tracking-tight">Dettaglio fatture in sospeso e sforo budget</p>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">Gastos descubiertos</h3>
+                            <p class="text-xs text-slate-500 uppercase font-bold tracking-tight">Detalle de facturas pendientes y excesos de presupuesto</p>
                         </div>
                         <button @click="showOrphansModal = false" class="rounded-full p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                             <X class="w-5 h-5" />
@@ -896,13 +896,13 @@ onUnmounted(() => {
                     
                     <div class="p-6 flex-1 overflow-y-auto custom-scrollbar bg-slate-50/30 dark:bg-slate-900/50">
                         <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 mb-5 text-xs text-blue-700">
-                            <strong class="font-bold block mb-1">Cosa fare?</strong>
-                            Queste spese non sono coperte dalle rate attualmente emesse. Clicca su «Finanzia spesa» per creare il piano rate dalla scheda «Spese fuori preventivo», sulla gestione della fattura, con la fattura già scelta.
+                            <strong class="font-bold block mb-1">¿Qué hacer?</strong>
+                            Estos gastos no están cubiertos por las cuotas actualmente emitidas. Haz clic en «Financiar gasto» para crear el plan de cuotas desde la pestaña «Gastos fuera de presupuesto», en la gestión de la factura, con la factura ya seleccionada.
                         </div>
 
                         <div v-if="fattureScoperte && fattureScoperte.length > 0" class="mb-8">
                             <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                                <AlertTriangle class="w-3.5 h-3.5 text-amber-500" /> Fatture in sospeso (imprevisti / art. 63)
+                                <AlertTriangle class="w-3.5 h-3.5 text-amber-500" /> Facturas pendientes (imprevistos / individuales)
                             </h4>
                             
                             <div class="space-y-4">
@@ -914,15 +914,15 @@ onUnmounted(() => {
                                                 <span class="text-xs text-slate-500 font-medium">Doc. {{ fat.numero }}</span>
                                                 <span v-if="fat.strategia === 'rata_integrativa'" 
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-amber-600 text-white">
-                                                    Rata integrativa
+                                                    Cuota integrativa
                                                 </span>
                                                 <span v-else-if="fat.strategia === 'conguaglio_fine_anno'" 
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-indigo-600 text-white">
-                                                    A conguaglio
+                                                    A ajuste final
                                                 </span>
                                                 <span v-else-if="fat.strategia === 'fondo_riserva'" 
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-600 text-white">
-                                                    Fondo riserva
+                                                    Fondo de reserva
                                                 </span>
                                             </div>
                                         </div>
@@ -954,12 +954,12 @@ onUnmounted(() => {
                                             <span v-if="fat.strategia === 'conguaglio_fine_anno' || fat.strategia === 'fondo_riserva'" 
                                                 class="text-[11px] font-bold text-slate-400 mr-auto">
                                                 {{ fat.strategia === 'fondo_riserva' 
-                                                    ? 'Coperta dal fondo patrimoniale — nessuna rata richiesta' 
-                                                    : 'Entra nel conguaglio per persona, calcolato nel rendiconto' }}
+                                                    ? 'Cubierta por el fondo patrimonial — no requiere cuota' 
+                                                    : 'Entra en el ajuste por persona, calculado en la rendición' }}
                                             </span>
                                             <Link v-else :href="generatePath('gestionale/:condominio/esercizi/:esercizio/piani-rate/create', { condominio: condominio.id, esercizio: esercizio.id }) + `?tipo=straordinario&origine=dashboard&gestione_id=${fat.gestione_id}&fatture[]=${fat.id}`">
                                                 <Button size="sm" class="h-8 text-[11px] uppercase font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm">
-                                                    Finanzia spesa <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+                                                    Financiar gasto <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
                                                 </Button>
                                             </Link>
                                         </div>
@@ -972,7 +972,7 @@ onUnmounted(() => {
                              rinominata compariva due volte, con «Gestisci sforo». -->
                         <div v-if="sforiDelPreventivo.length > 0">
                             <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                                <TrendingDown class="w-3.5 h-3.5 text-rose-500" /> Sfori del preventivo
+                                <TrendingDown class="w-3.5 h-3.5 text-rose-500" /> Excesos del presupuesto
                             </h4>
                             
                             <div class="space-y-3">
@@ -997,23 +997,23 @@ onUnmounted(() => {
                                                 <span class="text-xs text-slate-500 font-medium">{{ orfano.gestione }}</span>
                                                 <span v-if="orfano.strategia === 'fondo_riserva'" 
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-600 text-white">
-                                                    Fondo riserva
+                                                    Fondo de reserva
                                                 </span>
                                                 <span v-else-if="orfano.strategia === 'conguaglio'" 
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-indigo-600 text-white">
-                                                    A consuntivo
+                                                    En cierre
                                                 </span>
                                                 <span v-else-if="orfano.strategia === 'rata_integrativa'" 
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-amber-600 text-white">
-                                                    Rata integrativa
+                                                    Cuota integrativa
                                                 </span>
                                                 <span v-else-if="orfano.spesa_negativa"
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-rose-600 text-white">
-                                                    Importo negativo
+                                                    Importe negativo
                                                 </span>
                                                 <span v-else 
                                                     class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase bg-rose-600 text-white">
-                                                    Sforo aperto
+                                                    Exceso abierto
                                                 </span>
                                             </div>
                                         </div>
@@ -1035,20 +1035,20 @@ onUnmounted(() => {
                                                     'text-emerald-600/70': orfano.strategia === 'fondo_riserva',
                                                 }">
                                                 <template v-if="orfano.strategia === 'rata_integrativa'">
-                                                    La spesa ha superato il preventivo. Emetti una rata integrativa per recuperare la differenza.
+                                                    El gasto ha superado el presupuesto. Emite una cuota integrativa para recuperar la diferencia.
                                                 </template>
                                                 <template v-else-if="orfano.strategia === 'conguaglio'">
-                                                    La differenza entra nel conguaglio per persona, se la voce ha una tabella (in una gestione straordinaria, quando l'opera è finita): si legge nella scheda «Conguaglio» del rendiconto, come proposta da approvare dall'assemblea.
+                                                    La diferencia entra en el ajuste por persona si la partida tiene una tabla (en una gestión extraordinaria, cuando la obra termina): se consulta en la pestaña «Ajuste» de la rendición, como propuesta para aprobar en asamblea.
                                                 </template>
                                                 <template v-else-if="orfano.strategia === 'fondo_riserva'">
-                                                    Coperta dal fondo di riserva patrimoniale. Nessuna azione richiesta.
+                                                    Cubierto por el fondo de reserva patrimonial. No se requiere acción.
                                                 </template>
                                                 <!-- La creazione del piano non propone la voce (è spenta nel selettore): la nota del server dice la strada. -->
                                                 <template v-else-if="orfano.spesa_negativa">
                                                     {{ orfano.nota }}
                                                 </template>
                                                 <template v-else>
-                                                    Voce senza copertura attiva. Delibera un piano rate per finanziare questo importo.
+                                                    Partida sin cobertura activa. Aprueba un plan de cuotas para financiar este importe.
                                                 </template>
                                             </p>
 
@@ -1056,13 +1056,13 @@ onUnmounted(() => {
                                             <Link v-if="orfano.strategia === 'conguaglio'" data-test="apri-conguaglio"
                                                 :href="generatePath('gestionale/:condominio/esercizi/:esercizio/rendiconto/conguaglio', { condominio: condominio.id, esercizio: esercizio.id })">
                                                 <Button size="sm" variant="outline" class="h-8 text-[11px] uppercase font-bold shrink-0">
-                                                    Apri il conguaglio <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+                                                    Abrir ajuste <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
                                                 </Button>
                                             </Link>
                                             <Link v-else-if="!['conguaglio', 'fondo_riserva'].includes(orfano.strategia) && !orfano.spesa_negativa"
                                                 :href="generatePath('gestionale/:condominio/esercizi/:esercizio/piani-rate/create', { condominio: condominio.id, esercizio: esercizio.id }) + `?tipo=ordinario&origine=dashboard&gestione_id=${orfano.gestione_id ?? ''}&conto_id=${orfano.id}`">
                                                 <Button size="sm" class="h-8 text-[11px] uppercase font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm shrink-0">
-                                                    Gestisci sforo <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
+                                                    Gestionar exceso <ArrowRight class="w-3.5 h-3.5 ml-1.5" />
                                                 </Button>
                                             </Link>
                                         </div>
@@ -1073,7 +1073,7 @@ onUnmounted(() => {
                     </div>
 
                     <div class="p-5 border-t bg-white dark:bg-slate-900 shrink-0 flex justify-end">
-                        <Button variant="outline" class="font-bold text-xs uppercase px-8 h-10" @click="showOrphansModal = false">Chiudi</Button>
+                        <Button variant="outline" class="font-bold text-xs uppercase px-8 h-10" @click="showOrphansModal = false">Cerrar</Button>
                     </div>
                 </div>
             </div>

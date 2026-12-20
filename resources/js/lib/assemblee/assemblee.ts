@@ -8,6 +8,7 @@
  * lo ha scritto, e il server lo converte una volta sola.
  */
 import { giornoItaliano } from '@/lib/giorno';
+import { getCurrencySymbol } from '@/composables/useFormat';
 
 export { giornoItaliano };
 
@@ -20,12 +21,12 @@ export function euro(centesimi: number | null | undefined): string {
     const assoluto = Math.abs(Math.trunc(centesimi));
     const interi = Math.floor(assoluto / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     const decimi = (assoluto % 100).toString().padStart(2, '0');
-    return `€ ${segno}${interi},${decimi}`;
+    return `${getCurrencySymbol()} ${segno}${interi},${decimi}`;
 }
 
 /** Un importo in centesimi come si scrive nel campo («8.200,00»), per riscriverlo. */
 export function importoNelCampo(centesimi: number | null | undefined): string {
-    return centesimi === null || centesimi === undefined ? '' : euro(centesimi).replace('€ ', '');
+    return centesimi === null || centesimi === undefined ? '' : euro(centesimi).replace(`${getCurrencySymbol()} `, '');
 }
 
 /** «15/12» da «2026-12-15». */

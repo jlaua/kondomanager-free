@@ -592,7 +592,7 @@ const speseDelRiquadro = ref<SpesaAssegnata[]>([]);
 /** Le scelte da mandare: solo sulle spese del riquadro, e solo quelle toccate («Resta» senza nota è già il di serie). Gli importi solo a mano. */
 function speseDaMandare() {
   if (!['vendita', 'usufrutto'].includes(props.tipo)) return [];
-  const pulisci = (v: string) => v.replace(/[€\s]/g, '');
+  const pulisci = (v: string) => v.replace(/(?:S\/|[€\s])/g, '');
   return speseDelRiquadro.value
     .map(s => ({ s, m: speseScelte.value[s.riga_fattura_id] }))
     .filter(({ m }) => m && (m.scelta !== 'resta' || m.nota.trim() !== ''))

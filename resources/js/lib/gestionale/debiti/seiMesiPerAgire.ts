@@ -114,109 +114,109 @@ export interface RichiestaDiRisposta {
 
 /** Il nome di ogni passo, come sul pulsante (lo stesso di `PassoProposto::NOMI`). */
 export const NOMI_DEI_PASSI: Record<Passo, string> = {
-    sollecito: 'Manda un sollecito',
-    diffida: 'Manda la diffida',
-    spedizione: 'Registra la spedizione',
-    fascicolo: 'Prepara il fascicolo per il legale',
-    accordo: 'Vedi l\'accordo',
-    compensa: 'Compensa',
-    agito: 'Registra che hai agito',
+    sollecito: 'Enviar recordatorio',
+    diffida: 'Enviar requerimiento',
+    spedizione: 'Registrar envío',
+    fascicolo: 'Preparar expediente legal',
+    accordo: 'Ver acuerdo',
+    compensa: 'Compensar',
+    agito: 'Registrar acción realizada',
 };
 
 /** I passi che aprono qualcosa: una finestra (le lettere, il fascicolo per il legale, l'accordo, le risposte) o una pagina. */
 export const PASSI_CON_UNA_PORTA: Passo[] = ['sollecito', 'diffida', 'spedizione', 'fascicolo', 'accordo', 'compensa', 'agito'];
 
-export const TITOLO = 'Sei mesi per agire';
-export const FRASE_PIEDE = 'Le date si calcolano a ogni apertura. Il programma suggerisce la prossima azione per ogni persona: la scelta resta tua.';
-export const FRASE_PIEDE_SCELGO_IO = 'Le date si calcolano a ogni apertura. Le azioni possibili sono nel menu di ogni persona: la scelta resta tua.';
-export const FRASE_SUGGERIMENTO = 'Il programma calcola la data a ogni apertura e suggerisce la prossima azione per ogni persona: la scelta resta tua.';
-/** La «i» della colonna «Non versato» della tabella delle persone. */
-export const FRASE_NON_VERSATO = 'Le rate di questo esercizio non versate.';
+export const TITOLO = 'Seis meses para actuar';
+export const FRASE_PIEDE = 'Las fechas se calculan en cada apertura. El programa sugiere la próxima acción para cada persona: la decisión es tuya.';
+export const FRASE_PIEDE_SCELGO_IO = 'Las fechas se calculan en cada apertura. Las acciones posibles están en el menú de cada persona: la decisión es tuya.';
+export const FRASE_SUGGERIMENTO = 'El programa calcula la fecha en cada apertura y sugiere la próxima acción para cada persona: la decisión es tuya.';
+/** La «i» della colonna «No pagado» della tabella delle persone. */
+export const FRASE_NON_VERSATO = 'Las cuotas de este ejercicio aún no pagadas.';
 /** La riga delle rate senza la data dei sei mesi, chiusa: sotto ci sono le persone. */
-export const FRASE_SENZA_DATA = 'Il programma non sa da quale esercizio contare i sei mesi: qui sotto chi è e che cosa fare.';
+export const FRASE_SENZA_DATA = 'El programa no sabe desde qué ejercicio contar los seis meses: aquí abajo quiénes son y qué hacer.';
 /** Le colonne della tabella delle persone della riga di un esercizio, e di quella delle rate senza la data. */
-export const COLONNE_PERSONE = ['Persona', 'Non versato', 'A che punto è', 'Prossima azione', 'Registra che hai agito'] as const;
-export const COLONNE_SENZA_DATA = ['Persona', 'Non versato', 'Perché manca la data', 'Prossima azione'] as const;
-export const FRASE_LETTERE = 'Le lettere chiedono tutto lo scaduto della persona, non solo la parte di questo esercizio.';
-export const FRASE_VUOTO = 'Nessuna rata scaduta da seguire per i sei mesi.';
-export const FRASE_RENDICONTO = 'La legge chiede di convocare l\'assemblea che approva il rendiconto entro 180 giorni dalla fine dell\'esercizio (art. 1130 n. 10 c.c.). '
-    + 'Il programma conta dal giorno dopo la fine dell\'esercizio: è la data più presto. Il programma sa quando il rendiconto è fermato e quando è approvato, '
-    + 'non quando l\'assemblea è convocata.';
+export const COLONNE_PERSONE = ['Persona', 'No pagado', 'Situación actual', 'Próxima acción', 'Registrar acción'] as const;
+export const COLONNE_SENZA_DATA = ['Persona', 'No pagado', 'Por qué falta la fecha', 'Próxima acción'] as const;
+export const FRASE_LETTERE = 'Las cartas reclaman todo el saldo vencido de la persona, no solo la parte de este ejercicio.';
+export const FRASE_VUOTO = 'Ninguna cuota vencida por gestionar para los seis meses.';
+export const FRASE_RENDICONTO = 'La normativa exige convocar la asamblea que aprueba la rendición dentro de los 180 días posteriores al cierre del ejercicio. '
+    + 'El programa cuenta desde el día siguiente al cierre: es la fecha límite más temprana. El programa sabe cuándo la rendición está cerrada y aprobada, '
+    + 'no cuándo se convocó la asamblea.';
 
 /** «2025» da «Esercizio 2025». */
-export const annoDi = (nome: string): string => nome.replace(/^(esercizio\s+)?(anno\s+)?/i, '');
+export const annoDi = (nome: string): string => nome.replace(/^(esercizio\s+|ejercicio\s+)?(anno\s+|año\s+)?/i, '');
 
-const persone = (n: number) => (n === 1 ? '1 persona' : `${n} persone`);
+const persone = (n: number) => (n === 1 ? '1 persona' : `${n} personas`);
 
-/** «fra 41 giorni», «domani», «oggi», «passata ieri», «passata da 12 giorni». */
+/** «en 41 días», «mañana», «hoy», «venció ayer», «venció hace 12 días». */
 export function testoGiorni(g: number): string {
-    if (g > 1) return `fra ${g} giorni`;
-    if (g === 1) return 'domani';
-    if (g === 0) return 'oggi';
-    if (g === -1) return 'passata ieri';
+    if (g > 1) return `en ${g} días`;
+    if (g === 1) return 'mañana';
+    if (g === 0) return 'hoy';
+    if (g === -1) return 'venció ayer';
 
-    return `passata da ${-g} giorni`;
+    return `venció hace ${-g} días`;
 }
 
 /** Il cartellino maiuscolo del compito, come quelli dei compiti di oggi. */
 export function cartellinoDelCompito(g: number): string {
-    if (g > 1) return `FRA ${g} GIORNI`;
-    if (g === 1) return 'DOMANI';
-    if (g === 0) return 'OGGI';
-    if (g === -1) return 'DATA PASSATA IERI';
+    if (g > 1) return `EN ${g} DÍAS`;
+    if (g === 1) return 'MAÑANA';
+    if (g === 0) return 'HOY';
+    if (g === -1) return 'FECHA VENCIDA AYER';
 
-    return `DATA PASSATA DA ${-g} GIORNI`;
+    return `FECHA VENCIDA HACE ${-g} DÍAS`;
 }
 
-/** «4 persone · € 3.240,00 di questo esercizio». */
-export const testoPersoneCifra = (quante: number, cifra: number): string => `${persone(quante)} · ${euroTesto(cifra)} di questo esercizio`;
+/** «4 personas · S/ 3,240.00 de este ejercicio». */
+export const testoPersoneCifra = (quante: number, cifra: number): string => `${persone(quante)} · ${euroTesto(cifra)} de este ejercicio`;
 
 /** I cartellini della riga, solo quelli che contano qualcosa. */
 export function testiCartellini(c: Cartellini): string[] {
     return [
-        c.senza_lettera ? `${c.senza_lettera} senza lettera` : null,
-        c.promemoria ? `${c.promemoria} con il promemoria` : null,
-        c.sollecito ? `${c.sollecito} con il sollecito` : null,
-        c.diffida_spedita ? `${c.diffida_spedita} con la diffida spedita` : null,
-        c.diffida_da_spedire ? `${c.diffida_da_spedire} con la diffida da spedire` : null,
-        c.accordo ? `${c.accordo} con un accordo` : null,
-        c.dispensata ? `${c.dispensata} ${c.dispensata === 1 ? 'dispensata' : 'dispensate'}` : null,
+        c.senza_lettera ? `${c.senza_lettera} sin carta` : null,
+        c.promemoria ? `${c.promemoria} con recordatorio` : null,
+        c.sollecito ? `${c.sollecito} con aviso de cobro` : null,
+        c.diffida_spedita ? `${c.diffida_spedita} con requerimiento enviado` : null,
+        c.diffida_da_spedire ? `${c.diffida_da_spedire} con requerimiento por enviar` : null,
+        c.accordo ? `${c.accordo} con acuerdo` : null,
+        c.dispensata ? `${c.dispensata} ${c.dispensata === 1 ? 'dispensada' : 'dispensadas'}` : null,
     ].filter((x): x is string => x !== null);
 }
 
 /** Il pulsante in blocco del fondo della riga. */
 export function testoInBlocco(passo: Passo, n: number): string {
-    if (passo === 'spedizione') return `Registra la spedizione di ${n === 1 ? '1 lettera' : `${n} lettere`}`;
-    if (passo === 'sollecito') return `Manda un sollecito a ${persone(n)}`;
+    if (passo === 'spedizione') return `Registrar envío de ${n === 1 ? '1 carta' : `${n} cartas`}`;
+    if (passo === 'sollecito') return `Enviar recordatorio a ${persone(n)}`;
 
-    return `Manda la diffida a ${persone(n)}`;
+    return `Enviar requerimiento a ${persone(n)}`;
 }
 
 /** La riga di fondo oltre 8 persone. */
-export const testoOltre = (o: { mancano: number; cifra: number }): string => `Qui le 5 con la cifra più alta; mancano ${persone(o.mancano)}, ${euroTesto(o.cifra)}`;
+export const testoOltre = (o: { mancano: number; cifra: number }): string => `Aquí las 5 con el importe más alto; faltan ${persone(o.mancano)}, ${euroTesto(o.cifra)}`;
 
 /** Le rate senza la data dei sei mesi. */
 export function testoSenzaData(s: { rate: number; persone: number; cifra: number }): string {
-    return `${s.rate === 1 ? '1 rata' : `${s.rate} rate`} di ${persone(s.persone)}, ${euroTesto(s.cifra)}, ${s.rate === 1 ? 'non ha' : 'non hanno'} la data dei sei mesi.`;
+    return `${s.rate === 1 ? '1 cuota' : `${s.rate} cuotas`} de ${persone(s.persone)}, ${euroTesto(s.cifra)}, ${s.rate === 1 ? 'no tiene' : 'no tienen'} la fecha de los seis meses.`;
 }
 
-/** «Hai registrato che hai agito per 2 persone; 1 è dispensata». */
+/** «Registraste que actuaste para 2 personas; 1 está dispensada». */
 export function testoChiuse(chiuse: Array<{ motivo: string }>): string {
     const agito = chiuse.filter((c) => c.motivo === 'agito').length;
     const dispensate = chiuse.filter((c) => c.motivo === 'dispensa').length;
     const parti = [
-        agito ? `Hai registrato che hai agito per ${persone(agito)}` : null,
-        dispensate ? (dispensate === 1 ? '1 è dispensata' : `${dispensate} sono dispensate`) : null,
+        agito ? `Registraste acción realizada para ${persone(agito)}` : null,
+        dispensate ? (dispensate === 1 ? '1 está dispensada' : `${dispensate} están dispensadas`) : null,
     ].filter(Boolean) as string[];
 
-    return agito ? parti.join('; ') : `${dispensate === 1 ? '1 persona è dispensata' : `${dispensate} persone sono dispensate`}`;
+    return agito ? parti.join('; ') : `${dispensate === 1 ? '1 persona está dispensada' : `${dispensate} personas están dispensadas`}`;
 }
 
 /** La riga con tutte le persone chiuse: non «0 persone», ma chi è chiuso. */
 export function testoRigaSenzaAperte(chiuse: Array<{ motivo: string }>): string {
     const chi = testoChiuse(chiuse);
 
-    return `Nessuna persona da seguire: ${chi.charAt(0).toLowerCase()}${chi.slice(1)}`;
+    return `Ninguna persona por gestionar: ${chi.charAt(0).toLowerCase()}${chi.slice(1)}`;
 }
 
 /**
@@ -239,35 +239,34 @@ export function classiDelColore(c: Colore): { testo: string; sfondo: string } {
 /** Il titolo del compito. */
 export function titoloDelCompito(c: Pick<Compito, 'argomento' | 'esercizio' | 'data'>): string {
     return c.argomento === 'rendiconto'
-        ? `Rendiconto ${annoDi(c.esercizio.nome)}: convocare l'assemblea entro il ${giorno(c.data)}`
-        : `${TITOLO}: esercizio ${annoDi(c.esercizio.nome)}`;
+        ? `Rendición ${annoDi(c.esercizio.nome)}: convocar asamblea antes del ${giorno(c.data)}`
+        : `${TITOLO}: ejercicio ${annoDi(c.esercizio.nome)}`;
 }
 
 /** La descrizione del compito: la data, le persone, la cifra, i primi cartellini. */
 export function descrizioneDelCompito(c: Compito): string {
     if (c.argomento === 'rendiconto') {
-        // Il compito c'è solo con il rendiconto in bozza.
-        return 'Il rendiconto è ancora una bozza: le cifre cambiano a ogni registrazione.';
+        return 'La rendición aún es un borrador: las cifras cambian con cada registro.';
     }
     const cartellini = c.cartellini ? testiCartellini({ ...c.cartellini, dispensata: 0 }).slice(0, 2) : [];
 
-    return `Entro il ${giorno(c.data)}: ${persone(c.quante ?? 0)}, ${euroTesto(c.cifra ?? 0)} di rate di questo esercizio non versate.`
+    return `Antes del ${giorno(c.data)}: ${persone(c.quante ?? 0)}, ${euroTesto(c.cifra ?? 0)} en cuotas de este ejercicio sin pagar.`
         + (cartellini.length ? ` ${cartellini.join(', ')}.` : '');
 }
 
 /** Le situazioni del filtro della finestra «Fatto». */
 export const SITUAZIONI: Array<{ valore: Situazione | null; etichetta: string }> = [
-    { valore: null, etichetta: 'Tutte le situazioni' },
-    { valore: 'senza_lettera', etichetta: 'Senza lettera' },
-    { valore: 'promemoria', etichetta: 'Con il promemoria' },
-    { valore: 'sollecito', etichetta: 'Con il sollecito' },
-    { valore: 'diffida', etichetta: 'Con la diffida' },
-    { valore: 'accordo', etichetta: 'Con l\'accordo' },
+    { valore: null, etichetta: 'Todas las situaciones' },
+    { valore: 'senza_lettera', etichetta: 'Sin carta' },
+    { valore: 'promemoria', etichetta: 'Con recordatorio' },
+    { valore: 'sollecito', etichetta: 'Con aviso de cobro' },
+    { valore: 'diffida', etichetta: 'Con requerimiento' },
+    { valore: 'accordo', etichetta: 'Con acuerdo' },
 ];
 
 /** La situazione di una persona, per la riga della finestra «Fatto». */
 export const testoSituazione = (s: string): string => ({
-    senza_lettera: 'senza lettera', promemoria: 'con il promemoria', sollecito: 'con il sollecito', diffida: 'con la diffida', accordo: 'con l\'accordo',
+    senza_lettera: 'sin carta', promemoria: 'con recordatorio', sollecito: 'con aviso de cobro', diffida: 'con requerimiento', accordo: 'con acuerdo',
 } as Record<string, string>)[s] ?? s;
 
 /** Le persone che la ricerca e il filtro mostrano. */
@@ -277,19 +276,19 @@ export function personeDellaFinestra<T extends PersonaLeggera>(tutte: readonly T
     return tutte.filter((p) => (!testo || p.nome.toLowerCase().includes(testo)) && (!situazione || p.situazione === situazione));
 }
 
-/** «3 spuntate su 4». */
-export const testoSpuntate = (spuntate: number, tutte: number): string => `${spuntate} ${spuntate === 1 ? 'spuntata' : 'spuntate'} su ${tutte}`;
+/** «3 seleccionadas de 4». */
+export const testoSpuntate = (spuntate: number, tutte: number): string => `${spuntate} ${spuntate === 1 ? 'seleccionada' : 'seleccionadas'} de ${tutte}`;
 
-/** «1 spuntata non si vede con il filtro». */
-export const testoNascoste = (n: number): string => (n === 1 ? '1 spuntata non si vede con il filtro' : `${n} spuntate non si vedono con il filtro`);
+/** «1 seleccionada oculta por el filtro». */
+export const testoNascoste = (n: number): string => (n === 1 ? '1 seleccionada no se ve por el filtro' : `${n} seleccionadas no se ven por el filtro`);
 
-/** «Registra per 3 persone». */
-export const testoRegistraPer = (n: number): string => `Registra per ${persone(n)}`;
+/** «Registrar para 3 personas». */
+export const testoRegistraPer = (n: number): string => `Registrar para ${persone(n)}`;
 
-/** «Il 15/07/2026 viene dopo la data dei sei mesi, il 30/06/2026.»: lo dice, non lo vieta. */
-export const testoDopoLaData = (scelto: string, data: string): string => `Il ${giorno(scelto)} viene dopo la data dei sei mesi, il ${giorno(data)}.`;
+/** «El 15/07/2026 es posterior a la fecha de los seis meses, el 30/06/2026.». */
+export const testoDopoLaData = (scelto: string, data: string): string => `El ${giorno(scelto)} es posterior a la fecha de los seis meses, el ${giorno(data)}.`;
 
 /** Il gesto di una riga del registro, a parole. */
 export const testoDelGesto = (tipo: string): string => ({
-    agito: 'Hai agito', fatto: 'Fatto', non_serve: 'Non serve', ricordamelo: 'Ricordamelo', riapri: 'Riaperto', in_agenda: 'Messo in agenda',
+    agito: 'Acción registrada', fatto: 'Hecho', non_serve: 'No aplica', ricordamelo: 'Recuérdamelo', riapri: 'Reabierto', in_agenda: 'En agenda',
 } as Record<string, string>)[tipo] ?? tipo;

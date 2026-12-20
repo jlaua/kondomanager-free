@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
+
+import { getCurrencySymbol } from '@/composables/useFormat';
 /**
  * Gli interessi di mora e le spese per il ritardo nella pagina: le frasi della proposta degli interessi (`ProponiInteressiDialog.vue`), della finestra
  * delle spese (`AddebitaSpesaDialog.vue`) e delle regole del recupero (`RegoleRecupero.vue`). Le cifre arrivano dal server in centesimi e i calcoli li
@@ -80,7 +82,7 @@ export function testoCausa(causa: string): string {
 export function euroEsatti(centesimiDiCentesimo: number): string {
     const euro = centesimiDiCentesimo / 10000;
 
-    return `€ ${new Intl.NumberFormat('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(euro)}`;
+    return `${getCurrencySymbol()} ${new Intl.NumberFormat('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(euro)}`;
 }
 
 /** «dal 01/04/2026 al 30/04/2026, 30 giorni su € 300,00 al 1,60 % (tasso legale), su 365». */

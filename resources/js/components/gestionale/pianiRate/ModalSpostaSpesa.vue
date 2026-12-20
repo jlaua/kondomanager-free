@@ -158,7 +158,7 @@ watch(() => props.show, (val) => {
                 :disabled="source.importo_residuo <= 0 || source.tipo === TIPO_MISTO"
               >
                 <template v-if="source.tipo === TIPO_MISTO">{{ source.nome }} (capitolo con spese ed entrate: non si sposta)</template>
-                <template v-else>{{ source.nome }} (Disp: € {{ source.formatted_residuo }})</template>
+                <template v-else>{{ source.nome }} (Disp: {{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }} {{ source.formatted_residuo }})</template>
               </SelectItem>
             </SelectContent>
           </Select>
@@ -205,7 +205,7 @@ watch(() => props.show, (val) => {
 
         <div class="grid grid-cols-2 gap-4">
             <div class="grid gap-2">
-              <Label>Importo (€)</Label>
+              <Label>Importo ({{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }})</Label>
               <div class="relative">
                   <Input 
                     v-model="form.amount" 

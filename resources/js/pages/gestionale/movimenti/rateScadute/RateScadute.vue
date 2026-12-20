@@ -471,7 +471,7 @@ const perValore = (o: { valore: string }) => o.valore;
                                     />
                                 </div>
                                 <label class="flex flex-col gap-1 w-full sm:w-auto">
-                                    <span class="flex items-center gap-1 text-slate-500 dark:text-slate-400">Importo minimo (€) <SpiegazioneDelFiltro :testo="SPIEGAZIONI_DEI_FILTRI.minimo" /></span>
+                                    <span class="flex items-center gap-1 text-slate-500 dark:text-slate-400">Importo minimo ({{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}) <SpiegazioneDelFiltro :testo="SPIEGAZIONI_DEI_FILTRI.minimo" /></span>
                                     <Input v-model="f.minimo" inputmode="decimal" placeholder="0,00" class="h-8 w-0 min-w-full text-xs" />
                                 </label>
                                 <div class="flex flex-col gap-1 w-full sm:w-auto" data-testid="filtro-gestione">

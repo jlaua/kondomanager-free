@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
+
+import { getCurrencySymbol } from '@/composables/useFormat';
 /**
  * Le azioni consigliate della tesoreria, fuori dal componente e senza Chart.js: regole fisse e verificabili, calcolate dal saldo previsto
  * giorno per giorno (`saldoPrevisto.ts`) e dalle persone del recupero che manda il server (`TreasuryGuardianService::recupero()`).
@@ -157,18 +159,18 @@ export interface AzioneConsigliata {
 }
 
 /** Il secondo pulsante del recupero e la sua riga: i versamenti già arrivati si registrano prima di sollecitare. */
-export const REGISTRA_GLI_INCASSI = { testo: 'Registra gli incassi', tipo: 'incassi' } as const;
-export const PRIMA_DI_SOLLECITARE = 'Prima di sollecitare, controlla di aver registrato i versamenti già arrivati.';
+export const REGISTRA_GLI_INCASSI = { testo: 'Registrar cobros', tipo: 'incassi' } as const;
+export const PRIMA_DI_SOLLECITARE = 'Antes de enviar recordatorios, verifica haber registrado los pagos ya recibidos.';
 
 /** Fino a 8 persone o fatture si dicono tutte; oltre, le prime 5 e quante mancano. */
 const TUTTE_FINO_A = 8;
 const MOSTRATE_OLTRE = 5;
 
-export const RIGA_DELLE_SCADENZE = 'Le scadenze delle rate non sono fra le azioni: le approva l\'assemblea con il piano rate.';
+export const RIGA_DELLE_SCADENZE = 'Los vencimientos de las cuotas no están entre las acciones: los aprueba la asamblea con el plan de cuotas.';
 
 export const testoDiPezzi = (pezzi: Pezzo[]): string => pezzi.map((p) => p.testo).join('');
 
-const PAROLE = ['', 'una', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto'];
+const PAROLE = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
 const piu = (centesimi: number) => (centesimi > 0 ? `+${euroSegno(centesimi)}` : euroSegno(centesimi));
 const inEuro = (centesimi: number) => Math.round(centesimi) / 100;
 const conRate = (sp: SaldoPrevisto) => saldiDelloScenario(sp, 'con_rate');
@@ -195,10 +197,10 @@ export function indiceDelRecupero(sp: SaldoPrevisto): number {
 /** La domanda sopra il cursore. */
 export function domandaDelRecupero(sp: SaldoPrevisto): string {
     const p = primoSottoZero(conRate(sp));
-    if (p === null) return 'Quanto recuperi delle rate già scadute?';
-    if (p === 0) return 'Quanto recuperi delle rate già scadute oggi?';
+    if (p === null) return '¿Cuánto recuperas de las cuotas ya vencidas?';
+    if (p === 0) return '¿Cuánto recuperas hoy de las cuotas ya vencidas?';
 
-    return `Quanto recuperi delle rate già scadute prima del ${giorno(sp, p)}?`;
+    return `¿Cuánto recuperas de las cuotas ya vencidas antes del ${giorno(sp, p)}?`;
 }
 
 /** Lo scenario «Con le rate in scadenza» con il recupero, giorno per giorno, in centesimi. */
@@ -213,9 +215,9 @@ export function cifreDellaSimulazione(valori: number[]): { minimo: number; giorn
     return { minimo: Math.min(...valori), giorniSottoZero: valori.filter((v) => v < 0).length, fine: valori.at(-1) ?? 0 };
 }
 
-export const testoGiorniSottoZero = (n: number): string => (n === 0 ? 'nessuno' : n === 1 ? '1 giorno' : `${n} giorni`);
+export const testoGiorniSottoZero = (n: number): string => (n === 0 ? 'ninguno' : n === 1 ? '1 día' : `${n} días`);
 
-/** «36 %», all'italiana con lo spazio. */
+/** «36 %». */
 export function percentuale(parte: number, tutto: number): string {
     return `${tutto > 0 ? Math.round((parte / tutto) * 100) : 0} %`;
 }
@@ -223,24 +225,24 @@ export function percentuale(parte: number, tutto: number): string {
 /** La tacca di quanto basta sul cursore: la posizione in percentuale e la scritta; in fondo quando è più delle rate scadute; nessuna senza bisogno. */
 export function tacca(basta: number, totale: number): { posizione: number; oltre: boolean; testo: string } | null {
     if (basta <= 0) return null;
-    if (basta > totale) return { posizione: 100, oltre: true, testo: `quanto basta: ${euroSegno(basta)}, più delle rate scadute` };
+    if (basta > totale) return { posizione: 100, oltre: true, testo: `lo necesario: ${euroSegno(basta)}, más que las cuotas vencidas` };
 
-    return { posizione: (basta / totale) * 100, oltre: false, testo: `quanto basta: ${euroSegno(basta)} (${percentuale(basta, totale)})` };
+    return { posizione: (basta / totale) * 100, oltre: false, testo: `lo necesario: ${euroSegno(basta)} (${percentuale(basta, totale)})` };
 }
 
-/** Il pulsante della card: «2 azioni consigliate», «1 azione consigliata»; nessuno senza azioni; con «Scelgo io» «Simula il saldo». */
+/** Il pulsante della card: «2 acciones recomendadas», «1 acción recomendada»; nessuno senza azioni; con «Scelgo io» «Simular saldo». */
 export function testoDelPulsante(azioni: number, suggerisce: boolean): string | null {
-    if (!suggerisce) return 'Simula il saldo';
+    if (!suggerisce) return 'Simular saldo';
     if (azioni === 0) return null;
 
-    return azioni === 1 ? '1 azione consigliata' : `${azioni} azioni consigliate`;
+    return azioni === 1 ? '1 acción recomendada' : `${azioni} acciones recomendadas`;
 }
 
 /** Perché il saldo scende quel giorno, se lo si sa. */
 function motivo(sp: SaldoPrevisto, i: number): string {
     const g = sp.giorni[i];
-    if (g.uscite > 0) return i === 0 ? ', per le fatture da pagare oggi' : ', per le fatture che scadono quel giorno';
-    if (g.registrati < 0) return ', per i pagamenti già registrati quel giorno';
+    if (g.uscite > 0) return i === 0 ? ', por las facturas por pagar hoy' : ', por las facturas que vencen ese día';
+    if (g.registrati < 0) return ', por los pagos ya registrados ese día';
 
     return '';
 }
@@ -254,44 +256,44 @@ export function situazione(sp: SaldoPrevisto, recupero: Recupero): Pezzo[] {
 
     if (p !== null) {
         if (p === 0) {
-            pezzi.push({ testo: 'Il conto è ' }, { testo: `sotto zero già oggi, di ${euroSegno(-con[0])}`, tono: 'rosso' }, { testo: `${motivo(sp, 0)}.` });
+            pezzi.push({ testo: 'La cuenta está ' }, { testo: `bajo cero ya hoy, por ${euroSegno(-con[0])}`, tono: 'rosso' }, { testo: `${motivo(sp, 0)}.` });
         } else {
-            pezzi.push({ testo: 'Il conto va ' }, { testo: `sotto zero il ${giorno(sp, p)} di ${euroSegno(-con[p])}`, tono: 'rosso' }, { testo: `${motivo(sp, p)}.` });
+            pezzi.push({ testo: 'La cuenta cae ' }, { testo: `bajo cero el ${giorno(sp, p)} por ${euroSegno(-con[p])}`, tono: 'rosso' }, { testo: `${motivo(sp, p)}.` });
         }
         const minimo = Math.min(...con);
-        if (minimo < con[p]) pezzi.push({ testo: ` Il punto più basso è il ${giorno(sp, con.indexOf(minimo))}, ${euroSegno(minimo)}.` });
+        if (minimo < con[p]) pezzi.push({ testo: ` El punto más bajo es el ${giorno(sp, con.indexOf(minimo))}, ${euroSegno(minimo)}.` });
         const r = sp.giorni.findIndex((_, i) => i > p && rateDelGiorno(sp, i) > 0);
         if (r >= 0) {
-            pezzi.push({ testo: ` Il ${giorno(sp, r)} entrano ${euroSegno(rateDelGiorno(sp, r))} di rate.` });
+            pezzi.push({ testo: ` El ${giorno(sp, r)} ingresan ${euroSegno(rateDelGiorno(sp, r))} en cuotas.` });
         } else {
-            pezzi.push({ testo: p > 0 && sp.giorni.some((_, i) => rateDelGiorno(sp, i) > 0) ? ` Dopo il ${giorno(sp, p)} non scadono altre rate nei 30 giorni.`
-                : ' Nei 30 giorni non scadono rate.' });
+            pezzi.push({ testo: p > 0 && sp.giorni.some((_, i) => rateDelGiorno(sp, i) > 0) ? ` Después del ${giorno(sp, p)} no vencen más cuotas en los 30 días.`
+                : ' En los 30 días no vencen cuotas.' });
         }
     } else {
         const ps = primoSottoZero(senza);
         if (ps !== null) {
-            pezzi.push({ testo: ps === 0 ? 'Senza le rate il conto è ' : 'Senza le rate il conto va ' },
-                { testo: ps === 0 ? `sotto zero già oggi, di ${euroSegno(-senza[0])}` : `sotto zero il ${giorno(sp, ps)} di ${euroSegno(-senza[ps])}`, tono: 'rosso' },
+            pezzi.push({ testo: ps === 0 ? 'Sin cuotas la cuenta está ' : 'Sin cuotas la cuenta cae ' },
+                { testo: ps === 0 ? `bajo cero ya hoy, por ${euroSegno(-senza[0])}` : `bajo cero el ${giorno(sp, ps)} por ${euroSegno(-senza[ps])}`, tono: 'rosso' },
                 { testo: `${motivo(sp, ps)}.` });
             const giorniRate = sp.giorni.map((_, i) => i).filter((i) => i <= ps && rateDelGiorno(sp, i) > 0);
             const cifra = giorniRate.reduce((t, i) => t + rateDelGiorno(sp, i), 0);
-            const quando = giorniRate.length === 1 ? `il ${giorno(sp, giorniRate[0])}` : `fra il ${giorno(sp, giorniRate[0])} e il ${giorno(sp, giorniRate.at(-1)!)}`;
-            pezzi.push({ testo: ` Con le rate che scadono nei 30 giorni resta sopra zero, se arrivano in tempo: ${quando} entrano ${euroSegno(cifra)}.` });
+            const quando = giorniRate.length === 1 ? `el ${giorno(sp, giorniRate[0])}` : `entre el ${giorno(sp, giorniRate[0])} y el ${giorno(sp, giorniRate.at(-1)!)}`;
+            pezzi.push({ testo: ` Con las cuotas que vencen en los 30 días se mantiene sobre cero si llegan a tiempo: ${quando} ingresan ${euroSegno(cifra)}.` });
         } else {
             const minimo = Math.min(...senza);
             const i = senza.indexOf(minimo);
-            pezzi.push({ testo: `Il conto resta sopra zero per tutti i 30 giorni, anche senza le rate: il punto più basso è ${euroSegno(minimo)}, ${i === 0 ? 'oggi' : `il ${giorno(sp, i)}`}.` });
+            pezzi.push({ testo: `La cuenta se mantiene sobre cero durante los 30 días, incluso sin cuotas: el punto más bajo es ${euroSegno(minimo)}, ${i === 0 ? 'hoy' : `el ${giorno(sp, i)}`}.` });
         }
     }
 
     if (recupero.cifra > 0) {
-        pezzi.push({ testo: ' Intanto ci sono ' }, { testo: `${euroSegno(recupero.cifra)} di rate già scadute`, tono: 'forte' }, { testo: '.' });
+        pezzi.push({ testo: ' Mientras tanto hay ' }, { testo: `${euroSegno(recupero.cifra)} en cuotas ya vencidas`, tono: 'forte' }, { testo: '.' });
     } else {
-        pezzi.push({ testo: ' Non ci sono rate già scadute.' });
+        pezzi.push({ testo: ' No hay cuotas ya vencidas.' });
     }
     const pt = primoSottoZero(saldiDelloScenario(sp, 'tutti'));
     if (pt !== null) {
-        pezzi.push({ testo: pt === 0 ? ' Anche se pagano tutti, oggi il conto è sotto zero.' : ` Anche se pagano tutti, il conto va sotto zero il ${giorno(sp, pt)}.` });
+        pezzi.push({ testo: pt === 0 ? ' Incluso si pagan todos, hoy la cuenta está bajo cero.' : ` Incluso si pagan todos, la cuenta cae bajo cero el ${giorno(sp, pt)}.` });
     }
 
     return pezzi;
@@ -309,15 +311,15 @@ export function unitaUnaVoltaSola(interno: string): string {
     return voci.map((v, i) => (i > 0 && INTERNO.test(v) && INTERNO.test(voci[i - 1]) ? v.replace(INTERNO, '') : v)).join(', ');
 }
 
-const LETTERE: Record<string, string> = { promemoria: 'promemoria', sollecito: 'sollecito', diffida: 'diffida', messa_in_mora: 'messa in mora' };
+const LETTERE: Record<string, string> = { promemoria: 'recordatorio', sollecito: 'aviso de cobro', diffida: 'requerimiento', messa_in_mora: 'intimación de mora' };
 
-/** L'ultima lettera in una cella: «sollecito del 07/11/2026»; null se non ce n'è. */
+/** L'ultima lettera in una cella: «aviso de cobro del 07/11/2026»; null se non ce n'è. */
 const testoDellaLettera = (l: PersonaDelRecupero['lettera']): string | null =>
     (l === null ? null : `${LETTERE[l.tipo] ?? l.tipo.replace(/_/g, ' ')} del ${giornoIntero(l.data)}`);
 
-/** La riga in fondo alla tabella, oltre le 8 persone: «e altre 7 persone, € 7.000,00». */
+/** La riga in fondo alla tabella, oltre le 8 persone: «y otras 7 personas, S/ 7,000.00». */
 export const testoDelleAltre = (altre: { quante: number; cifra: number }): string =>
-    `e altre ${altre.quante} ${altre.quante === 1 ? 'persona' : 'persone'}, ${euroSegno(altre.cifra)}`;
+    `y ${altre.quante === 1 ? 'otra 1 persona' : `otras ${altre.quante} personas`}, ${euroSegno(altre.cifra)}`;
 
 /** Le persone che bastano a coprire la cifra, dalla lista ordinata del server: le rate scadute più alte prima, finché la somma la copre. */
 export function personeCheBastano(persone: PersonaDelRecupero[], cifra: number): PersonaDelRecupero[] {
@@ -346,7 +348,7 @@ function azioneDelRecupero(sp: SaldoPrevisto, recupero: Recupero, basta: number)
     const con = conRate(sp);
     const p = primoSottoZero(con) ?? 0;
     const dal = indiceDelRecupero(sp);
-    const entro = dal === 0 ? 'entro oggi' : `entro il ${giorno(sp, dal)}`;
+    const entro = dal === 0 ? 'hasta hoy' : `antes del ${giorno(sp, dal)}`;
     const oltre = recupero.servono > TUTTE_FINO_A;
     const mostrate = oltre ? recupero.persone.slice(0, MOSTRATE_OLTRE) : personeCheBastano(recupero.persone, Math.min(basta, recupero.cifra));
     const bastaIlRecupero = basta <= recupero.cifra;
@@ -357,24 +359,24 @@ function azioneDelRecupero(sp: SaldoPrevisto, recupero: Recupero, basta: number)
     let titolo: string;
     const frase: Pezzo[] = [];
     if (bastaIlRecupero) {
-        titolo = `Recupera almeno ${euroSegno(basta)} delle rate scadute ${entro}`;
+        titolo = `Recupera al menos ${euroSegno(basta)} en cuotas vencidas ${entro}`;
         const minimo = Math.min(...con);
         const iMinimo = con.indexOf(minimo);
-        frase.push({ testo: iMinimo === p ? (p === 0 ? 'È quanto manca oggi per non andare sotto zero.' : `È quanto manca il ${giorno(sp, p)} per non andare sotto zero.`)
-            : `È quanto serve per non andare sotto zero nei 30 giorni: il punto più basso è il ${giorno(sp, iMinimo)}, ${euroSegno(minimo)}.` });
-        if (quante > 0) frase.push({ testo: oltre ? ` Servono ${quante} persone:` : quante === 1 ? ' Basta una persona:' : ` Bastano ${parola} persone:` });
+        frase.push({ testo: iMinimo === p ? (p === 0 ? 'Es lo que falta hoy para no quedar bajo cero.' : `Es lo que falta el ${giorno(sp, p)} para no caer bajo cero.`)
+            : `Es lo que se necesita para no caer bajo cero en los 30 días: el punto más bajo es el ${giorno(sp, iMinimo)}, ${euroSegno(minimo)}.` });
+        if (quante > 0) frase.push({ testo: oltre ? ` Se necesitan ${quante} personas:` : quante === 1 ? ' Basta una persona:' : ` Bastan ${parola} personas:` });
     } else {
-        titolo = `Recupera tutte le rate scadute, ${euroSegno(recupero.cifra)}, ${entro}`;
+        titolo = `Recupera todas las cuotas vencidas, ${euroSegno(recupero.cifra)}, ${entro}`;
         const conTutte = simulazione(sp, recupero.cifra);
         const pt = primoSottoZero(conTutte) ?? 0;
-        frase.push({ testo: `Da solo non basta: anche con tutte le rate scadute il conto ${pt === 0 ? 'resta sotto zero già oggi' : `va sotto zero il ${giorno(sp, pt)}`}, `
-            + `fino a ${euroSegno(Math.min(...conTutte))}.` });
-        if (quante > 0) frase.push({ testo: quante === 1 ? ' Le rate scadute sono di una persona:' : ` Le rate scadute sono di ${oltre ? quante : parola} persone:` });
+        frase.push({ testo: `Por sí solo no basta: incluso con todas las cuotas vencidas la cuenta ${pt === 0 ? 'sigue bajo cero ya hoy' : `cae bajo cero el ${giorno(sp, pt)}`}, `
+            + `hasta ${euroSegno(Math.min(...conTutte))}.` });
+        if (quante > 0) frase.push({ testo: quante === 1 ? ' Las cuotas vencidas son de una persona:' : ` Las cuotas vencidas son de ${oltre ? quante : parola} personas:` });
     }
 
     const pulsante: AzioneConsigliata['pulsante'] = oltre || mostrate.length === 0
-        ? { testo: 'Apri le rate scadute', tipo: 'rate_scadute' }
-        : { testo: mostrate.length === 1 ? 'Manda un sollecito' : 'Manda i solleciti', tipo: 'lettera', persone: mostrate.map((m) => ({ id: m.anagraficaId, nome: m.nome })) };
+        ? { testo: 'Abrir cuotas vencidas', tipo: 'rate_scadute' }
+        : { testo: mostrate.length === 1 ? 'Enviar recordatorio' : 'Enviar recordatorios', tipo: 'lettera', persone: mostrate.map((m) => ({ id: m.anagraficaId, nome: m.nome })) };
 
     return { chiave: 'recupero', titolo, frase, ...(quante > 0 ? { tabella: tabellaDellePersone(recupero, mostrate) } : {}), pulsante, secondo: { ...REGISTRA_GLI_INCASSI },
         nota: PRIMA_DI_SOLLECITARE };
@@ -412,24 +414,24 @@ function azioneDelleFatture(sp: SaldoPrevisto): AzioneConsigliata | null {
     const dette = tutte ? fatture.elenco : fatture.elenco.slice(0, MOSTRATE_OLTRE);
     const restano = fatture.quante - dette.length;
     const cifraRestano = fatture.cifra - dette.reduce((t, f) => t + f.importo, 0);
-    const elenco = dette.map((f) => `${f.fornitore} ${euroSegno(f.importo)}`).join(', ') + (restano > 0 ? `, e altre ${restano} fatture, ${euroSegno(cifraRestano)}` : '');
-    const del = giorni.length === 1 ? `del ${giorno(sp, giorni[0])}` : `dal ${giorno(sp, giorni[0])} al ${giorno(sp, giorni.at(-1)!)}`;
+    const elenco = dette.map((f) => `${f.fornitore} ${euroSegno(f.importo)}`).join(', ') + (restano > 0 ? `, y otras ${restano} facturas, ${euroSegno(cifraRestano)}` : '');
+    const del = giorni.length === 1 ? `del ${giorno(sp, giorni[0])}` : `del ${giorno(sp, giorni[0])} al ${giorno(sp, giorni.at(-1)!)}`;
     const ids = fatture.elenco.map((f) => f.id).filter((id) => id > 0);
 
     return {
         chiave: 'fatture',
-        titolo: `Chiedi di pagare le fatture ${del} dopo il ${giorno(sp, r)}`,
-        frase: [{ testo: `Il ${giorno(sp, r)} entrano ${euroSegno(rateDelGiorno(sp, r))} di rate: se i fornitori accettano, il conto resta sopra zero. Le fatture: ${elenco}.` }],
-        pulsante: fatture.quante === 1 && ids.length === 1 ? { testo: 'Apri la fattura', tipo: 'fattura', fatture: ids } : { testo: 'Apri le fatture', tipo: 'fatture', fatture: ids },
+        titolo: `Solicita pagar las facturas ${del} después del ${giorno(sp, r)}`,
+        frase: [{ testo: `El ${giorno(sp, r)} ingresan ${euroSegno(rateDelGiorno(sp, r))} en cuotas: si los proveedores aceptan, la cuenta se mantiene sobre cero. Facturas: ${elenco}.` }],
+        pulsante: fatture.quante === 1 && ids.length === 1 ? { testo: 'Abrir factura', tipo: 'fattura', fatture: ids } : { testo: 'Abrir facturas', tipo: 'fatture', fatture: ids },
     };
 }
 
 const somma = (voci: Array<{ cifra: number }>) => voci.reduce((t, v) => t + v.cifra, 0);
 const oggiDi = (sp: SaldoPrevisto) => sp.giorni[0]?.giorno ?? '';
-/** «4», «4 e 5», «4, 5 e 6». */
-const elencoItaliano = (voci: string[]) => (voci.length <= 1 ? voci.join('') : `${voci.slice(0, -1).join(', ')} e ${voci.at(-1)}`);
-/** Il giorno di una data «AAAA-MM-GG» nella frase: «oggi» o «il 20/11». */
-const ilGiorno = (sp: SaldoPrevisto, i: number) => (i === 0 ? 'oggi' : `il ${giorno(sp, i)}`);
+/** «4», «4 y 5», «4, 5 y 6». */
+const elencoItaliano = (voci: string[]) => (voci.length <= 1 ? voci.join('') : `${voci.slice(0, -1).join(', ')} y ${voci.at(-1)}`);
+/** Il giorno di una data «AAAA-MM-GG» nella frase: «hoy» o «el 20/11». */
+const ilGiorno = (sp: SaldoPrevisto, i: number) => (i === 0 ? 'hoy' : `el ${giorno(sp, i)}`);
 
 /** (H) Le ritenute da versare con l'F24, nei 30 giorni o già scadute. */
 function azioneDelleRitenute(sp: SaldoPrevisto, dati: DatiDelleAzioni): AzioneConsigliata | null {
@@ -441,23 +443,22 @@ function azioneDelleRitenute(sp: SaldoPrevisto, dati: DatiDelleAzioni): AzioneCo
     let titolo: string;
     let poi: typeof scadenze;
     if (scadute.length > 0) {
-        titolo = `Paga per prime le ritenute, ${euroSegno(somma(scadute))}: ${scadute.length === 1 ? `la scadenza era il ${giornoBreve(scadute[0].giorno)}`
-            : `le scadenze erano dal ${giornoBreve(scadute[0].giorno)}`}`;
+        titolo = `Paga primero las retenciones, ${euroSegno(somma(scadute))}: ${scadute.length === 1 ? `el vencimiento fue el ${giornoBreve(scadute[0].giorno)}`
+            : `los vencimientos eran desde el ${giornoBreve(scadute[0].giorno)}`}`;
         poi = avanti;
     } else {
-        titolo = `Paga per prime le ritenute, ${euroSegno(avanti[0].cifra)} entro il ${giornoBreve(avanti[0].giorno)}`;
+        titolo = `Paga primero las retenciones, ${euroSegno(avanti[0].cifra)} antes del ${giornoBreve(avanti[0].giorno)}`;
         poi = avanti.slice(1);
     }
-    const dopo = poi.length ? ` Poi ${elencoItaliano(poi.map((p) => `${euroSegno(p.cifra)} entro il ${giornoBreve(p.giorno)}`))}.` : '';
-    // Il titolo dice una scadenza sola (l'unica già passata, o la prima): se il server ne conosce la delega, il pulsante la apre; con più scadenze, l'elenco.
+    const dopo = poi.length ? ` Luego ${elencoItaliano(poi.map((p) => `${euroSegno(p.cifra)} antes del ${giornoBreve(p.giorno)}`))}.` : '';
     const scadenzaDelTitolo = scadute.length === 1 ? scadute[0] : scadute.length === 0 ? avanti[0] : null;
     const delega = scadenzaDelTitolo?.delega ?? null;
 
     return {
         chiave: 'ritenute',
         titolo,
-        frase: [{ testo: `Le ritenute d'acconto dei fornitori si versano all'Erario con l'F24, alle scadenze della legge, e non sono nel saldo previsto.${dopo}` }],
-        pulsante: { testo: 'Prepara l\'F24', tipo: 'f24', ...(delega ? { delega } : {}) },
+        frase: [{ testo: `Las retenciones de proveedores se pagan según los vencimientos legales y no están incluidas en el saldo proyectado.${dopo}` }],
+        pulsante: { testo: 'Preparar F24', tipo: 'f24', ...(delega ? { delega } : {}) },
     };
 }
 
@@ -466,25 +467,24 @@ function azioneDeiBonifici(dati: DatiDelleAzioni): AzioneConsigliata | null {
     const { quanti, cifra, rimandati = 0, rimandatiAl = null, rimandatiGiorni = 0 } = dati.bonifici ?? { quanti: 0, cifra: 0 };
     if (quanti <= 0) return null;
     const uno = quanti === 1;
-    // I rimandati con «Ricordamelo» restano qui (la rata è ancora in verifica): la frase dice quanti e a quando; con più giorni, il primo.
     const rimandatiDaDire = rimandati > 0 && rimandatiAl ? rimandati : 0;
     const quando = rimandatiAl ? giornoBreve(rimandatiAl) : '';
     const unGiorno = rimandatiGiorni <= 1;
     const diCui = rimandatiDaDire === 0 ? ''
-        : uno ? `, rimandato al ${quando}`
-            : `, di cui ${rimandatiDaDire} ${rimandatiDaDire === 1 ? 'rimandato' : 'rimandati'}${unGiorno ? ` al ${quando}` : `, il primo al ${quando}`}`;
+        : uno ? `, pospuesta al ${quando}`
+            : `, de las cuales ${rimandatiDaDire} ${rimandatiDaDire === 1 ? 'pospuesta' : 'pospuestas'}${unGiorno ? ` al ${quando}` : `, la primera al ${quando}`}`;
     const tornano = rimandatiDaDire === 0 ? ''
-        : rimandatiDaDire === 1 ? ` Rimandato con «Ricordamelo»: nell'Action inbox torna il ${quando}.`
-            : ` Rimandati con «Ricordamelo»: nell'Action inbox tornano ${unGiorno ? 'il' : 'dal'} ${quando}.`;
+        : rimandatiDaDire === 1 ? ` Pospuesta con «Recuérdamelo»: vuelve a la bandeja el ${quando}.`
+            : ` Pospuestas con «Recuérdamelo»: vuelven a la bandeja ${unGiorno ? 'el' : 'desde el'} ${quando}.`;
 
     return {
         chiave: 'bonifici',
-        titolo: uno ? `1 bonifico segnalato, ${euroSegno(cifra)}${diCui}: verificalo prima di sollecitare`
-            : `${quanti} bonifici segnalati, ${euroSegno(cifra)}${diCui}: verificali prima di sollecitare`,
+        titolo: uno ? `1 transferencia reportada, ${euroSegno(cifra)}${diCui}: verifícala antes de enviar avisos`
+            : `${quanti} transferencias reportadas, ${euroSegno(cifra)}${diCui}: verifícalas antes de enviar avisos`,
         frase: [{ testo: (uno
-            ? 'Un condòmino lo ha segnalato dal portale. Se è arrivato sul conto, registra l\'incasso: la rata risulta pagata e non va sollecitata.'
-            : 'I condòmini li hanno segnalati dal portale. Se sono arrivati sul conto, registra l\'incasso: le rate risultano pagate e non vanno sollecitate.') + tornano }],
-        pulsante: { testo: uno ? 'Verifica il bonifico' : 'Verifica i bonifici', tipo: 'inbox' },
+            ? 'Un propietario la reportó desde el portal. Si ya llegó a la cuenta, registra el cobro: la cuota quedará pagada y no deberá cobrarse.'
+            : 'Los propietarios las reportaron desde el portal. Si ya llegaron a la cuenta, registra el cobro: las cuotas quedarán pagadas y no deberán cobrarse.') + tornano }],
+        pulsante: { testo: uno ? 'Verificar transferencia' : 'Verificar transferencias', tipo: 'inbox' },
     };
 }
 
@@ -492,29 +492,28 @@ function azioneDeiBonifici(dati: DatiDelleAzioni): AzioneConsigliata | null {
 function azioneDellEmissione(sp: SaldoPrevisto, piano: PianoDaEmettere): AzioneConsigliata | null {
     if (piano.rate.length === 0 || piano.cifra <= 0) return null;
     const oggi = oggiDi(sp);
-    const quando = (r: RataDaEmettere) => (r.scadenza.slice(0, 10) < oggi ? `scadeva il ${giornoBreve(r.scadenza)}` : `scade il ${giornoBreve(r.scadenza)}`);
+    const quando = (r: RataDaEmettere) => (r.scadenza.slice(0, 10) < oggi ? `vencía el ${giornoBreve(r.scadenza)}` : `vence el ${giornoBreve(r.scadenza)}`);
     const ultima = piano.rate.at(-1)!;
-    // Il verbo guarda l'ultima rata del piano nella finestra, anche oltre le 8 nominate.
     const passata = (piano.scadenze?.at(-1)?.giorno ?? ultima.scadenza).slice(0, 10) < oggi;
     const una = piano.quante === 1;
     const prima = piano.rate[0];
     const restano = piano.quante - piano.rate.length;
     const titolo = una
-        ? `Emetti la rata ${ultima.numero} del piano «${piano.piano}»: porterebbe ${euroSegno(piano.cifra)}${passata ? `, e scadeva il ${giornoBreve(ultima.scadenza)}`
-            : ` entro il ${giornoBreve(ultima.scadenza)}`}`
-        : `Emetti ${piano.quante} rate del piano «${piano.piano}»: porterebbero ${euroSegno(piano.cifra)}, `
-            + `${passata ? 'scadevano' : 'scadono'} ${restano > 0 ? `dal ${giornoBreve(prima.scadenza)} in poi` : `dal ${giornoBreve(prima.scadenza)} al ${giornoBreve(ultima.scadenza)}`}`;
+        ? `Emite la cuota ${ultima.numero} del plan «${piano.piano}»: aportaría ${euroSegno(piano.cifra)}${passata ? `, y vencía el ${giornoBreve(ultima.scadenza)}`
+            : ` antes del ${giornoBreve(ultima.scadenza)}`}`
+        : `Emite ${piano.quante} cuotas del plan «${piano.piano}»: aportarían ${euroSegno(piano.cifra)}, `
+            + `${passata ? 'vencían' : 'vencen'} ${restano > 0 ? `desde el ${giornoBreve(prima.scadenza)} en adelante` : `del ${giornoBreve(prima.scadenza)} al ${giornoBreve(ultima.scadenza)}`}`;
     const dettagli = una ? undefined : [
-        ...piano.rate.map((r) => `Rata ${r.numero}, ${euroSegno(r.cifra)}, ${quando(r)}`),
-        ...(restano > 0 ? [`E altre ${restano} rate, ${euroSegno(piano.cifra - somma(piano.rate))}`] : []),
+        ...piano.rate.map((r) => `Cuota ${r.numero}, ${euroSegno(r.cifra)}, ${quando(r)}`),
+        ...(restano > 0 ? [`Y otras ${restano} cuotas, ${euroSegno(piano.cifra - somma(piano.rate))}`] : []),
     ];
 
     return {
         chiave: 'emissione',
         titolo,
-        frase: [{ testo: `${una ? 'Non è nel saldo previsto' : 'Non sono nel saldo previsto'}, che conta solo le rate emesse.` }],
+        frase: [{ testo: `${una ? 'No está en el saldo proyectado' : 'No están en el saldo proyectado'}, que solo cuenta las cuotas emitidas.` }],
         dettagli,
-        pulsante: { testo: una ? 'Emetti la rata' : 'Emetti le rate', tipo: 'emissione', pianoId: piano.pianoId, esercizioId: piano.esercizioId },
+        pulsante: { testo: una ? 'Emitir cuota' : 'Emitir cuotas', tipo: 'emissione', pianoId: piano.pianoId, esercizioId: piano.esercizioId },
     };
 }
 
@@ -522,8 +521,7 @@ function azioneDellEmissione(sp: SaldoPrevisto, piano: PianoDaEmettere): AzioneC
 const puoDare = (c: DatiDelleAzioni['conti'][number]) => Math.min(c.saldo, c.libero ?? c.saldo);
 
 /**
- * (G) Un conto sotto zero oggi mentre un altro ha denaro: il giroconto che lo riporta a zero, o tutto ciò che l'altro può dare. «Sotto zero» è il saldo come
- * lo dice la banca, con i fondi dentro; l'altro conto dà solo la sua parte libera.
+ * (G) Un conto sotto zero oggi mentre un altro ha denaro: il giroconto che lo riporta a zero, o tutto ciò che l'altro può dare.
  */
 function azioneDelGiroconto(dati: DatiDelleAzioni): AzioneConsigliata | null {
     const conti = dati.conti ?? [];
@@ -535,22 +533,22 @@ function azioneDelGiroconto(dati: DatiDelleAzioni): AzioneConsigliata | null {
     const ha = puoDare(da);
     const manca = -sotto.saldo;
     const cifra = Math.min(manca, ha);
-    const inizio = `Oggi ${sotto.nome} è sotto zero di ${euroSegno(manca)} e ${da.nome} ha ${euroSegno(ha)}${ha < da.saldo ? ' fuori dai fondi' : ''}: `;
+    const inizio = `Hoy ${sotto.nome} está bajo cero por ${euroSegno(manca)} y ${da.nome} tiene ${euroSegno(ha)}${ha < da.saldo ? ' fuera de fondos' : ''}: `;
 
     return {
         chiave: 'giroconto',
-        titolo: `Sposta ${euroSegno(cifra)} da ${da.nome} a ${sotto.nome}`,
-        frase: [{ testo: cifra === manca ? `${inizio}con il giroconto ${sotto.nome} torna a zero.`
-            : `${inizio}è tutto quello che può dare, e ${sotto.nome} resta sotto zero di ${euroSegno(manca - cifra)}.` }],
-        pulsante: { testo: 'Fai un giroconto', tipo: 'giroconto', origine: da.cassaId, destinazione: sotto.cassaId, importo: cifra },
+        titolo: `Transfiere ${euroSegno(cifra)} de ${da.nome} a ${sotto.nome}`,
+        frase: [{ testo: cifra === manca ? `${inizio}con la transferencia interna ${sotto.nome} vuelve a cero.`
+            : `${inizio}es todo lo que puede aportar, y ${sotto.nome} queda bajo cero por ${euroSegno(manca - cifra)}.` }],
+        pulsante: { testo: 'Hacer transferencia interna', tipo: 'giroconto', origine: da.cassaId, destinazione: sotto.cassaId, importo: cifra },
     };
 }
 
 /** I tipi di fondo il cui sblocco si propone: vincolato ai lavori, o senza tipo. Mai il TFR; il fondo morosità no, finché non ha le sue regole. */
 export const FONDI_DA_SBLOCCARE: ReadonlyArray<string | null> = ['vincolato_lavori', null];
 
-/** «Il fondo «Riserva»», o «Fondo facciata» quando il nome lo dice già. */
-const nomeDelFondo = (nome: string, inizio: boolean) => (/^fondo\b/i.test(nome.trim()) ? `«${nome}»` : `${inizio ? 'Il' : 'il'} fondo «${nome}»`);
+/** «El fondo «Reserva»», o «Fondo fachada» quando il nome lo dice già. */
+const nomeDelFondo = (nome: string, inizio: boolean) => (/^fondo\b/i.test(nome.trim()) ? `«${nome}»` : `${inizio ? 'El' : 'el'} fondo «${nome}»`);
 
 /** (F) Un fondo vincolato che coprirebbe il punto più basso di «Senza le rate»: l'assemblea può deliberarne lo sblocco. */
 function azioneDelFondo(sp: SaldoPrevisto, dati: DatiDelleAzioni): AzioneConsigliata | null {
@@ -562,16 +560,16 @@ function azioneDelFondo(sp: SaldoPrevisto, dati: DatiDelleAzioni): AzioneConsigl
         .sort((a, b) => a.saldo - b.saldo || a.cassaId - b.cassaId);
     if (candidati.length === 0) return null;
     const [f, ...altri] = candidati;
-    const tipo = f.sottotipo === 'vincolato_lavori' ? `vincolato ai lavori${f.vincolo ? ` (${f.vincolo})` : ''}` : 'senza un tipo, e conta come vincolato';
-    const anche = altri.length ? ` Basterebbe${altri.length > 1 ? 'ro' : ''} anche ${elencoItaliano(altri.slice(0, TUTTE_FINO_A).map((a) => `${nomeDelFondo(a.nome, false)}, ${euroSegno(a.saldo)}`))}.` : '';
+    const tipo = f.sottotipo === 'vincolato_lavori' ? `restringido para obras${f.vincolo ? ` (${f.vincolo})` : ''}` : 'sin tipo definido, y cuenta como restringido';
+    const anche = altri.length ? ` También bastar${altri.length > 1 ? 'ían' : 'ía'} ${elencoItaliano(altri.slice(0, TUTTE_FINO_A).map((a) => `${nomeDelFondo(a.nome, false)}, ${euroSegno(a.saldo)}`))}.` : '';
 
     return {
         chiave: 'fondo',
-        titolo: `${nomeDelFondo(f.nome, true)} ha ${euroSegno(f.saldo)}: l'assemblea può deliberarne lo sblocco`,
-        frase: [{ testo: `Senza le rate il conto va sotto zero di ${euroSegno(buco)} al punto più basso, ${ilGiorno(sp, senza.indexOf(minimo))}: il fondo basterebbe a coprirlo. `
-            + `È ${tipo}: il suo denaro si può spendere solo se l'assemblea ne delibera lo sblocco, e la delibera si registra nella pagina del fondo.${anche}` }],
-        pulsante: { testo: 'Registra lo sblocco', tipo: 'fondo', cassaId: f.cassaId },
-        ...(f.sottotipo === null ? { nota: 'Il fondo non ha un tipo: nella sua pagina scegli il tipo prima di registrare lo sblocco.' } : {}),
+        titolo: `${nomeDelFondo(f.nome, true)} tiene ${euroSegno(f.saldo)}: la asamblea puede aprobar su liberación`,
+        frase: [{ testo: `Sin cuotas la cuenta cae bajo cero por ${euroSegno(buco)} en su punto más bajo, ${ilGiorno(sp, senza.indexOf(minimo))}: el fondo bastaría para cubrirlo. `
+            + `Es ${tipo}: su dinero solo puede usarse si la asamblea aprueba su liberación, y el acuerdo se registra en la página del fondo.${anche}` }],
+        pulsante: { testo: 'Registrar liberación', tipo: 'fondo', cassaId: f.cassaId },
+        ...(f.sottotipo === null ? { nota: 'El fondo no tiene tipo: en su página elige el tipo antes de registrar la liberación.' } : {}),
     };
 }
 
@@ -615,18 +613,17 @@ function azioneDelloStraordinario(sp: SaldoPrevisto, dati: DatiDelleAzioni): Azi
     if (!(minimo < 0)) return null;
     const p = primoSottoZero(tutti) ?? 0;
     const { quanti, cifra } = dati.deficit ?? { quanti: 0, cifra: 0 };
-    const deficit = quanti > 0 ? ` ${quanti === 1 ? 'C\'è anche un debito ereditato' : `Ci sono anche ${quanti} debiti ereditati`} da ripianare, ${euroSegno(cifra)}: `
-        + `${quanti === 1 ? 'nessuna rata lo chiede' : 'nessuna rata li chiede'}.` : '';
+    const deficit = quanti > 0 ? ` ${quanti === 1 ? 'También hay una deuda heredada' : `También hay ${quanti} deudas heredadas`} por cubrir, ${euroSegno(cifra)}: `
+        + `${quanti === 1 ? 'ninguna cuota la cubre' : 'ninguna cuota las cubre'}.` : '';
 
     return {
         chiave: 'straordinario',
-        titolo: `Manca ${euroSegno(-minimo)} anche con tutte le rate${conLeDaEmettere ? ', comprese quelle da emettere' : ''}: serve un versamento straordinario`,
-        frase: [{ testo: `Anche se pagano tutti, rate già scadute${conLeDaEmettere ? ' e rate da emettere' : ''} comprese, il conto va sotto zero ${ilGiorno(sp, p)}; `
-            + `il punto più basso è ${ilGiorno(sp, tutti.indexOf(minimo))}, `
-            + `${euroSegno(minimo)}. Un piano rate straordinario chiede ai condòmini la cifra che manca, e lo delibera l'assemblea.${deficit}` }],
-        pulsante: { testo: 'Prepara un piano straordinario', tipo: 'piano_straordinario', esercizioId: dati.esercizioId },
-        // Il piano rate nasce in un esercizio aperto: senza, il pulsante non c'è e la riga dice da dove si parte.
-        ...(dati.esercizioId ? {} : { nota: 'Il condominio non ha un esercizio aperto: aprilo dagli esercizi, poi prepara il piano straordinario.' }),
+        titolo: `Faltan ${euroSegno(-minimo)} incluso con todas las cuotas${conLeDaEmettere ? ', incluidas las pendientes de emitir' : ''}: se necesita un aporte extraordinario`,
+        frase: [{ testo: `Incluso si pagan todos, cuotas ya vencidas${conLeDaEmettere ? ' y cuotas por emitir' : ''} incluidas, la cuenta cae bajo cero ${ilGiorno(sp, p)}; `
+            + `el punto más bajo es ${ilGiorno(sp, tutti.indexOf(minimo))}, `
+            + `${euroSegno(minimo)}. Un plan de cuotas extraordinario solicita a los propietarios el importe faltante y lo aprueba la asamblea.${deficit}` }],
+        pulsante: { testo: 'Preparar plan extraordinario', tipo: 'piano_straordinario', esercizioId: dati.esercizioId },
+        ...(dati.esercizioId ? {} : { nota: 'El condominio no tiene un ejercicio abierto: ábrelo desde Ejercicios y luego prepara el plan extraordinario.' }),
     };
 }
 
@@ -656,26 +653,23 @@ export function fattiDelGrafico(sp: SaldoPrevisto, recuperato: number): Array<{ 
     const fatti: Array<{ indice: number; testo: string; sopra: boolean }> = [];
     if (recuperato > 0) {
         const dal = indiceDelRecupero(sp);
-        fatti.push({ indice: dal, testo: `${giorno(sp, dal)} · recupero ${piu(recuperato)}`, sopra: true });
+        fatti.push({ indice: dal, testo: `${giorno(sp, dal)} · recuperación ${piu(recuperato)}`, sopra: true });
     }
     const maggiore = (valore: (i: number) => number, da = 0) => sp.giorni.reduce((m, _, i) => (i >= da && valore(i) > 0 && (m < 0 || valore(i) > valore(m)) ? i : m), -1);
     const f = p !== null && sp.giorni[p].uscite > 0 ? p : maggiore((i) => sp.giorni[i].uscite);
-    // Coda 654: se nel giorno delle fatture si muove anche altro (le rate che scadono, un movimento già registrato), l'etichetta è una sola, con il totale:
-    // la linea si muove della differenza, non delle sole fatture.
     let insieme = false;
     if (f >= 0) {
         const g = sp.giorni[f];
         const rate = rateDelGiorno(sp, f);
         const registrati = g.registrati ?? 0;
         insieme = rate > 0 || registrati !== 0;
-        const pezzi = [`fatture ${euroSegno(-g.uscite)}`];
-        if (rate > 0) pezzi.push(`${g.quante_rate_in_scadenza === 1 ? 'rata' : 'rate'} ${piu(rate)}`);
-        if (registrati !== 0) pezzi.push(`movimenti registrati ${piu(registrati)}`);
+        const pezzi = [`facturas ${euroSegno(-g.uscite)}`];
+        if (rate > 0) pezzi.push(`${g.quante_rate_in_scadenza === 1 ? 'cuota' : 'cuotas'} ${piu(rate)}`);
+        if (registrati !== 0) pezzi.push(`movimientos registrados ${piu(registrati)}`);
         fatti.push({ indice: f, testo: `${giorno(sp, f)} · ${pezzi.join(', ')}${insieme ? `: ${piu(rate + registrati - g.uscite)}` : ''}`, sopra: false });
     }
     const r = p !== null ? sp.giorni.findIndex((_, i) => i > p && rateDelGiorno(sp, i) > 0) : maggiore((i) => rateDelGiorno(sp, i));
-    // Le rate di quel giorno sono già nell'etichetta delle fatture.
-    if (r >= 0 && !(insieme && r === f)) fatti.push({ indice: r, testo: `${giorno(sp, r)} · rate ${piu(rateDelGiorno(sp, r))}`, sopra: true });
+    if (r >= 0 && !(insieme && r === f)) fatti.push({ indice: r, testo: `${giorno(sp, r)} · cuotas ${piu(rateDelGiorno(sp, r))}`, sopra: true });
 
     return fatti;
 }
@@ -705,7 +699,7 @@ export function datiDelGraficoGrande(sp: SaldoPrevisto, recuperato: number, colo
     return {
         labels: sp.giorni.map((g) => giornoBreve(g.giorno)),
         datasets: [
-            linea('Simulazione', simulazione(sp, recuperato), { borderColor: colori.linea, borderWidth: 2.5, pointHoverRadius: 4,
+            linea('Simulación', simulazione(sp, recuperato), { borderColor: colori.linea, borderWidth: 2.5, pointHoverRadius: 4,
                 fill: { target: { value: 0 }, below: colori.zona, above: colori.zonaSopra } }),
             linea(SCENARI[2].etichetta, saldiDelloScenario(sp, 'tutti'), { borderColor: colori.verde, borderWidth: 1.5, borderDash: [5, 4], pointHoverRadius: 3, fill: false }),
             linea(SCENARI[0].etichetta, saldiDelloScenario(sp, 'senza'), { borderColor: colori.grigio, borderWidth: 1.5, borderDash: [5, 4], pointHoverRadius: 3, fill: false }),
@@ -717,7 +711,7 @@ export function datiDelGraficoGrande(sp: SaldoPrevisto, recuperato: number, colo
 export function opzioniDelGraficoGrande(sp: SaldoPrevisto, colori: ColoriDelGraficoGrande) {
     const font = { size: 12 };
     const eZero = (ctx: { tick: { value: number } }) => ctx.tick.value === 0;
-    const asse = (euro: number) => `${euro < 0 ? '−' : ''}€ ${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions).format(Math.abs(Math.round(euro)))}`;
+    const asse = (euro: number) => `${euro < 0 ? '−' : ''}${getCurrencySymbol()} ${new Intl.NumberFormat('es-PE', { maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions).format(Math.abs(Math.round(euro)))}`;
 
     return {
         responsive: true,
@@ -771,7 +765,7 @@ export function pluginDeiFatti(fatti: () => Array<{ indice: number; testo: strin
                 const intera = ctx.measureText(f.testo).width + 14;
                 const taglio = f.testo.lastIndexOf(': ');
                 const righe = intera > chart.chartArea.right - chart.chartArea.left && taglio > 0
-                    ? [f.testo.slice(0, taglio), `totale ${f.testo.slice(taglio + 2)}`] : [f.testo];
+                    ? [f.testo.slice(0, taglio), `total ${f.testo.slice(taglio + 2)}`] : [f.testo];
                 const larghezza = Math.max(...righe.map((r) => ctx.measureText(r).width)) + 14;
                 const altezza = 22 + (righe.length - 1) * 15;
                 const x = Math.min(Math.max(punto.x - larghezza / 2, chart.chartArea.left), chart.chartArea.right - larghezza);
@@ -797,7 +791,7 @@ export function pluginDeiFatti(fatti: () => Array<{ indice: number; testo: strin
 export function descrizioneDelGraficoGrande(sp: SaldoPrevisto, recuperato: number): string {
     const sim = cifreDellaSimulazione(simulazione(sp, recuperato));
 
-    return `Il saldo nei prossimi 30 giorni in tre linee. La simulazione, con ${euroSegno(recuperato)} recuperati delle rate scadute: al più basso ${euroSegno(sim.minimo)}, `
-        + `fra 30 giorni ${euroSegno(sim.fine)}. Se pagano tutti: fra 30 giorni ${euroSegno(saldiDelloScenario(sp, 'tutti').at(-1) ?? 0)}. `
-        + `Senza le rate: fra 30 giorni ${euroSegno(saldiDelloScenario(sp, 'senza').at(-1) ?? 0)}.`;
+    return `El saldo en los próximos 30 días en tres líneas. Simulación, con ${euroSegno(recuperato)} recuperados de cuotas vencidas: punto más bajo ${euroSegno(sim.minimo)}, `
+        + `en 30 días ${euroSegno(sim.fine)}. Si pagan todos: en 30 días ${euroSegno(saldiDelloScenario(sp, 'tutti').at(-1) ?? 0)}. `
+        + `Sin cuotas: en 30 días ${euroSegno(saldiDelloScenario(sp, 'senza').at(-1) ?? 0)}.`;
 }

@@ -52,7 +52,7 @@ const futuri = computed(() => testoFuturi(props.disponibile.futuri));
 
 <template>
     <div class="space-y-3 text-sm text-slate-700 dark:text-slate-200" data-testid="da-dove-viene">
-        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Disponibile oggi: da dove viene</h4>
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white">Disponible hoy: de dónde viene</h4>
 
         <!-- Tutto il denaro, voce per voce: il nome a sinistra, la cifra a destra. -->
         <ul class="space-y-1.5">
@@ -65,7 +65,7 @@ const futuri = computed(() => testoFuturi(props.disponibile.futuri));
                         <Badge v-if="r.etichetta" variant="outline" :class="classeBadge(r.etichetta.tono)" data-testid="tipo-fondo">
                             <component :is="r.si_puo_usare ? LockOpen : Lock" class="w-3 h-3 shrink-0" />{{ r.etichetta.testo }}
                         </Badge>
-                        <Link v-if="movimenti(r)" :href="movimenti(r)!" class="text-xs font-medium text-primary hover:underline">Vedi i movimenti →</Link>
+                        <Link v-if="movimenti(r)" :href="movimenti(r)!" class="text-xs font-medium text-primary hover:underline">Ver movimientos →</Link>
                     </div>
                 </div>
                 <span class="text-right tabular-nums whitespace-nowrap" :class="(r.saldo ?? 0) < 0 ? 'text-red-600 dark:text-red-400' : (r.saldo ?? 0) === 0 ? 'text-slate-400' : ''">
@@ -75,7 +75,7 @@ const futuri = computed(() => testoFuturi(props.disponibile.futuri));
         </ul>
 
         <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-t border-slate-200 pt-2 font-semibold dark:border-slate-700" data-testid="tutto-il-denaro">
-            <span>Tutto il denaro</span>
+            <span>Todo el dinero</span>
             <span class="text-right tabular-nums whitespace-nowrap">{{ euroSegno(disponibile.totale) }}</span>
         </div>
 
@@ -83,14 +83,14 @@ const futuri = computed(() => testoFuturi(props.disponibile.futuri));
         <ul v-if="disponibile.tolte.length" class="space-y-1">
             <li v-for="t in disponibile.tolte" :key="t.cassa_id ?? t.voce" data-testid="riga-tolta"
                 class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 text-rose-700 dark:text-rose-300">
-                <span class="min-w-0">{{ t.voce }} <span class="block text-xs text-slate-500 dark:text-slate-400" data-testid="nota-tolta">vincolato, non disponibile</span></span>
+                <span class="min-w-0">{{ t.voce }} <span class="block text-xs text-slate-500 dark:text-slate-400" data-testid="nota-tolta">restringido, no disponible</span></span>
                 <span class="text-right tabular-nums whitespace-nowrap">{{ euroSegno(-t.saldo) }}</span>
             </li>
         </ul>
 
         <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-t-4 border-double border-slate-300 pt-2 font-bold text-slate-900 dark:border-slate-600 dark:text-white"
             data-testid="disponibile-oggi">
-            <span>Disponibile oggi</span>
+            <span>Disponible hoy</span>
             <span class="text-right tabular-nums whitespace-nowrap">{{ euroSegno(disponibile.cifra) }}</span>
         </div>
 

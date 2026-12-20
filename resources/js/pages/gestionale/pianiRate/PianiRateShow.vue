@@ -2141,7 +2141,7 @@ const printRipartoCapitoli = () => {
                                                             <span>{{ euro(Math.abs(dettaglio.totale_crediti)) }}</span>
                                                         </div>
                                                         <div v-if="dettaglio.totale_debiti > 0 && dettaglio.totale_crediti < 0" class="text-[10px] opacity-80 mt-1 text-center font-medium pt-1">
-                                                            <span v-if="dettaglio.saldo_netto === 0" class="text-emerald-300">Compensazione totale (€ 0)</span>
+                                                            <span v-if="dettaglio.saldo_netto === 0" class="text-emerald-300">Compensazione totale ({{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }} 0)</span>
                                                             <span v-else-if="dettaglio.saldo_netto > 0" class="text-red-200">Residuo debito: {{ euro(dettaglio.saldo_netto) }}</span>
                                                             <span v-else class="text-blue-200">Residuo credito: {{ euro(Math.abs(dettaglio.saldo_netto)) }}</span>
                                                         </div>

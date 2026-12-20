@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\App;
 use App\Settings\GeneralSettings;
+use App\Settings\RegionalTaxSettings;
 
 class SetLocaleMiddleware
 {
@@ -30,6 +31,21 @@ class SetLocaleMiddleware
         }
 
         App::setLocale($locale);
+
+        try {
+            $regional = app(RegionalTaxSettings::class);
+            $currencyCode = $regional->moneda_codigo ?: 'PEN';
+            $moneyLocale = str_replace('-', '_', $regional->formato_locale ?: 'es-PE');
+        } catch (\Throwable $e) {
+            $currencyCode = 'PEN';
+            $moneyLocale = 'es_PE';
+        }
+
+        config([
+            'app.currency' => $currencyCode,
+            'money.defaultCurrency' => $currencyCode,
+            'money.locale' => $moneyLocale,
+        ]);
 
         return $next($request);
     }

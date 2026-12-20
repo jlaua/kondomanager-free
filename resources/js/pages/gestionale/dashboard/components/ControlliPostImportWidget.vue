@@ -47,7 +47,7 @@ const props = defineProps<{
     <div class="flex items-start justify-between gap-3">
       <div class="flex items-center gap-2">
         <ClipboardCheck class="h-4 w-4 text-amber-600 dark:text-amber-400" />
-        <h3 class="text-sm font-semibold">Da controllare dopo l'importazione</h3>
+        <h3 class="text-sm font-semibold">Por revisar después de la importación</h3>
       </div>
       <span class="shrink-0 text-sm font-semibold tabular-nums">{{ props.controlli.totale }}</span>
     </div>
@@ -58,38 +58,26 @@ const props = defineProps<{
       </li>
     </ul>
 
-    <!--
-      ⚠️ **Come si chiude questa card, detto qui.**
-
-      Non ha un pulsante per chiuderla, ed è voluto: sarebbe o una bugia (nascondere senza aver
-      sistemato) o una spunta collettiva su cose non fatte — cioè esattamente la todolist che si
-      spunta senza lavorare, che è il difetto per cui questa lista è nata verificabile. La valvola
-      c'è ed è per voce, dove è onesta e reversibile: «Metti da parte».
-
-      Ma le voci si chiudono in **due modi diversi**, e senza dirlo la card sembra bloccata: chi
-      sistema un problema, torna qui e ne trova ancora tre, non sa se ha sbagliato o se deve
-      confermare da qualche parte.
-    -->
     <p class="mt-3 text-xs text-muted-foreground">
       <template v-if="props.controlli.da_sole && props.controlli.da_confermare">
-        {{ props.controlli.da_sole }} sparisce{{ props.controlli.da_sole > 1 ? 'ranno' : '' }} da
-        {{ props.controlli.da_sole > 1 ? 'sole' : 'sola' }} appena avrai sistemato il dato;
-        {{ props.controlli.da_confermare === 1 ? "l'altra riguarda" : 'le altre ' + props.controlli.da_confermare + ' riguardano' }}
-        cose che non posso ricontrollare io, e {{ props.controlli.da_confermare === 1 ? 'si chiude' : 'si chiudono' }}
-        quando me lo dici tu da «Vedile tutte».
+        {{ props.controlli.da_sole }} desaparecerá{{ props.controlli.da_sole > 1 ? 'n' : '' }}
+        automáticamente en cuanto corrijas el dato;
+        {{ props.controlli.da_confermare === 1 ? 'la otra corresponde a' : 'las otras ' + props.controlli.da_confermare + ' corresponden a' }}
+        elementos que no puedo verificar por mi cuenta, y {{ props.controlli.da_confermare === 1 ? 'se cierra' : 'se cierran' }}
+        cuando lo indiques desde «Ver todas».
       </template>
       <template v-else-if="props.controlli.da_sole">
-        Spariscono da qui da sole appena avrai sistemato il dato: non c'è niente da spuntare.
+        Desaparecen de aquí automáticamente en cuanto corrijas el dato: no hay nada que marcar.
       </template>
       <template v-else>
-        Riguardano cose che non posso ricontrollare io — il confronto è con documenti fuori da
-        Kondomanager — quindi restano finché non mi dici tu che le hai guardate, da «Vedile tutte».
+        Corresponden a elementos que no puedo verificar por mi cuenta — la comparación es con documentos externos a
+        KondoManager — por lo que permanecen hasta que indiques que los revisaste desde «Ver todas».
       </template>
     </p>
 
     <div class="mt-3 flex flex-wrap items-center gap-4">
       <a :href="props.controlli.url" class="inline-flex items-center gap-1 text-sm font-medium underline">
-        Vedile tutte <ChevronRight class="h-3.5 w-3.5" />
+        Ver todas <ChevronRight class="h-3.5 w-3.5" />
       </a>
       <a
         v-if="props.controlli.lotto"
@@ -97,21 +85,14 @@ const props = defineProps<{
         target="_blank"
         class="inline-flex items-center gap-1 text-sm text-muted-foreground underline"
       >
-        <FileDown class="h-3.5 w-3.5" /> Rapporto dell'importazione
+        <FileDown class="h-3.5 w-3.5" /> Informe de importación
       </a>
-      <!--
-        ⚠️ **Porta l'esito, non il verdetto.** Se questa riga dicesse da sé «annullabile» o
-        «non annullabile» sarebbe la stessa domanda con due risposte in due posti — il difetto
-        della beta.44, dove il pannello e il motore rispondevano diversamente per undici beta.
-        L'autorità è `AnnullamentoImportazione`, e sta sulla schermata d'esito: qui si offre solo
-        la strada per arrivarci.
-      -->
       <a
         v-if="props.controlli.lotto"
         :href="props.controlli.lotto.url_esito"
         class="inline-flex items-center gap-1 text-sm text-muted-foreground underline"
       >
-        <Undo2 class="h-3.5 w-3.5" /> Esito, e se si può annullare
+        <Undo2 class="h-3.5 w-3.5" /> Resultado y si se puede anular
       </a>
     </div>
   </div>
@@ -122,8 +103,8 @@ const props = defineProps<{
       <div class="flex items-center gap-2 text-sm">
         <CheckCircle2 class="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
         <span>
-          Questo condominio è arrivato da un'importazione<template v-if="props.controlli.lotto.quando">
-            del {{ props.controlli.lotto.quando }}</template>, e non è rimasto niente da controllare.
+          Este condominio proviene de una importación<template v-if="props.controlli.lotto.quando">
+            del {{ props.controlli.lotto.quando }}</template>, y no queda nada por revisar.
         </span>
       </div>
       <div class="flex flex-wrap items-center gap-4">
@@ -132,13 +113,13 @@ const props = defineProps<{
           target="_blank"
           class="inline-flex items-center gap-1 text-sm font-medium underline"
         >
-          <FileDown class="h-3.5 w-3.5" /> Rapporto (PDF)
+          <FileDown class="h-3.5 w-3.5" /> Informe (PDF)
         </a>
         <a :href="props.controlli.url" class="text-sm text-muted-foreground underline">
-          Rivedi i controlli
+          Revisar controles
         </a>
         <a :href="props.controlli.lotto.url_esito" class="inline-flex items-center gap-1 text-sm text-muted-foreground underline">
-          <Undo2 class="h-3.5 w-3.5" /> Esito, e se si può annullare
+          <Undo2 class="h-3.5 w-3.5" /> Resultado y si se puede anular
         </a>
       </div>
     </div>

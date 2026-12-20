@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
+
+import { getCurrencySymbol } from '@/composables/useFormat';
 /**
  * Le email ferme da più di 3 giorni, fuori dalla finestra: i gruppi dell'elenco, che cosa dice una riga, il riepilogo fisso in fondo, che cosa si manda al
  * server con «Manda le spuntate» e «Non mandare», e le frasi delle schermate del registro degli invii («Ferma dal 30/11: decidi nell'Action inbox»).
@@ -244,5 +246,5 @@ export function cifraDellaRiga(r: Pick<RigaFerma, 'famiglia' | 'esiste' | 'desti
     if (eDelPortale(r)) return r.esiste ? String(r.destinatari) : '—';
     if (r.importo === null || r.importo === undefined) return '';
 
-    return `€ ${new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions).format(r.importo / 100)}`;
+    return `${getCurrencySymbol()} ${new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions).format(r.importo / 100)}`;
 }

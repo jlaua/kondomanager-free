@@ -147,7 +147,8 @@ export const ContoHelpers = {
 
   // Verifica se l'importo è positivo
   hasImportoPositivo(conto: Conto): boolean {
-    return conto.importo !== '€ 0,00' && conto.importo !== '0,00'
+    const cleaned = String(conto.importo ?? '').replace(/[€]|S\/|\$/g, '').trim()
+    return cleaned !== '0,00' && cleaned !== '0.00' && cleaned !== '0' && cleaned !== ''
   },
 
   // Ottiene il colore in base al tipo di conto

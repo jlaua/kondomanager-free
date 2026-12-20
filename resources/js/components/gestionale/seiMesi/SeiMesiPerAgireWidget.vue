@@ -189,21 +189,21 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                     </Tooltip>
                 </TooltipProvider>
             </div>
-            <Link :href="indirizzoDispense" class="text-xs font-medium text-slate-500 hover:text-primary hover:underline">Dispense dell'assemblea</Link>
+            <Link :href="indirizzoDispense" class="text-xs font-medium text-slate-500 hover:text-primary hover:underline">Dispensas de asamblea</Link>
         </div>
 
         <div class="space-y-3 p-3 sm:p-4">
             <p v-if="seiMesi.troppe" class="rounded-lg border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/30 dark:text-slate-300">
-                {{ seiMesi.troppe.frase }} <Link :href="indirizzoTutteLeRate" class="font-medium text-primary hover:underline">Apri l'elenco per data dei sei mesi →</Link>
+                {{ seiMesi.troppe.frase }} <Link :href="indirizzoTutteLeRate" class="font-medium text-primary hover:underline">Abrir listado por fecha de seis meses →</Link>
             </p>
 
             <div v-if="vuoto" class="flex items-center gap-2 rounded-lg border border-slate-100 px-3 py-3 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
                 <CheckCircle2 class="h-4 w-4 shrink-0 text-emerald-500" /> {{ FRASE_VUOTO }}
             </div>
 
-            <!-- Le righe dei sei mesi: prima le vicine e le passate, poi «Più avanti». -->
+            <!-- Le righe dei sei mesi: prima le vicine e le passate, poi «Más adelante». -->
             <template v-for="(gruppo, g) in [vicine, piuAvanti]" :key="g">
-                <p v-if="g === 1 && gruppo.length" class="pt-1 text-xs font-bold uppercase tracking-widest text-slate-400">Più avanti</p>
+                <p v-if="g === 1 && gruppo.length" class="pt-1 text-xs font-bold uppercase tracking-widest text-slate-400">Más adelante</p>
                 <div v-for="riga in gruppo" :id="riga.chiave" :key="riga.chiave" :data-testid="riga.chiave"
                     class="rounded-lg border border-slate-200 scroll-mt-20 dark:border-slate-700"
                     :class="riga.risposta?.stato === 'non_serve' ? 'opacity-70' : ''">
@@ -227,23 +227,23 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                             <div class="flex items-center gap-1">
                                 <DropdownMenu v-if="puoRispondere">
                                     <DropdownMenuTrigger as-child>
-                                        <button type="button" aria-label="Le risposte" data-testid="menu-risposte"
+                                        <button type="button" aria-label="Respuestas" data-testid="menu-risposte"
                                             class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-400 shadow-sm hover:text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:hover:text-slate-200">
                                             <MoreHorizontal class="h-4 w-4" />
                                         </button>
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end" class="w-56">
-                                        <DropdownMenuItem class="text-xs" @select="emit('rispondi', richiesta(riga, 'fatto'))">Fatto, con una nota</DropdownMenuItem>
-                                        <DropdownMenuItem class="text-xs" @select="emit('rispondi', richiesta(riga, 'non_serve'))">Non serve, con il motivo</DropdownMenuItem>
-                                        <DropdownMenuItem class="text-xs" @select="emit('rispondi', richiesta(riga, 'ricordamelo'))">Ricordamelo il…</DropdownMenuItem>
+                                        <DropdownMenuItem class="text-xs" @select="emit('rispondi', richiesta(riga, 'fatto'))">Hecho, con nota</DropdownMenuItem>
+                                        <DropdownMenuItem class="text-xs" @select="emit('rispondi', richiesta(riga, 'non_serve'))">No aplica, con motivo</DropdownMenuItem>
+                                        <DropdownMenuItem class="text-xs" @select="emit('rispondi', richiesta(riga, 'ricordamelo'))">Recuérdamelo el…</DropdownMenuItem>
                                         <template v-if="riga.risposta">
                                             <DropdownMenuSeparator />
-                                            <DropdownMenuItem v-if="riga.risposta.stato" class="text-xs" @select="emit('rispondi', richiesta(riga, 'riapri'))">Riapri</DropdownMenuItem>
-                                            <DropdownMenuItem v-if="riga.risposta.registro.length" class="text-xs" @select="alterna('registro', riga.chiave)">Il registro</DropdownMenuItem>
+                                            <DropdownMenuItem v-if="riga.risposta.stato" class="text-xs" @select="emit('rispondi', richiesta(riga, 'riapri'))">Reabrir</DropdownMenuItem>
+                                            <DropdownMenuItem v-if="riga.risposta.registro.length" class="text-xs" @select="alterna('registro', riga.chiave)">Historial</DropdownMenuItem>
                                         </template>
                                     </DropdownMenuContent>
                                 </DropdownMenu>
-                                <button type="button" :aria-label="aperte.has(riga.chiave) ? 'Chiudi la riga' : 'Apri la riga'" data-testid="apri-riga"
+                                <button type="button" :aria-label="aperte.has(riga.chiave) ? 'Cerrar fila' : 'Abrir fila'" data-testid="apri-riga"
                                     class="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
                                     @click="alterna('aperte', riga.chiave)">
                                     <ChevronDown v-if="aperte.has(riga.chiave)" class="h-4 w-4" />
@@ -287,7 +287,7 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                                     <div class="min-w-0">
                                         <Link :href="indirizzoEstratto(p.anagrafica_id)" class="block truncate text-sm font-medium text-slate-900 hover:underline dark:text-slate-100">{{ p.nome }}</Link>
                                         <p v-if="p.unita.length" class="truncate text-xs text-slate-500 dark:text-slate-400">{{ p.unita.join(', ') }}</p>
-                                        <p v-if="p.credito > 0" class="text-xs text-sky-600 dark:text-sky-400">credito {{ euroTesto(p.credito) }}</p>
+                                        <p v-if="p.credito > 0" class="text-xs text-sky-600 dark:text-sky-400">crédito {{ euroTesto(p.credito) }}</p>
                                     </div>
                                     <span class="text-sm font-bold tabular-nums text-slate-900 dark:text-white lg:hidden">{{ euroTesto(p.cifra) }}</span>
                                 </div>
@@ -306,7 +306,7 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                                     </div>
                                     <div class="w-full sm:w-44 lg:w-auto">
                                         <Button v-if="puoRispondere" size="sm" variant="outline" class="h-8 w-full px-3 text-xs" data-testid="registra-agito" @click="agito(riga, p)">
-                                            Registra che hai agito
+                                            Registrar acción realizada
                                         </Button>
                                     </div>
                                 </div>
@@ -321,14 +321,14 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                         <!-- Le persone chiuse, ripiegate. -->
                         <div v-if="riga.chiuse.length" class="border-t border-slate-100 px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
                             <button type="button" class="hover:underline" data-testid="mostra-chiuse" @click="alterna('chiuse', riga.chiave)">
-                                {{ testoChiuse(riga.chiuse) }} · {{ chiuseMostrate.has(riga.chiave) ? 'Nascondi' : 'Mostra' }}
+                                {{ testoChiuse(riga.chiuse) }} · {{ chiuseMostrate.has(riga.chiave) ? 'Ocultar' : 'Mostrar' }}
                             </button>
                             <ul v-if="chiuseMostrate.has(riga.chiave)" class="mt-1.5 space-y-1">
                                 <li v-for="c in riga.chiuse" :key="c.anagrafica_id" class="flex flex-wrap items-center gap-x-2">
                                     <span class="font-medium text-slate-800 dark:text-slate-100">{{ c.nome }}</span>
                                     <span class="tabular-nums">{{ euroTesto(c.cifra) }}</span>
                                     <span class="text-slate-500 dark:text-slate-400">{{ c.frase }}</span>
-                                    <button v-if="puoRispondere && c.motivo === 'agito'" type="button" class="font-medium text-primary hover:underline" @click="riapriPersona(riga, c)">Riapri</button>
+                                    <button v-if="puoRispondere && c.motivo === 'agito'" type="button" class="font-medium text-primary hover:underline" @click="riapriPersona(riga, c)">Reabrir</button>
                                 </li>
                             </ul>
                         </div>
@@ -342,24 +342,22 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                                 </Button>
                             </template>
                             <Button v-else-if="riga.quante > 1" size="sm" variant="outline" class="h-8 px-3 text-xs" @click="scriviATutte(riga)">
-                                Scrivi alle {{ riga.quante }} persone della riga
+                                Escribir a las {{ riga.quante }} personas de la fila
                             </Button>
                             <Button v-if="spedizioni(riga)" size="sm" variant="outline" class="h-8 px-3 text-xs" @click="inBlocco(riga, spedizioni(riga)!)">
                                 {{ testoInBlocco('spedizione', spedizioni(riga)!.lettere.length || spedizioni(riga)!.persone.length) }}
                             </Button>
                         </div>
 
-                        <!-- Il fondo della riga. «Da portare in assemblea» (Coda 736) apre il memo con i sei mesi di questo esercizio: il memo e il punto che
-                             il programma propone sono un punto solo; dopo il voto, «Registra la dispensa dell'assemblea». -->
                         <div class="flex flex-col gap-1.5 border-t border-slate-100 bg-slate-50/50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-800/30 lg:flex-row lg:items-center lg:justify-between lg:gap-4"
                             data-testid="fondo-riga">
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                                 <PulsanteDaPortareInAssemblea v-if="conLeAssemblee && riga.quante > 0" :condominio-id="condominioId" origine-tipo="sei_mesi"
                                     :origine-id="riga.esercizio.id" forma="riga" />
-                                <Link :href="indirizzoDispense" class="font-medium text-slate-600 hover:text-primary hover:underline dark:text-slate-300">Registra la dispensa dell'assemblea</Link>
+                                <Link :href="indirizzoDispense" class="font-medium text-slate-600 hover:text-primary hover:underline dark:text-slate-300">Registrar dispensa de la asamblea</Link>
                             </div>
                             <span class="text-slate-500 dark:text-slate-400 lg:text-center">{{ FRASE_LETTERE }}</span>
-                            <Link :href="indirizzoElenco(riga)" class="shrink-0 font-medium text-primary hover:underline">Tutte le rate di questo esercizio →</Link>
+                            <Link :href="indirizzoElenco(riga)" class="shrink-0 font-medium text-primary hover:underline">Todas las cuotas de este ejercicio →</Link>
                         </div>
                     </div>
                 </div>
@@ -375,7 +373,7 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                             <p v-for="perche in seiMesi.senza_data.perche" :key="perche" class="text-slate-500 dark:text-slate-400">{{ perche }}</p>
                         </template>
                     </div>
-                    <button v-if="personeSenzaData.length" type="button" :aria-label="senzaDataAperta ? 'Chiudi la riga' : 'Apri la riga'" data-testid="apri-senza-data"
+                    <button v-if="personeSenzaData.length" type="button" :aria-label="senzaDataAperta ? 'Cerrar fila' : 'Abrir fila'" data-testid="apri-senza-data"
                         class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
                         @click="senzaDataAperta = !senzaDataAperta">
                         <ChevronDown v-if="senzaDataAperta" class="h-4 w-4" />
@@ -421,7 +419,7 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
             <!-- Il rendiconto da portare in assemblea. -->
             <template v-if="seiMesi.rendiconti.length">
                 <div class="flex items-center gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
-                    <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Rendiconto in assemblea</p>
+                    <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Rendición en asamblea</p>
                     <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger><Info class="w-3.5 h-3.5 text-slate-300 hover:text-primary cursor-help" /></TooltipTrigger>
@@ -437,35 +435,35 @@ const ricarica = () => router.reload({ only: ['seiMesi', 'compitiSeiMesi', 'widg
                         <p class="text-xs font-semibold" :class="classiDelColore(r.colore).testo">{{ testoGiorni(r.giorni) }}</p>
                     </div>
                     <div class="min-w-0 flex-1">
-                        <p class="text-sm font-bold text-slate-900 dark:text-white">Rendiconto {{ annoDi(r.esercizio.nome) }}</p>
-                        <p class="text-xs text-slate-600 dark:text-slate-300">da convocare in assemblea entro il {{ giorno(r.data) }}</p>
+                        <p class="text-sm font-bold text-slate-900 dark:text-white">Rendición {{ annoDi(r.esercizio.nome) }}</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300">convocar asamblea antes del {{ giorno(r.data) }}</p>
                         <p class="text-xs text-slate-500 dark:text-slate-400">{{ r.frase }}</p>
                         <p v-if="r.risposta?.frase" class="text-xs text-slate-600 dark:text-slate-300">{{ r.risposta.frase }}</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 lg:justify-end">
                         <CheckCircle2 v-if="r.stato === 'approvata'" class="h-5 w-5 text-emerald-500" />
                         <a v-else-if="r.passo" :href="r.url" class="inline-flex h-8 items-center gap-1 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground shadow-sm hover:bg-primary/90">
-                            {{ r.passo === 'apri' ? 'Apri il rendiconto' : 'Registra l\'approvazione' }} <ArrowRight class="h-3.5 w-3.5" />
+                            {{ r.passo === 'apri' ? 'Abrir rendición' : 'Registrar aprobación' }} <ArrowRight class="h-3.5 w-3.5" />
                         </a>
-                        <Link v-if="r.agenda" :href="indirizzoAgenda" data-testid="in-agenda" title="Apri l'agenda"
+                        <Link v-if="r.agenda" :href="indirizzoAgenda" data-testid="in-agenda" title="Abrir agenda"
                             class="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300 dark:hover:bg-emerald-900/40">
-                            <CalendarCheck class="h-3.5 w-3.5" /> In agenda il {{ giorno(r.agenda.giorno) }}
+                            <CalendarCheck class="h-3.5 w-3.5" /> En agenda el {{ giorno(r.agenda.giorno) }}
                         </Link>
                         <Button v-else-if="puoRispondere && r.stato !== 'approvata'" size="sm" variant="outline" class="h-8 gap-1 px-3 text-xs" @click="emit('rispondi', rispostaRendiconto(r, 'in_agenda'))">
-                            <CalendarPlus class="h-3.5 w-3.5" /> Mettilo in agenda
+                            <CalendarPlus class="h-3.5 w-3.5" /> Poner en agenda
                         </Button>
                         <DropdownMenu v-if="puoRispondere && r.stato === 'bozza'">
                             <DropdownMenuTrigger as-child>
-                                <button type="button" aria-label="Le risposte" data-testid="menu-risposte"
+                                <button type="button" aria-label="Respuestas" data-testid="menu-risposte"
                                     class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-400 shadow-sm hover:text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:hover:text-slate-200">
                                     <MoreHorizontal class="h-4 w-4" />
                                 </button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" class="w-56">
-                                <DropdownMenuItem class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'fatto'))">Fatto, con una nota</DropdownMenuItem>
-                                <DropdownMenuItem class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'non_serve'))">Non serve, con il motivo</DropdownMenuItem>
-                                <DropdownMenuItem class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'ricordamelo'))">Ricordamelo il…</DropdownMenuItem>
-                                <DropdownMenuItem v-if="r.risposta?.stato" class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'riapri'))">Riapri</DropdownMenuItem>
+                                <DropdownMenuItem class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'fatto'))">Hecho, con nota</DropdownMenuItem>
+                                <DropdownMenuItem class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'non_serve'))">No aplica, con motivo</DropdownMenuItem>
+                                <DropdownMenuItem class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'ricordamelo'))">Recuérdamelo el…</DropdownMenuItem>
+                                <DropdownMenuItem v-if="r.risposta?.stato" class="text-xs" @select="emit('rispondi', rispostaRendiconto(r, 'riapri'))">Reabrir</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>

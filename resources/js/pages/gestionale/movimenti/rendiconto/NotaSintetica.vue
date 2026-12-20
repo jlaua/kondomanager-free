@@ -15,7 +15,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import axios from 'axios';
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import GestionaleLayout from '@/layouts/GestionaleLayout.vue';
 import MovimentiLayout from '@/layouts/gestionale/MovimentiLayout.vue';
 import PageHeaderGuide from '@/components/PageHeaderGuide.vue';
@@ -156,7 +156,7 @@ const differenzaDi = (b: ContoBanca): number | null => {
     if (!scritta(v) || Number.isNaN(Number(v)) || bancaDi(b).data !== b.data) return null;
     return euroToCents(v) - b.contabilita;
 };
-const euroSegno = (c: number) => `${c < 0 ? 'sotto zero di ' : ''}€ ${inEuro(Math.abs(c))}`;
+const euroSegno = (c: number) => `${c < 0 ? 'sotto zero di ' : ''}${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'}\u00a0${inEuro(Math.abs(c))}`;
 // Le possibili cause di una differenza, con la correzione consigliata e «Ignora», stanno sotto il controllo della banca, nella scheda «Controlli».
 const hrefCause = generatePath('gestionale/:condominio/esercizi/:esercizio/rendiconto/controlli', base) + '#controllo-BC';
 // Dal controllo della banca («Scrivi il saldo della banca», `?banca=<cassa>`): la pagina si apre sul campo del saldo di quel conto.
@@ -391,7 +391,7 @@ const pageGuides = [
                                 <label class="flex items-center gap-2" data-cosa="contratti"><input v-model="cosa.contratti" type="checkbox" /> Contratti, polizze e verifiche ({{ daCopiare.contratti.length }}) e i dipendenti, da confermare</label>
                                 <ul v-if="daCopiare.contratti.length" class="pl-8 list-disc text-[11.5px]"><li v-for="(c, i) in daCopiare.contratti" :key="i">{{ props.tipi_contratto[c.tipo] ?? c.tipo }} · {{ c.cosa }}{{ c.con_chi ? ` · ${c.con_chi}` : '' }}</li></ul>
                                 <label class="flex items-center gap-2" data-cosa="debiti_certi"><input v-model="cosa.debiti_certi" type="checkbox" /> Altri debiti certi ({{ daCopiare.debiti_certi.length }})</label>
-                                <ul v-if="daCopiare.debiti_certi.length" class="pl-8 list-disc text-[11.5px]"><li v-for="(d, i) in daCopiare.debiti_certi" :key="i">{{ d.creditore }}{{ scritta(d.importo) ? ` · € ${inEuro(euroToCents(d.importo))}` : '' }}</li></ul>
+                                <ul v-if="daCopiare.debiti_certi.length" class="pl-8 list-disc text-[11.5px]"><li v-for="(d, i) in daCopiare.debiti_certi" :key="i">{{ d.creditore }}{{ scritta(d.importo) ? ` · ${($page.props as any).regional_tax?.moneda_simbolo ?? 'S/'}\u00a0${inEuro(euroToCents(d.importo))}` : '' }}</li></ul>
                                 <label class="flex items-center gap-2" data-cosa="dichiarazione"><input v-model="cosa.dichiarazione" type="checkbox" /> La dichiarazione su liti, impugnazioni e sinistri: resta da confermare, e non si stampa finché non la confermi</label>
                                 <ul class="pl-8 list-disc text-[11.5px]"><template v-for="(r, k) in daCopiare.dichiarazione" :key="k"><li v-if="rispostaCopiata(String(k), r)">{{ rispostaCopiata(String(k), r) }}</li></template></ul>
                                 <label class="flex items-center gap-2" data-cosa="da_decidere"><input v-model="cosa.da_decidere" type="checkbox" /> Le cose da decidere scritte da te ({{ daCopiare.da_decidere.length }})</label>
@@ -468,7 +468,7 @@ const pageGuides = [
                                             <label class="text-[12px]">Data del saldo <input v-model="bancaDi(b).data" type="date" class="h-8 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 text-[12px]" @input="tocca" /></label>
                                             <label class="text-[12px] flex items-center gap-1">Saldo secondo la banca <MoneyInput v-model="bancaDi(b).saldo" :money-options="opzioniSaldo" placeholder="in euro" class="h-8 w-36 text-[12px]" data-test="saldo-banca" @update:model-value="tocca" /></label>
                                             <span v-if="differenzaDi(b) === 0" class="text-[12px] text-emerald-700 dark:text-emerald-400" data-test="esito-banca">Coincidono.</span>
-                                            <span v-else-if="differenzaDi(b) !== null" class="text-[12px] text-amber-800 dark:text-amber-300" data-test="esito-banca">La differenza è €&nbsp;{{ inEuro(Math.abs(differenzaDi(b) as number)) }}, in più {{ (differenzaDi(b) as number) > 0 ? 'secondo la banca' : 'nella contabilità' }}.
+                                            <span v-else-if="differenzaDi(b) !== null" class="text-[12px] text-amber-800 dark:text-amber-300" data-test="esito-banca">La differenza è {{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}&nbsp;{{ inEuro(Math.abs(differenzaDi(b) as number)) }}, in più {{ (differenzaDi(b) as number) > 0 ? 'secondo la banca' : 'nella contabilità' }}.
                                                 <Link v-if="!modificata" :href="hrefCause" class="underline font-semibold whitespace-nowrap" data-test="cause-banca">Le possibili cause, nei controlli</Link></span>
                                         </div>
                                         <TestoDellaNota v-if="differenzaDi(b) !== null && differenzaDi(b) !== 0 || bancaDi(b).spiegazione !== ''" v-model="bancaDi(b).spiegazione" tipo="spiegazione" :testi="testi" :puo-salvare="props.puo_salvare_testi"

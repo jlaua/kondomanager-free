@@ -5,7 +5,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
 -->
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
-import { useForm, Head, Link, router } from '@inertiajs/vue3';
+import { useForm, Head, Link, router, usePage } from '@inertiajs/vue3';
 import GestionaleLayout from '@/layouts/GestionaleLayout.vue';
 import PageHeaderGuide from '@/components/PageHeaderGuide.vue';
 import { Button } from '@/components/ui/button';
@@ -40,15 +40,15 @@ import {
 const { euro } = useCurrencyFormatter();
 const { generateRoute } = usePermission();
 
-const moneyOptions = ref({
-    prefix: '€ ',
+const moneyOptions = computed(() => ({
+    prefix: `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'} `,
     suffix: '',
     thousands: '.',
     decimal: ',',
     precision: 2,
     allowBlank: false,
     masked: false
-});
+}));
 
 interface Fornitore {
     id: number;

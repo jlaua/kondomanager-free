@@ -1248,7 +1248,7 @@ const getImportoStyle = (riga: any) => {
                     <div class="space-y-1.5">
                         <Label class="text-xs font-bold uppercase tracking-wider text-slate-500">Importo</Label>
                         <div class="relative">
-                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">€</span>
+                            <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                             <MoneyInput v-model="formRimborso.importo" :money-options="moneyOptionsRimborso" :lazy="true" class="h-9 pl-6 text-sm text-left" />
                         </div>
                         <p class="text-xs text-slate-500" data-testid="importo-massimo">Al massimo {{ quotaScelta?.credito_formattato ?? '—' }}<template v-if="!quotaScelta?.frase_limite">, il credito disponibile su questa quota</template><template v-if="cassaScelta">; la cassa «{{ cassaScelta.nome }}» ha {{ cassaScelta.saldo_formattato }}</template>.</p>

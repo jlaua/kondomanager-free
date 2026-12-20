@@ -98,7 +98,7 @@ const FRASI_RIQUADRO: Record<string, string> = {
 };
 
 /** Una cifra all'italiana, con il punto anche nelle quattro cifre («1.250»: `toLocaleString('it-IT')` scrive «1250»). */
-export const numero = (n: number): string => new Intl.NumberFormat('it-IT', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
+export const numero = (n: number): string => new Intl.NumberFormat('es-PE', { useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
 
 /** «29/12/2025». */
 export const giornoItaliano = (g: string | null): string => (g ? g.slice(0, 10).split('-').reverse().join('/') : '');
@@ -113,14 +113,14 @@ export function testoSettimana(c: Pick<Conteggi, 'entro_30'>): string {
     return c.entro_30 > 0 ? `poi ${numero(c.entro_30)} entro 30 giorni` : 'nessuno fra 8 e 30 giorni';
 }
 
-/** I giorni della riga: «da 322 giorni», «da ieri», «oggi», «domani», «fra 12 giorni». */
+/** I giorni della riga: «hace 322 días», «desde ayer», «hoy», «mañana», «en 12 días». */
 export function testoQuando(giorni: number): string {
-    if (giorni < -1) return `da ${numero(-giorni)} giorni`;
-    if (giorni === -1) return 'da ieri';
-    if (giorni === 0) return 'oggi';
-    if (giorni === 1) return 'domani';
+    if (giorni < -1) return `hace ${numero(-giorni)} días`;
+    if (giorni === -1) return 'desde ayer';
+    if (giorni === 0) return 'hoy';
+    if (giorni === 1) return 'mañana';
 
-    return `fra ${numero(giorni)} giorni`;
+    return `en ${numero(giorni)} días`;
 }
 
 /** L'icona e il colore del tipo: l'icona è una chiave, che la riga traduce nel suo disegno. */

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) Vincenzo Vecchio — KondoManager, https://github.com/vince844/kondomanager-free
 // Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file.
+
+import { getCurrencySymbol } from '@/composables/useFormat';
 /**
  * I calcoli del grafico «Saldo previsto» della tesoreria a 30 giorni, fuori dal componente e senza Chart.js: i punti, le etichette, i
  * dati e le opzioni che il componente passa a Chart.js, il riquadro al passaggio del mouse, la descrizione per chi non vede il grafico e la tabella dei giorni.
@@ -61,10 +63,10 @@ export type Scenario = 'senza' | 'con_rate' | 'tutti';
 
 /** I tre scenari, nell'ordine dei pulsanti: il nome sul pulsante, la frase di che cosa conta, il nome dentro una frase. */
 export const SCENARI: ReadonlyArray<{ chiave: Scenario; etichetta: string; frase: string; nome: string }> = [
-    { chiave: 'senza', etichetta: 'Senza le rate', frase: 'Solo le fatture e i movimenti già registrati.', nome: 'senza le rate' },
-    { chiave: 'con_rate', etichetta: 'Con le rate in scadenza', frase: 'In più le rate dei condòmini che scadono nei 30 giorni, ognuna al suo giorno; le rate già scadute no.',
-        nome: 'con le rate in scadenza' },
-    { chiave: 'tutti', etichetta: 'Se pagano tutti', frase: 'In più anche le rate già scadute, al giorno di oggi.', nome: 'se pagano tutti' },
+    { chiave: 'senza', etichetta: 'Sin cuotas', frase: 'Solo facturas y movimientos ya registrados.', nome: 'sin cuotas' },
+    { chiave: 'con_rate', etichetta: 'Con cuotas por vencer', frase: 'Además, las cuotas de los propietarios que vencen en los 30 días, en su fecha; no las ya vencidas.',
+        nome: 'con cuotas por vencer' },
+    { chiave: 'tutti', etichetta: 'Si pagan todos', frase: 'Además, también las cuotas ya vencidas, al día de hoy.', nome: 'si pagan todos' },
 ];
 
 /** All'apertura: il più prudente. */
@@ -109,18 +111,18 @@ export const PIXEL_DELLE_SCRITTE = 12;
 const RAGGIO = 5;
 
 const numero = (n: number, decimali: number) =>
-    new Intl.NumberFormat('it-IT', { minimumFractionDigits: decimali, maximumFractionDigits: decimali, useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
+    new Intl.NumberFormat('es-PE', { minimumFractionDigits: decimali, maximumFractionDigits: decimali, useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
 
 /** «−€ 1.852,00», «€ 0,00», «€ 1.852,00»: i centesimi con il segno meno davanti all'euro. */
 export function euroSegno(centesimi: number): string {
-    const testo = `€ ${numero(Math.abs(centesimi) / 100, 2)}`;
+    const testo = `${getCurrencySymbol()} ${numero(Math.abs(centesimi) / 100, 2)}`;
 
     return centesimi < 0 ? `−${testo}` : testo;
 }
 
 /** Le cifre dell'asse, in euro interi: «€ 0», «€ 1.000», «−€ 500». */
 export function euroAsse(euro: number): string {
-    const testo = `€ ${numero(Math.abs(Math.round(euro)), 0)}`;
+    const testo = `${getCurrencySymbol()} ${numero(Math.abs(Math.round(euro)), 0)}`;
 
     return euro < 0 ? `−${testo}` : testo;
 }
@@ -147,12 +149,12 @@ export function puntiDelGrafico(sp: SaldoPrevisto, scenario: Scenario = SCENARIO
     return { etichette, valori, indiceSottoZero, raggi: sp.giorni.map((_, i) => (i === indiceSottoZero ? RAGGIO : 0)) };
 }
 
-/** La scritta in testa alla card nello scenario: lo stesso giorno del punto sul grafico, o «mai sotto zero». */
+/** La scritta in testa alla card nello scenario: lo stesso giorno del punto sul grafico, o «nunca bajo cero». */
 export function testoInTesta(sp: SaldoPrevisto, scenario: Scenario = SCENARIO_DI_SERIE): string {
     const { indiceSottoZero } = puntiDelGrafico(sp, scenario);
-    if (indiceSottoZero === null) return 'mai sotto zero';
+    if (indiceSottoZero === null) return 'nunca bajo cero';
 
-    return indiceSottoZero === 0 ? 'sotto zero da oggi' : `sotto zero dal ${giornoBreve(sp.giorni[indiceSottoZero].giorno)}`;
+    return indiceSottoZero === 0 ? 'bajo cero desde hoy' : `bajo cero desde el ${giornoBreve(sp.giorni[indiceSottoZero].giorno)}`;
 }
 
 /**
@@ -160,25 +162,25 @@ export function testoInTesta(sp: SaldoPrevisto, scenario: Scenario = SCENARIO_DI
  * scadono (nel saldo con le rate, fuori senza), e oggi le rate già scadute se pagano tutti.
  */
 function eventiDelGiorno(g: GiornoDelSaldo, scenario: Scenario = SCENARIO_DI_SERIE, rateScadute = 0, oggi = false): string[] {
-    const righe = g.voci_uscite.map((v) => `Scade: ${v.voce}, ${euroSegno(v.importo)}`);
+    const righe = g.voci_uscite.map((v) => `Vence: ${v.voce}, ${euroSegno(v.importo)}`);
     const altre = g.quante_uscite - g.voci_uscite.length;
     if (altre > 0) {
         const cifra = g.uscite - g.voci_uscite.reduce((s, v) => s + v.importo, 0);
-        righe.push(`e ${altre === 1 ? 'un\'altra fattura' : `altre ${altre} fatture`}, ${euroSegno(cifra)}`);
+        righe.push(`y ${altre === 1 ? 'otra factura' : `otras ${altre} facturas`}, ${euroSegno(cifra)}`);
     }
-    righe.push(...g.voci_registrati.map((v) => `Già registrato: ${v.voce}, ${euroSegno(v.importo)}`));
+    righe.push(...g.voci_registrati.map((v) => `Ya registrado: ${v.voce}, ${euroSegno(v.importo)}`));
     const altriRegistrati = g.quanti_registrati - g.voci_registrati.length;
     if (altriRegistrati > 0) {
-        righe.push(`e ${altriRegistrati === 1 ? 'un altro movimento registrato' : `altri ${altriRegistrati} movimenti registrati`}`);
+        righe.push(`y ${altriRegistrati === 1 ? 'otro movimiento registrado' : `otros ${altriRegistrati} movimientos registrados`}`);
     }
     // Le rate che scadono quel giorno: dal server divise dalle già scadute; da un server di prima, le entrate attese del giorno.
     const quanteRate = g.quante_rate_in_scadenza ?? g.quante_entrate;
     const rate = g.rate_in_scadenza ?? g.entrate;
     if (quanteRate > 0 && rate > 0) {
-        righe.push(`Rate dei condòmini che scadono: ${quanteRate}, ${euroSegno(rate)}${scenario === 'senza' ? ' (non sono in questo saldo)' : ''}`);
+        righe.push(`Cuotas de propietarios que vencen: ${quanteRate}, ${euroSegno(rate)}${scenario === 'senza' ? ' (no están en este saldo)' : ''}`);
     }
     if (oggi && scenario === 'tutti' && rateScadute > 0) {
-        righe.push(`Rate già scadute, se pagano tutti: ${euroSegno(rateScadute)}`);
+        righe.push(`Cuotas ya vencidas, si pagan todos: ${euroSegno(rateScadute)}`);
     }
 
     return righe;
@@ -189,17 +191,17 @@ export function righeDelRiquadro(sp: SaldoPrevisto, indice: number, scenario: Sc
     const saldo = saldiDelloScenario(sp, scenario)[indice] ?? 0;
     const eventi = eventiDelGiorno(sp.giorni[indice], scenario, sp.rateScaduteCents ?? 0, indice === 0);
 
-    return [`Saldo previsto ${scenarioDi(scenario).nome}: ${euroSegno(saldo)}`, ...(eventi.length ? eventi : ['Niente in scadenza'])];
+    return [`Saldo proyectado ${scenarioDi(scenario).nome}: ${euroSegno(saldo)}`, ...(eventi.length ? eventi : ['Sin vencimientos'])];
 }
 
 /** La descrizione del grafico nello scenario, per chi non lo vede (`aria-label`). */
 export function descrizioneDelGrafico(sp: SaldoPrevisto, scenario: Scenario = SCENARIO_DI_SERIE): string {
     const saldi = saldiDelloScenario(sp, scenario);
-    const base = `Saldo previsto giorno per giorno, ${scenarioDi(scenario).nome}: oggi ${euroSegno(saldi[0] ?? 0)}, fra 30 giorni ${euroSegno(saldi.at(-1) ?? 0)}`;
+    const base = `Saldo proyectado día por día, ${scenarioDi(scenario).nome}: hoy ${euroSegno(saldi[0] ?? 0)}, en 30 días ${euroSegno(saldi.at(-1) ?? 0)}`;
     const { indiceSottoZero } = puntiDelGrafico(sp, scenario);
-    if (indiceSottoZero === null) return `${base}; mai sotto zero.`;
+    if (indiceSottoZero === null) return `${base}; nunca bajo cero.`;
 
-    return `${base}; sotto zero dal ${giornoIntero(sp.giorni[indiceSottoZero].giorno)}, al più basso ${euroSegno(Math.min(...saldi))}.`;
+    return `${base}; bajo cero desde el ${giornoIntero(sp.giorni[indiceSottoZero].giorno)}, punto más bajo ${euroSegno(Math.min(...saldi))}.`;
 }
 
 /** La tabella dei giorni nello scenario: oggi, ogni giorno in cui succede qualcosa, l'ultimo. */
@@ -214,7 +216,7 @@ export function righeDellaTabella(sp: SaldoPrevisto, scenario: Scenario = SCENAR
             giorno: giornoIntero(g.giorno),
             saldo: euroSegno(saldi[i]),
             sottoZero: saldi[i] < 0,
-            cheCosa: eventi.length ? eventi.join('; ') : i === 0 ? 'Oggi' : 'Fra 30 giorni',
+            cheCosa: eventi.length ? eventi.join('; ') : i === 0 ? 'Hoy' : 'En 30 días',
         }));
 }
 
@@ -225,7 +227,7 @@ export function datiDelGrafico(sp: SaldoPrevisto, colori: ColoriDelGrafico, scen
     return {
         labels: p.etichette,
         datasets: [{
-            label: `Saldo previsto ${scenarioDi(scenario).nome}`,
+            label: `Saldo proyectado ${scenarioDi(scenario).nome}`,
             data: p.valori,
             stepped: true as const,
             borderColor: colori.linea,

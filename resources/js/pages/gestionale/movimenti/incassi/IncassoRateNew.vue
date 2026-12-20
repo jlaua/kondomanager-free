@@ -6,7 +6,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
 <script setup lang="ts">
 import { ref, watch, computed, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import axios from 'axios';
-import { useForm, Head } from '@inertiajs/vue3';
+import { useForm, Head, usePage } from '@inertiajs/vue3';
 import GestionaleLayout from '@/layouts/GestionaleLayout.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -97,15 +97,15 @@ const pageGuides = [
     },
 ];
 
-const moneyOptions = ref({
-    prefix: '€ ',
+const moneyOptions = computed(() => ({
+    prefix: `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'} `,
     suffix: '',
     thousands: '.',
     decimal: ',',
     precision: 2,
     allowBlank: false,
     masked: true
-});
+}));
 
 const {
     rawRateList,
@@ -271,7 +271,7 @@ let paganteDelPortale: number | null = null;
 const parseResiduoQuota = (value: string | number) => {
     if (typeof value === 'number') return value;
     if (!value) return 0;
-    let str = String(value).replace('€', '').trim();
+    let str = String(value).replace(/[€]|S\//g, '').trim();
     if (str.includes(',')) {
         str = str.replace(/\./g, '');
         str = str.replace(',', '.');

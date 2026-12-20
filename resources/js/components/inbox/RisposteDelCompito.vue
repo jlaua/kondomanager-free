@@ -43,16 +43,16 @@ const dopoLaScadenza = computed(() => (compito.value?.scadenza && giornoScelto.v
     ? fraseDopoLaScadenza(compito.value.scadenza) : null));
 const titolo = computed(() => {
     switch (voce.value) {
-        case 'fatto': return 'Fatto';
-        case 'non_serve': return bonifico.value ? 'Rifiuta la segnalazione' : 'Non serve';
-        default: return 'Ricordamelo';
+        case 'fatto': return 'Hecho';
+        case 'non_serve': return bonifico.value ? 'Rechazar reporte' : 'No aplica';
+        default: return 'Recuérdamelo';
     }
 });
 const etichettaConferma = computed(() => {
     switch (voce.value) {
-        case 'fatto': return 'Fatto';
-        case 'non_serve': return bonifico.value ? 'Rifiuta la segnalazione' : 'Registra';
-        default: return 'Ricordamelo';
+        case 'fatto': return 'Hecho';
+        case 'non_serve': return bonifico.value ? 'Rechazar reporte' : 'Registrar';
+        default: return 'Recuérdamelo';
     }
 });
 
@@ -115,19 +115,19 @@ defineExpose({ apri });
             </DialogHeader>
 
             <div class="grid gap-3 py-2 text-sm">
-                <p v-if="voce === 'fatto' && bonifico" class="text-xs text-slate-600 dark:text-slate-300">Chiude il compito. L'incasso si registra con «Registra l'incasso».</p>
-                <p v-if="voce === 'non_serve' && bonifico" class="text-xs text-slate-600 dark:text-slate-300">Il motivo lo legge il condòmino nel portale.</p>
+                <p v-if="voce === 'fatto' && bonifico" class="text-xs text-slate-600 dark:text-slate-300">Cierra la tarea. El cobro se registra con «Registrar cobro».</p>
+                <p v-if="voce === 'non_serve' && bonifico" class="text-xs text-slate-600 dark:text-slate-300">El motivo lo verá el propietario en el portal.</p>
                 <template v-if="voce === 'ricordamelo'">
-                    <p class="text-xs text-slate-600 dark:text-slate-300">Il giorno va nell'agenda.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">El día se agrega a la agenda.</p>
                     <p v-if="compito?.promemoria_a_parte" class="text-xs text-slate-600 dark:text-slate-300">{{ fraseDelPromemoriaAParte(compito.type) }}</p>
                     <div class="grid gap-1.5">
-                        <Label for="compito-giorno" class="text-xs">Il giorno</Label>
+                        <Label for="compito-giorno" class="text-xs">Fecha</Label>
                         <Input id="compito-giorno" v-model="giornoScelto" type="date" class="h-8 w-44 text-xs" data-testid="giorno" :min="domani" />
                         <p v-if="dopoLaScadenza" class="text-xs text-amber-700 dark:text-amber-400" data-testid="dopo-la-scadenza">{{ dopoLaScadenza }}</p>
                     </div>
                 </template>
                 <div class="grid gap-1.5">
-                    <Label for="compito-testo" class="text-xs">{{ voce === 'non_serve' ? 'Perché' : 'Una nota, se vuoi' }}</Label>
+                    <Label for="compito-testo" class="text-xs">{{ voce === 'non_serve' ? 'Motivo' : 'Una nota, si deseas' }}</Label>
                     <Textarea id="compito-testo" v-model="testo" rows="3" class="min-h-[80px] resize-none text-sm" @keydown.enter="invio" />
                 </div>
                 <ul v-if="Object.keys(errori).length" class="list-disc pl-4 text-xs text-rose-700 dark:text-rose-300" data-testid="errori">
@@ -136,7 +136,7 @@ defineExpose({ apri });
             </div>
 
             <DialogFooter class="gap-2">
-                <Button variant="outline" size="sm" :disabled="inCorso" @click="aperta = false">Annulla</Button>
+                <Button variant="outline" size="sm" :disabled="inCorso" @click="aperta = false">Cancelar</Button>
                 <Button size="sm" :variant="voce === 'non_serve' && bonifico ? 'destructive' : 'default'" :disabled="inCorso" data-testid="conferma" @click="conferma">
                     <Loader2 v-if="inCorso" class="mr-1 h-4 w-4 animate-spin" />
                     {{ etichettaConferma }}
@@ -148,7 +148,7 @@ defineExpose({ apri });
     <Dialog v-model:open="registroAperto">
         <DialogContent class="sm:max-w-[450px]" data-testid="finestra-registro">
             <DialogHeader>
-                <DialogTitle class="flex items-center gap-2"><History class="h-5 w-5 text-slate-500" /> Il registro</DialogTitle>
+                <DialogTitle class="flex items-center gap-2"><History class="h-5 w-5 text-slate-500" /> Historial</DialogTitle>
                 <DialogDescription class="text-slate-500 dark:text-slate-400">{{ compito?.title }}</DialogDescription>
             </DialogHeader>
             <ul class="space-y-1 py-2 text-xs text-slate-600 dark:text-slate-300">
@@ -157,7 +157,7 @@ defineExpose({ apri });
                 </li>
             </ul>
             <DialogFooter>
-                <Button variant="outline" size="sm" @click="registroAperto = false">Chiudi</Button>
+                <Button variant="outline" size="sm" @click="registroAperto = false">Cerrar</Button>
             </DialogFooter>
         </DialogContent>
     </Dialog>

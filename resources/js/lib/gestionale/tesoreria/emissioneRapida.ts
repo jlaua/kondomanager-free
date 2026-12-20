@@ -67,22 +67,22 @@ export function riepilogo(piano: PianoDellaFinestra | null | undefined, spuntate
     return { rate: scelte.length, condomini, cifra: scelte.reduce((s, r) => s + r.cifra, 0) };
 }
 
-const rate = (n: number) => (n === 1 ? '1 rata' : `${n} rate`);
-const condomini = (n: number) => (n === 1 ? '1 condòmino' : `${n} condòmini`);
+const rate = (n: number) => (n === 1 ? '1 cuota' : `${n} cuotas`);
+const condomini = (n: number) => (n === 1 ? '1 propietario' : `${n} propietarios`);
 
-/** «3 rate, 4 condòmini, € 3.000,00». */
+/** «3 cuotas, 4 propietarios, S/ 3,000.00». */
 export function testoDelRiepilogo(r: Riepilogo): string {
     return `${rate(r.rate)}, ${condomini(r.condomini)}, ${euroSegno(r.cifra)}`;
 }
 
-/** «Emetti 3 rate», «Emetti 1 rata»; senza rate spuntate «Emetti le rate» (il pulsante è spento). */
+/** «Emitir 3 cuotas», «Emitir 1 cuota»; sin cuotas seleccionadas «Emitir cuotas». */
 export function testoDelPulsante(n: number): string {
-    return n > 0 ? `Emetti ${rate(n)}` : 'Emetti le rate';
+    return n > 0 ? `Emitir ${rate(n)}` : 'Emitir cuotas';
 }
 
 /** Il nome del piano nel menu, con quante rate ha da emettere. */
 export function etichettaDelPiano(p: PianoDellaFinestra): string {
-    return `${p.piano} (${p.rate.length === 1 ? '1 rata da emettere' : `${p.rate.length} rate da emettere`})`;
+    return `${p.piano} (${p.rate.length === 1 ? '1 cuota por emitir' : `${p.rate.length} cuotas por emitir`})`;
 }
 
 /** I giorni fra due date «AAAA-MM-GG», contati sul calendario. */
@@ -92,11 +92,11 @@ function giorniFra(da: string, a: string): number {
     return Math.round((giorno(a) - giorno(da)) / 86_400_000);
 }
 
-/** La scadenza di una rata rispetto a oggi, con il tono: «scaduta da 45 giorni» rossa, «scade oggi» e i 30 giorni ambra, più avanti grigia. */
+/** La scadenza di una rata rispetto a oggi, con il tono: «vencida hace 45 días» roja, «vence hoy» y los 30 días ámbar, más adelante gris. */
 export function quandoScade(scadenza: string, oggi: string, fino: string): { testo: string; tono: 'scaduta' | 'presto' | 'avanti' } {
     const g = giorniFra(oggi, scadenza);
-    if (g < 0) return { testo: g === -1 ? 'scaduta ieri' : `scaduta da ${-g} giorni`, tono: 'scaduta' };
-    const testo = g === 0 ? 'scade oggi' : g === 1 ? 'scade domani' : `fra ${g} giorni`;
+    if (g < 0) return { testo: g === -1 ? 'vencida ayer' : `vencida hace ${-g} días`, tono: 'scaduta' };
+    const testo = g === 0 ? 'vence hoy' : g === 1 ? 'vence mañana' : `en ${g} días`;
 
     return { testo, tono: scadenza.slice(0, 10) <= fino ? 'presto' : 'avanti' };
 }
@@ -123,16 +123,16 @@ export type EsitoDellaRisposta =
 export function esitoDellaRisposta(flash: FlashDellEmissione | null | undefined, scelte: number): EsitoDellaRisposta {
     const messaggio = flash?.message ?? null;
     if (messaggio?.type === 'error') {
-        return { tipo: 'rifiuto', testo: messaggio.message ?? 'Le rate non sono state emesse.' };
+        return { tipo: 'rifiuto', testo: messaggio.message ?? 'Las cuotas no fueron emitidas.' };
     }
     const esito = flash?.esito_emissione ?? null;
     if (messaggio?.type === 'warning') {
-        return { tipo: 'nessuna', titolo: esito?.titolo ?? 'Nessuna rata emessa', testo: esito?.testo ?? messaggio.message ?? '' };
+        return { tipo: 'nessuna', titolo: esito?.titolo ?? 'Ninguna cuota emitida', testo: esito?.testo ?? messaggio.message ?? '' };
     }
-    const base = esito?.testo ?? (scelte === 1 ? 'È stata emessa 1 rata.' : `Sono state emesse ${scelte} rate.`);
+    const base = esito?.testo ?? (scelte === 1 ? 'Se ha emitido 1 cuota.' : `Se han emitido ${scelte} cuotas.`);
     const suggerimento = flash?.suggerimento_crediti ?? null;
 
-    return { tipo: 'emesse', titolo: esito?.titolo ?? 'Emissione completata', testo: suggerimento ? `${base}\n\n${suggerimento}` : base };
+    return { tipo: 'emesse', titolo: esito?.titolo ?? 'Emisión completada', testo: suggerimento ? `${base}\n\n${suggerimento}` : base };
 }
 
 /** Le frasi degli errori della richiesta, una volta ognuna (due rate di un altro piano danno la stessa frase). */
@@ -140,15 +140,10 @@ export function frasiDegliErrori(errori: Record<string, string | string[]> | nul
     return [...new Set(Object.values(errori ?? {}).flatMap((m) => (Array.isArray(m) ? m : [m])).filter((m): m is string => typeof m === 'string' && m !== ''))];
 }
 
-/**
- * L'interruttore «Rendi visibili ai condòmini»: l'esempio della «i», la spiegazione di acceso e spento, e la riga «Adesso: …». È l'interruttore della pagina del
- * piano, con lo stesso nome (`invia_notifiche`, che non manda notifiche), acceso di serie: acceso, la scadenza della rata compare nell'area dei condòmini;
- * spento, la rata va a giornale nascosta, e si pubblica dopo dalla pagina del piano.
- */
 export const AVVISA = {
-    titolo: 'Rendi visibili ai condòmini',
-    esempio: 'Per esempio: spegnilo se prima devi registrare i versamenti già arrivati, così nessuno vede da pagare una rata che ha già versato.',
-    spiegazione: 'Acceso: la scadenza delle rate compare subito nell\'area dei condòmini. Spento: le rate vanno a giornale, ma i condòmini non le vedono finché non le pubblichi.',
-    acceso: 'Adesso: i condòmini delle rate spuntate vedono la scadenza nella loro area. Di serie, come nella pagina del piano.',
-    spento: 'Adesso: le rate vanno a giornale e restano nascoste ai condòmini; le pubblichi con «Pubblica nascoste» nella pagina del piano.',
+    titolo: 'Hacer visibles a los propietarios',
+    esempio: 'Por ejemplo: apágalo si primero debes registrar los pagos ya recibidos, así nadie verá pendiente una cuota que ya pagó.',
+    spiegazione: 'Activado: el vencimiento de las cuotas aparece de inmediato en el portal de propietarios. Desactivado: las cuotas se contabilizan, pero los propietarios no las ven hasta que las publiques.',
+    acceso: 'Ahora: los propietarios de las cuotas marcadas verán el vencimiento en su portal. Activado por defecto, igual que en la página del plan.',
+    spento: 'Ahora: las cuotas se contabilizan y permanecen ocultas a los propietarios; podrás publicarlas con «Publicar ocultas» en la página del plan.',
 } as const;

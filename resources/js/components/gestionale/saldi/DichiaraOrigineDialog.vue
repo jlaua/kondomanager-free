@@ -10,7 +10,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
  * in un piano emesso e per le righe di un passaggio.
  */
 import { computed, ref, watch } from 'vue';
-import { router } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import { usePermission } from '@/composables/permissions';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -55,7 +55,7 @@ const alternaTutti = () => {
 };
 // Le voci del menu «Origine»: gli esercizi, le due voci senza esercizio, e la voce che toglie l'origine.
 const vociDelMenu = computed(() => [...opzioniOrigine(props.esercizi), { value: 'non_dichiarata', text: 'Togli l\'origine (non dichiarata)' }]);
-const euro = (c: number) => `€ ${new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions).format(c / 100)}`;
+const euro = (c: number) => `${(usePage().props as any).regional_tax?.moneda_simbolo ?? 'S/'} ${new Intl.NumberFormat((usePage().props as any).regional_tax?.formato_locale ?? 'es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions).format(c / 100)}`;
 
 function conferma() {
     const { origine, esercizio_origine_id } = daScelta(voce.value);

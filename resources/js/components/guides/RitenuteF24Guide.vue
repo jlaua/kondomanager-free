@@ -17,6 +17,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AlertTriangle, CalendarClock, Info, Landmark, Percent } from 'lucide-vue-next';
+import { getCurrencySymbol } from '@/composables/useFormat';
 
 defineProps<{
     open: boolean;
@@ -27,7 +28,7 @@ defineProps<{
 defineEmits(['update:open']);
 
 const soglia = (cents: number) =>
-    `€ ${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 }).format(cents / 100)}`;
+    `${getCurrencySymbol()} ${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 }).format(cents / 100)}`;
 </script>
 
 <template>

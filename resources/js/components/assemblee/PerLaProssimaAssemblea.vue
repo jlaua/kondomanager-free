@@ -62,7 +62,7 @@ function rileggi() {
     router.reload({ only: ['prossimaAssemblea'] });
 }
 function salvato(frase: string) {
-    toast({ title: 'Da portare in assemblea', description: frase });
+    toast({ title: 'Llevar a asamblea', description: frase });
     rileggi();
 }
 
@@ -83,7 +83,7 @@ function confermaNonServe() {
         preserveScroll: true,
         only: ['prossimaAssemblea', 'flash'],
         onSuccess: () => { nonServe.value = null; },
-        onError: (e: Record<string, string>) => { errore.value = Object.values(e)[0] ?? 'Il memo non si è chiuso. Riprova.'; },
+        onError: (e: Record<string, string>) => { errore.value = Object.values(e)[0] ?? 'No se pudo cerrar la nota. Intenta de nuevo.'; },
         onFinish: () => { inCorso.value = false; },
     });
 }
@@ -95,8 +95,8 @@ const pulsante = 'inline-flex h-9 items-center gap-1.5 rounded-md border border-
     <section class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" data-testid="per-la-prossima-assemblea">
         <header class="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
             <div class="min-w-0">
-                <h3 class="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white"><Gavel class="h-4 w-4" /> Per la prossima assemblea</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">I punti che aspettano un'assemblea di {{ condominioNome }}.</p>
+                <h3 class="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white"><Gavel class="h-4 w-4" /> Para la próxima asamblea</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Puntos pendientes para la próxima asamblea de {{ condominioNome }}.</p>
             </div>
             <span :class="[BADGE, CLASSI_DEL_BADGE.neutro, 'tabular-nums']" data-testid="totale-punti">{{ dati.totale }}</span>
         </header>
@@ -113,34 +113,33 @@ const pulsante = 'inline-flex h-9 items-center gap-1.5 rounded-md border border-
                     <DropdownMenu :modal="false">
                         <DropdownMenuTrigger as-child>
                             <button type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
-                                :aria-label="`Il punto «${p.testo}»`" data-testid="menu-punto"><MoreHorizontal class="h-4 w-4" /></button>
+                                :aria-label="`Punto «${p.testo}»`" data-testid="menu-punto"><MoreHorizontal class="h-4 w-4" /></button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" class="w-60">
                             <DropdownMenuItem v-if="p.apri" as-child class="text-xs">
                                 <Link :href="p.apri.url" data-testid="apri-punto"><ExternalLink class="h-3.5 w-3.5" /> {{ p.apri.voce }}</Link>
                             </DropdownMenuItem>
                             <template v-if="gestisce && p.memo">
-                                <DropdownMenuItem class="text-xs" data-testid="modifica-memo" @select="modifica(p.memo!)"><Pencil class="h-3.5 w-3.5" /> Modifica</DropdownMenuItem>
-                                <DropdownMenuItem class="text-xs" data-testid="non-serve-memo" @select="chiediNonServe(p.memo!)"><XCircle class="h-3.5 w-3.5" /> Non serve più</DropdownMenuItem>
+                                <DropdownMenuItem class="text-xs" data-testid="modifica-memo" @select="modifica(p.memo!)"><Pencil class="h-3.5 w-3.5" /> Editar</DropdownMenuItem>
+                                <DropdownMenuItem class="text-xs" data-testid="non-serve-memo" @select="chiediNonServe(p.memo!)"><XCircle class="h-3.5 w-3.5" /> Ya no aplica</DropdownMenuItem>
                             </template>
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>
             </li>
         </ul>
-        <!-- La card non rifà i conti della nota sintetica: se c'è, lo dice, e i suoi punti si vedono quando si prepara l'assemblea. -->
         <p v-if="dati.con_la_nota" class="border-t border-slate-100 px-4 py-2 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400" data-testid="punti-della-nota">
-            La nota sintetica può aggiungere altri punti: li vedi in «Prepara l'assemblea».
+            La nota sintética puede agregar otros puntos: podrás verlos en «Preparar asamblea».
         </p>
         <p v-if="dati.altre > 0" class="border-t border-slate-100 px-4 py-2 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400" data-testid="altre-punti">
-            e {{ dati.altre === 1 ? 'un altro' : `altri ${dati.altre}` }} · <Link :href="archivio" class="font-medium underline">Apri le assemblee</Link>
+            y {{ dati.altre === 1 ? 'otro más' : `otros ${dati.altre}` }} · <Link :href="archivio" class="font-medium underline">Abrir asambleas</Link>
         </p>
         <footer v-if="gestisce" class="flex flex-col gap-2 border-t border-slate-100 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center dark:border-slate-800">
             <Link v-if="inPreparazione" :href="inPreparazione" class="inline-flex h-9 items-center rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-                data-testid="apri-in-preparazione">Apri l'{{ dati.in_preparazione!.nome.charAt(0).toLowerCase() + dati.in_preparazione!.nome.slice(1) }}</Link>
+                data-testid="apri-in-preparazione">Abrir {{ dati.in_preparazione!.nome.charAt(0).toLowerCase() + dati.in_preparazione!.nome.slice(1) }}</Link>
             <Link v-else :href="prepara" class="inline-flex h-9 items-center rounded-md bg-slate-900 px-3 text-sm font-medium text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900"
-                data-testid="prepara-assemblea">Prepara l'assemblea</Link>
-            <button type="button" :class="pulsante" data-testid="aggiungi-un-punto" @click="aggiungi"><Plus class="h-4 w-4" />Aggiungi un punto</button>
+                data-testid="prepara-assemblea">Preparar asamblea</Link>
+            <button type="button" :class="pulsante" data-testid="aggiungi-un-punto" @click="aggiungi"><Plus class="h-4 w-4" />Agregar un punto</button>
         </footer>
 
         <FinestraDelMemo v-if="gestisce" v-model:open="finestra" :condominio-id="condominioId" :memo="memoInModifica" @salvato="salvato" />
@@ -148,19 +147,19 @@ const pulsante = 'inline-flex h-9 items-center gap-1.5 rounded-md border border-
         <Dialog :open="nonServe !== null" @update:open="(v: boolean) => { if (!v) nonServe = null; }">
             <DialogContent class="sm:max-w-[480px]" data-testid="finestra-non-serve" @open-auto-focus.prevent>
                 <DialogHeader>
-                    <DialogTitle>Non serve più</DialogTitle>
-                    <DialogDescription>Il memo esce dalla memoria del condominio, e il suo compito si chiude. Scrivi perché: resta con il memo.</DialogDescription>
+                    <DialogTitle>Ya no aplica</DialogTitle>
+                    <DialogDescription>El punto sale de la memoria del condominio y su tarea se cierra. Escribe el motivo: quedará guardado con el punto.</DialogDescription>
                 </DialogHeader>
                 <p v-if="nonServe" class="break-words text-sm text-slate-800 dark:text-slate-200">«{{ nonServe.testo }}»</p>
                 <label class="block">
-                    <span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Perché non serve più</span>
+                    <span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Por qué ya no aplica</span>
                     <textarea v-model="motivo" rows="2" class="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm dark:bg-slate-950" data-testid="motivo-non-serve"
-                        placeholder="Per esempio: il consiglio ha già deciso" />
+                        placeholder="Por ejemplo: la junta directiva ya decidió" />
                 </label>
                 <p v-if="errore" class="text-sm text-rose-700 dark:text-rose-400">{{ errore }}</p>
                 <div class="flex flex-col-reverse gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:justify-end dark:border-slate-800">
-                    <Button variant="outline" @click="nonServe = null">Annulla</Button>
-                    <Button :disabled="motivo.trim() === '' || inCorso" data-testid="conferma-non-serve" @click="confermaNonServe">{{ inCorso ? 'Un momento…' : 'Non serve più' }}</Button>
+                    <Button variant="outline" @click="nonServe = null">Cancelar</Button>
+                    <Button :disabled="motivo.trim() === '' || inCorso" data-testid="conferma-non-serve" @click="confermaNonServe">{{ inCorso ? 'Un momento…' : 'Ya no aplica' }}</Button>
                 </div>
             </DialogContent>
         </Dialog>

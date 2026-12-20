@@ -690,7 +690,7 @@ const guide = [
           <div class="flex-1 max-w-xs">
             <Label class="text-xs font-bold text-slate-600 dark:text-slate-300">Totale già raccolto</Label>
             <div class="relative mt-1">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">€</span>
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
               <MoneyInput v-model="totaleRaccolto" :money-options="moneyOptions"
                 class="pl-7 h-10 font-bold" />
             </div>
@@ -795,7 +795,7 @@ const guide = [
                 </td>
                 <td class="px-3 py-2.5">
                   <div class="relative w-32 ml-auto">
-                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">€</span>
+                    <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
                     <MoneyInput v-model="versato[r.chiave]" :money-options="moneyOptions"
                       class="pl-5 h-8 text-right text-xs font-semibold" />
                   </div>

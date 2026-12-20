@@ -139,11 +139,11 @@ const apriEmissione = (a: AzioneConsigliata) => {
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex min-w-0 items-center gap-2">
                         <div class="shrink-0 rounded-lg bg-indigo-100 p-1.5 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300"><Sparkles class="h-4 w-4" /></div>
-                        <SheetTitle class="text-lg font-bold text-slate-900 dark:text-white">Tesoreria: che cosa puoi fare</SheetTitle>
+                        <SheetTitle class="text-lg font-bold text-slate-900 dark:text-white">Tesorería: qué puedes hacer</SheetTitle>
                     </div>
                     <SheetClose data-testid="chiudi-cassetto"
                         class="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200">
-                        <X class="h-4 w-4" /> Chiudi
+                        <X class="h-4 w-4" /> Cerrar
                     </SheetClose>
                 </div>
                 <SheetDescription class="mt-2 max-w-[640px] text-sm text-slate-600 dark:text-slate-300" data-testid="situazione"><span v-for="(p, i) in pezziDellaSituazione" :key="i" :class="p.tono ? TONI[p.tono] : ''">{{ p.testo }}</span></SheetDescription>
@@ -153,12 +153,12 @@ const apriEmissione = (a: AzioneConsigliata) => {
                 <!-- Il grafico con tre linee e la legenda. -->
                 <section>
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Il saldo nei prossimi 30 giorni</h3>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">El saldo en los próximos 30 días</h3>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300" data-testid="legenda">
-                            <span class="flex items-center gap-1.5"><span class="h-0.5 w-4 rounded bg-indigo-600 dark:bg-indigo-400"></span>Simulazione</span> <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-emerald-500 dark:border-emerald-400"></span>Se pagano tutti</span> <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-slate-400 dark:border-slate-500"></span>Senza le rate</span>
+                            <span class="flex items-center gap-1.5"><span class="h-0.5 w-4 rounded bg-indigo-600 dark:bg-indigo-400"></span>Simulación</span> <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-emerald-500 dark:border-emerald-400"></span>Si pagan todos</span> <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-slate-400 dark:border-slate-500"></span>Sin cuotas</span>
                         </div>
                     </div>
-                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">La simulazione è il saldo con le rate in scadenza e la parte delle rate già scadute che scegli qui sotto. Le altre due linee sono i limiti.</p>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">La simulación es el saldo con las cuotas por vencer y la parte de las cuotas ya vencidas que elijas abajo. Las otras dos líneas son los límites.</p>
                     <div class="mt-3 h-64 w-full" role="img" :aria-label="descrizioneDelGraficoGrande(saldoPrevisto, recuperato)" data-testid="grafico-azioni">
                         <GraficoTreLinee v-if="open" :saldo-previsto="saldoPrevisto" :recuperato="recuperato" />
                     </div>
@@ -173,35 +173,35 @@ const apriEmissione = (a: AzioneConsigliata) => {
                     <template v-if="recupero.cifra > 0">
                         <div class="relative mt-3">
                             <input v-model.number="recuperato" type="range" min="0" :max="recupero.cifra" step="1" data-testid="cursore"
-                                aria-label="Quanto recuperi delle rate già scadute" class="w-full accent-indigo-600 dark:accent-indigo-400" />
+                                aria-label="Cuánto recuperas de las cuotas ya vencidas" class="w-full accent-indigo-600 dark:accent-indigo-400" />
                             <div v-if="laTacca" class="pointer-events-none absolute -top-1 h-5 w-0.5 bg-amber-500" :style="{ left: `${laTacca.posizione}%` }" aria-hidden="true"></div>
                         </div>
                         <div class="mt-1.5 flex justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                            <span>niente</span>
+                            <span>nada</span>
                             <button v-if="laTacca" type="button" data-testid="tacca-testo" class="font-semibold text-amber-700 hover:underline dark:text-amber-400" @click="portaAQuantoBasta">{{ laTacca.testo }}</button>
-                            <span data-testid="tutte" class="text-right">tutte, {{ euroSegno(recupero.cifra) }}</span>
+                            <span data-testid="tutte" class="text-right">todas, {{ euroSegno(recupero.cifra) }}</span>
                         </div>
-                        <p v-if="laTacca?.oltre" class="mt-1 text-xs text-amber-800 dark:text-amber-300">Anche recuperando tutte le rate già scadute il saldo con le rate in scadenza va sotto zero: il recupero da solo non basta.</p>
+                        <p v-if="laTacca?.oltre" class="mt-1 text-xs text-amber-800 dark:text-amber-300">Incluso recuperando todas las cuotas ya vencidas, el saldo con las cuotas por vencer cae bajo cero: la recuperación por sí sola no basta.</p>
                     </template>
-                    <p v-else class="mt-2 text-xs text-slate-500 dark:text-slate-400">Non ci sono rate già scadute da recuperare.</p>
+                    <p v-else class="mt-2 text-xs text-slate-500 dark:text-slate-400">No hay cuotas ya vencidas por recuperar.</p>
                     <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" data-testid="cifra-simulazione"><p class="text-xs text-slate-500 dark:text-slate-400">Il punto più basso</p> <p class="text-base font-bold tabular-nums" :class="coloreCifra(cifre.minimo)">{{ euroSegno(cifre.minimo) }}</p></div>
-                        <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" data-testid="cifra-simulazione"><p class="text-xs text-slate-500 dark:text-slate-400">Giorni sotto zero</p> <p class="text-base font-bold tabular-nums" :class="cifre.giorniSottoZero ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'">{{ testoGiorniSottoZero(cifre.giorniSottoZero) }}</p></div>
-                        <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" data-testid="cifra-simulazione"><p class="text-xs text-slate-500 dark:text-slate-400">Fra 30 giorni</p> <p class="text-base font-bold tabular-nums" :class="coloreCifra(cifre.fine)">{{ euroSegno(cifre.fine) }}</p></div>
+                        <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" data-testid="cifra-simulazione"><p class="text-xs text-slate-500 dark:text-slate-400">Punto más bajo</p> <p class="text-base font-bold tabular-nums" :class="coloreCifra(cifre.minimo)">{{ euroSegno(cifre.minimo) }}</p></div>
+                        <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" data-testid="cifra-simulazione"><p class="text-xs text-slate-500 dark:text-slate-400">Días bajo cero</p> <p class="text-base font-bold tabular-nums" :class="cifre.giorniSottoZero ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'">{{ testoGiorniSottoZero(cifre.giorniSottoZero) }}</p></div>
+                        <div class="rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900" data-testid="cifra-simulazione"><p class="text-xs text-slate-500 dark:text-slate-400">En 30 días</p> <p class="text-base font-bold tabular-nums" :class="coloreCifra(cifre.fine)">{{ euroSegno(cifre.fine) }}</p></div>
                     </div>
                 </section>
 
                 <!-- Le azioni consigliate: con «Scelgo io» nel condominio non ci sono. -->
                 <section v-if="suggerisce" data-testid="sezione-azioni">
-                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Azioni consigliate</h3>
-                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Calcolate dai numeri qui sopra; la scelta resta tua.</p>
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">Acciones recomendadas</h3>
+                    <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Calculadas a partir de los números anteriores; la decisión es tuya.</p>
                     <!-- L'esito dell'emissione dalla finestra: la tesoreria qui sopra e le azioni qui sotto sono già quelle di dopo. -->
                     <div v-if="esitoEmissione" role="status" data-testid="esito-emissione"
                         class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
                         <div class="flex items-start justify-between gap-3">
                             <p class="font-bold">{{ esitoEmissione.titolo }}</p>
                             <button type="button" data-testid="chiudi-esito" class="shrink-0 rounded-md px-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-900/40"
-                                @click="esitoEmissione = null">Chiudi</button>
+                                @click="esitoEmissione = null">Cerrar</button>
                         </div>
                         <p v-for="(capoverso, k) in capoversiDellEsito" :key="k" class="mt-1 text-xs" data-testid="capoverso-esito">{{ capoverso }}</p>
                     </div>
@@ -213,15 +213,13 @@ const apriEmissione = (a: AzioneConsigliata) => {
                                 <div class="min-w-0 flex-1">
                                     <p class="text-sm font-bold text-slate-900 dark:text-white">{{ a.titolo }}</p>
                                     <p class="mt-1 text-xs text-slate-600 dark:text-slate-400" data-testid="frase-azione"><span v-for="(p, k) in a.frase" :key="k" :class="p.tono === 'forte' ? 'font-bold text-slate-800 dark:text-slate-200' : ''">{{ p.testo }}</span></p>
-                                    <!-- Le persone del recupero, sotto la frase che finisce ai due punti: una riga per persona. Al telefono ogni riga è una card, con il nome
-                                         della colonna accanto al valore; da 768 pixel una tabella, con i nomi delle colonne in testa. -->
                                     <table v-if="a.tabella?.righe.length" data-testid="tabella-persone" class="mt-2 block w-full border-collapse text-xs text-slate-700 dark:text-slate-300 md:table">
                                         <thead class="hidden md:table-header-group">
                                             <tr class="border-b border-slate-200 text-left text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                                                <th scope="col" class="px-2 py-1.5 font-semibold">Chi</th>
-                                                <th scope="col" class="px-2 py-1.5 font-semibold">Unità</th>
-                                                <th scope="col" class="px-2 py-1.5 text-right font-semibold">Rate scadute</th>
-                                                <th scope="col" class="px-2 py-1.5 font-semibold">Ultima lettera</th>
+                                                <th scope="col" class="px-2 py-1.5 font-semibold">Quién</th>
+                                                <th scope="col" class="px-2 py-1.5 font-semibold">Unidad</th>
+                                                <th scope="col" class="px-2 py-1.5 text-right font-semibold">Cuotas vencidas</th>
+                                                <th scope="col" class="px-2 py-1.5 font-semibold">Última carta</th>
                                             </tr>
                                         </thead>
                                         <tbody class="block space-y-2 md:table-row-group md:space-y-0">
@@ -229,16 +227,16 @@ const apriEmissione = (a: AzioneConsigliata) => {
                                                 class="block rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-700 md:table-row md:rounded-none md:border-0 md:border-b md:border-slate-100 md:p-0 md:dark:border-slate-800">
                                                 <td data-colonna="chi" class="block pb-1 md:table-cell md:px-2 md:py-1.5"><span data-valore class="break-words font-bold text-slate-900 dark:text-white">{{ r.nome }}</span></td>
                                                 <td data-colonna="unita" class="flex items-baseline justify-between gap-3 py-0.5 md:table-cell md:px-2 md:py-1.5">
-                                                    <span data-etichetta class="shrink-0 text-slate-500 dark:text-slate-400 md:hidden">Unità</span><span data-valore class="text-right md:text-left">{{ r.unita || '—' }}</span>
+                                                    <span data-etichetta class="shrink-0 text-slate-500 dark:text-slate-400 md:hidden">Unidad</span><span data-valore class="text-right md:text-left">{{ r.unita || '—' }}</span>
                                                 </td>
                                                 <td data-colonna="rate" class="flex items-baseline justify-between gap-3 py-0.5 md:table-cell md:px-2 md:py-1.5 md:text-right">
-                                                    <span data-etichetta class="shrink-0 text-slate-500 dark:text-slate-400 md:hidden">Rate scadute</span><span data-valore class="whitespace-nowrap tabular-nums">{{ euroSegno(r.cifra) }}</span>
+                                                    <span data-etichetta class="shrink-0 text-slate-500 dark:text-slate-400 md:hidden">Cuotas vencidas</span><span data-valore class="whitespace-nowrap tabular-nums">{{ euroSegno(r.cifra) }}</span>
                                                 </td>
                                                 <td data-colonna="lettera" class="flex items-baseline justify-between gap-3 py-0.5 md:table-cell md:px-2 md:py-1.5">
-                                                    <span data-etichetta class="shrink-0 text-slate-500 dark:text-slate-400 md:hidden">Ultima lettera</span>
+                                                    <span data-etichetta class="shrink-0 text-slate-500 dark:text-slate-400 md:hidden">Última carta</span>
                                                     <span v-if="r.lettera" data-valore class="text-right md:text-left">{{ r.lettera }}</span>
                                                     <span v-else data-valore data-testid="nessuna-lettera"
-                                                        class="inline-flex rounded-md border border-slate-200 bg-slate-50 px-1.5 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">nessuna</span>
+                                                        class="inline-flex rounded-md border border-slate-200 bg-slate-50 px-1.5 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">ninguna</span>
                                                 </td>
                                             </tr>
                                             <tr v-if="a.tabella.altre" class="block md:table-row">
@@ -249,7 +247,7 @@ const apriEmissione = (a: AzioneConsigliata) => {
                                     <template v-if="a.dettagli?.length">
                                         <button type="button" class="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
                                             data-testid="mostra-dettagli" :aria-expanded="aperti.has(i)" @click="aperti.has(i) ? aperti.delete(i) : aperti.add(i)">
-                                            {{ aperti.has(i) ? 'Nascondi le rate' : 'Mostra le rate' }}<ChevronDown class="h-3.5 w-3.5 transition-transform" :class="aperti.has(i) ? 'rotate-180' : ''" />
+                                            {{ aperti.has(i) ? 'Ocultar cuotas' : 'Mostrar cuotas' }}<ChevronDown class="h-3.5 w-3.5 transition-transform" :class="aperti.has(i) ? 'rotate-180' : ''" />
                                         </button>
                                         <ul v-if="aperti.has(i)" class="mt-1 space-y-0.5 text-xs text-slate-600 dark:text-slate-400" data-testid="dettagli-azione">
                                             <li v-for="(d, k) in a.dettagli" :key="k" class="tabular-nums">{{ d }}</li>
@@ -258,8 +256,6 @@ const apriEmissione = (a: AzioneConsigliata) => {
                                     <p v-if="a.nota" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400" :data-testid="a.chiave === 'recupero' ? 'prima-di-sollecitare' : 'nota-azione'">{{ a.nota }}</p>
                                 </div>
                             </div>
-                            <!-- I pulsanti in una colonna, larghi uguali: il primo pieno (il sollecito) o a contorno; «Registra gli incassi» sotto, a contorno. Al telefono
-                                 la colonna è larga quanto la card. -->
                             <div class="flex w-full shrink-0 flex-col gap-2 self-start sm:w-48 sm:self-center">
                                 <button v-if="a.pulsante.tipo === 'lettera'" type="button" data-testid="pulsante-azione"
                                     class="inline-flex h-9 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-slate-900 px-3 text-xs font-bold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
@@ -270,7 +266,7 @@ const apriEmissione = (a: AzioneConsigliata) => {
                                 <Link v-if="a.secondo && rotta('movimenti-rate.create')" :href="rotta('movimenti-rate.create')!" data-testid="pulsante-incassi" :class="PULSANTE_A_CONTORNO">{{ a.secondo.testo }}<ArrowRight class="h-3.5 w-3.5" /></Link>
                             </div>
                         </div>
-                        <p v-if="azioni.length === 0" class="text-xs text-slate-500 dark:text-slate-400">Con le rate in scadenza il saldo non va sotto zero nei 30 giorni: nessuna azione da consigliare.</p>
+                        <p v-if="azioni.length === 0" class="text-xs text-slate-500 dark:text-slate-400">Con las cuotas por vencer el saldo no cae bajo cero en los 30 días: no hay acciones recomendadas.</p>
                         <p class="flex items-start gap-1.5 pt-1 text-xs text-slate-500 dark:text-slate-400" data-testid="riga-scadenze"><Info class="mt-0.5 h-3.5 w-3.5 shrink-0" />{{ RIGA_DELLE_SCADENZE }}</p>
                     </div>
                 </section>

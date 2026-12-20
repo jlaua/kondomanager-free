@@ -23,8 +23,8 @@ defineProps<{ condominioNome: string; righe: (CosaDaFare & { delibera: string; a
     <section class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" data-testid="delibere-da-eseguire">
         <header class="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
             <div class="min-w-0">
-                <h3 class="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white"><Gavel class="h-4 w-4" aria-hidden="true" /> Delibere da eseguire</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Le delibere di {{ condominioNome }} che aspettano ancora qualcosa.</p>
+                <h3 class="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white"><Gavel class="h-4 w-4" aria-hidden="true" /> Acuerdos por ejecutar</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Acuerdos de {{ condominioNome }} que aún tienen acciones pendientes.</p>
             </div>
             <span :class="[BADGE, CLASSI_DEL_BADGE.ambra]" data-testid="quante">{{ righe.length }}</span>
         </header>
@@ -34,7 +34,7 @@ defineProps<{ condominioNome: string; righe: (CosaDaFare & { delibera: string; a
                     <p class="break-words text-sm text-slate-900 dark:text-slate-100">{{ r.testo }}</p>
                     <p class="flex flex-wrap items-center gap-x-1 break-words text-xs text-slate-500 dark:text-slate-400">
                         <CalendarClock v-if="r.entro_il" class="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{{ [r.entro_il ? `entro il ${giornoItaliano(r.entro_il)}` : null, r.delibera, r.chi].filter(Boolean).join(' · ') }}</span>
+                        <span>{{ [r.entro_il ? `antes del ${giornoItaliano(r.entro_il)}` : null, r.delibera, r.chi].filter(Boolean).join(' · ') }}</span>
                     </p>
                 </div>
                 <Link v-if="r.azione?.url" :href="r.azione.url" class="inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
