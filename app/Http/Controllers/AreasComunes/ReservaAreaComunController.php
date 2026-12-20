@@ -40,7 +40,7 @@ class ReservaAreaComunController extends Controller
 
         $query = ReservaAreaComun::query()
             ->with([
-                'areaComun:id,nombre,condominio_id,hora_apertura,hora_cierre,tarifa,requiere_aprobacion',
+                'areaComun:id,nombre,tipo_espacio,condominio_id,hora_apertura,hora_cierre,tarifa,requiere_aprobacion',
                 'condominio:id,nome',
                 'immobile:id,condominio_id,interno,nome,codice_immobile',
                 'user:id,name,email',
@@ -76,6 +76,7 @@ class ReservaAreaComunController extends Controller
             'id' => $r->id,
             'area_comun_id' => $r->area_comun_id,
             'area_nombre' => $r->areaComun?->nombre ?? '—',
+            'area_tipo_espacio' => $r->areaComun?->tipo_espacio ?? AreaComun::TIPO_OTRO,
             'condominio_id' => $r->condominio_id,
             'condominio_nome' => $r->condominio?->nome ?? '—',
             'immobile_id' => $r->immobile_id,
@@ -91,6 +92,7 @@ class ReservaAreaComunController extends Controller
             'estado' => $r->estado,
             'monto_tarifa' => (float) $r->monto_tarifa,
             'notas_residente' => $r->notas_residente,
+            'acepto_reglamento' => (bool) $r->acepto_reglamento,
             'motivo_resolucion' => $r->motivo_resolucion,
             'resuelto_por' => $r->resueltoPor?->name,
             'resuelto_en' => $r->resuelto_en?->format('d/m/Y H:i'),
@@ -120,6 +122,7 @@ class ReservaAreaComunController extends Controller
                 'id' => $a->id,
                 'condominio_id' => $a->condominio_id,
                 'nombre' => $a->nombre,
+                'tipo_espacio' => $a->tipo_espacio ?? AreaComun::TIPO_OTRO,
                 'hora_apertura' => substr((string) $a->hora_apertura, 0, 5),
                 'hora_cierre' => substr((string) $a->hora_cierre, 0, 5),
                 'aforo_maximo' => $a->aforo_maximo,

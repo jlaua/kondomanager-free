@@ -8,6 +8,7 @@ namespace App\Http\Controllers\Medidores;
 use App\Http\Controllers\Controller;
 use App\Models\Condominio;
 use App\Models\Immobile;
+use App\Models\LecturaMedidor;
 use App\Models\Medidor;
 use App\Traits\HandleFlashMessages;
 use Illuminate\Http\RedirectResponse;
@@ -94,6 +95,8 @@ class MedidorController extends Controller
                     'ultima_fecha' => $ultima?->fecha_lectura?->format('Y-m-d'),
                     'ultimo_periodo' => $ultima?->periodo,
                     'ultimo_consumo' => $ultima ? (float) $ultima->consumo : null,
+                    'ultimo_precio_unitario' => $ultima ? (float) ($ultima->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO) : null,
+                    'ultimo_monto_calculado' => $ultima ? (float) ($ultima->monto_calculado ?? 0) : null,
                     'lecturas_count' => (int) ($m->lecturas_count ?? 0),
                     'lecturas_pendientes_count' => (int) ($m->lecturas_pendientes_count ?? 0),
                     'activo' => (bool) $m->activo,
@@ -132,6 +135,7 @@ class MedidorController extends Controller
             ],
             'periodoActual' => now()->format('Y-m'),
             'fechaActual' => now()->format('Y-m-d'),
+            'defaultPrecioUnitario' => LecturaMedidor::DEFAULT_PRECIO_UNITARIO,
         ]);
     }
 

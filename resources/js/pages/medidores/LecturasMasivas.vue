@@ -42,11 +42,13 @@ const props = defineProps<{
   periodo: string;
   tipo: string | null;
   fechaActual: string;
+  defaultPrecioUnitario?: number;
   medidores: BulkMedidorRow[];
 }>();
 
-const page = usePage<{ flash?: { message?: Flash } }>();
+const page = usePage<{ flash?: { message?: Flash }; regional_tax?: { moneda_simbolo?: string } }>();
 const flashMessage = computed(() => page.props.flash?.message);
+const monedaSimbolo = computed(() => page.props.regional_tax?.moneda_simbolo ?? 'S/');
 
 const condominioId = ref<string>(props.selectedCondominioId ? String(props.selectedCondominioId) : '');
 const periodo = ref<string>(props.periodo);
@@ -65,6 +67,7 @@ const form = useForm({
   condominio_id: props.selectedCondominioId ?? ('' as string | number),
   periodo: props.periodo,
   fecha_lectura: props.fechaActual,
+  precio_unitario: (props.defaultPrecioUnitario ?? 4.075) as string | number,
   lecturas: buildEntries(props.medidores),
 });
 
@@ -112,6 +115,28 @@ const totalConsumo = computed(() => {
     return c !== null && c >= 0 ? acc + c : acc;
   }, 0);
 });
+
+function calcMonto(row: BulkMedidorRow, entry: BatchEntry): number | null {
+  const c = calcConsumo(row, entry);
+  if (c === null || c < 0) return null;
+  const tarifa = Number(form.precio_unitario);
+  if (Number.isNaN(tarifa) || tarifa < 0) return null;
+  return Number((c * tarifa).toFixed(2));
+}
+
+const totalMonto = computed(() => {
+  return props.medidores.reduce((acc, row, idx) => {
+    const entry = form.lecturas[idx];
+    if (!entry) return acc;
+    const m = calcMonto(row, entry);
+    return m !== null ? acc + m : acc;
+  }, 0);
+});
+
+function formatMoney(value: number | null): string {
+  if (value === null || value === undefined) return '—';
+  return `${monedaSimbolo.value} ${Number(value).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
 
 const exportCsvUrl = computed(() => {
   const params = new URLSearchParams();
@@ -185,9 +210,9 @@ function formatNumber(value: number | null): string {
         {{ (form.errors as Record<string, string>).lecturas }}
       </div>
 
-      <!-- Selectores de Condominio, Periodo y Fecha -->
+      <!-- Selectores de Condominio, Periodo, Fecha y Tarifa -->
       <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-950 p-4 shadow-sm">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-5">
           <div>
             <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Condominio</label>
             <select
@@ -233,6 +258,20 @@ function formatNumber(value: number | null): string {
               class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
             />
           </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              Tarifa unitaria ({{ monedaSimbolo }})
+            </label>
+            <input
+              v-model="form.precio_unitario"
+              type="number"
+              step="0.0001"
+              min="0"
+              required
+              class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+            />
+          </div>
         </div>
       </div>
 
@@ -248,13 +287,14 @@ function formatNumber(value: number | null): string {
                   <th class="px-4 py-3 text-right">Lectura anterior</th>
                   <th class="px-4 py-3 w-44">Lectura actual</th>
                   <th class="px-4 py-3 text-right">Consumo</th>
+                  <th class="px-4 py-3 text-right">Monto ({{ monedaSimbolo }})</th>
                   <th class="px-4 py-3 text-center">Reemplazo</th>
                   <th class="px-4 py-3">Observaciones</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                 <tr v-if="medidores.length === 0">
-                  <td colspan="7" class="px-4 py-10 text-center text-slate-500">
+                  <td colspan="8" class="px-4 py-10 text-center text-slate-500">
                     No hay medidores activos para el condominio y filtro seleccionados.
                   </td>
                 </tr>
@@ -303,6 +343,12 @@ function formatNumber(value: number | null): string {
                     </template>
                     <span v-else class="text-slate-400">—</span>
                   </td>
+                  <td class="px-4 py-3 text-right font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                    <template v-if="form.lecturas[index] && calcMonto(row, form.lecturas[index]) !== null">
+                      {{ formatMoney(calcMonto(row, form.lecturas[index])) }}
+                    </template>
+                    <span v-else class="text-slate-400">—</span>
+                  </td>
                   <td class="px-4 py-3 text-center">
                     <input
                       v-if="form.lecturas[index]"
@@ -333,7 +379,8 @@ function formatNumber(value: number | null): string {
           >
             <div class="text-sm text-slate-600 dark:text-slate-400">
               Lecturas completadas: <strong>{{ filledCount }}</strong> de {{ medidores.length }}
-              · Consumo acumulado ingresado: <strong>{{ formatNumber(totalConsumo) }}</strong>
+              · Consumo acumulado: <strong>{{ formatNumber(totalConsumo) }}</strong>
+              · Monto total estimado: <strong>{{ formatMoney(totalMonto) }}</strong>
             </div>
 
             <Button type="submit" :disabled="form.processing || filledCount === 0">

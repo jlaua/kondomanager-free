@@ -38,6 +38,7 @@ class ReservaAreaComun extends Model
         'estado',
         'monto_tarifa',
         'notas_residente',
+        'acepto_reglamento',
         'motivo_resolucion',
         'resuelto_por',
         'resuelto_en',
@@ -51,6 +52,7 @@ class ReservaAreaComun extends Model
         'fecha' => 'date:Y-m-d',
         'cantidad_invitados' => 'integer',
         'monto_tarifa' => 'decimal:2',
+        'acepto_reglamento' => 'boolean',
         'resuelto_por' => 'integer',
         'resuelto_en' => 'datetime',
     ];

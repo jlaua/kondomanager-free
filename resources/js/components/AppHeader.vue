@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { getInitials } from '@/composables/useInitials';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Settings, BookText, Folders, Megaphone, LayoutGrid, Menu, CalendarClock, House, SquareLibrary, Tags, ChevronRight, BriefcaseBusiness, UsersRound, List, DownloadCloud, Files, MessageSquare, Gauge, CalendarCheck } from 'lucide-vue-next';
+import { Settings, BookText, Folders, Megaphone, LayoutGrid, Menu, CalendarClock, House, SquareLibrary, Tags, ChevronRight, BriefcaseBusiness, UsersRound, List, DownloadCloud, Files, MessageSquare, Gauge, CalendarCheck, Receipt, QrCode, Package } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { usePermission } from "@/composables/permissions";
 import { Permission } from '@/enums/Permission';
@@ -95,6 +95,9 @@ const mainNavItems = computed<NavItem[]>(() => [
             { type: 'link', title: 'Medidores y lecturas', icon: Gauge, href: '/admin/medidores', permissions: [Permission.ACCESS_ADMIN_PANEL] },
             { type: 'link', title: 'Áreas comunes', icon: House, href: '/areas-comunes', permissions: [Permission.ACCESS_ADMIN_PANEL] },
             { type: 'link', title: 'Reservas', icon: CalendarCheck, href: '/reservas-areas-comunes', permissions: [Permission.ACCESS_ADMIN_PANEL] },
+            { type: 'link', title: 'Comprobantes de pago', icon: Receipt, href: '/admin/vouchers', permissions: [Permission.ACCESS_ADMIN_PANEL] },
+            { type: 'link', title: 'Control de visitas', icon: QrCode, href: '/accesos/invitaciones', permissions: [Permission.ACCESS_ADMIN_PANEL] },
+            { type: 'link', title: 'Paquetería', icon: Package, href: '/conserjeria/paquetes', permissions: [Permission.ACCESS_ADMIN_PANEL] },
             { type: 'link', title: trans('appHeader.importaDati'), icon: DownloadCloud, href: '/importa-dati', permissions: [Permission.IMPORTA_DATI] },
         ],
     },
@@ -102,6 +105,17 @@ const mainNavItems = computed<NavItem[]>(() => [
         ? [
             { type: 'link' as const, title: 'Mis medidores', href: '/user/medidores', icon: Gauge },
             { type: 'link' as const, title: 'Reservas', href: '/portal/reservas', icon: CalendarCheck },
+            { type: 'link' as const, title: 'Comprobantes', href: '/portal/vouchers', icon: Receipt },
+            {
+                type: 'parent' as const,
+                title: 'Accesos',
+                icon: QrCode,
+                children: [
+                    { type: 'link' as const, title: 'Mi Pase QR', icon: QrCode, href: '/portal/mi-qr' },
+                    { type: 'link' as const, title: 'Invitaciones', icon: UsersRound, href: '/portal/invitaciones' },
+                    { type: 'link' as const, title: 'Paquetería', icon: Package, href: '/portal/paquetes' },
+                ],
+            },
         ]
         : []),
     {

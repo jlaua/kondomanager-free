@@ -17,11 +17,31 @@ class AreaComun extends Model
     use HasFactory;
     use SoftDeletes;
 
+    public const TIPO_PARRILLA = 'parrilla';
+    public const TIPO_SUM = 'sum';
+    public const TIPO_COCHERA_VISITA = 'cochera_visita';
+    public const TIPO_PISCINA = 'piscina';
+    public const TIPO_TERRAZA = 'terraza';
+    public const TIPO_GIMNASIO = 'gimnasio';
+    public const TIPO_OTRO = 'otro';
+
+    /** @var array<int, string> */
+    public const TIPOS_ESPACIO = [
+        self::TIPO_PARRILLA,
+        self::TIPO_SUM,
+        self::TIPO_COCHERA_VISITA,
+        self::TIPO_PISCINA,
+        self::TIPO_TERRAZA,
+        self::TIPO_GIMNASIO,
+        self::TIPO_OTRO,
+    ];
+
     protected $table = 'areas_comunes';
 
     protected $fillable = [
         'condominio_id',
         'nombre',
+        'tipo_espacio',
         'descripcion',
         'aforo_maximo',
         'hora_apertura',

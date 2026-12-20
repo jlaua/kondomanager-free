@@ -144,6 +144,7 @@ class ReservaAreaComunService
                     : ReservaAreaComun::ESTADO_PENDIENTE,
                 'monto_tarifa' => $area->tarifa,
                 'notas_residente' => $datos['notas_residente'] ?? null,
+                'acepto_reglamento' => array_key_exists('acepto_reglamento', $datos) ? (bool) $datos['acepto_reglamento'] : true,
                 'resuelto_por' => $autoAprobada ? $usuario->id : null,
                 'resuelto_en' => $autoAprobada ? now() : null,
             ]);

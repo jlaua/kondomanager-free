@@ -458,6 +458,76 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 /*
 |--------------------------------------------------------------------------
+| Comprobantes de Pago (Vouchers) — Administración y Portal de Residentes
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin/vouchers')
+    ->as('admin.vouchers.')
+    ->middleware(['auth', 'verified', 'role_or_permission:amministratore|collaboratore|Accesso pannello amministratore'])
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\Vouchers\VoucherPagoController::class, 'index'])->name('index');
+        Route::post('/{voucher}/procesar', [\App\Http\Controllers\Vouchers\VoucherPagoController::class, 'procesar'])->name('procesar');
+        Route::post('/{voucher}/rechazar', [\App\Http\Controllers\Vouchers\VoucherPagoController::class, 'rechazar'])->name('rechazar');
+    });
+
+Route::get('/vouchers/{voucher}/comprobante', [\App\Http\Controllers\Vouchers\VoucherPagoController::class, 'showComprobante'])
+    ->middleware(['auth', 'verified'])
+    ->name('vouchers.comprobante');
+
+Route::prefix('portal/vouchers')
+    ->as('portal.vouchers.')
+    ->middleware(['auth', 'verified'])
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\Vouchers\PortalVouchersController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\Vouchers\PortalVouchersController::class, 'store'])->name('store');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Control de Accesos y Conserjería (Administración y Portal de Residentes)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/accesos/invitaciones', [\App\Http\Controllers\Accesos\InvitacionVisitaController::class, 'index'])
+        ->name('accesos.invitaciones.index');
+    Route::post('/accesos/invitaciones', [\App\Http\Controllers\Accesos\InvitacionVisitaController::class, 'store'])
+        ->name('accesos.invitaciones.store');
+    Route::post('/accesos/invitaciones/{invitacion}/asistencia', [\App\Http\Controllers\Accesos\InvitacionVisitaController::class, 'marcarAsistencia'])
+        ->name('accesos.invitaciones.asistencia');
+    Route::post('/accesos/invitaciones/{invitacion}/cancelar', [\App\Http\Controllers\Accesos\InvitacionVisitaController::class, 'cancelar'])
+        ->name('accesos.invitaciones.cancelar');
+
+    Route::get('/conserjeria/paquetes', [\App\Http\Controllers\Accesos\PaqueteConserjeriaController::class, 'index'])
+        ->name('conserjeria.paquetes.index');
+    Route::post('/conserjeria/paquetes', [\App\Http\Controllers\Accesos\PaqueteConserjeriaController::class, 'store'])
+        ->name('conserjeria.paquetes.store');
+    Route::post('/conserjeria/paquetes/{paquete}/entregar', [\App\Http\Controllers\Accesos\PaqueteConserjeriaController::class, 'marcarEntregado'])
+        ->name('conserjeria.paquetes.entregar');
+    Route::delete('/conserjeria/paquetes/{paquete}', [\App\Http\Controllers\Accesos\PaqueteConserjeriaController::class, 'destroy'])
+        ->name('conserjeria.paquetes.destroy');
+
+    Route::get('/portal/mi-qr', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'miQr'])
+        ->name('portal.accesos.mi-qr');
+    Route::post('/portal/vehiculos', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'storeVehiculo'])
+        ->name('portal.accesos.vehiculos.store');
+    Route::put('/portal/vehiculos/{vehiculo}', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'updateVehiculo'])
+        ->name('portal.accesos.vehiculos.update');
+    Route::delete('/portal/vehiculos/{vehiculo}', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'destroyVehiculo'])
+        ->name('portal.accesos.vehiculos.destroy');
+
+    Route::get('/portal/invitaciones', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'invitaciones'])
+        ->name('portal.accesos.invitaciones.index');
+    Route::post('/portal/invitaciones', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'storeInvitacion'])
+        ->name('portal.accesos.invitaciones.store');
+    Route::post('/portal/invitaciones/{invitacion}/cancelar', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'cancelarInvitacion'])
+        ->name('portal.accesos.invitaciones.cancelar');
+
+    Route::get('/portal/paquetes', [\App\Http\Controllers\Accesos\PortalAccesosController::class, 'paquetes'])
+        ->name('portal.accesos.paquetes.index');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Settings nd Auth Routes
 |--------------------------------------------------------------------------
 */

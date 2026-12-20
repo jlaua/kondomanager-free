@@ -57,6 +57,8 @@ interface MedidorRow {
   ultima_fecha: string | null;
   ultimo_periodo: string | null;
   ultimo_consumo: number | null;
+  ultimo_precio_unitario: number | null;
+  ultimo_monto_calculado: number | null;
   lecturas_count: number;
   lecturas_pendientes_count: number;
   activo: boolean;
@@ -75,10 +77,13 @@ const props = defineProps<{
   };
   periodoActual: string;
   fechaActual: string;
+  defaultPrecioUnitario?: number;
 }>();
 
-const page = usePage<{ flash?: { message?: Flash } }>();
+const page = usePage<{ flash?: { message?: Flash }; regional_tax?: { moneda_simbolo?: string } }>();
 const flashMessage = computed(() => page.props.flash?.message);
+const monedaSimbolo = computed(() => page.props.regional_tax?.moneda_simbolo ?? 'S/');
+const defaultTarifa = computed(() => props.defaultPrecioUnitario ?? 4.075);
 
 const filterCondominioId = ref<string>(props.filters.condominio_id ? String(props.filters.condominio_id) : '');
 const filterTipo = ref<string>(props.filters.tipo ?? '');
@@ -211,6 +216,7 @@ const readingForm = useForm({
   periodo: props.periodoActual,
   fecha_lectura: props.fechaActual,
   lectura_actual: '' as string | number,
+  precio_unitario: (props.defaultPrecioUnitario ?? 4.075) as string | number,
   es_reemplazo_medidor: false,
   observaciones: '',
   foto: null as File | null,
@@ -229,6 +235,13 @@ const estimatedConsumption = computed(() => {
   return Number((actual - anterior).toFixed(3));
 });
 
+const estimatedAmount = computed(() => {
+  if (estimatedConsumption.value === null || estimatedConsumption.value < 0) return null;
+  const tarifa = Number(readingForm.precio_unitario);
+  if (Number.isNaN(tarifa) || tarifa < 0) return null;
+  return Number((estimatedConsumption.value * tarifa).toFixed(2));
+});
+
 function openQuickReading(medidor: MedidorRow) {
   selectedMeter.value = medidor;
   readingForm.reset();
@@ -236,6 +249,7 @@ function openQuickReading(medidor: MedidorRow) {
   readingForm.periodo = props.periodoActual;
   readingForm.fecha_lectura = props.fechaActual;
   readingForm.lectura_actual = '';
+  readingForm.precio_unitario = defaultTarifa.value;
   readingForm.es_reemplazo_medidor = false;
   readingForm.observaciones = '';
   readingForm.foto = null;
@@ -274,6 +288,11 @@ function tipoBadgeClass(tipo: string): string {
 function formatNumber(value: number | null): string {
   if (value === null || value === undefined) return '—';
   return Number(value).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+}
+
+function formatMoney(value: number | null): string {
+  if (value === null || value === undefined) return '—';
+  return `${monedaSimbolo.value} ${Number(value).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 </script>
 
@@ -435,9 +454,14 @@ function formatNumber(value: number | null): string {
                   </div>
                 </td>
                 <td class="px-4 py-3 text-right">
-                  <span v-if="m.ultimo_consumo !== null" class="font-medium text-emerald-700 dark:text-emerald-400">
-                    {{ formatNumber(m.ultimo_consumo) }} {{ m.unidad_medida }}
-                  </span>
+                  <template v-if="m.ultimo_consumo !== null">
+                    <div class="font-medium text-emerald-700 dark:text-emerald-400">
+                      {{ formatNumber(m.ultimo_consumo) }} {{ m.unidad_medida }}
+                    </div>
+                    <div v-if="m.ultimo_monto_calculado !== null" class="text-xs text-slate-500">
+                      {{ formatMoney(m.ultimo_monto_calculado) }}
+                    </div>
+                  </template>
                   <span v-else class="text-slate-400">—</span>
                 </td>
                 <td class="px-4 py-3">
@@ -657,36 +681,58 @@ function formatNumber(value: number | null): string {
               </div>
             </div>
 
-            <div>
-              <label class="block text-sm font-medium mb-1">
-                Lectura actual ({{ selectedMeter?.unidad_medida }})
-              </label>
-              <input
-                v-model="readingForm.lectura_actual"
-                type="number"
-                step="0.001"
-                min="0"
-                required
-                class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
-              />
-              <p v-if="readingForm.errors.lectura_actual" class="text-xs text-red-600 mt-1">
-                {{ readingForm.errors.lectura_actual }}
-              </p>
-
-              <div
-                v-if="estimatedConsumption !== null"
-                class="mt-2 rounded-md px-3 py-2 text-xs"
-                :class="estimatedConsumption < 0
-                  ? 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300'
-                  : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'"
-              >
-                <span v-if="estimatedConsumption < 0">
-                  La lectura es menor que la anterior. Si el medidor fue reemplazado, marca la casilla de reemplazo.
-                </span>
-                <span v-else>
-                  Consumo calculado: <strong>{{ formatNumber(estimatedConsumption) }} {{ selectedMeter?.unidad_medida }}</strong>
-                </span>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium mb-1">
+                  Lectura actual ({{ selectedMeter?.unidad_medida }})
+                </label>
+                <input
+                  v-model="readingForm.lectura_actual"
+                  type="number"
+                  step="0.001"
+                  min="0"
+                  required
+                  class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+                />
+                <p v-if="readingForm.errors.lectura_actual" class="text-xs text-red-600 mt-1">
+                  {{ readingForm.errors.lectura_actual }}
+                </p>
               </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-1">
+                  Tarifa unitaria ({{ monedaSimbolo }})
+                </label>
+                <input
+                  v-model="readingForm.precio_unitario"
+                  type="number"
+                  step="0.0001"
+                  min="0"
+                  required
+                  class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+                />
+                <p v-if="readingForm.errors.precio_unitario" class="text-xs text-red-600 mt-1">
+                  {{ readingForm.errors.precio_unitario }}
+                </p>
+              </div>
+            </div>
+
+            <div
+              v-if="estimatedConsumption !== null"
+              class="rounded-md px-3 py-2 text-xs"
+              :class="estimatedConsumption < 0
+                ? 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300'
+                : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'"
+            >
+              <span v-if="estimatedConsumption < 0">
+                La lectura es menor que la anterior. Si el medidor fue reemplazado, marca la casilla de reemplazo.
+              </span>
+              <span v-else>
+                Consumo calculado: <strong>{{ formatNumber(estimatedConsumption) }} {{ selectedMeter?.unidad_medida }}</strong>
+                <template v-if="estimatedAmount !== null">
+                  · Monto estimado: <strong>{{ formatMoney(estimatedAmount) }}</strong>
+                </template>
+              </span>
             </div>
 
             <label class="flex items-center gap-2 text-sm">

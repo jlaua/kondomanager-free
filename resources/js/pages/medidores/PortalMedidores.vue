@@ -27,6 +27,8 @@ interface PortalLectura {
   lectura_anterior: number;
   lectura_actual: number;
   consumo: number;
+  precio_unitario: number;
+  monto_calculado: number;
   es_reemplazo_medidor: boolean;
   estado: 'validada' | 'pendiente' | 'rechazada';
   has_foto: boolean;
@@ -55,8 +57,9 @@ const props = defineProps<{
   sinAnagrafica: boolean;
 }>();
 
-const page = usePage<{ flash?: { message?: Flash } }>();
+const page = usePage<{ flash?: { message?: Flash }; regional_tax?: { moneda_simbolo?: string } }>();
 const flashMessage = computed(() => page.props.flash?.message);
+const monedaSimbolo = computed(() => page.props.regional_tax?.moneda_simbolo ?? 'S/');
 
 const reportDialogOpen = ref(false);
 const selectedMeter = ref<PortalMedidor | null>(null);
@@ -116,6 +119,11 @@ function estadoLabel(estado: string): string {
 function formatNumber(value: number | null): string {
   if (value === null || value === undefined) return '—';
   return Number(value).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+}
+
+function formatMoney(value: number | null, decimals = 2): string {
+  if (value === null || value === undefined) return '—';
+  return `${monedaSimbolo.value} ${Number(value).toLocaleString('es-PE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
 }
 </script>
 
@@ -191,13 +199,14 @@ function formatNumber(value: number | null): string {
                   <th class="px-5 py-2.5 text-right">Lectura anterior</th>
                   <th class="px-5 py-2.5 text-right">Lectura actual</th>
                   <th class="px-5 py-2.5 text-right">Consumo</th>
+                  <th class="px-5 py-2.5 text-right">Tarifa / Monto</th>
                   <th class="px-5 py-2.5">Estado</th>
                   <th class="px-5 py-2.5">Evidencia</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                 <tr v-if="m.lecturas.length === 0">
-                  <td colspan="7" class="px-5 py-6 text-center text-slate-500">
+                  <td colspan="8" class="px-5 py-6 text-center text-slate-500">
                     Todavía no hay lecturas registradas para este medidor.
                   </td>
                 </tr>
@@ -208,6 +217,14 @@ function formatNumber(value: number | null): string {
                   <td class="px-5 py-3 text-right font-medium">{{ formatNumber(l.lectura_actual) }} {{ m.unidad_medida }}</td>
                   <td class="px-5 py-3 text-right font-semibold text-emerald-700 dark:text-emerald-400">
                     {{ formatNumber(l.consumo) }} {{ m.unidad_medida }}
+                  </td>
+                  <td class="px-5 py-3 text-right whitespace-nowrap">
+                    <div class="font-semibold text-slate-900 dark:text-slate-100">
+                      {{ formatMoney(l.monto_calculado) }}
+                    </div>
+                    <div class="text-[11px] text-slate-500">
+                      {{ formatMoney(l.precio_unitario, 4) }} / {{ m.unidad_medida }}
+                    </div>
                   </td>
                   <td class="px-5 py-3">
                     <span

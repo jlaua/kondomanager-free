@@ -14,6 +14,7 @@ use App\Models\Condominio;
 use App\Traits\HandleFlashMessages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -55,6 +56,7 @@ class AreaComunController extends Controller
             'condominio_id' => $area->condominio_id,
             'condominio_nome' => $area->condominio?->nome ?? '—',
             'nombre' => $area->nombre,
+            'tipo_espacio' => $area->tipo_espacio ?? AreaComun::TIPO_OTRO,
             'descripcion' => $area->descripcion,
             'aforo_maximo' => $area->aforo_maximo,
             'hora_apertura' => substr((string) $area->hora_apertura, 0, 5),
@@ -168,6 +170,7 @@ class AreaComunController extends Controller
         $validated = $request->validate([
             'condominio_id' => ['required', 'integer', 'exists:condomini,id'],
             'nombre' => ['required', 'string', 'max:150'],
+            'tipo_espacio' => ['sometimes', 'string', Rule::in(AreaComun::TIPOS_ESPACIO)],
             'descripcion' => ['nullable', 'string', 'max:2000'],
             'aforo_maximo' => ['nullable', 'integer', 'min:1', 'max:5000'],
             'hora_apertura' => ['required', 'date_format:H:i'],
@@ -181,6 +184,7 @@ class AreaComunController extends Controller
             'activa' => ['required', 'boolean'],
         ]);
 
+        $validated['tipo_espacio'] = $validated['tipo_espacio'] ?? AreaComun::TIPO_OTRO;
         $validated['hora_apertura'] .= ':00';
         $validated['hora_cierre'] .= ':00';
 

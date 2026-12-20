@@ -54,6 +54,7 @@ interface AreaComunItem {
   condominio_id: number;
   condominio_nome: string;
   nombre: string;
+  tipo_espacio: string;
   descripcion: string | null;
   aforo_maximo: number | null;
   hora_apertura: string;
@@ -108,6 +109,7 @@ const editingAreaId = ref<number | null>(null);
 const areaForm = useForm({
   condominio_id: props.condominios[0]?.id ? String(props.condominios[0].id) : '',
   nombre: '',
+  tipo_espacio: 'otro',
   descripcion: '',
   aforo_maximo: '' as string | number,
   hora_apertura: '08:00',
@@ -126,6 +128,7 @@ function abrirCrearArea() {
   areaForm.reset();
   areaForm.clearErrors();
   areaForm.condominio_id = filterCondominioId.value || (props.condominios[0]?.id ? String(props.condominios[0].id) : '');
+  areaForm.tipo_espacio = 'otro';
   areaForm.hora_apertura = '08:00';
   areaForm.hora_cierre = '22:00';
   areaForm.duracion_maxima_minutos = 240;
@@ -142,6 +145,7 @@ function abrirEditarArea(area: AreaComunItem) {
   areaForm.clearErrors();
   areaForm.condominio_id = String(area.condominio_id);
   areaForm.nombre = area.nombre;
+  areaForm.tipo_espacio = area.tipo_espacio || 'otro';
   areaForm.descripcion = area.descripcion ?? '';
   areaForm.aforo_maximo = area.aforo_maximo ?? '';
   areaForm.hora_apertura = area.hora_apertura;
@@ -227,6 +231,20 @@ function eliminarBloqueo(bloqueoId: number) {
     return;
   }
   router.delete(`/bloqueos-areas-comunes/${bloqueoId}`, { preserveScroll: true });
+}
+
+const TIPOS_ESPACIO: Array<{ value: string; label: string }> = [
+  { value: 'parrilla', label: 'Parrilla' },
+  { value: 'sum', label: 'SUM (Salón de Usos Múltiples)' },
+  { value: 'cochera_visita', label: 'Cochera de visita' },
+  { value: 'piscina', label: 'Piscina' },
+  { value: 'terraza', label: 'Terraza' },
+  { value: 'gimnasio', label: 'Gimnasio' },
+  { value: 'otro', label: 'Otro' },
+];
+
+function etiquetaTipoEspacio(tipo: string): string {
+  return TIPOS_ESPACIO.find((t) => t.value === tipo)?.label ?? 'Otro';
 }
 
 function formatearTarifa(monto: number): string {
@@ -382,6 +400,9 @@ function formatearTarifa(monto: number): string {
 
             <div class="flex flex-wrap gap-1.5 pt-2">
               <Badge variant="outline" class="text-xs">
+                {{ etiquetaTipoEspacio(area.tipo_espacio) }}
+              </Badge>
+              <Badge variant="outline" class="text-xs">
                 <ShieldCheck class="h-3 w-3" />
                 {{ area.requiere_aprobacion ? 'Requiere aprobación' : 'Aprobación automática' }}
               </Badge>
@@ -460,6 +481,23 @@ function formatearTarifa(monto: number): string {
                 {{ areaForm.errors.nombre }}
               </p>
             </div>
+          </div>
+
+          <div>
+            <Label for="area-tipo-espacio">Tipo de espacio *</Label>
+            <select
+              id="area-tipo-espacio"
+              v-model="areaForm.tipo_espacio"
+              required
+              class="mt-1 flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs"
+            >
+              <option v-for="t in TIPOS_ESPACIO" :key="t.value" :value="t.value">
+                {{ t.label }}
+              </option>
+            </select>
+            <p v-if="areaForm.errors.tipo_espacio" class="text-xs text-destructive mt-1">
+              {{ areaForm.errors.tipo_espacio }}
+            </p>
           </div>
 
           <div>

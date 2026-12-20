@@ -46,6 +46,7 @@ class PortalReservasController extends Controller
                 'condominio_id' => $a->condominio_id,
                 'condominio_nome' => $a->condominio?->nome ?? '—',
                 'nombre' => $a->nombre,
+                'tipo_espacio' => $a->tipo_espacio ?? AreaComun::TIPO_OTRO,
                 'descripcion' => $a->descripcion,
                 'aforo_maximo' => $a->aforo_maximo,
                 'hora_apertura' => substr((string) $a->hora_apertura, 0, 5),
@@ -95,6 +96,7 @@ class PortalReservasController extends Controller
                     'estado' => $r->estado,
                     'monto_tarifa' => (float) $r->monto_tarifa,
                     'notas_residente' => $r->notas_residente,
+                    'acepto_reglamento' => (bool) $r->acepto_reglamento,
                     'motivo_resolucion' => $r->motivo_resolucion,
                     'puede_cancelar' => $r->esActiva() && $esFutura,
                 ];
@@ -167,7 +169,13 @@ class PortalReservasController extends Controller
             'hora_fin' => ['required', 'date_format:H:i', 'after:hora_inicio'],
             'cantidad_invitados' => ['nullable', 'integer', 'min:1', 'max:5000'],
             'notas_residente' => ['nullable', 'string', 'max:1000'],
+            'acepto_reglamento' => ['required', 'accepted'],
+        ], [
+            'acepto_reglamento.required' => 'Debes aceptar el reglamento de uso del área común.',
+            'acepto_reglamento.accepted' => 'Debes leer y aceptar el reglamento de uso del área común antes de reservar.',
         ]);
+
+        $validated['acepto_reglamento'] = true;
 
         $immobileIds = $this->immobiliDelResidente($user)->pluck('id')->all();
         if (! in_array((int) $validated['immobile_id'], $immobileIds, true)) {

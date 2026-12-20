@@ -31,6 +31,7 @@ interface AreaPortal {
   condominio_id: number;
   condominio_nome: string;
   nombre: string;
+  tipo_espacio: string;
   descripcion: string | null;
   aforo_maximo: number | null;
   hora_apertura: string;
@@ -99,7 +100,22 @@ const form = useForm({
   hora_fin: '12:00',
   cantidad_invitados: '' as string | number,
   notas_residente: '',
+  acepto_reglamento: false,
 });
+
+const TIPO_ESPACIO_LABELS: Record<string, string> = {
+  parrilla: 'Parrilla',
+  sum: 'SUM',
+  cochera_visita: 'Cochera de visita',
+  piscina: 'Piscina',
+  terraza: 'Terraza',
+  gimnasio: 'Gimnasio',
+  otro: 'Otro',
+};
+
+function etiquetaTipoEspacio(tipo: string): string {
+  return TIPO_ESPACIO_LABELS[tipo] ?? 'Otro';
+}
 
 const unidadSeleccionada = computed(() =>
   props.immobili.find((i) => String(i.id) === form.immobile_id) ?? null,
@@ -165,6 +181,7 @@ function enviarReserva() {
       onSuccess: () => {
         form.notas_residente = '';
         form.cantidad_invitados = '';
+        form.acepto_reglamento = false;
         consultarDisponibilidad();
       },
     });
@@ -261,7 +278,12 @@ function claseEstado(estado: MiReservaItem['estado']): string {
             >
               <CardHeader class="pb-2">
                 <div class="flex items-start justify-between gap-2">
-                  <CardTitle class="text-base">{{ area.nombre }}</CardTitle>
+                  <div>
+                    <CardTitle class="text-base">{{ area.nombre }}</CardTitle>
+                    <Badge variant="outline" class="mt-1 text-[11px]">
+                      {{ etiquetaTipoEspacio(area.tipo_espacio) }}
+                    </Badge>
+                  </div>
                   <Badge variant="secondary" class="shrink-0">
                     {{ area.tarifa > 0 ? `${monedaSimbolo} ${area.tarifa.toFixed(2)}` : 'Gratuita' }}
                   </Badge>
@@ -426,11 +448,32 @@ function claseEstado(estado: MiReservaItem['estado']): string {
                   <p class="whitespace-pre-line">{{ areaSeleccionada.reglamento }}</p>
                 </div>
 
+                <div class="space-y-1">
+                  <label class="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                    <input
+                      v-model="form.acepto_reglamento"
+                      type="checkbox"
+                      required
+                      class="mt-0.5 rounded border-slate-300 dark:border-slate-700"
+                    />
+                    <span>
+                      He leído y acepto el reglamento de uso y normas de convivencia del área común. *
+                    </span>
+                  </label>
+                  <p v-if="form.errors.acepto_reglamento" class="text-xs text-destructive">
+                    {{ form.errors.acepto_reglamento }}
+                  </p>
+                </div>
+
                 <p v-if="form.errors.immobile_id" class="text-xs text-destructive">
                   {{ form.errors.immobile_id }}
                 </p>
 
-                <Button type="submit" class="w-full" :disabled="form.processing || !form.area_comun_id">
+                <Button
+                  type="submit"
+                  class="w-full"
+                  :disabled="form.processing || !form.area_comun_id || !form.acepto_reglamento"
+                >
                   {{ areaSeleccionada?.requiere_aprobacion ? 'Enviar Solicitud de Reserva' : 'Confirmar Reserva' }}
                 </Button>
               </form>

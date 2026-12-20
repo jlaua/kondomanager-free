@@ -17,6 +17,8 @@ class LecturaMedidor extends Model
     public const ESTADO_PENDIENTE = 'pendiente';
     public const ESTADO_RECHAZADA = 'rechazada';
 
+    public const DEFAULT_PRECIO_UNITARIO = 4.0750;
+
     /** @var array<int, string> */
     public const ESTADOS = [
         self::ESTADO_VALIDADA,
@@ -36,6 +38,8 @@ class LecturaMedidor extends Model
         'lectura_anterior',
         'lectura_actual',
         'consumo',
+        'precio_unitario',
+        'monto_calculado',
         'es_reemplazo_medidor',
         'estado',
         'foto_path',
@@ -53,6 +57,8 @@ class LecturaMedidor extends Model
         'lectura_anterior' => 'decimal:3',
         'lectura_actual' => 'decimal:3',
         'consumo' => 'decimal:3',
+        'precio_unitario' => 'decimal:4',
+        'monto_calculado' => 'decimal:2',
         'es_reemplazo_medidor' => 'boolean',
     ];
 

@@ -79,6 +79,12 @@ class LecturaMedidorService
             ? $lecturaActual
             : round($lecturaActual - $lecturaAnterior, 3);
 
+        $precioUnitario = isset($data['precio_unitario']) && $data['precio_unitario'] !== '' && $data['precio_unitario'] !== null
+            ? round((float) $data['precio_unitario'], 4)
+            : LecturaMedidor::DEFAULT_PRECIO_UNITARIO;
+
+        $montoCalculado = round($consumo * $precioUnitario, 2);
+
         $fotoPath = null;
         if ($foto !== null) {
             $fotoPath = $foto->store(
@@ -99,6 +105,8 @@ class LecturaMedidorService
             'lectura_anterior' => $lecturaAnterior,
             'lectura_actual' => $lecturaActual,
             'consumo' => $consumo,
+            'precio_unitario' => $precioUnitario,
+            'monto_calculado' => $montoCalculado,
             'es_reemplazo_medidor' => $esReemplazo,
             'estado' => $estado,
             'foto_path' => $fotoPath,
@@ -121,9 +129,10 @@ class LecturaMedidorService
         string $periodo,
         string $fechaLectura,
         array $items,
-        ?User $usuario = null
+        ?User $usuario = null,
+        ?float $precioUnitarioDefault = null
     ): array {
-        return DB::transaction(function () use ($condominio, $periodo, $fechaLectura, $items, $usuario): array {
+        return DB::transaction(function () use ($condominio, $periodo, $fechaLectura, $items, $usuario, $precioUnitarioDefault): array {
             $creadas = [];
 
             foreach ($items as $index => $item) {
@@ -154,6 +163,7 @@ class LecturaMedidorService
                         'periodo' => $periodo,
                         'fecha_lectura' => $fechaLectura,
                         'lectura_actual' => $rawActual,
+                        'precio_unitario' => $item['precio_unitario'] ?? $precioUnitarioDefault ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO,
                         'es_reemplazo_medidor' => (bool) ($item['es_reemplazo_medidor'] ?? false),
                         'observaciones' => $item['observaciones'] ?? null,
                         'estado' => LecturaMedidor::ESTADO_VALIDADA,
@@ -218,6 +228,12 @@ class LecturaMedidorService
             $lectura->consumo = ($lectura->es_reemplazo_medidor && $lecturaActual < $lecturaAnterior)
                 ? $lecturaActual
                 : round($lecturaActual - $lecturaAnterior, 3);
+            $precioUnitario = (float) ($lectura->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO);
+            if ($precioUnitario <= 0) {
+                $precioUnitario = LecturaMedidor::DEFAULT_PRECIO_UNITARIO;
+            }
+            $lectura->precio_unitario = $precioUnitario;
+            $lectura->monto_calculado = round((float) $lectura->consumo * $precioUnitario, 2);
         }
 
         $lectura->estado = $nuevoEstado;

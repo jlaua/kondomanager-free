@@ -88,6 +88,8 @@ class PortalMedidoresController extends Controller
                         'lectura_anterior' => (float) $l->lectura_anterior,
                         'lectura_actual' => (float) $l->lectura_actual,
                         'consumo' => (float) $l->consumo,
+                        'precio_unitario' => (float) ($l->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO),
+                        'monto_calculado' => (float) ($l->monto_calculado ?? round((float) $l->consumo * (float) ($l->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO), 2)),
                         'es_reemplazo_medidor' => (bool) $l->es_reemplazo_medidor,
                         'estado' => $l->estado,
                         'has_foto' => filled($l->foto_path),

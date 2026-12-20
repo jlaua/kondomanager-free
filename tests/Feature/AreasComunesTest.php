@@ -377,6 +377,7 @@ test('el residente solo puede reservar y cancelar para sus propias unidades', fu
             'fecha' => $fecha,
             'hora_inicio' => '09:00',
             'hora_fin' => '10:00',
+            'acepto_reglamento' => true,
         ])
         ->assertForbidden();
 
@@ -388,6 +389,7 @@ test('el residente solo puede reservar y cancelar para sus propias unidades', fu
             'fecha' => $fecha,
             'hora_inicio' => '09:00',
             'hora_fin' => '10:00',
+            'acepto_reglamento' => true,
         ])
         ->assertRedirect();
 

@@ -37,6 +37,7 @@ class LecturaMedidorController extends Controller
             'periodo' => ['required', 'string', 'regex:/^\d{4}-(0[1-9]|1[0-2])$/'],
             'fecha_lectura' => ['required', 'date'],
             'lectura_actual' => ['required', 'numeric', 'min:0'],
+            'precio_unitario' => ['nullable', 'numeric', 'min:0', 'max:999999.9999'],
             'es_reemplazo_medidor' => ['sometimes', 'boolean'],
             'observaciones' => ['nullable', 'string', 'max:1000'],
             'foto' => ['nullable', 'image', 'max:5120'],
@@ -126,6 +127,7 @@ class LecturaMedidorController extends Controller
             'periodo' => $periodo,
             'tipo' => $tipo,
             'fechaActual' => now()->format('Y-m-d'),
+            'defaultPrecioUnitario' => LecturaMedidor::DEFAULT_PRECIO_UNITARIO,
             'medidores' => $medidores,
         ]);
     }
@@ -139,9 +141,11 @@ class LecturaMedidorController extends Controller
             'condominio_id' => ['required', 'integer', 'exists:condomini,id'],
             'periodo' => ['required', 'string', 'regex:/^\d{4}-(0[1-9]|1[0-2])$/'],
             'fecha_lectura' => ['required', 'date'],
+            'precio_unitario' => ['nullable', 'numeric', 'min:0', 'max:999999.9999'],
             'lecturas' => ['required', 'array', 'min:1'],
             'lecturas.*.medidor_id' => ['required', 'integer', 'exists:medidores,id'],
             'lecturas.*.lectura_actual' => ['nullable', 'numeric', 'min:0'],
+            'lecturas.*.precio_unitario' => ['nullable', 'numeric', 'min:0', 'max:999999.9999'],
             'lecturas.*.es_reemplazo_medidor' => ['sometimes', 'boolean'],
             'lecturas.*.observaciones' => ['nullable', 'string', 'max:500'],
         ], [
@@ -158,7 +162,8 @@ class LecturaMedidorController extends Controller
             $validated['periodo'],
             $validated['fecha_lectura'],
             $validated['lecturas'],
-            $request->user()
+            $request->user(),
+            isset($validated['precio_unitario']) ? (float) $validated['precio_unitario'] : null
         );
 
         return redirect()->back()->with(
@@ -204,6 +209,8 @@ class LecturaMedidorController extends Controller
             'lectura_anterior' => (float) $l->lectura_anterior,
             'lectura_actual' => (float) $l->lectura_actual,
             'consumo' => (float) $l->consumo,
+            'precio_unitario' => (float) ($l->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO),
+            'monto_calculado' => (float) ($l->monto_calculado ?? round((float) $l->consumo * (float) ($l->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO), 2)),
             'es_reemplazo_medidor' => (bool) $l->es_reemplazo_medidor,
             'estado' => $l->estado,
             'has_foto' => filled($l->foto_path),
@@ -235,6 +242,7 @@ class LecturaMedidorController extends Controller
             ],
             'periodoActual' => now()->format('Y-m'),
             'fechaActual' => now()->format('Y-m-d'),
+            'defaultPrecioUnitario' => LecturaMedidor::DEFAULT_PRECIO_UNITARIO,
         ]);
     }
 
@@ -320,6 +328,8 @@ class LecturaMedidorController extends Controller
                 'Lectura Anterior',
                 'Lectura Actual',
                 'Consumo',
+                'Precio Unitario',
+                'Monto Calculado',
                 'Reemplazo Medidor',
                 'Estado',
                 'Observaciones',
@@ -338,6 +348,8 @@ class LecturaMedidorController extends Controller
                     number_format((float) $lectura->lectura_anterior, 3, '.', ''),
                     number_format((float) $lectura->lectura_actual, 3, '.', ''),
                     number_format((float) $lectura->consumo, 3, '.', ''),
+                    number_format((float) ($lectura->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO), 4, '.', ''),
+                    number_format((float) ($lectura->monto_calculado ?? round((float) $lectura->consumo * (float) ($lectura->precio_unitario ?? LecturaMedidor::DEFAULT_PRECIO_UNITARIO), 2)), 2, '.', ''),
                     $lectura->es_reemplazo_medidor ? 'Si' : 'No',
                     $lectura->estado,
                     $lectura->observaciones ?? '',

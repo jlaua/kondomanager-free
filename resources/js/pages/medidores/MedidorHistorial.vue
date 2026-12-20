@@ -42,6 +42,8 @@ interface LecturaRow {
   lectura_anterior: number;
   lectura_actual: number;
   consumo: number;
+  precio_unitario: number;
+  monto_calculado: number;
   es_reemplazo_medidor: boolean;
   estado: 'validada' | 'pendiente' | 'rechazada';
   has_foto: boolean;
@@ -60,10 +62,12 @@ const props = defineProps<{
   };
   periodoActual: string;
   fechaActual: string;
+  defaultPrecioUnitario?: number;
 }>();
 
-const page = usePage<{ flash?: { message?: Flash } }>();
+const page = usePage<{ flash?: { message?: Flash }; regional_tax?: { moneda_simbolo?: string } }>();
 const flashMessage = computed(() => page.props.flash?.message);
+const monedaSimbolo = computed(() => page.props.regional_tax?.moneda_simbolo ?? 'S/');
 
 const filterEstado = ref<string>(props.filters.estado ?? '');
 const readingDialogOpen = ref(false);
@@ -72,6 +76,7 @@ const readingForm = useForm({
   periodo: props.periodoActual,
   fecha_lectura: props.fechaActual,
   lectura_actual: '' as string | number,
+  precio_unitario: (props.defaultPrecioUnitario ?? 4.075) as string | number,
   es_reemplazo_medidor: false,
   observaciones: '',
   foto: null as File | null,
@@ -92,6 +97,7 @@ function openNewReading() {
   readingForm.clearErrors();
   readingForm.periodo = props.periodoActual;
   readingForm.fecha_lectura = props.fechaActual;
+  readingForm.precio_unitario = props.defaultPrecioUnitario ?? 4.075;
   readingDialogOpen.value = true;
 }
 
@@ -128,6 +134,12 @@ const totalConsumoValidado = computed(() =>
     .reduce((sum, l) => sum + Number(l.consumo || 0), 0)
 );
 
+const totalMontoValidado = computed(() =>
+  props.lecturas
+    .filter((l) => l.estado === 'validada')
+    .reduce((sum, l) => sum + Number(l.monto_calculado || 0), 0)
+);
+
 function estadoBadgeClass(estado: string): string {
   if (estado === 'validada') return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
   if (estado === 'pendiente') return 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
@@ -143,6 +155,11 @@ function estadoLabel(estado: string): string {
 function formatNumber(value: number | null): string {
   if (value === null || value === undefined) return '—';
   return Number(value).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+}
+
+function formatMoney(value: number | null, decimals = 2): string {
+  if (value === null || value === undefined) return '—';
+  return `${monedaSimbolo.value} ${Number(value).toLocaleString('es-PE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
 }
 </script>
 
@@ -183,7 +200,7 @@ function formatNumber(value: number | null): string {
       </div>
 
       <!-- Tarjetas de resumen -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Lectura inicial</div>
           <div class="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100">
@@ -202,6 +219,13 @@ function formatNumber(value: number | null): string {
           <div class="text-xs font-medium text-slate-500">Consumo acumulado (validadas)</div>
           <div class="mt-1 text-xl font-semibold text-emerald-700 dark:text-emerald-400">
             {{ formatNumber(totalConsumoValidado) }} {{ medidor.unidad_medida }}
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Monto acumulado (validadas)</div>
+          <div class="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100">
+            {{ formatMoney(totalMontoValidado) }}
           </div>
         </div>
       </div>
@@ -231,6 +255,7 @@ function formatNumber(value: number | null): string {
                 <th class="px-4 py-3 text-right">Lectura anterior</th>
                 <th class="px-4 py-3 text-right">Lectura actual</th>
                 <th class="px-4 py-3 text-right">Consumo</th>
+                <th class="px-4 py-3 text-right">Tarifa / Monto</th>
                 <th class="px-4 py-3">Estado</th>
                 <th class="px-4 py-3">Evidencia</th>
                 <th class="px-4 py-3">Registrado por / Notas</th>
@@ -239,7 +264,7 @@ function formatNumber(value: number | null): string {
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
               <tr v-if="lecturas.length === 0">
-                <td colspan="8" class="px-4 py-10 text-center text-slate-500">
+                <td colspan="9" class="px-4 py-10 text-center text-slate-500">
                   Aún no hay lecturas registradas para este medidor.
                 </td>
               </tr>
@@ -262,6 +287,14 @@ function formatNumber(value: number | null): string {
                 </td>
                 <td class="px-4 py-3 text-right font-semibold text-emerald-700 dark:text-emerald-400">
                   {{ formatNumber(l.consumo) }} {{ medidor.unidad_medida }}
+                </td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                  <div class="font-semibold text-slate-900 dark:text-slate-100">
+                    {{ formatMoney(l.monto_calculado) }}
+                  </div>
+                  <div class="text-[11px] text-slate-500">
+                    {{ formatMoney(l.precio_unitario, 4) }} / {{ medidor.unidad_medida }}
+                  </div>
                 </td>
                 <td class="px-4 py-3">
                   <span
@@ -349,19 +382,35 @@ function formatNumber(value: number | null): string {
               </div>
             </div>
 
-            <div>
-              <label class="block text-sm font-medium mb-1">Lectura actual ({{ medidor.unidad_medida }})</label>
-              <input
-                v-model="readingForm.lectura_actual"
-                type="number"
-                step="0.001"
-                min="0"
-                required
-                class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
-              />
-              <p v-if="readingForm.errors.lectura_actual" class="text-xs text-red-600 mt-1">
-                {{ readingForm.errors.lectura_actual }}
-              </p>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium mb-1">Lectura actual ({{ medidor.unidad_medida }})</label>
+                <input
+                  v-model="readingForm.lectura_actual"
+                  type="number"
+                  step="0.001"
+                  min="0"
+                  required
+                  class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+                />
+                <p v-if="readingForm.errors.lectura_actual" class="text-xs text-red-600 mt-1">
+                  {{ readingForm.errors.lectura_actual }}
+                </p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1">Tarifa unitaria ({{ monedaSimbolo }})</label>
+                <input
+                  v-model="readingForm.precio_unitario"
+                  type="number"
+                  step="0.0001"
+                  min="0"
+                  required
+                  class="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+                />
+                <p v-if="readingForm.errors.precio_unitario" class="text-xs text-red-600 mt-1">
+                  {{ readingForm.errors.precio_unitario }}
+                </p>
+              </div>
             </div>
 
             <label class="flex items-center gap-2 text-sm">
