@@ -78,26 +78,26 @@ const page = usePage<{ flash: { message?: Flash } }>();
 const flashMessage = computed(() => page.props.flash.message);
 
 const breadcrumbs: BreadcrumbItem[] = [
-  { title: 'Anagrafiche', href: route(generateRoute('anagrafiche.index')) },
-  { title: 'Dettaglio anagrafica', href: '#' },
+  { title: 'Contactos', href: route(generateRoute('anagrafiche.index')) },
+  { title: 'Detalle del contacto', href: '#' },
 ];
 
 const pageGuides = [
   {
-    title: 'Recapiti e contatti',
-    description: 'Indirizzo, telefoni e caselle di posta della persona; «Come si convoca» dice il mezzo delle convocazioni e il giorno in cui ti ha comunicato la PEC. Il pulsante «Modifica» apre il modulo per aggiornarli.',
+    title: 'Contactos y dirección',
+    description: 'Dirección, teléfonos y correos electrónicos de la persona; «Cómo se convoca» indica el medio de convocatoria y el día en que comunicó su correo certificado (PEC). El botón «Editar» abre el formulario para actualizarlos.',
     icon: Contact,
     colorVariant: 'blue' as const,
   },
   {
-    title: 'Stabili e unità',
-    description: 'In quali condomìni compare e quali unità occupa, con il ruolo e la quota che il riparto usa davvero.',
+    title: 'Edificios y unidades',
+    description: 'En qué condominios aparece y qué unidades ocupa, con el rol y la cuota que se utilizan realmente en el reparto.',
     icon: Building2,
     colorVariant: 'emerald' as const,
   },
   {
-    title: 'Documento d\'identità',
-    description: 'Tipo, numero e scadenza del documento registrato: serve alle pratiche e ai verbali che lo richiedono.',
+    title: 'Documento de identidad',
+    description: 'Tipo, número y vencimiento del documento registrado: sirve para los trámites y actas que lo requieran.',
     icon: IdCard,
     colorVariant: 'amber' as const,
   },
@@ -134,7 +134,7 @@ const utente = computed(() => (props.anagrafica.user as { id: number; email: str
  * un'assegnazione, e non dice **niente** su chi si sta guardando. Le unità hanno già il loro
  * riquadro, dove stanno con il ruolo e la quota, cioè con quello che le rende leggibili.
  */
-const sottotitolo = 'Anagrafica in rubrica';
+const sottotitolo = 'Contacto en el directorio';
 
 /** Il ruolo sull'unità si legge come sta scritto sulla pivot, con la prima lettera maiuscola. */
 function etichettaRuolo(tipologia: string | null): string {
@@ -146,7 +146,7 @@ function etichettaRuolo(tipologia: string | null): string {
 
 <template>
   <AppLayout>
-    <Head :title="`${anagrafica.nome} — anagrafica`" />
+    <Head :title="`${anagrafica.nome} — contacto`" />
 
     <div class="px-6 py-8 space-y-4">
       <PageHeaderGuide
@@ -157,7 +157,7 @@ function etichettaRuolo(tipologia: string | null): string {
         :breadcrumbs="breadcrumbs"
         :video-url="null"
         :back-url="generatePath('anagrafiche')"
-        back-text="Indietro"
+        back-text="Volver"
       >
         <template #actions>
           <!-- Il modulo di modifica chiede «Modifica anagrafiche» (`AnagraficaPolicy::update`); la scheda la legge anche
@@ -168,7 +168,7 @@ function etichettaRuolo(tipologia: string | null): string {
             class="inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 dark:bg-slate-700 border border-slate-800 shadow-sm text-sm font-medium text-white px-3 py-1.5 h-8 hover:bg-slate-800 dark:hover:bg-slate-600 transition-colors"
           >
             <FilePenLine class="w-4 h-4" />
-            <span>Modifica dati</span>
+            <span>Editar datos</span>
           </Link>
         </template>
       </PageHeaderGuide>
@@ -185,7 +185,7 @@ function etichettaRuolo(tipologia: string | null): string {
               <!-- Recapiti -->
               <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/50">
                 <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-700/50">
-                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Recapiti e contatti</h2>
+                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Contactos y dirección</h2>
                 </div>
                 <div class="divide-y divide-slate-200/60 dark:divide-slate-700/40">
                   <div v-if="anagrafica.indirizzo" class="flex items-start gap-3 px-5 py-3.5">
@@ -195,12 +195,12 @@ function etichettaRuolo(tipologia: string | null): string {
                   <div v-if="anagrafica.telefono" class="flex items-center gap-3 px-5 py-3.5">
                     <Phone class="w-4 h-4 text-slate-400 shrink-0" />
                     <span class="text-sm text-slate-700 dark:text-slate-300">{{ anagrafica.telefono }}</span>
-                    <span class="text-xs text-slate-400 ml-auto">Fisso</span>
+                    <span class="text-xs text-slate-400 ml-auto">Fijo</span>
                   </div>
                   <div v-if="anagrafica.cellulare" class="flex items-center gap-3 px-5 py-3.5">
                     <Phone class="w-4 h-4 text-slate-400 shrink-0" />
                     <span class="text-sm text-slate-700 dark:text-slate-300">{{ anagrafica.cellulare }}</span>
-                    <span class="text-xs text-slate-400 ml-auto">Cellulare</span>
+                    <span class="text-xs text-slate-400 ml-auto">Móvil</span>
                   </div>
                   <div v-if="anagrafica.email" class="flex items-center gap-3 px-5 py-3.5">
                     <Mail class="w-4 h-4 text-slate-400 shrink-0" />
@@ -209,7 +209,7 @@ function etichettaRuolo(tipologia: string | null): string {
                   <div v-if="anagrafica.email_secondaria" class="flex items-center gap-3 px-5 py-3.5">
                     <Mail class="w-4 h-4 text-slate-400 shrink-0" />
                     <a :href="`mailto:${anagrafica.email_secondaria}`" class="text-sm text-slate-700 dark:text-slate-300 hover:text-primary transition-colors">{{ anagrafica.email_secondaria }}</a>
-                    <span class="text-xs text-slate-400 ml-auto">Secondaria</span>
+                    <span class="text-xs text-slate-400 ml-auto">Secundario</span>
                   </div>
                   <div v-if="anagrafica.pec" class="flex items-center gap-3 px-5 py-3.5">
                     <Mail class="w-4 h-4 text-amber-400 shrink-0" />
@@ -217,7 +217,7 @@ function etichettaRuolo(tipologia: string | null): string {
                     <span class="ml-auto text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-2 py-0.5 rounded-md">PEC</span>
                   </div>
                   <div v-if="senzaRecapiti" class="px-5 py-4 text-sm text-slate-400 italic">
-                    Nessun recapito registrato.
+                    Ningún contacto registrado.
                   </div>
                 </div>
               </div>
@@ -225,7 +225,7 @@ function etichettaRuolo(tipologia: string | null): string {
               <!-- Unità immobiliari -->
               <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/50">
                 <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-700/50">
-                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Unità immobiliari</h2>
+                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Unidades inmobiliarias</h2>
                 </div>
                 <div class="divide-y divide-slate-200/60 dark:divide-slate-700/40">
                   <div v-for="unita in immobili" :key="unita.id" class="flex items-center gap-3 px-5 py-3.5">
@@ -244,14 +244,14 @@ function etichettaRuolo(tipologia: string | null): string {
                       <span
                         v-if="!unita.attivo"
                         class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
-                      >non attivo</span>
+                      >inactivo</span>
                       <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">{{ etichettaRuolo(unita.tipologia) }}</span>
                       <span v-if="unita.quota !== null" class="text-xs text-slate-500 tabular-nums">{{ unita.quota }}%</span>
                     </span>
                   </div>
 
                   <div v-if="immobili.length === 0" class="px-5 py-4 text-sm text-slate-400 italic">
-                    Non è collegata a nessuna unità.
+                    No está vinculada a ninguna unidad.
                   </div>
                 </div>
               </div>
@@ -263,13 +263,13 @@ function etichettaRuolo(tipologia: string | null): string {
               <!-- Accesso all'area riservata -->
               <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/50">
                 <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-700/50">
-                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Area riservata</h2>
+                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Área privada</h2>
                 </div>
                 <div class="px-5 py-4">
                   <div v-if="utente" class="flex items-start gap-3">
                     <UserCheck class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
                     <div class="min-w-0">
-                      <span class="block text-sm text-slate-800 dark:text-slate-200">Ha un accesso</span>
+                      <span class="block text-sm text-slate-800 dark:text-slate-200">Tiene acceso</span>
                       <span class="block text-xs text-slate-500 truncate">{{ utente.email }}</span>
                     </div>
                   </div>
@@ -277,7 +277,7 @@ function etichettaRuolo(tipologia: string | null): string {
                     <UserX class="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
                     <div class="min-w-0">
                       <span class="flex items-center gap-1.5 text-sm text-slate-800 dark:text-slate-200">
-                        Nessun accesso
+                        Sin acceso
 
                         <!--
                           Il percorso, **verificato sul codice il 31/08/2026** (e corretto: la
@@ -294,26 +294,26 @@ function etichettaRuolo(tipologia: string | null): string {
                         <TooltipProvider :delay-duration="150">
                           <Tooltip>
                             <TooltipTrigger as-child>
-                              <button type="button" class="text-slate-400 hover:text-slate-600 transition-colors" aria-label="Come si dà l'accesso">
+                              <button type="button" class="text-slate-400 hover:text-slate-600 transition-colors" aria-label="Cómo dar acceso">
                                 <Info class="w-3.5 h-3.5" />
                               </button>
                             </TooltipTrigger>
                             <TooltipContent class="max-w-xs">
                               <p class="text-xs leading-relaxed">
-                                L'accesso si dà da <strong>Utenti</strong>: crea l'utente — o modificane uno che
-                                esiste già — e nel campo «Anagrafica» scegli questa persona. Da quel momento la
-                                scheda e l'account sono la stessa cosa, e questo riquadro si accende.
+                                El acceso se otorga desde <strong>Usuarios</strong>: crea el usuario — o edita uno que
+                                ya exista — y en el campo «Contacto» elige a esta persona. A partir de ese momento la
+                                ficha y la cuenta quedan vinculadas, y este recuadro se activa.
                               </p>
                               <p class="text-xs leading-relaxed mt-2">
-                                Se invece inviti qualcuno per email <strong>senza collegargli un'anagrafica</strong>,
-                                al primo accesso il programma gliela fa compilare a lui: nasce una scheda nuova,
-                                separata da questa.
+                                En cambio, si invitas a alguien por correo <strong>sin vincularle un contacto</strong>,
+                                en su primer acceso el programa le pedirá completarlo: se creará una ficha nueva,
+                                separada de esta.
                               </p>
                             </TooltipContent>
                           </Tooltip>
                         </TooltipProvider>
                       </span>
-                      <span class="block text-xs text-slate-500">Questa persona non entra nell'area riservata.</span>
+                      <span class="block text-xs text-slate-500">Esta persona no accede al área privada.</span>
                     </div>
                   </div>
                 </div>
@@ -322,24 +322,24 @@ function etichettaRuolo(tipologia: string | null): string {
               <!-- La convocazione delle assemblee: il mezzo dell'art. 66 e il giorno in cui ha comunicato la PEC. -->
               <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/50" data-testid="convocazione-della-persona">
                 <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-700/50">
-                  <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Convocazione delle assemblee</h2>
+                  <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Convocatoria de asambleas</h2>
                 </div>
                 <div class="divide-y divide-slate-200/60 dark:divide-slate-700/40">
                   <div class="px-5 py-3.5">
-                    <span class="block mb-1 text-xs text-slate-500 dark:text-slate-400">Come si convoca</span>
-                    <span class="text-sm text-slate-800 dark:text-slate-200">{{ mezzoDellaPersona ?? 'Lo propone il programma dai dati' }}</span>
+                    <span class="block mb-1 text-xs text-slate-500 dark:text-slate-400">Cómo se convoca</span>
+                    <span class="text-sm text-slate-800 dark:text-slate-200">{{ mezzoDellaPersona ?? 'Lo propone el programa según los datos' }}</span>
                   </div>
                   <div class="px-5 py-3.5">
-                    <span class="block mb-1 text-xs text-slate-500 dark:text-slate-400">PEC comunicata dalla persona il</span>
-                    <span class="text-sm text-slate-800 dark:text-slate-200 tabular-nums">{{ pecComunicataIl ? giornoItaliano(pecComunicataIl) : 'non registrato' }}</span>
+                    <span class="block mb-1 text-xs text-slate-500 dark:text-slate-400">PEC comunicada por la persona el</span>
+                    <span class="text-sm text-slate-800 dark:text-slate-200 tabular-nums">{{ pecComunicataIl ? giornoItaliano(pecComunicataIl) : 'no registrado' }}</span>
                   </div>
                   <!-- Le assemblee della persona stanno nella linguetta «Assemblee» (decisione 651); qui una riga e il collegamento. -->
                   <div v-if="assemblee_riepilogo" class="px-5 py-3.5 text-sm text-slate-800 dark:text-slate-200" data-testid="riga-assemblee">
-                    <template v-if="assemblee_riepilogo.totale === 0">Nessuna assemblea, per ora</template>
+                    <template v-if="assemblee_riepilogo.totale === 0">Ninguna asamblea, por ahora</template>
                     <template v-else>
-                      {{ assemblee_riepilogo.totale }} {{ assemblee_riepilogo.totale === 1 ? 'assemblea' : 'assemblee' }} in {{ assemblee_riepilogo.condomini }}
-                      {{ assemblee_riepilogo.condomini === 1 ? 'condominio' : 'condomini' }}<template v-if="assemblee_riepilogo.ultima"> · l'ultima il {{ assemblee_riepilogo.ultima }}</template>
-                      · <Link :href="generatePath('anagrafiche/:anagrafica/assemblee', { anagrafica: anagrafica.id })" class="font-medium text-sky-700 underline dark:text-sky-300">Vedi le sue assemblee</Link>
+                      {{ assemblee_riepilogo.totale }} {{ assemblee_riepilogo.totale === 1 ? 'asamblea' : 'asambleas' }} en {{ assemblee_riepilogo.condomini }}
+                      {{ assemblee_riepilogo.condomini === 1 ? 'condominio' : 'condominios' }}<template v-if="assemblee_riepilogo.ultima"> · última el {{ assemblee_riepilogo.ultima }}</template>
+                      · <Link :href="generatePath('anagrafiche/:anagrafica/assemblee', { anagrafica: anagrafica.id })" class="font-medium text-sky-700 underline dark:text-sky-300">Ver sus asambleas</Link>
                     </template>
                   </div>
                 </div>
@@ -348,7 +348,7 @@ function etichettaRuolo(tipologia: string | null): string {
               <!-- Documento d'identità -->
               <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/50">
                 <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-700/50">
-                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Documento d'identità</h2>
+                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Documento de identidad</h2>
                 </div>
                 <div v-if="!senzaDocumento" class="divide-y divide-slate-200/60 dark:divide-slate-700/40">
                   <div class="px-5 py-3.5">
@@ -356,24 +356,24 @@ function etichettaRuolo(tipologia: string | null): string {
                     <span class="text-sm text-slate-800 dark:text-slate-200">{{ documento.tipologia || '—' }}</span>
                   </div>
                   <div class="px-5 py-3.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Numero</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Número</span>
                     <span class="text-sm text-slate-800 dark:text-slate-200">{{ documento.numero || '—' }}</span>
                   </div>
                   <div class="flex items-center gap-2 px-5 py-3.5">
                     <CalendarClock class="w-4 h-4 text-slate-400 shrink-0" />
                     <span class="text-sm text-slate-800 dark:text-slate-200">{{ documento.scadenza || '—' }}</span>
-                    <span class="text-xs text-slate-400 ml-auto">Scadenza</span>
+                    <span class="text-xs text-slate-400 ml-auto">Vencimiento</span>
                   </div>
                 </div>
                 <div v-else class="px-5 py-4 text-sm text-slate-400 italic">
-                  Nessun documento registrato.
+                  Ningún documento registrado.
                 </div>
               </div>
 
               <!-- Condomìni -->
               <div class="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/50">
                 <div class="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-700/50">
-                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Condomìni</h2>
+                  <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Condominios</h2>
                 </div>
                 <div class="px-5 py-4 flex flex-wrap gap-2">
                   <span
@@ -385,7 +385,7 @@ function etichettaRuolo(tipologia: string | null): string {
                     {{ condominio.nome }}
                   </span>
                   <span v-if="(anagrafica.condomini ?? []).length === 0" class="text-sm text-slate-400 italic">
-                    Non è associata a nessuno stabile.
+                    No está asociada a ningún edificio.
                   </span>
                 </div>
               </div>

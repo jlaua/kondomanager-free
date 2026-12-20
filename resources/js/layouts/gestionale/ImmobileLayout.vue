@@ -29,7 +29,7 @@ const topbarNavItems: LinkItem[] = [
   {
     type: 'link',
     icon: TextSearch,
-    title: 'Dettagli',
+    title: 'Detalles',
     // `exact`: questo indirizzo è il **prefisso** di tutte le voci sorelle
     // (`/anagrafiche`, `/documenti`, …), quindi senza confronto esatto resterebbe acceso
     // anche stando altrove — e a video si vedrebbero due voci attive insieme.
@@ -39,13 +39,13 @@ const topbarNavItems: LinkItem[] = [
   {
     type: 'link',
     icon: UsersRound,
-    title: 'Anagrafiche',
+    title: 'Contactos',
     href: generatePath('gestionale/:condominio/immobili/:immobile/anagrafiche', { condominio: condominio.value.id, immobile: immobile.value.id }),
   },
   {
     type: 'link',
     icon: Folders,
-    title: 'Documenti',
+    title: 'Documentos',
     href: generatePath('gestionale/:condominio/immobili/:immobile/documenti', { condominio: condominio.value.id, immobile: immobile.value.id }),
   },
 ];
@@ -74,7 +74,7 @@ const vociVisibili = computed<LinkItem[]>(() => haPertinenze.value
       {
         type: 'link',
         icon: Link2,
-        title: 'Pertinenze',
+        title: 'Anexos',
         href: generatePath('gestionale/:condominio/immobili/:immobile/pertinenze', { condominio: condominio.value.id, immobile: immobile.value.id }),
       } as LinkItem,
     ]

@@ -25,7 +25,7 @@ const topbarNavItems: LinkItem[] = [
   {
     type: 'link',
     icon: TextSearch,
-    title: 'Dettagli',
+    title: 'Detalles',
     // `exact`: stessa ragione dell'immobile — è il prefisso di `/anagrafiche`,
     // `/situazione-debitoria` e `/documenti`.
     exact: true,
@@ -34,19 +34,19 @@ const topbarNavItems: LinkItem[] = [
   {
     type: 'link',
     icon: UsersRound,
-    title: 'Rappresentanti',
+    title: 'Representantes',
     href:  generatePath('fornitori/:fornitore/anagrafiche', { fornitore: fornitore.value.id }),
   },
   {
     type: 'link',
     icon: Wallet,
-    title: 'Situazione debitoria',
+    title: 'Situación de deuda',
     href:  generatePath('fornitori/:fornitore/situazione-debitoria', { fornitore: fornitore.value.id }),
   },
   {   
     type: 'link',
     icon: Folders,
-    title: 'Documenti',
+    title: 'Documentos',
     href:  generatePath('fornitori/:fornitore/documenti', { fornitore: fornitore.value.id }),
   }, 
 ];

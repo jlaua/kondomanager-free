@@ -7,47 +7,47 @@ return [
     /* ------------------------------------------------------------------
      | Backend notifications
      | ------------------------------------------------------------------ */
-    'success_create_user'        => 'The new user has been created successfully.',
-    'error_create_user'          => 'An error occurred while creating the new user.',
-    'success_update_user'        => 'The user has been updated successfully.',
-    'error_update_user'          => 'An error occurred while updating the user.',
-    'success_delete_user'        => 'The user has been deleted successfully.',
-    'error_delete_user'          => 'An error occurred while deleting the user.',
-    'success_send_user_invite'   => 'The invitation has been sent successfully.',
-    'error_send_user_invite'     => 'An error occurred while sending the invitation to the user.',
+    'success_create_user'        => 'El nuevo usuario se ha creado correctamente.',
+    'error_create_user'          => 'Se ha producido un error al crear el nuevo usuario.',
+    'success_update_user'        => 'El usuario se ha actualizado correctamente.',
+    'error_update_user'          => 'Se ha producido un error al actualizar el usuario.',
+    'success_delete_user'        => 'El usuario se ha eliminado correctamente.',
+    'error_delete_user'          => 'Se ha producido un error al eliminar el usuario.',
+    'success_send_user_invite'   => 'La invitación se ha enviado correctamente.',
+    'error_send_user_invite'     => 'Se ha producido un error al enviar la invitación al usuario.',
     'invito_gia_presente'        => 'Ya existe una invitación para :input. Si ha caducado, elimínela de la lista de invitaciones e invite de nuevo.',
     'indirizzo_non_valido'       => ':input no es una dirección de correo electrónico válida.',
-    'success_delete_user_invite' => 'The invitation has been deleted successfully.',
-    'error_delete_user_invite'   => 'An error occurred while deleting the invitation.',
-    'success_suspend_user'       => 'The user has been suspended successfully.',
-    'error_suspend_user'         => 'An error occurred while attempting to suspend the user.',
-    'success_unsuspend_user'     => 'The user has been reactivated successfully.',
-    'error_unsuspend_user'       => 'An error occurred while attempting to reactivate the user.',
-    'success_verify_user'        => 'The user has been verified successfully.',
-    'success_revoke_verify_user' => 'The user\'s verification has been revoked.',
-    'error_verify_user'          => 'An error occurred while verifying the user.',
-    'error_email_not_sent'       => 'The user has been created successfully, but it was not possible to send the invitation email.',
+    'success_delete_user_invite' => 'La invitación se ha eliminado correctamente.',
+    'error_delete_user_invite'   => 'Se ha producido un error al eliminar la invitación.',
+    'success_suspend_user'       => 'El usuario se ha suspendido correctamente.',
+    'error_suspend_user'         => 'Se ha producido un error al intentar suspender al usuario.',
+    'success_unsuspend_user'     => 'El usuario se ha reactivado correctamente.',
+    'error_unsuspend_user'       => 'Se ha producido un error al intentar reactivar al usuario.',
+    'success_verify_user'        => 'El usuario se ha verificado correctamente.',
+    'success_revoke_verify_user' => 'Se ha revocado la verificación del usuario.',
+    'error_verify_user'          => 'Se ha producido un error al verificar al usuario.',
+    'error_email_not_sent'       => 'El usuario se ha creado correctamente, pero no fue posible enviar el correo electrónico de invitación.',
 
     /* ------------------------------------------------------------------
      | Front‑end strings (headings, titles, descriptions)
      | ------------------------------------------------------------------ */
     'header' => [
-        'list_users_head'                    => 'Users list',
-        'list_roles_head'                    => 'Roles Management',
-        'list_roles_description'             => 'Define and manage access levels for each type of user.',
-        'list_permissions_head'              => 'Permissions List',
-        'list_permissions_description'       => 'View all permissions available within the application.',
-        'list_invites_head'                  => 'Invites List',
+        'list_users_head'                    => 'Lista de usuarios',
+        'list_roles_head'                    => 'Gestión de roles',
+        'list_roles_description'             => 'Define y gestiona los niveles de acceso para cada tipo de usuario.',
+        'list_permissions_head'              => 'Lista de permisos',
+        'list_permissions_description'       => 'Consulta todos los permisos disponibles en la aplicación.',
+        'list_invites_head'                  => 'Lista de invitaciones',
         'list_invites_description'           => 'Supervisa las invitaciones enviadas a nuevos residentes y proveedores y su estado.',
-        'edit_user_head'                     => 'Edit user',
-        'new_user_head'                      => 'Create new user',
-        'new_user_title'                     => 'Create new user',
-        'new_user_description'               => 'Below you can create a new user. You can assign a role, a resident record and specific permissions for this user',
-        'permissions_title'                  => 'Permissions inherited from the role',
-        'permissions_description_line_1'     => 'These permissions are inherited through the role',
-        'permissions_description_line_2'     => 'and will be automatically assigned to the user',
-        'additional_permissions_title'       => 'Additional permissions',
-        'additional_permissions_description' => 'Permissions assigned directly to the user, in addition to those from the role',
+        'edit_user_head'                     => 'Editar usuario',
+        'new_user_head'                      => 'Crear nuevo usuario',
+        'new_user_title'                     => 'Crear nuevo usuario',
+        'new_user_description'               => 'A continuación puedes crear un nuevo usuario. Puedes asignar un rol, una ficha de residente y permisos específicos para este usuario',
+        'permissions_title'                  => 'Permisos heredados del rol',
+        'permissions_description_line_1'     => 'Estos permisos se heredan a través del rol',
+        'permissions_description_line_2'     => 'y se asignarán automáticamente al usuario',
+        'additional_permissions_title'       => 'Permisos adicionales',
+        'additional_permissions_description' => 'Permisos asignados directamente al usuario, además de los del rol',
         'new_invite_head' => 'Crear nueva invitación',
         'new_invite_title' => 'Invitar a registrarse',
         'new_invite_description' => 'Quien recibe la invitación se registra con el enlace del correo y encuentra los condominios que elija aquí. La invitación es válida durante tres días.',
@@ -57,26 +57,26 @@ return [
      | Table
      | ------------------------------------------------------------------ */
     'table' => [
-        'name'               => 'Full name',
-        'email'              => 'Email address',
-        'role'               => 'Role',
-        'permissions'        => 'Permissions',
-        'anagrafica'         => 'Resident record',
-        'no_anagrafica'      => 'No resident record',
-        'status'             => 'Status',
+        'name'               => 'Nombre completo',
+        'email'              => 'Correo electrónico',
+        'role'               => 'Rol',
+        'permissions'        => 'Permisos',
+        'anagrafica'         => 'Ficha de residente',
+        'no_anagrafica'      => 'Sin ficha de residente',
+        'status'             => 'Estado',
         'last_login'         => 'Último acceso',
         'never_logged_in'    => 'nunca',
-        'suspended'          => 'Suspended',
-        'active'             => 'Active',
-        'actions'            => 'Actions',
-        'filter'             => 'Filter by name...',
+        'suspended'          => 'Suspendido',
+        'active'             => 'Activo',
+        'actions'            => 'Acciones',
+        'filter'             => 'Filtrar por nombre...',
         'selected'           => 'seleccionados',
         'loading'            => 'Cargando...',
         'no_results'         => 'Sin resultados.',
         'clear_all_filters'  => 'Quitar filtros',
-        'no_permissions'     => 'No permissions',
-        'verified_tooltip'   => 'User verified - click to revoke verification',
-        'unverified_tooltip' => 'User not verified - click to verify',
+        'no_permissions'     => 'Sin permisos',
+        'verified_tooltip'   => 'Usuario verificado - haz clic para revocar la verificación',
+        'unverified_tooltip' => 'Usuario no verificado - haz clic para verificar',
         'verified_label'     => 'Usuario verificado',
         'unverified_label'   => 'Usuario no verificado',
         // Coda 398: il filtro «Verifica» accanto a «Stato».
@@ -100,15 +100,15 @@ return [
      | Labels for fields
      | ------------------------------------------------------------------ */
     'label' => [
-        'name'                         => 'Full name',
-        'email'                        => 'Email address',
-        'role'                         => 'User role',
-        'resident'                     => 'Associated resident record',
-        'permissions'                  => 'Additional permissions',
-        'permission_notice'            => 'Permissions from the selected role are inherited automatically',
-        'permissions_assigned'         => 'User permissions',
-        'permissions_assigned_to_user' => 'Permissions assigned to :name',
-        'permissions_count'            => ':count permissions',
+        'name'                         => 'Nombre completo',
+        'email'                        => 'Correo electrónico',
+        'role'                         => 'Rol del usuario',
+        'resident'                     => 'Ficha de residente asociada',
+        'permissions'                  => 'Permisos adicionales',
+        'permission_notice'            => 'Los permisos del rol seleccionado se heredan automáticamente',
+        'permissions_assigned'         => 'Permisos del usuario',
+        'permissions_assigned_to_user' => 'Permisos asignados a :name',
+        'permissions_count'            => ':count permisos',
         'invite_emails' => 'Direcciones de correo electrónico',
         'invite_buildings' => 'Condominios',
         // Coda 258, decisione 134.1: sulla scheda di un account fuori dalla portata di chi la apre.
@@ -120,11 +120,11 @@ return [
      | Placeholders
      | ------------------------------------------------------------------ */
     'placeholder' => [
-        'name'        => 'Enter full name',
-        'email'       => 'Enter email address',
-        'role'        => 'Select user role',
-        'resident'    => 'Select resident record',
-        'permissions' => 'Select additional permissions',
+        'name'        => 'Introduce el nombre completo',
+        'email'       => 'Introduce el correo electrónico',
+        'role'        => 'Selecciona el rol del usuario',
+        'resident'    => 'Selecciona la ficha de residente',
+        'permissions' => 'Selecciona los permisos adicionales',
         'invite_emails' => 'Escriba una dirección y pulse Intro',
         'invite_buildings' => 'Seleccione condominios',
     ],
@@ -133,13 +133,13 @@ return [
      | Actions
      | ------------------------------------------------------------------ */
     'actions' => [
-        'new_user'      => 'Create user',
-        'edit_user'     => 'Edit',
+        'new_user'      => 'Crear usuario',
+        'edit_user'     => 'Editar',
         'save_user'     => 'Guardar',
-        'delete_user'   => 'Delete',
-        'suspend_user'  => 'Suspend',
-        'activate_user' => 'Activate',
-        'invite_user'   => 'Reinvite',
+        'delete_user'   => 'Eliminar',
+        'suspend_user'  => 'Suspender',
+        'activate_user' => 'Activar',
+        'invite_user'   => 'Reinvitar',
         'send_invite' => 'Enviar invitación',
         'send_invites' => 'Enviar :count invitaciones',
     ],
@@ -149,10 +149,10 @@ return [
      | ------------------------------------------------------------------ */
     'tooltip' => [
         'role_line_1' => 'Selecciona el rol que asignar al usuario. Un administrador elige entre todos los roles, también los personalizados; quien no es administrador asigna solo «utente» y «fornitore».',
-        'role_line_2' => 'Permissions associated with the role will be inherited automatically.',
-        'resident'    => 'Select the resident record to associate with the user. The associated resident record will be able to access the system with the credentials of the created user and view their data and related information.',
-        'permissions' => 'Select specific permissions to assign to the user in addition to those inherited from the selected role.',
-        'resident_drawer_desc' => 'Details of the resident record associated with this user.',
+        'role_line_2' => 'Los permisos asociados al rol se heredarán automáticamente.',
+        'resident'    => 'Selecciona la ficha de residente para asociar al usuario. La ficha de residente asociada podrá acceder al sistema con las credenciales del usuario creado y ver sus datos e información relacionada.',
+        'permissions' => 'Selecciona permisos específicos para asignar al usuario además de los heredados del rol seleccionado.',
+        'resident_drawer_desc' => 'Detalles de la ficha de residente asociada a este usuario.',
         'invite_emails' => 'Puede invitar a varias personas a la vez: escriba una dirección, pulse Intro y escriba la siguiente. Cada dirección recibe su propia invitación.',
         'invite_buildings' => 'Los condominios que podrá consultar quien se registre, una vez verificada su dirección de correo electrónico.',
     ],
@@ -161,44 +161,44 @@ return [
      | Dialogs
      | ------------------------------------------------------------------ */
     'dialogs' => [
-        'no_users_created'         => 'No users created yet',
-        'delete_user_title'        => 'Are you sure you want to delete this user?',
+        'no_users_created'         => 'Todavía no se han creado usuarios',
+        'delete_user_title'        => '¿Estás seguro de que deseas eliminar este usuario?',
         'delete_user_description'  => 'Esta acción es irreversible. Sus incidencias y comunicaciones se quedan, con autor «usuario eliminado».',
-        'invite_user_title'        => 'Are you sure you want to reinvite this user?',
-        'invite_user_description'  => 'The user will receive an email with a new link to create a new password.',
+        'invite_user_title'        => '¿Estás seguro de que deseas reinvitar a este usuario?',
+        'invite_user_description'  => 'El usuario recibirá un correo electrónico con un nuevo enlace para crear una nueva contraseña.',
     ],
 
     /* ------------------------------------------------------------------
      | Empty states
      | ------------------------------------------------------------------ */
     'empty_state' => [
-        'inherited_permissions'   => 'No permissions inherited from the role',
-        'additional_permissions'  => 'No additional permissions assigned',
-        'no_assigned_permissions' => 'No permissions assigned',
+        'inherited_permissions'   => 'Sin permisos heredados del rol',
+        'additional_permissions'  => 'Sin permisos adicionales asignados',
+        'no_assigned_permissions' => 'Sin permisos asignados',
     ],
 
     /* ------------------------------------------------------------------
      | Badges (labels/statuses)
      | ------------------------------------------------------------------ */
     'badge' => [
-        'previously_direct' => 'previously assigned',
+        'previously_direct' => 'asignado previamente',
         'anche_dal_ruolo' => 'también dado por el rol',
         'anche_aggiuntivo' => 'también adicional',
     ],
 
     'roles' => [
-        'admin' => 'Administrator',
-        'collaborator' => 'Collaborator',
-        'supplier' => 'Supplier',
-        'user' => 'User',
+        'admin' => 'Administrador',
+        'collaborator' => 'Colaborador',
+        'supplier' => 'Proveedor',
+        'user' => 'Usuario',
     ],
 
     /* ------------------------------------------------------------------
      | Layout
      | ------------------------------------------------------------------ */
     'layout' => [
-        'heading_title'       => 'User Management',
-        'heading_description' => 'Below is a list of registered users, roles, permissions, and invites',
+        'heading_title'       => 'Gestión de usuarios',
+        'heading_description' => 'A continuación se muestra la lista de usuarios registrados, roles, permisos e invitaciones',
     ],
 
     /* ------------------------------------------------------------------
@@ -206,11 +206,11 @@ return [
      | ------------------------------------------------------------------ */
     'guides' => [
         'button'        => 'Guía',
-        'users_title' => 'Users and Access',
-        'users_desc'  => 'Manage who has access to the platform and their related records.',
-        'roles_title' => 'Roles and Permissions',
-        'roles_desc'  => 'Define authorization levels to protect sensitive data.',
-        'invites_title' => 'Invites',
+        'users_title' => 'Usuarios y accesos',
+        'users_desc'  => 'Gestiona quién tiene acceso a la plataforma y sus fichas relacionadas.',
+        'roles_title' => 'Roles y permisos',
+        'roles_desc'  => 'Define los niveles de autorización para proteger los datos sensibles.',
+        'invites_title' => 'Invitaciones',
         'invites_desc'  => 'Envía y supervisa las invitaciones para nuevos residentes y proveedores.',
     ],
 ];

@@ -5,17 +5,17 @@
 
 return [
 
-    'success_create_fornitore'           => "The new supplier has been created successfully.",
-    'error_create_fornitore'             => "An error occurred while creating the new supplier.",
-    'success_update_fornitore'           => "The supplier has been updated successfully.",
-    'error_update_fornitore'             => "An error occurred while updating the supplier.",
-    'success_delete_fornitore'           => "The supplier has been deleted successfully.",     
-    'error_delete_fornitore'             => "An error occurred while deleting the supplier.",
-    'success_attach_anagrafica'          => "The record has been successfully associated with the supplier.",
-    'error_attach_anagrafica'            => "An error occurred while associating the record with the supplier.",
-    'success_detach_anagrafica'          => "The record has been successfully detached from the supplier.",
-    'error_detach_anagrafica'            => "An error occurred while detaching the record from the supplier.",
-    'error_delete_has_invoices'          => "Unable to delete: the supplier has invoices registered in the system. To avoid compromising the accounting, we recommend changing the \"Status\" to \"Inactive\".",
+    'success_create_fornitore'           => "El nuevo proveedor se ha creado correctamente.",
+    'error_create_fornitore'             => "Se ha producido un error al crear el nuevo proveedor.",
+    'success_update_fornitore'           => "El proveedor se ha actualizado correctamente.",
+    'error_update_fornitore'             => "Se ha producido un error al actualizar el proveedor.",
+    'success_delete_fornitore'           => "El proveedor se ha eliminado correctamente.",     
+    'error_delete_fornitore'             => "Se ha producido un error al eliminar el proveedor.",
+    'success_attach_anagrafica'          => "La ficha se ha asociado correctamente al proveedor.",
+    'error_attach_anagrafica'            => "Se ha producido un error al asociar la ficha al proveedor.",
+    'success_detach_anagrafica'          => "La ficha se ha desvinculado correctamente del proveedor.",
+    'error_detach_anagrafica'            => "Se ha producido un error al desvincular la ficha del proveedor.",
+    'error_delete_has_invoices'          => "No se puede eliminar: el proveedor tiene facturas registradas en el sistema. Para no comprometer la contabilidad, recomendamos cambiar el \"Estado\" a \"Inactivo\".",
 
     // La página de las deudas anteriores de un proveedor.
     'situazione_debitoria' => [
@@ -34,15 +34,15 @@ return [
      | Headings, Titles and Descriptions
      | ------------------------------------------------------------------ */
     'header' => [
-        'list_fornitori_head'           => "Suppliers list",
-        'list_fornitori_title'          => "Suppliers list",
-        'list_fornitori_description'    => "Manage the records of suppliers and professionals linked to your buildings.",
-        'new_fornitore_head'            => "Create supplier",
-        'new_fornitore_title'           => "Create supplier",
-        'new_fornitore_description'     => "Enter data to register a new company or professional.",
-        'edit_fornitore_head'           => "Edit supplier",
-        'edit_fornitore_title'          => "Edit supplier",
-        'edit_fornitore_description'    => "Update the supplier's master and tax data to keep accounting aligned.",
+        'list_fornitori_head'           => "Lista de proveedores",
+        'list_fornitori_title'          => "Lista de proveedores",
+        'list_fornitori_description'    => "Gestiona las fichas de proveedores y profesionales vinculados a tus edificios.",
+        'new_fornitore_head'            => "Crear proveedor",
+        'new_fornitore_title'           => "Crear proveedor",
+        'new_fornitore_description'     => "Introduce los datos para registrar una nueva empresa o profesional.",
+        'edit_fornitore_head'           => "Editar proveedor",
+        'edit_fornitore_title'          => "Editar proveedor",
+        'edit_fornitore_description'    => "Actualiza los datos generales y fiscales del proveedor para mantener la contabilidad alineada.",
     ],
 
     /* ------------------------------------------------------------------
@@ -50,60 +50,60 @@ return [
      | ------------------------------------------------------------------ */
     'table' => [
         'category'                => 'Categoría',
-        'name'           => 'Company Name',
-        'address'        => 'Address',
-        'contacts'       => 'Contacts',
-        'type'           => 'Type',
-        'actions'        => 'Actions',
-        'click_to_view'  => 'Click to view',
-        'filter_by_name' => 'Search supplier...',
-        'residents'      => 'Referents',
+        'name'           => 'Razón social',
+        'address'        => 'Dirección',
+        'contacts'       => 'Contactos',
+        'type'           => 'Tipo',
+        'actions'        => 'Acciones',
+        'click_to_view'  => 'Haz clic para ver',
+        'filter_by_name' => 'Buscar proveedor...',
+        'residents'      => 'Referentes',
         'representatives_title' => 'Representantes del proveedor',
         'representatives_desc'  => 'Las personas que responden por esta empresa. Abre una ficha para sus datos de contacto.',
-        'residents_desc' => 'List of contacts and referents associated with this supplier.',
+        'residents_desc' => 'Lista de contactos y referentes asociados a este proveedor.',
     ],
 
     /* ------------------------------------------------------------------
      | Labels and Placeholders
      | ------------------------------------------------------------------ */
     'label' => [
-        'tax_code' => 'Tax Code',
-        'vat_number' => 'VAT Number',
+        'tax_code' => 'Código fiscal',
+        'vat_number' => 'Número de IVA / NIF',
     ],
 
     'placeholder' => [
-        'no_address' => 'Address not available',
+        'no_address' => 'Dirección no disponible',
     ],
 
     /* ------------------------------------------------------------------
      | Actions
      | ------------------------------------------------------------------ */
     'actions' => [
-        'new_fornitore'   => 'New Supplier',
-        'edit_fornitore'  => 'Edit',
-        'delete_fornitore'=> 'Delete',
-        'save_fornitore'  => 'Save Supplier',
-        'list'            => 'List', 
+        'new_fornitore'   => 'Nuevo proveedor',
+        'edit_fornitore'  => 'Editar',
+        'delete_fornitore'=> 'Eliminar',
+        'save_fornitore'  => 'Guardar proveedor',
+        'list'            => 'Lista', 
     ],
 
     /* ------------------------------------------------------------------
      | Guides (PageHeaderGuide)
      | ------------------------------------------------------------------ */
     'guides' => [
-        'portfolio_title'             => 'Suppliers Directory',
-        'portfolio_desc'              => 'Quickly access tax and contact data for all registered companies and professionals.',
-        'compliance_title'            => 'Tax Compliance',
-        'compliance_desc'             => 'Verify VAT numbers and Tax codes for correct electronic invoicing.',
-        'management_title'            => 'Quick Management',
-        'management_desc'             => 'Add new suppliers or update contact details to improve operational communication.',
-        'new_fornitore_guide_title'   => 'Data Entry', 
-        'new_fornitore_guide_desc'    => 'Ensure you correctly enter the VAT number to enable the sending of withholding taxes.', 
-        'edit_status_title'           => 'Lifecycle Status',
-        'edit_status_desc'            => 'Use the "Inactive" or "Suspended" status instead of deleting the company, to keep past accounting records intact.',
-        'edit_treasury_title'         => 'Bank Details',
-        'edit_treasury_desc'          => 'Keep the main IBAN updated to ensure the accuracy of cash flows and wire transfers.',
-        'edit_compliance_title'       => 'Withholding & Taxes',
-        'edit_compliance_desc'        => 'Update tax rates to allow the system to automatically calculate net payments.',
+        'portfolio_title'             => 'Directorio de proveedores',
+        'portfolio_desc'              => 'Accede rápidamente a los datos fiscales y de contacto de todas las empresas y profesionales registrados.',
+        'compliance_title'            => 'Cumplimiento fiscal',
+        'compliance_desc'             => 'Verifica los números de IVA y códigos fiscales para una correcta facturación electrónica.',
+        'management_title'            => 'Gestión rápida',
+        'management_desc'             => 'Añade nuevos proveedores o actualiza los datos de contacto para mejorar la comunicación operativa.',
+        'new_fornitore_guide_title'   => 'Ingreso de datos', 
+        'new_fornitore_guide_desc'    => 'Asegúrate de introducir correctamente el número de IVA para habilitar el envío de retenciones fiscales.', 
+        'edit_status_title'           => 'Estado del ciclo de vida',
+        'edit_status_desc'            => 'Usa el estado "Inactivo" o "Suspendido" en lugar de eliminar la empresa, para mantener intactos los registros contables anteriores.',
+        'edit_treasury_title'         => 'Datos bancarios',
+        'edit_treasury_desc'          => 'Mantén actualizado el IBAN principal para garantizar la precisión de los flujos de caja y transferencias.',
+        'edit_compliance_title'       => 'Retenciones e impuestos',
+        'edit_compliance_desc'        => 'Actualiza las tasas impositivas para permitir que el sistema calcule automáticamente los pagos netos.',
     ],
     
 

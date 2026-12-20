@@ -82,7 +82,7 @@ const getAccessibleChildren = (item: NavItem): LinkItem[] => {
 const mainNavItems: NavItem[] = [
     {
         type: 'link',
-        title: 'Dashboard',
+        title: 'Panel de control',
         href: generatePath('gestionale/:condominio', { condominio: condominio.value.id }),
         icon: LayoutGrid
     },
@@ -94,21 +94,21 @@ const mainNavItems: NavItem[] = [
     },
     {
         type: 'link',
-        title: 'Immobili',
+        title: 'Inmuebles',
         href: generatePath('gestionale/:condominio/immobili', { condominio: condominio.value.id }),
         icon: HousePlus,
        
     },
     {
         type: 'link',
-        title: 'Tabelle',
+        title: 'Tablas',
         href: generatePath('gestionale/:condominio/tabelle', { condominio: condominio.value.id }),
         icon: Table2,
        
     },
     {
         type: 'link',
-        title: 'Esercizi',
+        title: 'Ejercicios',
         href: generatePath('gestionale/:condominio/esercizi', { condominio: condominio.value.id }),
         icon: Library,
        
@@ -117,26 +117,26 @@ const mainNavItems: NavItem[] = [
     ...(esercizio.value?.id ? [
     {
         type: 'link',
-        title: 'Gestioni',
+        title: 'Gestiones',
         href: generatePath('gestionale/:condominio/esercizi/:esercizio/gestioni', { condominio: condominio.value.id, esercizio: esercizio.value.id }),
         icon: ListPlus,
     }, 
     {
         type: 'link',
-        title: 'Piani conti',
+        title: 'Planes de cuentas',
         href: generatePath('gestionale/:condominio/esercizi/:esercizio/piani-conti', { condominio: condominio.value.id, esercizio: esercizio.value.id }),
         icon: HandCoins,
     },
     {
         type: 'link',
-        title: 'Piani rate',
+        title: 'Planes de cuotas',
         href: generatePath('gestionale/:condominio/esercizi/:esercizio/piani-rate', { condominio: condominio.value.id, esercizio: esercizio.value.id }),
         icon: Wallet,
     },
     ] as NavItem[] : []),
     {
         type: 'link',
-        title: 'Movimenti',
+        title: 'Movimientos',
         href: generatePath('gestionale/:condominio/movimenti', { condominio: condominio.value.id }),
         icon: ArrowUpDown,
     },
@@ -144,7 +144,7 @@ const mainNavItems: NavItem[] = [
     // del telefono.
     {
         type: 'link',
-        title: 'Assemblee',
+        title: 'Asambleas',
         href: generatePath('gestionale/:condominio/assemblee', { condominio: condominio.value.id }),
         icon: Gavel,
         permissions: [Permission.VIEW_ASSEMBLEE, Permission.MANAGE_ASSEMBLEE],
@@ -155,14 +155,14 @@ const mainNavItems: NavItem[] = [
 const rightNavItems: LinkItem[] = [
     {
         type: 'link',
-        title: 'Documentazione',
+        title: 'Documentación',
         href: 'https://kondomanager.com/docs/index.html',
         icon: BookText,
         external: true,
     },
     {
         type: 'link',
-        title: 'Impostazioni',
+        title: 'Configuración',
         href: '/impostazioni',
         icon: Settings,
         external: false,
@@ -268,7 +268,7 @@ const isMobileItemExpanded = (title: string) => expandedMobileItems.value.has(ti
                                     :href="indirizzoEsercizi"
                                     class="self-start rounded-md border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200"
                                 >
-                                    Nessun esercizio aperto
+                                    Ningún ejercicio abierto
                                 </Link>
 
                                 <!-- MOBILE RIGHT NAV -->
@@ -355,10 +355,10 @@ const isMobileItemExpanded = (title: string) => expandedMobileItems.value.has(ti
                         <Link
                             v-if="nessunEsercizioAperto"
                             :href="indirizzoEsercizi"
-                            title="Vai agli esercizi"
+                            title="Ir a los ejercicios"
                             class="ml-1 flex h-6 shrink-0 items-center whitespace-nowrap rounded-md border border-amber-200 bg-amber-50 px-2 text-xs font-medium text-amber-800 hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200"
                         >
-                            Nessun esercizio aperto
+                            Ningún ejercicio abierto
                         </Link>
                     </nav>
                 </div>

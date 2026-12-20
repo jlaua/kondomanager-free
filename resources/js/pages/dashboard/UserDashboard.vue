@@ -26,7 +26,7 @@ const { generateRoute, hasPermission } = usePermission();
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Dashboard',
+        title: 'Panel de control',
         href: '/dashboard',
     },
 ];
@@ -44,7 +44,7 @@ const props = defineProps<{
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head title="Panel de control" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
@@ -126,9 +126,9 @@ const props = defineProps<{
                     <CardHeader class="p-3 ml-3">
                         <div class="flex items-center justify-between">
                             <div>
-                                <CardTitle class="text-lg">Ultimi documenti</CardTitle>
+                                <CardTitle class="text-lg">Últimos documentos</CardTitle>
                                 <CardDescription>
-                                    Elenco degli utlimi documenti pubblicati in archivio
+                                    Listado de los últimos documentos publicados en el archivo
                                 </CardDescription>
                             </div>
 
@@ -137,7 +137,7 @@ const props = defineProps<{
                                 :href="route('user.categorie-documenti.index')"
                                 class="inline-block px-2 py-1 font-bold text-white bg-gray-800 rounded hover:bg-gray-700 text-xs transition-colors"
                                 >
-                                Visualizza tutti
+                                Ver todos
                             </Link>
                         </div>
                     </CardHeader>
@@ -149,7 +149,7 @@ const props = defineProps<{
 
                     <CardContent v-else>
                         <div class="p-4 mt-1 text-sm text-gray-800 rounded-lg bg-gray-50 dark:bg-gray-800 dark:text-gray-300" role="alert">
-                            <span class="font-medium">Non hai permessi sufficienti per visualizzare i documenti in archivio!</span>
+                            <span class="font-medium">¡No tienes permisos suficientes para ver los documentos del archivo!</span>
                         </div>
                     </CardContent>
                 </Card>
@@ -158,9 +158,9 @@ const props = defineProps<{
                     <CardHeader class="p-3 ml-3">
                         <div class="flex items-center justify-between">
                             <div>
-                                <CardTitle class="text-lg">Prossime scadenze in agenda</CardTitle>
+                                <CardTitle class="text-lg">Próximos vencimientos en agenda</CardTitle>
                                 <CardDescription>
-                                    Elenco delle scadenze in agenda nei prossimi giorni
+                                    Listado de vencimientos en agenda en los próximos días
                                 </CardDescription>
                             </div>
 
@@ -169,7 +169,7 @@ const props = defineProps<{
                                 v-if="hasPermission([Permission.VIEW_EVENTS])"
                                 class="inline-block px-2 py-1 font-bold text-white bg-gray-800 rounded hover:bg-gray-700 text-xs transition-colors"
                             >
-                                Visualizza tutte
+                                Ver todos
                             </Link>
                         </div>
                     </CardHeader>
@@ -188,7 +188,7 @@ const props = defineProps<{
 
                     <CardContent v-else>
                         <div class="p-4 mt-1 text-sm text-gray-800 rounded-lg bg-gray-50 dark:bg-gray-800 dark:text-gray-300" role="alert">
-                            <span class="font-medium">Non hai permessi sufficienti per visualizzare le scadenze in agenda!</span>
+                            <span class="font-medium">¡No tienes permisos suficientes para ver los vencimientos en agenda!</span>
                         </div>
                     </CardContent>
                 </Card>

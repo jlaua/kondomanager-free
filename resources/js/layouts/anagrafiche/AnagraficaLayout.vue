@@ -38,20 +38,20 @@ const { generatePath, hasPermission } = usePermission();
 const vociNav = computed<VoceSezione[]>(() => [
   {
     icon: TextSearch,
-    title: 'Dettagli',
+    title: 'Detalles',
     exact: true,
     href: generatePath('anagrafiche/:anagrafica', { anagrafica: anagrafica.value.id }),
   },
   {
     icon: Folders,
-    title: 'Documenti',
+    title: 'Documentos',
     href: generatePath('anagrafiche/:anagrafica/documenti', { anagrafica: anagrafica.value.id }),
   },
   // «Assemblee» (decisione 651): solo lo studio, con «Vede le assemblee»; il numero c'è dove la pagina lo manda (`assemblee_riepilogo`).
   ...(hasPermission([Permission.VIEW_ASSEMBLEE, Permission.MANAGE_ASSEMBLEE])
     ? [{
         icon: Gavel,
-        title: 'Assemblee',
+        title: 'Asambleas',
         href: generatePath('anagrafiche/:anagrafica/assemblee', { anagrafica: anagrafica.value.id }),
         badge: page.props.assemblee_riepilogo ? String(page.props.assemblee_riepilogo.totale) : undefined,
       }]

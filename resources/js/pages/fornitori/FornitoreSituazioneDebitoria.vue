@@ -84,27 +84,27 @@ const totalDebito = computed(() => {
 });
 
 const breadcrumbs: BreadcrumbItem[] = [
-  { title: 'Fornitori', href: route(generateRoute('fornitori.index')) },
+  { title: 'Proveedores', href: route(generateRoute('fornitori.index')) },
   { title: props.fornitore.ragione_sociale, href: generatePath('fornitori/:fornitore', { fornitore: props.fornitore.id }) },
-  { title: 'Situazione Debitoria', href: '#' }
+  { title: 'Situación de deuda', href: '#' }
 ];
 
 const pageGuides = [
   {
-    title: 'Controllo Pagamenti',
-    description: 'I debiti inseriti qui autorizzano il sistema a registrare e saldare le relative fatture pregresse.',
+    title: 'Control de pagos',
+    description: 'Las deudas registradas aquí autorizan al sistema a registrar y liquidar las facturas pendientes anteriores.',
     icon: ShieldAlert,
     colorVariant: 'amber' as const
   },
   {
-    title: 'Conformità Legale',
-    description: 'Ogni pendenza deve corrispondere a quanto dichiarato nello Stato Patrimoniale di apertura del condominio.',
+    title: 'Conformidad legal',
+    description: 'Cada deuda pendiente debe corresponder con lo declarado en el Balance de situación inicial del condominio.',
     icon: Scale,
     colorVariant: 'blue' as const
   },
   {
-    title: 'I condòmini che devono',
-    description: 'Questa pagina riguarda solo il debito verso il fornitore: non guarda i condòmini. Chi deve ancora pagare le rate è nell\'elenco «Rate scadute» del condominio.',
+    title: 'Propietarios con deuda',
+    description: 'Esta página solo corresponde a la deuda con el proveedor: no incluye a los propietarios. Quienes aún deben pagar cuotas aparecen en el listado «Cuotas vencidas» del condominio.',
     icon: ReceiptText,
     colorVariant: 'emerald' as const
   }
@@ -120,7 +120,7 @@ const submit = () => {
 };
 
 const deleteDebito = (id: number) => {
-    if (confirm('Rimuovere questa pendenza? L\'operazione inciderà sulla quadratura del bilancio di apertura.')) {
+    if (confirm('¿Eliminar esta deuda pendiente? La operación afectará al cuadre del balance de apertura.')) {
         form.delete(route('admin.fornitori.situazione-debitoria.destroy' as any, { fornitore: props.fornitore.id, saldo: id } as any));
     }
 };
@@ -128,7 +128,7 @@ const deleteDebito = (id: number) => {
 
 <template>
   <AppLayout>
-    <Head title="Situazione Debitoria Fornitore" />
+    <Head title="Situación de deuda del proveedor" />
 
     <div class="px-6 py-8 space-y-4">
       <div v-if="flashMessage" class="mb-6">
@@ -136,17 +136,17 @@ const deleteDebito = (id: number) => {
       </div>
 
       <PageHeaderGuide
-        :page-title="`Debiti pregressi: ${fornitore.ragione_sociale}`"
-        :page-subtitle="`Gestione pendenze ereditate da esercizi precedenti · Esposizione Totale: ${euro(totalDebito)}`"
+        :page-title="`Deudas anteriores: ${fornitore.ragione_sociale}`"
+        :page-subtitle="`Gestión de saldos heredados de ejercicios anteriores · Exposición total: ${euro(totalDebito)}`"
         :guides="pageGuides"
         :breadcrumbs="breadcrumbs"
         :video-url="null"
         :back-url="generatePath('fornitori/:fornitore', { fornitore: fornitore.id })"
-        back-text="Torna ai dettagli"
+        back-text="Volver a los detalles"
       >
         <template #actions>
           <Button v-if="puoModificare" @click="showAddModal = true" size="sm" class="h-8 text-xs gap-2 bg-slate-800 hover:bg-slate-700">
-            <Plus class="w-3.5 h-3.5" /> Aggiungi pendenza
+            <Plus class="w-3.5 h-3.5" /> Añadir deuda
           </Button>
         </template>
       </PageHeaderGuide>
@@ -159,21 +159,21 @@ const deleteDebito = (id: number) => {
             <div class="p-5 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/50 rounded-xl flex items-start gap-4">
               <AlertTriangle class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div class="space-y-2">
-                <h4 class="text-sm font-bold text-amber-900 dark:text-amber-200">Come funziona la gestione dei debiti pregressi?</h4>
+                <h4 class="text-sm font-bold text-amber-900 dark:text-amber-200">¿Cómo funciona la gestión de deudas anteriores?</h4>
                 <p class="text-xs text-amber-800/80 dark:text-amber-400/80 leading-relaxed">
-                  Questa sezione serve a dichiarare le pendenze accumulate negli anni precedenti verso questo fornitore.
+                  Esta sección sirve para declarar las deudas acumuladas en años anteriores con este proveedor.
                 </p>
                 <ul class="text-xs text-amber-800/80 dark:text-amber-400/80 space-y-1 list-disc list-inside">
-                  <li><strong>Stato Patrimoniale:</strong> Ogni importo inserito diventa una passività nel bilancio di apertura. Inserisci solo debiti reali (es. approvati da delibere o verbali di consegna).</li>
-                  <li><strong>Controllo sui pagamenti:</strong> Per garantire che i bilanci quadrino sempre, il sistema ti permetterà di registrare e saldare fatture degli anni passati solo se il relativo debito è stato prima dichiarato in questa sezione.</li>
+                  <li><strong>Balance de situación:</strong> Cada importe registrado pasa a ser un pasivo en el balance de apertura. Introduce solo deudas reales (p. ej., aprobadas por acuerdo o actas de entrega).</li>
+                  <li><strong>Control de pagos:</strong> Para garantizar que los balances cuadren siempre, el sistema solo permitirá registrar y pagar facturas de años anteriores si la deuda correspondiente ha sido declarada primero en esta sección.</li>
                 </ul>
               </div>
             </div>
 
             <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center">
-                <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Pendenze Registrate</h2>
-                <Badge variant="outline" class="text-[10px] font-black">{{ debiti.length }} Record</Badge>
+                <h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Deudas registradas</h2>
+                <Badge variant="outline" class="text-[10px] font-black">{{ debiti.length }} Registros</Badge>
               </div>
 
               <div class="overflow-x-auto">
@@ -181,10 +181,10 @@ const deleteDebito = (id: number) => {
                   <thead>
                     <tr class="border-b border-slate-100 dark:border-slate-800 text-[10px] font-black uppercase tracking-wider text-slate-400">
                       <th class="px-6 py-4">Condominio</th>
-                      <th class="px-6 py-4">Esercizio</th>
-                      <th class="px-6 py-4">Descrizione / Titolo Debito</th>
-                      <th class="px-6 py-4 text-right">Importo Lordo</th>
-                      <th v-if="puoModificare" class="px-6 py-4 text-center">Azioni</th>
+                      <th class="px-6 py-4">Ejercicio</th>
+                      <th class="px-6 py-4">Descripción / Concepto</th>
+                      <th class="px-6 py-4 text-right">Importe bruto</th>
+                      <th v-if="puoModificare" class="px-6 py-4 text-center">Acciones</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -201,7 +201,7 @@ const deleteDebito = (id: number) => {
                       <td class="px-6 py-4">
                         <div class="flex flex-col">
                           <span class="text-sm text-slate-600 dark:text-slate-400 font-medium">{{ debito.descrizione }}</span>
-                          <span class="text-[10px] text-slate-400">Caricato il {{ debito.data_inserimento }}</span>
+                          <span class="text-[10px] text-slate-400">Registrado el {{ debito.data_inserimento }}</span>
                         </div>
                       </td>
                       <td class="px-6 py-4 text-right font-black text-rose-600 dark:text-rose-400">
@@ -219,7 +219,7 @@ const deleteDebito = (id: number) => {
                           <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                             <Info class="w-6 h-6 text-slate-300" />
                           </div>
-                          <p class="text-sm text-slate-400 italic leading-relaxed">Nessuna pendenza pregressa trovata per questo fornitore nei condomini gestiti.</p>
+                          <p class="text-sm text-slate-400 italic leading-relaxed">No se encontró ninguna deuda anterior para este proveedor en los condominios gestionados.</p>
                         </div>
                       </td>
                     </tr>
@@ -228,7 +228,7 @@ const deleteDebito = (id: number) => {
               </div>
 
               <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex justify-end items-center gap-4">
-                <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Totale Esposizione Fornitore:</span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total exposición proveedor:</span>
                 <span class="text-xl font-black text-slate-900 dark:text-white">{{ euro(totalDebito) }}</span>
               </div>
             </div>
@@ -247,46 +247,46 @@ const deleteDebito = (id: number) => {
               <Wallet class="w-5 h-5 text-amber-600" />
             </div>
             <div>
-              <h3 class="font-bold text-lg">Carica debito pregresso</h3>
-              <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Apertura Stato Patrimoniale</p>
+              <h3 class="font-bold text-lg">Registrar deuda anterior</h3>
+              <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Apertura de balance de situación</p>
             </div>
           </div>
         </div>
         
         <form @submit.prevent="submit" class="p-6 space-y-6">
           <div class="space-y-1.5">
-            <Label class="text-[11px] font-black uppercase text-slate-500">Condominio di riferimento</Label>
+            <Label class="text-[11px] font-black uppercase text-slate-500">Condominio de referencia</Label>
             <v-select 
               v-model="form.condominio_id" 
               :options="condomini" 
               label="nome" 
               :reduce="(c: Condominio) => c.id" 
-              placeholder="Cerca condominio..." 
+              placeholder="Buscar condominio..." 
               class="style-chooser"
             />
             <InputError :message="form.errors.condominio_id" />
           </div>
 
           <div class="space-y-1.5">
-            <Label class="text-[11px] font-black uppercase text-slate-500">Descrizione Pendenza</Label>
-            <Input v-model="form.descrizione" placeholder="Es: Saldo fatture riscaldamento 2025" class="h-10" />
+            <Label class="text-[11px] font-black uppercase text-slate-500">Descripción de la deuda</Label>
+            <Input v-model="form.descrizione" placeholder="Ej.: Saldo facturas calefacción 2025" class="h-10" />
             <InputError :message="form.errors.descrizione" />
           </div>
 
           <div class="space-y-1.5">
-            <Label class="text-[11px] font-black uppercase text-slate-500">Importo Lordo (€)</Label>
+            <Label class="text-[11px] font-black uppercase text-slate-500">Importe bruto (€)</Label>
             <div class="relative">
               <Euro class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <MoneyInput v-model="form.importo" :money-options="moneyOptions" class="pl-10 font-black text-xl h-12" placeholder="0,00" />
             </div>
             <InputError :message="form.errors.importo" />
-            <p class="text-[9px] text-slate-400 italic">Inserisci l'importo dovuto. Il sistema lo caricherà come passività.</p>
+            <p class="text-[9px] text-slate-400 italic">Introduce el importe adeudado. El sistema lo registrará como pasivo.</p>
           </div>
 
           <div class="flex gap-3 pt-4">
-            <Button type="button" variant="outline" class="flex-1 h-11 font-bold" @click="showAddModal = false">Annulla</Button>
+            <Button type="button" variant="outline" class="flex-1 h-11 font-bold" @click="showAddModal = false">Cancelar</Button>
             <Button type="submit" class="flex-1 h-11 font-black bg-slate-900 hover:bg-slate-800" :disabled="form.processing || !form.condominio_id || !form.importo">
-              Registra debito
+              Registrar deuda
             </Button>
           </div>
         </form>

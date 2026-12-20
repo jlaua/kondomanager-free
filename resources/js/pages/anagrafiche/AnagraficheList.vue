@@ -71,10 +71,10 @@ const fraseSenzaUnita = computed(() => {
   const una = a.totale === 1;
   // Tre condomìni per nome; gli altri si contano, perché con uno studio grande l'elenco diventava un muro di testo.
   const altri = a.condomini.length - 3;
-  const coda = altri <= 0 ? '' : altri === 1 ? ' e un altro condominio' : ` e altri ${altri} condomìni`;
+  const coda = altri <= 0 ? '' : altri === 1 ? ' y otro condominio' : ` y otros ${altri} condominios`;
   return {
-    titolo: una ? '1 persona non ha più un\'unità nel suo condominio' : `${a.totale} persone non hanno più un'unità nel loro condominio`,
-    dove: `${a.condomini.slice(0, 3).map(c => `${c.nome} (${c.persone})`).join(' · ')}${coda}. ${una ? 'Riceve' : 'Ricevono'} ancora ciò che va «a tutti».`,
+    titolo: una ? '1 persona ya no tiene ninguna unidad en su condominio' : `${a.totale} personas ya no tienen ninguna unidad en su condominio`,
+    dove: `${a.condomini.slice(0, 3).map(c => `${c.nome} (${c.persone})`).join(' · ')}${coda}. ${una ? 'Sigue recibiendo' : 'Siguen recibiendo'} lo que se envía «a todos».`,
   };
 });
 function guardaSenzaUnita(attivo: boolean) {
@@ -127,7 +127,7 @@ watch(flashMessage, (newValue) => {
               </div>
               <button type="button" @click="guardaSenzaUnita(!filtroSenzaUnita)"
                 class="shrink-0 rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600">
-                {{ filtroSenzaUnita ? 'Mostra tutte' : 'Guardale' }}
+                {{ filtroSenzaUnita ? 'Mostrar todas' : 'Verlas' }}
               </button>
             </div>
             <DataTable :columns="columns" :data="anagrafiche" :meta="meta" />

@@ -163,7 +163,7 @@ const massimoDove = computed(() => Math.max(1, ...props.dove.map((d) => d.valore
 const fraseSegnalazioni = computed(() => {
     const urgenti = props.counts.segnalazioni_urgenti ?? 0;
 
-    return urgenti > 0 ? `di cui ${urgenti} ${urgenti === 1 ? 'urgente' : 'urgenti'}` : 'guasti aperti';
+    return urgenti > 0 ? `de ellas ${urgenti} ${urgenti === 1 ? 'urgente' : 'urgentes'}` : 'averías abiertas';
 });
 
 /** Il valore di una voce del menu dell'ordine, per l'indirizzo. */
@@ -230,38 +230,38 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
                 </div>
                 <div class="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                     <PulsanteGuida data-testid="pulsante-guida" @click="mostraGuida = true" />
-                    <SceltaCondominio :condomini="condomini" :scelto="filtri.condominio_id" tutti="Tutti i condomini"
+                    <SceltaCondominio :condomini="condomini" :scelto="filtri.condominio_id" tutti="Todos los condominios"
                         @scegli="(id) => vai({ condominio_id: id === null ? null : Number(id) })">
                         <template #default>
                             <button type="button" data-testid="filtro-condominio" :class="PULSANTE"
                                 class="min-w-[15rem] max-w-full text-sm font-medium text-slate-700 hover:border-slate-300 dark:text-slate-200">
                                 <Search class="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                                <span class="truncate">{{ nomeDelCondominio ?? 'Tutti i condomini' }}</span>
+                                <span class="truncate">{{ nomeDelCondominio ?? 'Todos los condominios' }}</span>
                                 <ChevronsUpDown class="ml-auto h-3.5 w-3.5 shrink-0 text-slate-400" />
                             </button>
                         </template>
                     </SceltaCondominio>
                     <Link :href="route('admin.dashboard')" data-testid="torna-dashboard" :class="PULSANTE"
                         class="text-xs font-bold text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800">
-                        <ArrowLeft class="h-3.5 w-3.5" /> Dashboard
+                        <ArrowLeft class="h-3.5 w-3.5" /> Panel de control
                     </Link>
                 </div>
             </div>
 
             <!-- Le sei card: un clic filtra l'elenco; «Sei mesi» apre il cassetto. Su una riga sola dai grandi schermi. -->
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-                <CardDellInbox data-testid="card-scaduti" etichetta="Scaduti" :icona="TriangleAlert" :numero="counts.scaduti" :frase="testoScaduti(counts)"
-                    piede="Azione richiesta" rossa :scelta="filtri.quando === 'scaduti'" @scegli="alterna('quando', 'scaduti')" />
-                <CardDellInbox data-testid="card-settimana" etichetta="Prossimi 7 giorni" :icona="CalendarClock" :numero="counts.settimana" :frase="testoSettimana(counts)"
-                    piede="Questa settimana" :scelta="filtri.quando === 'prossimi_7'" @scegli="alterna('quando', 'prossimi_7')" />
-                <CardDellInbox data-testid="card-bonifici" etichetta="Bonifici segnalati" :icona="Banknote" :numero="counts.bonifici" frase="dai condòmini, da verificare"
-                    piede="Dal portale" :scelta="filtri.tipo === 'verifica_pagamento'" @scegli="alterna('tipo', 'verifica_pagamento')" />
-                <CardDellInbox data-testid="card-segnalazioni" etichetta="Segnalazioni" :icona="Wrench" :numero="counts.segnalazioni" :frase="fraseSegnalazioni"
-                    piede="Dal portale" :scelta="filtri.tipo === 'segnalazione_guasto'" @scegli="alterna('tipo', 'segnalazione_guasto')" />
-                <CardDellInbox data-testid="card-sei-mesi" etichetta="Sei mesi" :icona="Hourglass" :numero="contoDeiSeiMesi.adesso + contoDeiSeiMesi.rendiconti"
+                <CardDellInbox data-testid="card-scaduti" etichetta="Vencidos" :icona="TriangleAlert" :numero="counts.scaduti" :frase="testoScaduti(counts)"
+                    piede="Acción requerida" rossa :scelta="filtri.quando === 'scaduti'" @scegli="alterna('quando', 'scaduti')" />
+                <CardDellInbox data-testid="card-settimana" etichetta="Próximos 7 días" :icona="CalendarClock" :numero="counts.settimana" :frase="testoSettimana(counts)"
+                    piede="Esta semana" :scelta="filtri.quando === 'prossimi_7'" @scegli="alterna('quando', 'prossimi_7')" />
+                <CardDellInbox data-testid="card-bonifici" etichetta="Transferencias avisadas" :icona="Banknote" :numero="counts.bonifici" frase="por los residentes, por verificar"
+                    piede="Desde el portal" :scelta="filtri.tipo === 'verifica_pagamento'" @scegli="alterna('tipo', 'verifica_pagamento')" />
+                <CardDellInbox data-testid="card-segnalazioni" etichetta="Incidencias" :icona="Wrench" :numero="counts.segnalazioni" :frase="fraseSegnalazioni"
+                    piede="Desde el portal" :scelta="filtri.tipo === 'segnalazione_guasto'" @scegli="alterna('tipo', 'segnalazione_guasto')" />
+                <CardDellInbox data-testid="card-sei-mesi" etichetta="Seis meses" :icona="Hourglass" :numero="contoDeiSeiMesi.adesso + contoDeiSeiMesi.rendiconti"
                     :frase="testoCardSeiMesi(contoDeiSeiMesi, seiMesi)" :piede="FRASE_NORMA_CARD" rossa @scegli="cassettoAperto = true" />
-                <CardDellInbox data-testid="card-da-moderare" etichetta="Da moderare" :icona="ClipboardCheck" :numero="counts.da_moderare ?? 0" frase="da approvare"
-                    piede="Dal portale e dallo studio" ambra :scelta="filtri.tipo === 'da_moderare'" @scegli="alterna('tipo', 'da_moderare')" />
+                <CardDellInbox data-testid="card-da-moderare" etichetta="Por moderar" :icona="ClipboardCheck" :numero="counts.da_moderare ?? 0" frase="por aprobar"
+                    piede="Desde el portal y la oficina" ambra :scelta="filtri.tipo === 'da_moderare'" @scegli="alterna('tipo', 'da_moderare')" />
             </div>
 
             <div class="grid grid-cols-1 items-start gap-3 lg:grid-cols-3">
@@ -269,14 +269,14 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
                 <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 lg:col-span-2"
                     :aria-busy="elencoInArrivo ? 'true' : 'false'" data-testid="sezione-elenco">
                     <div class="flex items-center justify-between gap-3 px-5 pt-4">
-                        <h2 class="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">Compiti
-                            <Loader v-if="elencoInArrivo" class="h-4 w-4 animate-spin text-slate-400" data-testid="elenco-in-caricamento" aria-label="Carico l'elenco" /></h2>
-                        <span data-testid="aperti-elenco" class="text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-300">{{ numero(aperti) }} aperti</span>
+                        <h2 class="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">Tareas
+                            <Loader v-if="elencoInArrivo" class="h-4 w-4 animate-spin text-slate-400" data-testid="elenco-in-caricamento" aria-label="Cargando la lista" /></h2>
+                        <span data-testid="aperti-elenco" class="text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-300">{{ numero(aperti) }} abiertas</span>
                     </div>
 
                     <!-- Le schede, la ricerca, l'ordine. -->
                     <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 px-5 py-3 dark:border-slate-800">
-                        <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs dark:bg-slate-800" role="group" aria-label="Le schede dell'elenco">
+                        <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs dark:bg-slate-800" role="group" aria-label="Pestañas de la lista">
                             <button v-for="s in SCHEDE" :key="s.chiave" type="button" :data-testid="`scheda-${s.chiave}`" :aria-pressed="scheda === s.chiave ? 'true' : 'false'"
                                 class="rounded-md px-3 py-1.5 whitespace-nowrap"
                                 :class="scheda === s.chiave ? 'bg-white font-bold text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'"
@@ -310,26 +310,26 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
 
                     <!-- I filtri attivi dentro la scheda: la barra scelta e il tipo, ognuno si toglie da sé. -->
                     <div v-if="attivi.length" class="flex flex-wrap items-center gap-2 border-b border-slate-100 px-5 py-2 dark:border-slate-800">
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Filtrati per</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Filtrados por</span>
                         <button v-for="f in attivi" :key="f.chiave" type="button" data-testid="filtro-attivo"
                             class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300"
-                            :aria-label="`Togli il filtro ${f.testo}`" @click="togliFiltro(f.chiave)">
+                            :aria-label="`Quitar el filtro ${f.testo}`" @click="togliFiltro(f.chiave)">
                             {{ f.testo }} <X class="h-3 w-3" />
                         </button>
                         <button type="button" data-testid="togli-filtri" class="text-xs font-bold text-slate-500 hover:underline dark:text-slate-400"
-                            @click="vai({ quando: null, tipo: null, cerca: null, mie: false })">Togli i filtri</button>
+                            @click="vai({ quando: null, tipo: null, cerca: null, mie: false })">Quitar filtros</button>
                     </div>
 
                     <div data-testid="intestazione-elenco"
                         class="hidden gap-3 whitespace-nowrap border-b border-slate-100 bg-slate-50/60 px-5 py-2 text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:border-slate-800 dark:bg-slate-800/40 xl:grid"
                         :class="COLONNE">
-                        <span></span><span>Compito</span><span>Condominio</span><span>Scadenza</span><span>Prossima azione</span><span></span>
+                        <span></span><span>Tarea</span><span>Condominio</span><span>Vencimiento</span><span>Próxima acción</span><span></span>
                     </div>
 
                     <div v-if="vuoto" class="flex flex-col items-center px-8 py-14 text-center">
                         <Inbox class="mb-3 h-8 w-8 text-slate-300 dark:text-slate-600" />
-                        <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Nessun compito qui.</p>
-                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ attivi.length || filtri.cerca ? 'Togli un filtro o cambia la ricerca.' : 'Niente da fare, per adesso.' }}</p>
+                        <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">No hay tareas aquí.</p>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ attivi.length || filtri.cerca ? 'Quita un filtro o cambia la búsqueda.' : 'Nada pendiente por ahora.' }}</p>
                     </div>
 
                     <!-- «Tutti» con più gruppi: l'anteprima di ogni gruppo, con «e altri N» che apre la sua scheda. -->
@@ -366,7 +366,7 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
                                 <button v-if="hasMore" type="button" data-testid="mostra-altri" :disabled="loading"
                                     class="h-9 rounded-md border border-indigo-200 bg-indigo-50 px-4 text-xs font-bold text-indigo-700 hover:bg-indigo-100 disabled:opacity-60 dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300"
                                     @click="fetch">
-                                    {{ loading ? 'Arrivano…' : testoMostraAltri(tasks.data.length, totaleElenco) }}
+                                    {{ loading ? 'Cargando…' : testoMostraAltri(tasks.data.length, totaleElenco) }}
                                 </button>
                                 <span class="hidden w-24 sm:block"></span>
                             </div>
@@ -379,11 +379,11 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
                     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <h2 class="text-sm font-bold text-slate-900 dark:text-white">Da quanto aspettano</h2>
+                                <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tiempo de espera</h2>
                                 <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ DESCRIZIONE_ETA }}</p>
                             </div>
                             <div data-testid="chiave-eta" class="flex items-center gap-3 whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">
-                                <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-red-500"></span>scaduti</span> <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-indigo-500"></span>in arrivo</span>
+                                <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-red-500"></span>vencidas</span> <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-indigo-500"></span>próximas</span>
                             </div>
                         </div>
                         <div class="relative mt-3 h-48" role="img" :aria-label="descrizioneEta(grafici)" data-testid="grafico-eta">
@@ -393,8 +393,8 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
                     </section>
 
                     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <h2 class="text-sm font-bold text-slate-900 dark:text-white">Per tipo</h2>
-                        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Un clic su un tipo filtra.</p>
+                        <h2 class="text-sm font-bold text-slate-900 dark:text-white">Por tipo</h2>
+                        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Haz clic en un tipo para filtrar.</p>
                         <div class="relative mt-3" :style="{ height: `${Math.max(3, graficiNelRiquadro.tipi.length) * 1.75 + 1}rem` }" role="img"
                             :aria-label="descrizioneTipi(grafici)" data-testid="grafico-tipi">
                             <GraficoDellInbox grafico="tipi" :grafici="graficiNelRiquadro" :scelta="filtri.tipo" @scegli="(t) => alterna('tipo', t)" />
@@ -406,14 +406,14 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
                     <SeiMesiColonna :stato="seiMesi" :condominio="nomeDelCondominio" @apri-elenco="cassettoAperto = true" />
 
                     <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <h2 class="text-sm font-bold text-slate-900 dark:text-white">Dove si accumulano</h2>
-                        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">I condomini con più compiti aperti. Un clic filtra.</p>
+                        <h2 class="text-sm font-bold text-slate-900 dark:text-white">Dónde se acumulan</h2>
+                        <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Los condominios con más tareas abiertas. Haz clic para filtrar.</p>
                         <div class="mt-3 space-y-1">
                             <component :is="d.condominio_id ? 'button' : 'div'" v-for="d in dove" :key="d.condominio_id ?? 'generale'" data-testid="dove"
                                 :type="d.condominio_id ? 'button' : undefined"
                                 class="grid w-full grid-cols-[minmax(0,1fr)_6rem_2rem] items-center gap-3 rounded-md px-1 py-1 text-left text-sm"
                                 :class="d.condominio_id ? 'hover:bg-slate-50 dark:hover:bg-slate-800/50' : ''"
-                                :title="d.condominio_id ? undefined : 'I compiti senza un condominio'"
+                                :title="d.condominio_id ? undefined : 'Tareas sin condominio'"
                                 @click="d.condominio_id && vai({ condominio_id: d.condominio_id })">
                                 <span class="flex min-w-0 items-center gap-1.5 truncate text-slate-700 dark:text-slate-200">
                                     <Building2 v-if="d.condominio_id" class="h-3.5 w-3.5 shrink-0 text-slate-400" />{{ d.nome }}
@@ -421,9 +421,9 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
                                     <span class="block h-full rounded-sm bg-indigo-400 dark:bg-indigo-500" :style="{ width: `${Math.round((d.valore / massimoDove) * 100)}%` }"></span>
                                 </span> <span class="text-right font-semibold tabular-nums text-slate-900 dark:text-white">{{ numero(d.valore) }}</span>
                             </component>
-                            <p v-if="!dove.length" class="text-xs text-slate-500 dark:text-slate-400">Nessun compito aperto.</p>
+                            <p v-if="!dove.length" class="text-xs text-slate-500 dark:text-slate-400">Ninguna tarea abierta.</p>
                             <button v-if="filtri.condominio_id" type="button" class="pt-1 text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
-                                @click="vai({ condominio_id: null })">Tutti i condomini</button>
+                                @click="vai({ condominio_id: null })">Todos los condominios</button>
                         </div>
                     </section>
                 </div>
@@ -438,12 +438,12 @@ const PULSANTE = 'inline-flex h-8 items-center gap-1.5 rounded-lg border border-
             <DialogContent :show-close-button="false" class="max-h-[92dvh] gap-0 overflow-y-auto p-0 sm:max-w-[480px]" data-testid="finestra-tipi">
                 <DialogHeader class="space-y-0 border-b border-slate-100 px-5 py-4 text-left dark:border-slate-800">
                     <div class="flex items-start justify-between gap-3">
-                        <DialogTitle class="text-lg font-bold text-slate-900 dark:text-white">Per tipo</DialogTitle>
+                        <DialogTitle class="text-lg font-bold text-slate-900 dark:text-white">Por tipo</DialogTitle>
                         <DialogClose class="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200">
-                            <X class="h-4 w-4" /> Chiudi
+                            <X class="h-4 w-4" /> Cerrar
                         </DialogClose>
                     </div>
-                    <DialogDescription class="mt-2 text-sm text-slate-600 dark:text-slate-300">Tutti i tipi dei compiti aperti, dal più numeroso. Un clic su un tipo filtra l'elenco.</DialogDescription>
+                    <DialogDescription class="mt-2 text-sm text-slate-600 dark:text-slate-300">Todos los tipos de tareas abiertas, de mayor a menor cantidad. Haz clic en un tipo para filtrar la lista.</DialogDescription>
                 </DialogHeader>
                 <div class="grid gap-1 px-3 py-3">
                     <button v-for="t in grafici.tipi" :key="t.tipo" type="button" data-testid="voce-tipo" :aria-pressed="filtri.tipo === t.tipo"

@@ -5,18 +5,18 @@
 
 return [
 
-    'success_create_role'          => "The new role has been created successfully.",
-    'error_create_role'            => "An error occurred while creating the new role.",
-    'success_update_role'          => "The role has been updated successfully",
-    'error_update_role'            => "An error occurred while updating the role.",
-    'success_delete_role'          => "The role has been deleted successfully.",
-    'error_delete_role'            => "An error occurred while deleting the role.",
-    'role_not_found'               => 'Role not found.',
-    'cannot_edit_default_role'     => 'Cannot edit the default role ":role".',
-    'cannot_delete_default_role'   => 'Cannot delete the default role ":role".',
+    'success_create_role'          => "El nuevo rol se ha creado correctamente.",
+    'error_create_role'            => "Se ha producido un error al crear el nuevo rol.",
+    'success_update_role'          => "El rol se ha actualizado correctamente.",
+    'error_update_role'            => "Se ha producido un error al actualizar el rol.",
+    'success_delete_role'          => "El rol se ha eliminado correctamente.",
+    'error_delete_role'            => "Se ha producido un error al eliminar el rol.",
+    'role_not_found'               => 'Rol no encontrado.',
+    'cannot_edit_default_role'     => 'No se puede editar el rol predeterminado ":role".',
+    'cannot_delete_default_role'   => 'No se puede eliminar el rol predeterminado ":role".',
     'cannot_delete_registration_role' => 'El rol «:role» es el rol predeterminado para nuevos usuarios: para eliminarlo, elige primero otro en la configuración general.',
     'registration_role_dialog_title' => 'El rol predeterminado para nuevos usuarios no se puede eliminar',
     'registration_role_dialog_close' => 'Entendido',
-    'default_role_not_found'       => 'Default role not found.',
+    'default_role_not_found'       => 'No se encontró el rol predeterminado.',
     'success_delete_with_reassign' => 'Rol eliminado. Usuarios que se quedaron sin rol y pasaron al rol :default_role: :count.',
 ];

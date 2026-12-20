@@ -39,7 +39,7 @@ const inboxCount = computed(() => (page.props as any).inbox_count || 0);
 // qui con la frase che dice perché (decisione 134.4, `CheckHasAnagrafica`): la pagina la mostra.
 const flashMessage = computed(() => (page.props as { flash?: { message?: Flash | null } }).flash?.message ?? null);
 
-const breadcrumbs: BreadcrumbItem[] = [{ title: 'Dashboard', href: '/dashboard' }];
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'Panel de control', href: '/dashboard' }];
 
 interface DashboardStats {
     total_condomini: number;
@@ -175,7 +175,7 @@ const navigateToDocumenti = () => {
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head title="Panel de control" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="px-6 py-8 space-y-6">
@@ -185,8 +185,8 @@ const navigateToDocumenti = () => {
             <!-- ── TOP BAR ── -->
             <div class="flex flex-col-reverse md:flex-row justify-between items-stretch md:items-center gap-3">
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pannello di controllo</p>
-                    <h1 class="text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">Dashboard comunicazioni</h1>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Panel de control</p>
+                    <h1 class="text-xl font-black text-slate-800 dark:text-slate-100 tracking-tight">Panel de comunicaciones</h1>
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto sm:justify-end">
                     <BuildingsDropdown class="w-full sm:w-auto" />
@@ -204,7 +204,7 @@ const navigateToDocumenti = () => {
                                 <Bell class="w-3.5 h-3.5" :class="{ 'animate-pulse': inboxCount > 0 }" />
                                 <span v-if="inboxCount > 0" class="absolute -top-1 -right-1 h-1.5 w-1.5 rounded-full bg-red-500"></span>
                             </div>
-                            Action inbox
+                            Bandeja de acciones
                             <Badge v-if="inboxCount > 0" variant="destructive" class="h-4 px-1 text-[9px] font-black rounded-sm">
                                 {{ inboxCount }}
                             </Badge>
@@ -228,12 +228,12 @@ const navigateToDocumenti = () => {
                         <Mail class="w-6 h-6 text-white" />
                     </div>
                     <div>
-                        <h3 class="font-bold text-white text-sm">Resta un passo avanti e tieniti aggiornato</h3>
+                        <h3 class="font-bold text-white text-sm">Mantente un paso adelante y al día</h3>
                         <p class="text-blue-100 text-xs mt-0.5 max-w-2xl">
-                            Iscriviti alla newsletter per ricevere in anteprima gli aggiornamenti tecnici e l'accesso ai nuovi moduli e tutte le novità sullo sviluppo futuro di Kondomanager.
+                            Suscríbete al boletín para recibir por adelantado las actualizaciones técnicas, el acceso a nuevos módulos y todas las novedades sobre el futuro desarrollo de KondoManager.
                         </p>
                         <p class="text-blue-200/80 text-[10px] mt-2 font-medium">
-                            Le comunicazioni verranno inviate all'indirizzo: <strong class="text-white">{{ userEmail }}</strong>
+                            Las comunicaciones se enviarán a la dirección: <strong class="text-white">{{ userEmail }}</strong>
                         </p>
                     </div>
                 </div>
@@ -247,16 +247,16 @@ const navigateToDocumenti = () => {
                             class="px-4 py-2 rounded-md text-xs h-8 whitespace-nowrap font-bold transition-all flex items-center justify-center min-w-[140px]"
                             :class="isSuccess ? 'bg-emerald-400 text-emerald-950' : 'bg-white text-blue-800 hover:bg-blue-50 disabled:opacity-50'"
                         >
-                            <span v-if="isSubscribing" class="animate-pulse">Attivazione...</span>
+                            <span v-if="isSubscribing" class="animate-pulse">Activando...</span>
                             <span v-else-if="isSuccess" class="flex items-center gap-1.5">
-                                <Check class="w-3.5 h-3.5" /> Fatto!
+                                <Check class="w-3.5 h-3.5" /> ¡Listo!
                             </span>
-                            <span v-else>Attiva notifiche</span>
+                            <span v-else>Activar notificaciones</span>
                         </button>
 
                     </div>
                     <p class="text-[9px] text-white text-left xl:text-right max-w-xs leading-tight">
-                        Cliccando su "Attiva Notifiche", accetti di ricevere aggiornamenti. <br>Puoi annullare l'iscrizione in qualsiasi momento.
+                        Al hacer clic en "Activar notificaciones", aceptas recibir actualizaciones. <br>Puedes cancelar la suscripción en cualquier momento.
                     </p>
                 </div>
 
@@ -278,18 +278,18 @@ const navigateToDocumenti = () => {
                         <Heart class="w-6 h-6 text-orange-600 dark:text-orange-400" />
                     </div>
                     <div>
-                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm">Unisciti a chi ha deciso di contribuire!</h3>
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm">¡Únete a quienes han decidido contribuir!</h3>
                         <div class="text-slate-600 dark:text-slate-400 text-xs mt-0.5 space-y-1">
-                            <p>Kondomanager cresce grazie alla sua community. Sostieni il software libero e open source.</p>
+                            <p>KondoManager crece gracias a su comunidad. Apoya el software libre y open source.</p>
                             <p class="text-[10px] text-slate-500 italic">
-                                Nota: se preferisci fare una donazione "una tantum" invece dell'abbonamento mensile, puoi attivare un abbonamento e cancellarlo subito dopo l'iscrizione.
+                                Nota: si prefieres hacer una donación única en lugar de una suscripción mensual, puedes activar una suscripción y cancelarla justo después de registrarte.
                             </p>
                         </div>
                     </div>
                 </div>
                 <a href="https://www.patreon.com/KondoManager" target="_blank" class="shrink-0 w-full sm:w-auto relative z-10">
                     <Button size="sm" class="h-8 text-xs bg-orange-600 hover:bg-orange-700 text-white font-bold gap-1.5 w-full sm:w-auto border-none shadow-sm">
-                        Supportaci su Patreon <ArrowRight class="w-3.5 h-3.5" />
+                        Apóyanos en Patreon <ArrowRight class="w-3.5 h-3.5" />
                     </Button>
                 </a>
                 
@@ -311,11 +311,11 @@ const navigateToDocumenti = () => {
                         <House class="h-24 w-24" />
                     </div>
                     <div class="p-5 relative z-10">
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Condomini registrati</p>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Condominios registrados</p>
                         <p class="text-3xl font-black text-slate-700 dark:text-slate-200">{{ stats.total_condomini }}</p>
                     </div>
                     <div class="border-t border-slate-100 dark:border-slate-800 px-4 py-2.5 bg-slate-50/50 dark:bg-slate-800/50 flex items-center justify-between">
-                        <span class="text-[10px] text-slate-400 font-medium">Tutti i fabbricati</span>
+                        <span class="text-[10px] text-slate-400 font-medium">Todos los edificios</span>
                         <ArrowRight class="w-3 h-3 text-slate-300 group-hover:text-slate-500 group-hover:translate-x-0.5 transition-all" />
                     </div>
                 </div>
@@ -332,7 +332,7 @@ const navigateToDocumenti = () => {
                     </div>
                     <div class="p-5 relative z-10">
                         <div class="flex items-center gap-2 mb-3">
-                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Segnalazioni aperte</p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Incidencias abiertas</p>
                             <span v-if="stats.segnalazioni_aperte > 0" class="flex h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                         </div>
                         <p class="text-3xl font-black" :class="stats.segnalazioni_aperte > 0 ? 'text-amber-600 dark:text-amber-500' : 'text-slate-700 dark:text-slate-200'">
@@ -341,7 +341,7 @@ const navigateToDocumenti = () => {
                     </div>
                     <div class="border-t border-t px-4 py-2.5 flex items-center justify-between" :class="stats.segnalazioni_aperte > 0 ? 'border-amber-100 dark:border-amber-900/30 bg-amber-50/50 dark:bg-amber-900/10' : 'border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50'">
                         <span class="text-[10px] font-medium" :class="stats.segnalazioni_aperte > 0 ? 'text-amber-600/80' : 'text-slate-400'">
-                            {{ stats.segnalazioni_aperte > 0 ? 'Azione richiesta' : 'Nessuna segnalazione' }}
+                            {{ stats.segnalazioni_aperte > 0 ? 'Acción requerida' : 'Sin incidencias' }}
                         </span>
                         <ArrowRight class="w-3 h-3 text-slate-300 group-hover:text-slate-500 group-hover:translate-x-0.5 transition-all" />
                     </div>
@@ -355,11 +355,11 @@ const navigateToDocumenti = () => {
                         <CalendarClock class="h-24 w-24" />
                     </div>
                     <div class="p-5 relative z-10">
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Scadenze imminenti</p>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Vencimientos próximos</p>
                         <p class="text-3xl font-black text-slate-700 dark:text-slate-200">{{ stats.scadenze_imminenti }}</p>
                     </div>
                     <div class="border-t border-slate-100 dark:border-slate-800 px-4 py-2.5 bg-slate-50/50 dark:bg-slate-800/50 flex items-center justify-between">
-                        <span class="text-[10px] text-slate-400 font-medium">Prossimi 7 giorni</span>
+                        <span class="text-[10px] text-slate-400 font-medium">Próximos 7 días</span>
                         <ArrowRight class="w-3 h-3 text-slate-300 group-hover:text-slate-500 group-hover:translate-x-0.5 transition-all" />
                     </div>
                 </div>
@@ -372,14 +372,14 @@ const navigateToDocumenti = () => {
                         <HardDrive class="h-24 w-24" />
                     </div>
                     <div class="p-5 relative z-10 space-y-2">
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Archiviazione</p>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Almacenamiento</p>
                          <p class="text-3xl font-black text-slate-700 dark:text-slate-200">
                             {{ stats.storage.used_formatted.split(' ')[0] }}
                             <span class="text-lg font-bold text-slate-400 dark:text-slate-500 ml-0.5">{{ stats.storage.used_formatted.split(' ')[1] }}</span>
                         </p>
                         <div v-if="storagePercent !== null">
                             <div class="flex justify-between items-center mb-1">
-                                <span class="text-[9px] text-slate-400 font-semibold uppercase">Utilizzo</span>
+                                <span class="text-[9px] text-slate-400 font-semibold uppercase">Uso</span>
                                 <span class="text-[10px] font-bold tabular-nums text-slate-500">{{ storagePercent }}%</span>
                             </div>
                             <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -394,10 +394,10 @@ const navigateToDocumenti = () => {
                                 />
                             </div>
                         </div>
-                        <p class="text-[10px] text-slate-400">{{ stats.storage.total_files }} file archiviati</p>
+                        <p class="text-[10px] text-slate-400">{{ stats.storage.total_files }} archivos almacenados</p>
                     </div>
                     <div class="border-t border-slate-100 dark:border-slate-800 px-4 py-2.5 bg-slate-50/50 dark:bg-slate-800/50 flex items-center justify-between">
-                        <span class="text-[10px] text-slate-400 font-medium">Archivio documenti</span>
+                        <span class="text-[10px] text-slate-400 font-medium">Archivo de documentos</span>
                         <ArrowRight class="w-3 h-3 text-slate-300 group-hover:text-slate-500 group-hover:translate-x-0.5 transition-all" />
                     </div>
                 </div>
@@ -482,12 +482,12 @@ const navigateToDocumenti = () => {
                 <div class="rounded-xl border border-sidebar-border/70 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
                     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50">
                         <div class="min-w-0 flex-1 mr-3">
-                            <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 truncate">Ultimi documenti</h2>
-                            <p class="text-[10px] text-slate-400 mt-0.5 truncate">Elenco degli ultimi documenti in archivio caricati</p>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 truncate">Últimos documentos</h2>
+                            <p class="text-[10px] text-slate-400 mt-0.5 truncate">Listado de los últimos documentos subidos al archivo</p>
                         </div>
                         <Link v-if="hasPermission([Permission.VIEW_ARCHIVE_DOCUMENTS])" :href="route(generateRoute('documenti.index'))" class="shrink-0">
                             <Button size="sm" class="h-7 text-[10px] font-bold uppercase gap-1.5">
-                                <span class="hidden sm:inline">Visualizza tutti</span>
+                                <span class="hidden sm:inline">Ver todos</span>
                                 <ArrowRight class="w-3 h-3" />
                             </Button>
                         </Link>
@@ -499,7 +499,7 @@ const navigateToDocumenti = () => {
                         />
                         <div v-else class="flex items-center gap-2 px-4 py-6 text-xs text-slate-400">
                             <AlertCircle class="w-4 h-4 shrink-0" />
-                            Non hai permessi sufficienti per visualizzare documenti in archivio!
+                            ¡No tienes permisos suficientes para ver los documentos del archivo!
                         </div>
                     </div>
                 </div>
@@ -508,12 +508,12 @@ const navigateToDocumenti = () => {
                 <div class="rounded-xl border border-sidebar-border/70 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
                     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50">
                         <div class="min-w-0 flex-1 mr-3">
-                            <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 truncate">Prossime scadenze in agenda</h2>
-                            <p class="text-[10px] text-slate-400 mt-0.5 truncate">Elenco delle scadenze nei prossimi giorni</p>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 truncate">Próximos vencimientos en agenda</h2>
+                            <p class="text-[10px] text-slate-400 mt-0.5 truncate">Listado de vencimientos en los próximos días</p>
                         </div>
                         <Link v-if="hasPermission([Permission.VIEW_EVENTS])" :href="route(generateRoute('eventi.index'))" class="shrink-0">
                             <Button size="sm" class="h-7 text-[10px] font-bold uppercase gap-1.5">
-                                <span class="hidden sm:inline">Visualizza tutte</span>
+                                <span class="hidden sm:inline">Ver todos</span>
                                 <ArrowRight class="w-3 h-3" />
                             </Button>
                         </Link>
@@ -531,7 +531,7 @@ const navigateToDocumenti = () => {
                         </template>
                         <div v-else class="flex items-center gap-2 px-4 py-6 text-xs text-slate-400">
                             <AlertCircle class="w-4 h-4 shrink-0" />
-                            Non hai permessi sufficienti per visualizzare le scadenze in agenda!
+                            ¡No tienes permisos suficientes para ver los vencimientos en agenda!
                         </div>
                     </div>
                 </div>

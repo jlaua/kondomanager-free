@@ -8,12 +8,12 @@ return [
     /* ------------------------------------------------------------------
      | Backend notifications
      | ------------------------------------------------------------------ */
-    'success_create_event'                => "The new agenda event has been created successfully.",
-    'success_create_event_in_moderation'  => "The new agenda event has been created successfully, but it requires approval by the administrator.",
-    'error_create_event'                  => "An error occurred while creating the new agenda event.",
-    'success_delete_event'                => "The agenda event has been deleted successfully.",
-    'success_update_event'                => "The agenda event has been updated successfully.",
-    'error_update_event'                  => "An error occurred while updating the agenda event.",
+    'success_create_event'                => "El nuevo evento de la agenda se ha creado correctamente.",
+    'success_create_event_in_moderation'  => "El nuevo evento de la agenda se ha creado correctamente, pero requiere aprobación del administrador.",
+    'error_create_event'                  => "Se ha producido un error al crear el nuevo evento de la agenda.",
+    'success_delete_event'                => "El evento de la agenda se ha eliminado correctamente.",
+    'success_update_event'                => "El evento de la agenda se ha actualizado correctamente.",
+    'error_update_event'                  => "Se ha producido un error al actualizar el evento de la agenda.",
     'success_approve_event'              => "El evento de la agenda se ha aprobado correctamente.",
     'error_approve_event'                => "Se ha producido un error al aprobar el evento de la agenda.",
 
@@ -21,21 +21,21 @@ return [
      | Front-end strings
      | ------------------------------------------------------------------ */
     'header' => [
-        'list_events_head'        => "Agenda deadlines list",
-        'list_events_title'       => "List of upcoming agenda deadlines",
-        'list_events_description' => "Below is the table with the list of all upcoming deadlines in the condominium agenda.",
+        'list_events_head'        => "Lista de vencimientos de la agenda",
+        'list_events_title'       => "Lista de próximos vencimientos de la agenda",
+        'list_events_description' => "A continuación se muestra la tabla con la lista de todos los próximos vencimientos en la agenda del condominio.",
     ],
 
     /* ------------------------------------------------------------------
      | Guides
      | ------------------------------------------------------------------ */
     'guides' => [
-        'calendar_title'  => 'Planning',
-        'calendar_desc'   => 'View all tax, contractual, and maintenance deadlines for the condominium in one place.',
-        'reminders_title' => 'Deadline Alerts',
-        'reminders_desc'  => 'Avoid delays and penalties by monitoring due dates and scheduling interventions ahead of time.',
-        'tracking_title'  => 'Activity Tracking',
-        'tracking_desc'   => 'Check the completion status of various tasks and keep a history of completed operations.',
+        'calendar_title'  => 'Planificación',
+        'calendar_desc'   => 'Consulta todos los vencimientos fiscales, contractuales y de mantenimiento del condominio en un solo lugar.',
+        'reminders_title' => 'Alertas de vencimientos',
+        'reminders_desc'  => 'Evita retrasos y sanciones supervisando las fechas de vencimiento y programando intervenciones con antelación.',
+        'tracking_title'  => 'Seguimiento de actividades',
+        'tracking_desc'   => 'Comprueba el estado de cumplimiento de las distintas tareas y mantén un historial de las operaciones completadas.',
     ]
 
 ];

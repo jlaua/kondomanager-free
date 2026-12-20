@@ -46,22 +46,22 @@ const props = defineProps<{
 const { generatePath, generateRoute } = usePermission();
 
 const breadcrumbs = computed<BreadcrumbItem[]>(() => [
-    { title: 'Anagrafiche', href: route(generateRoute('anagrafiche.index')) },
+    { title: 'Contactos', href: route(generateRoute('anagrafiche.index')) },
     { title: props.anagrafica.nome, href: generatePath('anagrafiche/:anagrafica', { anagrafica: props.anagrafica.id }) },
-    { title: 'Assemblee', href: '#' },
+    { title: 'Asambleas', href: '#' },
 ]);
 
 const pageGuides = [
-    { title: 'Le sue assemblee', description: 'Tutte le assemblee in cui è convocata, di ogni condominio, con ciò che la riguarda.', icon: Gavel, colorVariant: 'blue' as const },
-    { title: 'Può impugnare', description: 'Finché corre il termine di trenta giorni, l\'assemblea è segnata in ambra.', icon: CalendarClock, colorVariant: 'amber' as const },
-    { title: 'Solo lo studio', description: 'La persona non la vede nel suo portale.', icon: Mail, colorVariant: 'emerald' as const },
+    { title: 'Sus asambleas', description: 'Todas las asambleas en las que está convocada la persona, de cada condominio, con lo que le concierne.', icon: Gavel, colorVariant: 'blue' as const },
+    { title: 'Puede impugnar', description: 'Mientras corre el plazo de treinta días, la asamblea aparece marcada en ámbar.', icon: CalendarClock, colorVariant: 'amber' as const },
+    { title: 'Solo la administración', description: 'La persona no la ve en su portal.', icon: Mail, colorVariant: 'emerald' as const },
 ];
 
 const frase = (n: number, uno: string, molti: string) => `${n} ${n === 1 ? uno : molti}`;
-const assemblee = computed(() => `${frase(props.riepilogo.totale, 'assemblea', 'assemblee')} in ${frase(props.riepilogo.condomini, 'condominio', 'condomini')}`);
-const impugnare = computed(() => props.riepilogo.puo_impugnare.quante === 0 ? 'Nessuna'
-    : `${props.riepilogo.puo_impugnare.quante}${props.riepilogo.puo_impugnare.fino_al ? `, fino al ${props.riepilogo.puo_impugnare.fino_al}` : ', trenta giorni dal verbale'}`);
-const comeSiConvoca = computed(() => parolaDelMezzo(props.anagrafica.mezzo_convocazione) ?? 'Lo propone il programma dai dati');
+const assemblee = computed(() => `${frase(props.riepilogo.totale, 'asamblea', 'asambleas')} en ${frase(props.riepilogo.condomini, 'condominio', 'condominios')}`);
+const impugnare = computed(() => props.riepilogo.puo_impugnare.quante === 0 ? 'Ninguna'
+    : `${props.riepilogo.puo_impugnare.quante}${props.riepilogo.puo_impugnare.fino_al ? `, hasta el ${props.riepilogo.puo_impugnare.fino_al}` : ', treinta días desde el acta'}`);
+const comeSiConvoca = computed(() => parolaDelMezzo(props.anagrafica.mezzo_convocazione) ?? 'Lo propone el programa según los datos');
 
 const indirizzo = () => generatePath('anagrafiche/:anagrafica/assemblee', { anagrafica: props.anagrafica.id });
 
@@ -84,25 +84,25 @@ const card = 'rounded-xl border border-slate-200/80 bg-slate-50 px-5 py-3.5 dark
 
 <template>
     <AppLayout>
-        <Head :title="`Assemblee — ${anagrafica.nome}`" />
+        <Head :title="`Asambleas — ${anagrafica.nome}`" />
 
         <div class="space-y-4 px-6 py-8">
-            <PageHeaderGuide :page-title="anagrafica.nome" page-subtitle="Le assemblee in cui è convocata" :guides="pageGuides" :breadcrumbs="breadcrumbs" :video-url="null"
-                :back-url="generatePath('anagrafiche')" back-text="Indietro" />
+            <PageHeaderGuide :page-title="anagrafica.nome" page-subtitle="Asambleas en las que está convocada" :guides="pageGuides" :breadcrumbs="breadcrumbs" :video-url="null"
+                :back-url="generatePath('anagrafiche')" back-text="Volver" />
 
             <div class="w-full">
                 <AnagraficaLayout>
                     <div class="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-3" data-testid="card-in-testa">
                         <div :class="card" data-testid="card-assemblee">
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">Assemblee</span>
+                            <span class="block text-xs text-slate-500 dark:text-slate-400">Asambleas</span>
                             <span class="text-sm font-medium text-slate-900 dark:text-slate-100">{{ assemblee }}</span>
                         </div>
                         <div :class="card" data-testid="card-impugnare">
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">Può impugnare</span>
+                            <span class="block text-xs text-slate-500 dark:text-slate-400">Puede impugnar</span>
                             <span class="text-sm font-medium text-slate-900 dark:text-slate-100">{{ impugnare }}</span>
                         </div>
                         <div :class="card" data-testid="card-convocazione">
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">Come si convoca</span>
+                            <span class="block text-xs text-slate-500 dark:text-slate-400">Cómo se convoca</span>
                             <span class="text-sm font-medium text-slate-900 dark:text-slate-100">{{ comeSiConvoca }}</span>
                         </div>
                     </div>
@@ -110,11 +110,11 @@ const card = 'rounded-xl border border-slate-200/80 bg-slate-50 px-5 py-3.5 dark
                     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
                         <div class="flex flex-col gap-2 border-b border-slate-100 p-4 dark:border-slate-800 sm:flex-row sm:items-center" data-testid="filtri">
                             <div :class="menu" data-testid="filtro-condominio">
-                                <v-select :model-value="filtri.condominio" :options="condomini" label="nome" :reduce="idDelCondominio" placeholder="Tutti i condomini"
+                                <v-select :model-value="filtri.condominio" :options="condomini" label="nome" :reduce="idDelCondominio" placeholder="Todos los condominios"
                                     :clearable="true" class="w-full" @update:model-value="cambiaCondominio" />
                             </div>
                             <div :class="menu" data-testid="filtro-anno">
-                                <v-select :model-value="filtri.anno" :options="anni" placeholder="Tutti gli anni" :clearable="true" class="w-full" @update:model-value="cambiaAnno" />
+                                <v-select :model-value="filtri.anno" :options="anni" placeholder="Todos los años" :clearable="true" class="w-full" @update:model-value="cambiaAnno" />
                             </div>
                         </div>
                         <ElencoAssembleeDellaPersona :assemblee="righe" />

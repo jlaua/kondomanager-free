@@ -13,7 +13,7 @@ const { generateRoute } = usePermission();
 </script>
 
 <template>
-  <Head title="Benvenuto" />
+  <Head title="Bienvenido" />
 
   <div class="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] dark:bg-[#0a0a0a] lg:justify-center lg:p-8">
     <!-- Header con Accedi / Registrati / Dashboard -->
@@ -25,14 +25,14 @@ const { generateRoute } = usePermission();
             :href="route('admin.dashboard')"
             class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
           >
-            Admin Dashboard
+            Panel de Administración
           </Link>
           <Link
             v-else
             :href="route('user.dashboard')"
             class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
           >
-            Dashboard
+            Panel de control
           </Link>
         </template>
 
@@ -41,14 +41,14 @@ const { generateRoute } = usePermission();
             :href="route('login')"
             class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
           >
-            Accedi
+            Iniciar sesión
           </Link>
           <Link
             v-if="$page.props.can_register"
             :href="route('register')"
             class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
           >
-            Registrati
+            Registrarse
           </Link>
         </template>
       </nav>
@@ -60,9 +60,9 @@ const { generateRoute } = usePermission();
         
         <!-- Testo a sinistra -->
         <div class="flex-1 rounded-bl-lg rounded-br-lg bg-white p-6 pb-12 text-[13px] leading-[20px] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:bg-[#161615] dark:text-[#EDEDEC] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] lg:rounded-br-none lg:rounded-tl-lg lg:p-10">
-          <h1 class="mb-1 font-medium text-lg">Per iniziare</h1>
+          <h1 class="mb-1 font-medium text-lg">Para comenzar</h1>
           <p class="mb-4 text-[#706f6c] dark:text-[#A1A09A]">
-            KondoManager è un software di gestione condominiale open source gratuito, progettato per semplificare l'amministrazione dei condomini.
+            KondoManager es un software de gestión de condominios open source gratuito, diseñado para simplificar la administración de condominios.
           </p>
 
           <ul class="mb-6 space-y-4">
@@ -71,9 +71,9 @@ const { generateRoute } = usePermission();
                 <span class="h-2 w-2 rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A]" />
               </span>
               <span>
-                Leggi la
+                Lee la
                 <a href="https://www.kondomanager.com/docs" target="_blank" class="font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]">
-                  Documentazione <span class="ml-1 inline-block">↗</span>
+                  Documentación <span class="ml-1 inline-block">↗</span>
                 </a>
               </span>
             </li>
@@ -82,7 +82,7 @@ const { generateRoute } = usePermission();
                 <span class="h-2 w-2 rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A]" />
               </span>
               <span>
-                Guarda i tutorial su
+                Mira los tutoriales en
                 <a href="https://www.youtube.com/@Kondomanager" target="_blank" class="font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]">
                   YouTube <span class="ml-1 inline-block">↗</span>
                 </a>
@@ -95,7 +95,7 @@ const { generateRoute } = usePermission();
               :href="route('login')"
               class="inline-block rounded-sm border border-black bg-[#1b1b18] px-6 py-2.5 text-sm font-medium text-white hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white"
             >
-              Accedi al portale
+              Acceder al portal
             </Link>
           </div>
 

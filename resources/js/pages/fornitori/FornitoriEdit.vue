@@ -159,39 +159,39 @@ const moneyOptions = ref({
 // Nomi leggibili per il riepilogo dei rifiuti: nell'elenco in testa al modulo deve comparire
 // «Giorni di scadenza», non `giorni_scadenza`.
 const etichetteCampi: Record<string, string> = {
-    ragione_sociale: 'Ragione sociale',
-    partita_iva: 'Partita IVA',
-    codice_fiscale: 'Codice fiscale',
-    note: 'Note aggiuntive interne',
-    indirizzo: 'Indirizzo e civico',
-    cap: 'CAP',
-    comune: 'Comune',
+    ragione_sociale: 'Razón social',
+    partita_iva: 'NIF / IVA',
+    codice_fiscale: 'Código fiscal',
+    note: 'Notas internas adicionales',
+    indirizzo: 'Dirección y número',
+    cap: 'Código postal',
+    comune: 'Municipio',
     provincia: 'Provincia',
-    nazione: 'Nazione',
-    telefono: 'Telefono fisso',
-    cellulare: 'Cellulare',
+    nazione: 'País',
+    telefono: 'Teléfono fijo',
+    cellulare: 'Móvil',
     fax: 'Fax',
-    email: 'Email ordinaria',
-    pec: 'Email PEC',
-    sito_web: 'Sito internet',
-    categoria_id: 'Categoria',
-    codice_ateco: 'Codice ATECO',
-    iscrizione_cciaa: 'Iscrizione CCIAA',
-    data_iscrizione_cciaa: 'Data iscrizione CCIAA',
-    numero_iscrizione_ordine: "Numero d'iscrizione all'ordine",
-    capitale_sociale: 'Capitale sociale',
-    stato: 'Stato operativo',
-    iban_principale: 'IBAN principale',
-    modalita_pagamento_default: 'Modalità di pagamento',
-    giorni_scadenza: 'Giorni di scadenza',
-    tipo_ritenuta: 'Regime di ritenuta',
-    natura_percipiente: 'Natura del percipiente',
-    perc_ritenuta: '% da trattenere',
-    perc_imponibile_ritenuta: '% base imponibile',
-    codice_tributo: 'Codice tributo',
-    forfetario_dichiarato_il: 'Data della dichiarazione forfetaria',
-    forfetario_riferimento: 'Riferimento della dichiarazione forfetaria',
-    provvigioni_dichiarazione_il: 'Data della dichiarazione sulle provvigioni',
+    email: 'Correo electrónico',
+    pec: 'Correo certificado (PEC)',
+    sito_web: 'Sitio web',
+    categoria_id: 'Categoría',
+    codice_ateco: 'Código ATECO',
+    iscrizione_cciaa: 'Registro mercantil (CCIAA)',
+    data_iscrizione_cciaa: 'Fecha de inscripción CCIAA',
+    numero_iscrizione_ordine: 'Número de colegiado',
+    capitale_sociale: 'Capital social',
+    stato: 'Estado operativo',
+    iban_principale: 'IBAN principal',
+    modalita_pagamento_default: 'Método de pago',
+    giorni_scadenza: 'Días de vencimiento',
+    tipo_ritenuta: 'Régimen de retención',
+    natura_percipiente: 'Naturaleza del perceptor',
+    perc_ritenuta: '% a retener',
+    perc_imponibile_ritenuta: '% base imponible',
+    codice_tributo: 'Código de tributo',
+    forfetario_dichiarato_il: 'Fecha de declaración régimen forfetario',
+    forfetario_riferimento: 'Referencia de declaración forfetaria',
+    provvigioni_dichiarazione_il: 'Fecha de declaración sobre comisiones',
 };
 
 /**
@@ -271,7 +271,7 @@ function categoriaCreata(nome: string) {
         :breadcrumbs="breadcrumbs"
         :video-url="null"
         :back-url="backUrl"
-        back-text="Indietro"
+        back-text="Volver"
       />
       
       <form class="space-y-6" @submit.prevent="submit">
@@ -288,8 +288,8 @@ function categoriaCreata(nome: string) {
             <CardHeader class="pb-3 border-b border-dashed mb-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <CardTitle class="text-base font-semibold">Informazioni principali</CardTitle>
-                        <CardDescription>Dati identificativi e stato operativo del fornitore.</CardDescription>
+                        <CardTitle class="text-base font-semibold">Información principal</CardTitle>
+                        <CardDescription>Datos identificativos y estado operativo del proveedor.</CardDescription>
                     </div>
                     
                     <div class="flex items-center p-1 bg-slate-100 dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-800 shrink-0">
@@ -301,7 +301,7 @@ function categoriaCreata(nome: string) {
                                 ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm ring-1 ring-slate-200/50 dark:ring-slate-700' 
                                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'"
                         >
-                            Attivo
+                            Activo
                         </button>
                         
                         <button 
@@ -312,7 +312,7 @@ function categoriaCreata(nome: string) {
                                 ? 'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-400 shadow-sm ring-1 ring-slate-200/50 dark:ring-slate-700' 
                                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'"
                         >
-                            Sospeso
+                            Suspendido
                         </button>
 
                         <button 
@@ -323,7 +323,7 @@ function categoriaCreata(nome: string) {
                                 ? 'bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 shadow-sm ring-1 ring-slate-200/50 dark:ring-slate-700' 
                                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'"
                         >
-                            Cessato
+                            Cesado
                         </button>
                     </div>
                 </div>
@@ -331,11 +331,11 @@ function categoriaCreata(nome: string) {
             <CardContent class="space-y-6">
                 <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-6">
                     <div class="sm:col-span-6">
-                        <Label for="ragione_sociale">Ragione sociale</Label>
+                        <Label for="ragione_sociale">Razón social</Label>
                         <Input 
                           id="ragione_sociale" 
                           v-model="form.ragione_sociale" 
-                          placeholder="Es: Rossi Impianti S.r.l." 
+                          placeholder="Ej.: Instalaciones García S.L." 
                           class="mt-1 bg-white" 
                           required 
                         />
@@ -343,20 +343,20 @@ function categoriaCreata(nome: string) {
                     </div>
 
                     <div class="sm:col-span-3">
-                        <Label for="partita_iva">Partita IVA</Label>
-                        <Input id="partita_iva" v-model="form.partita_iva" class="mt-1 bg-white uppercase placeholder:normal-case placeholder:font-sans" placeholder="Inserisci partita IVA" />
+                        <Label for="partita_iva">NIF / IVA</Label>
+                        <Input id="partita_iva" v-model="form.partita_iva" class="mt-1 bg-white uppercase placeholder:normal-case placeholder:font-sans" placeholder="Introduce NIF / IVA" />
                         <InputError :message="form.errors.partita_iva" />
                     </div>
                     
                     <div class="sm:col-span-3">
-                        <Label for="codice_fiscale">Codice Fiscale</Label>
-                        <Input id="codice_fiscale" v-model="form.codice_fiscale" class="mt-1 bg-white uppercase placeholder:normal-case placeholder:font-sans" placeholder="Inserisci codice fiscale" />
+                        <Label for="codice_fiscale">Código fiscal</Label>
+                        <Input id="codice_fiscale" v-model="form.codice_fiscale" class="mt-1 bg-white uppercase placeholder:normal-case placeholder:font-sans" placeholder="Introduce código fiscal" />
                         <InputError :message="form.errors.codice_fiscale" />
                     </div>
 
                     <div class="sm:col-span-6">
-                        <Label for="note">Note aggiuntive interne</Label>
-                        <Textarea id="note" class="mt-1 w-full bg-white dark:bg-slate-950" placeholder="Inserisci una nota visibile solo agli amministratori..." v-model="form.note" />
+                        <Label for="note">Notas internas adicionales</Label>
+                        <Textarea id="note" class="mt-1 w-full bg-white dark:bg-slate-950" placeholder="Escribe una nota visible solo para los administradores..." v-model="form.note" />
                         <InputError :message="form.errors.note" />
                     </div>
                 </div>
@@ -365,29 +365,29 @@ function categoriaCreata(nome: string) {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
             <CardHeader class="pb-3 border-b border-dashed mb-4">
-                <CardTitle class="text-base font-semibold">Recapiti e sede</CardTitle>
-                <CardDescription>Indirizzo operativo e canali di comunicazione ufficiali.</CardDescription>
+                <CardTitle class="text-base font-semibold">Contactos y sede</CardTitle>
+                <CardDescription>Dirección operativa y canales oficiales de comunicación.</CardDescription>
             </CardHeader>
             <CardContent class="space-y-6">
                 <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-6">
                     <div class="sm:col-span-6">
-                        <Label>Indirizzo e civico</Label>
-                        <Input v-model="form.indirizzo" placeholder="Via, Piazza, Corso..." class="mt-1 bg-white" />
+                        <Label>Dirección y número</Label>
+                        <Input v-model="form.indirizzo" placeholder="Calle, Plaza, Avenida..." class="mt-1 bg-white" />
                         <InputError :message="form.errors.indirizzo" />
                     </div>
                     
                     <div class="sm:col-span-3">
-                        <Label for="comune">Comune</Label>
+                        <Label for="comune">Municipio</Label>
                         <div class="mt-1 flex items-center gap-2">
-                          <Input id="comune" v-model="form.comune" placeholder="Comune" class="bg-white" />
+                          <Input id="comune" v-model="form.comune" placeholder="Municipio" class="bg-white" />
                           <CercaComune @scelto="comuneScelto" />
                         </div>
                         <InputError :message="form.errors.comune" />
                     </div>
 
                     <div class="sm:col-span-2">
-                        <Label>CAP</Label>
-                        <Input v-model="form.cap" placeholder="CAP" class="mt-1 bg-white" maxlength="5" />
+                        <Label>C.P.</Label>
+                        <Input v-model="form.cap" placeholder="Código postal" class="mt-1 bg-white" maxlength="5" />
                         <InputError :message="form.errors.cap" />
                     </div>
 
@@ -400,33 +400,33 @@ function categoriaCreata(nome: string) {
                     <div class="sm:col-span-6 mt-2 mb-2 border-t border-dashed"></div>
 
                     <div class="sm:col-span-2">
-                        <Label>Telefono fisso</Label>
-                        <Input v-model="form.telefono" placeholder="Es: 06 1234567" class="mt-1 bg-white" />
+                        <Label>Teléfono fijo</Label>
+                        <Input v-model="form.telefono" placeholder="Ej.: 91 1234567" class="mt-1 bg-white" />
                         <InputError :message="form.errors.telefono" />
                     </div>
                     <div class="sm:col-span-2">
-                        <Label>Cellulare</Label>
-                        <Input v-model="form.cellulare" placeholder="Es: 333 1234567" class="mt-1 bg-white" />
+                        <Label>Móvil</Label>
+                        <Input v-model="form.cellulare" placeholder="Ej.: 600 123456" class="mt-1 bg-white" />
                         <InputError :message="form.errors.cellulare" />
                     </div>
                     <div class="sm:col-span-2">
                         <Label>Fax</Label>
-                        <Input v-model="form.fax" placeholder="Es: 06 1234568" class="mt-1 bg-white" />
+                        <Input v-model="form.fax" placeholder="Ej.: 91 1234568" class="mt-1 bg-white" />
                         <InputError :message="form.errors.fax" />
                     </div>
 
                     <div class="sm:col-span-2">
-                        <Label>Email Ordinaria</Label>
-                        <Input v-model="form.email" type="email" placeholder="email@esempio.it" class="mt-1 bg-white" />
+                        <Label>Correo electrónico</Label>
+                        <Input v-model="form.email" type="email" placeholder="correo@ejemplo.com" class="mt-1 bg-white" />
                         <InputError :message="form.errors.email" />
                     </div>
                     <div class="sm:col-span-2">
-                        <Label>Email PEC</Label>
-                        <Input v-model="form.pec" type="email" placeholder="pec@legalmail.it" class="mt-1 bg-white" />
+                        <Label>Correo certificado (PEC)</Label>
+                        <Input v-model="form.pec" type="email" placeholder="pec@ejemplo.com" class="mt-1 bg-white" />
                         <InputError :message="form.errors.pec" />
                     </div>
                     <div class="sm:col-span-2">
-                        <Label>Sito Internet</Label>
+                        <Label>Sitio web</Label>
                         <Input v-model="form.sito_web" placeholder="https://..." class="mt-1 bg-white" />
                         <InputError :message="form.errors.sito_web" />
                     </div>
@@ -439,9 +439,9 @@ function categoriaCreata(nome: string) {
                 <div class="flex items-center justify-between">
                     <div>
                         <CardTitle class="text-base font-semibold flex items-center gap-2">
-                            Fatturazione e pagamenti
+                            Facturación y pagos
                         </CardTitle>
-                        <CardDescription>Regole per la registrazione e il pagamento dei compensi.</CardDescription>
+                        <CardDescription>Reglas para el registro y el pago de honorarios y facturas.</CardDescription>
                     </div>
                     <div class="flex items-center space-x-2">
                         <Checkbox 
@@ -449,7 +449,7 @@ function categoriaCreata(nome: string) {
                             v-model="form.soggetto_ritenuta" 
                         />
                         <Label for="soggetto_ritenuta" class="cursor-pointer font-medium text-sm">
-                            Soggetto a ritenuta d'acconto
+                            Sujeto a retención fiscal
                         </Label>
                     </div>
                 </div>
@@ -457,34 +457,34 @@ function categoriaCreata(nome: string) {
             <CardContent class="space-y-6">
                 <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-6">
                     <div class="sm:col-span-6">
-                        <Label>IBAN Principale (Coordinate di default)</Label>
-                        <Input v-model="form.iban_principale" placeholder="IT00 0000 0000 0000 0000 0000 000" class="mt-1 text-lg uppercase tracking-wide bg-white" maxlength="27" />
+                        <Label>IBAN principal (Datos bancarios por defecto)</Label>
+                        <Input v-model="form.iban_principale" placeholder="ES00 0000 0000 0000 0000 0000" class="mt-1 text-lg uppercase tracking-wide bg-white" maxlength="27" />
                         <InputError :message="form.errors.iban_principale" />
                     </div>
                     
                     <div class="sm:col-span-4">
-                        <Label>Modalità di pagamento</Label>
+                        <Label>Método de pago</Label>
                         <v-select
                             class="w-full premium-select bg-white dark:bg-slate-950 mt-1"
                             :options="[
-                                { label: 'Bonifico bancario', value: 'bonifico' },
+                                { label: 'Transferencia bancaria', value: 'bonifico' },
                                 { label: 'MAV', value: 'mav' },
                                 { label: 'Ri.Ba.', value: 'ri.ba' },
-                                { label: 'Contanti', value: 'contanti' }
+                                { label: 'Efectivo', value: 'contanti' }
                             ]"
                             v-model="form.modalita_pagamento_default"
                             :reduce="(option: any) => option.value"
                             label="label"
-                            placeholder="Seleziona modalità..."
+                            placeholder="Selecciona método..."
                             :clearable="false"
                         />
                         <InputError :message="form.errors.modalita_pagamento_default" />
                     </div>
                     <div class="sm:col-span-2">
-                        <Label>Scadenza (Giorni)</Label>
+                        <Label>Vencimiento (Días)</Label>
                         <div class="relative mt-1">
                             <Input v-model="form.giorni_scadenza" type="number" min="0" step="1" class="pr-8 text-right font-medium bg-white" />
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground font-bold">gg</span>
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground font-bold">d</span>
                         </div>
                         <InputError :message="form.errors.giorni_scadenza" />
                     </div>
@@ -493,13 +493,13 @@ function categoriaCreata(nome: string) {
                         <div class="flex items-center space-x-2">
                             <Checkbox id="residente_fiscale" v-model="form.residente_fiscale" />
                             <Label for="residente_fiscale" class="cursor-pointer text-sm text-slate-600 dark:text-slate-400">
-                                Fornitore fiscalmente residente in Italia
+                                Proveedor con residencia fiscal local
                             </Label>
                         </div>
                         <div class="flex items-center space-x-2">
                             <Checkbox id="regime_forfetario" v-model="form.regime_forfetario" />
                             <Label for="regime_forfetario" class="cursor-pointer text-sm text-slate-600 dark:text-slate-400">
-                                Fornitore in regime forfetario
+                                Proveedor en régimen simplificado / forfetario
                             </Label>
                             <HoverCard>
                                 <HoverCardTrigger as-child>
@@ -509,7 +509,7 @@ function categoriaCreata(nome: string) {
                                 </HoverCardTrigger>
                                 <HoverCardContent class="w-80 p-4 bg-white dark:bg-slate-900 border-slate-200 shadow-xl">
                                     <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                                        Il regime forfetario esclude per legge la ritenuta d'acconto: se attivo, il sistema non la applicherà mai su questo fornitore, indipendentemente dalle altre impostazioni sottostanti.
+                                        El régimen forfetario excluye por ley la retención fiscal: si está activo, el sistema nunca la aplicará a este proveedor, independientemente del resto de opciones inferiores.
                                     </p>
                                 </HoverCardContent>
                             </HoverCard>
@@ -519,21 +519,21 @@ function categoriaCreata(nome: string) {
                     <Transition enter-active-class="transition duration-300 ease-out" enter-from-class="-translate-y-2 opacity-0" enter-to-class="translate-y-0 opacity-100" leave-active-class="transition duration-200 ease-in" leave-from-class="translate-y-0 opacity-100" leave-to-class="-translate-y-2 opacity-0">
                         <div v-if="form.regime_forfetario" class="sm:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-amber-50/50 dark:bg-amber-900/10 p-4 rounded-xl border border-amber-100 dark:border-amber-900/30">
                             <div>
-                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Data dichiarazione forfetario</Label>
+                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Fecha de declaración forfetaria</Label>
                                 <VueDatePicker
                                     v-model="form.forfetario_dichiarato_il"
                                     format="dd/MM/yyyy"
                                     position="left"
-                                    locale="it"
+                                    locale="es"
                                     :enable-time-picker="false"
                                     auto-apply
-                                    placeholder="Seleziona data"
+                                    placeholder="Selecciona fecha"
                                 />
                                 <InputError :message="form.errors.forfetario_dichiarato_il" class="mt-1" />
                             </div>
                             <div>
-                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Riferimento documento conservato</Label>
-                                <Input v-model="form.forfetario_riferimento" placeholder="Es. dichiarazione del 12/01/2026 agli atti" class="h-10 bg-white dark:bg-slate-950" />
+                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Referencia del documento archivado</Label>
+                                <Input v-model="form.forfetario_riferimento" placeholder="Ej.: declaración del 12/01/2026 archivada" class="h-10 bg-white dark:bg-slate-950" />
                                 <InputError :message="form.errors.forfetario_riferimento" class="mt-1" />
                             </div>
                         </div>
@@ -544,37 +544,37 @@ function categoriaCreata(nome: string) {
                     <div v-if="form.soggetto_ritenuta" class="pt-5 border-t border-dashed border-slate-200 dark:border-slate-800">
                         
                         <div class="mb-5">
-                            <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">Ritenuta e delega F24</h4>
+                            <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">Retención y modelo F24</h4>
                             <div class="flex items-start gap-3 bg-blue-50/50 dark:bg-blue-900/20 p-3.5 rounded-xl border border-blue-100 dark:border-blue-900/30">
                                 <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                                    Questi parametri permettono al sistema di <strong>calcolare automaticamente la trattenuta</strong> in fase di registrazione fattura. Il software scorporerà in automatico il <em>netto da pagare</em> per il fornitore e alimenterà lo scadenzario delle ritenute, da cui prepara la <strong>delega F24</strong> per versarle.
+                                    Estos parámetros permiten al sistema <strong>calcular automáticamente la retención</strong> al registrar una factura. El software descontará automáticamente el <em>neto a pagar</em> al proveedor y alimentará el calendario de retenciones para generar el <strong>modelo F24</strong>.
                                 </p>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-6 bg-white dark:bg-slate-950 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
                             <div class="sm:col-span-3">
-                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Regime di ritenuta</Label>
+                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Régimen de retención</Label>
                                 <v-select
                                     class="premium-select bg-slate-50 dark:bg-slate-900/50"
                                     :options="tipiRitenuta"
                                     v-model="form.tipo_ritenuta"
                                     :reduce="(o: RegimeOption) => o.value"
                                     label="label"
-                                    placeholder="Seleziona il regime applicabile..."
+                                    placeholder="Selecciona el régimen aplicable..."
                                 />
                                 <InputError :message="form.errors.tipo_ritenuta" class="mt-1" />
                             </div>
 
                             <div class="sm:col-span-3">
-                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Natura del percipiente</Label>
+                                <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Naturaleza del perceptor</Label>
                                 <v-select
                                     class="premium-select bg-slate-50 dark:bg-slate-900/50"
                                     :options="natureRecipiente"
                                     v-model="form.natura_percipiente"
                                     :reduce="(o: RegimeOption) => o.value"
                                     label="label"
-                                    placeholder="IRPEF o IRES: decide 1019 vs 1020..."
+                                    placeholder="IRPEF o IRES: determina 1019 vs 1020..."
                                 />
                                 <InputError :message="form.errors.natura_percipiente" class="mt-1" />
                             </div>
@@ -583,8 +583,8 @@ function categoriaCreata(nome: string) {
                                 <div class="flex items-center space-x-2">
                                     <Checkbox id="provvigioni_base_ridotta" v-model="form.provvigioni_base_ridotta" />
                                     <Label for="provvigioni_base_ridotta" class="cursor-pointer text-xs text-slate-600 dark:text-slate-400 max-w-md">
-                                        Il percipiente ha dichiarato di avvalersi in via continuativa dell'opera di dipendenti o di terzi.
-                                        È un'annotazione: la ritenuta la calcola il regime, e con la dichiarazione il regime è «Provvigioni — base ridotta al 20% con la dichiarazione del percipiente, 4,6%».
+                                        El perceptor ha declarado emplear de forma continuada a trabajadores o terceros.
+                                        Es una anotación: la retención la calcula el régimen, y con la declaración el régimen es «Comisiones — base reducida al 20% con declaración del perceptor, 4,6%».
                                     </Label>
                                 </div>
                                 <div class="flex-1 min-w-[180px]">
@@ -592,10 +592,10 @@ function categoriaCreata(nome: string) {
                                         v-model="form.provvigioni_dichiarazione_il"
                                         format="dd/MM/yyyy"
                                         position="left"
-                                        locale="it"
+                                        locale="es"
                                         :enable-time-picker="false"
                                         auto-apply
-                                        placeholder="Data dichiarazione"
+                                        placeholder="Fecha de declaración"
                                     />
                                     <InputError :message="form.errors.provvigioni_dichiarazione_il" class="mt-1" />
                                 </div>
@@ -604,7 +604,7 @@ function categoriaCreata(nome: string) {
 
                         <div class="mt-4">
                             <div class="flex items-center gap-2 mb-2">
-                                <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500">Override manuale (facoltativo)</h5>
+                                <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500">Anulación manual (opcional)</h5>
                                 <HoverCard>
                                     <HoverCardTrigger as-child>
                                         <button type="button" class="text-slate-400 hover:text-primary outline-none">
@@ -613,33 +613,33 @@ function categoriaCreata(nome: string) {
                                     </HoverCardTrigger>
                                     <HoverCardContent class="w-80 p-4 bg-white dark:bg-slate-900 border-slate-200 shadow-xl">
                                         <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                                            Se hai selezionato un regime sopra, aliquota e codice tributo si calcolano automaticamente in fase di registrazione fattura. Compila questi campi solo per un caso non coperto dal regime selezionato.
+                                            Si has seleccionado un régimen arriba, el porcentaje y el código de tributo se calculan automáticamente al registrar la factura. Completa estos campos solo para casos no cubiertos por el régimen seleccionado.
                                         </p>
                                     </HoverCardContent>
                                 </HoverCard>
                             </div>
                             <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-6 bg-white dark:bg-slate-950 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
                                 <div class="sm:col-span-2">
-                                    <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">% Da Trattenere</Label>
+                                    <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">% A retener</Label>
                                     <div class="relative">
-                                        <Input v-model="form.perc_ritenuta" placeholder="Es. 4" class="pr-8 h-10 bg-slate-50 dark:bg-slate-900/50" />
+                                        <Input v-model="form.perc_ritenuta" placeholder="Ej.: 4" class="pr-8 h-10 bg-slate-50 dark:bg-slate-900/50" />
                                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">%</span>
                                     </div>
                                     <InputError :message="form.errors.perc_ritenuta" class="mt-1" />
                                 </div>
 
                                 <div class="sm:col-span-2">
-                                    <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">% Base Imponibile</Label>
+                                    <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">% Base imponible</Label>
                                     <div class="relative">
-                                        <Input v-model="form.perc_imponibile_ritenuta" placeholder="Es. 100" class="pr-8 h-10 bg-slate-50 dark:bg-slate-900/50" />
+                                        <Input v-model="form.perc_imponibile_ritenuta" placeholder="Ej.: 100" class="pr-8 h-10 bg-slate-50 dark:bg-slate-900/50" />
                                         <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">%</span>
                                     </div>
                                     <InputError :message="form.errors.perc_imponibile_ritenuta" class="mt-1" />
                                 </div>
 
                                 <div class="sm:col-span-2">
-                                    <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Codice Tributo</Label>
-                                    <Input v-model="form.codice_tributo" placeholder="Es: 1040" class="h-10 uppercase placeholder:normal-case bg-slate-50 dark:bg-slate-900/50" />
+                                    <Label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 block">Código de tributo</Label>
+                                    <Input v-model="form.codice_tributo" placeholder="Ej.: 1040" class="h-10 uppercase placeholder:normal-case bg-slate-50 dark:bg-slate-900/50" />
                                     <InputError :message="form.errors.codice_tributo" class="mt-1" />
                                 </div>
                             </div>
@@ -652,34 +652,34 @@ function categoriaCreata(nome: string) {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
             <CardHeader class="pb-3 border-b border-dashed mb-4">
-                <CardTitle class="text-base font-semibold">Dati societari</CardTitle>
-                <CardDescription>Iscrizioni a camere di commercio, ordini e certificazioni.</CardDescription>
+                <CardTitle class="text-base font-semibold">Datos societarios</CardTitle>
+                <CardDescription>Inscripciones en cámaras de comercio, colegios profesionales y certificaciones.</CardDescription>
             </CardHeader>
             <CardContent class="space-y-6">
                 <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-6">
                     <div class="sm:col-span-3">
-                        <Label for="iscrizione_cciaa">Iscrizione CCIAA</Label>
-                        <Input id="iscrizione_cciaa" v-model="form.iscrizione_cciaa" placeholder="Numero iscrizione CCIA" class="mt-1 bg-white" />
+                        <Label for="iscrizione_cciaa">Registro mercantil (CCIAA)</Label>
+                        <Input id="iscrizione_cciaa" v-model="form.iscrizione_cciaa" placeholder="Número de inscripción CCIAA" class="mt-1 bg-white" />
                         <InputError :message="form.errors.iscrizione_cciaa" />
                     </div>
                     
                     <div class="sm:col-span-3">
-                        <Label for="data_iscrizione_cciaa">Data iscrizione CCIAA</Label>
+                        <Label for="data_iscrizione_cciaa">Fecha de inscripción CCIAA</Label>
                         <VueDatePicker
                             v-model="form.data_iscrizione_cciaa"
                             class="w-full mt-1 h-10"
                             format="dd/MM/yyyy"
                             position="left" 
-                            locale="it"
+                            locale="es"
                             :enable-time-picker="false"
                             auto-apply
-                            placeholder="Seleziona data"
+                            placeholder="Selecciona fecha"
                         />
                         <InputError :message="form.errors.data_iscrizione_cciaa" />
                     </div>
 
                     <div class="sm:col-span-3">
-                        <Label for="capitale_sociale">Capitale sociale</Label>
+                        <Label for="capitale_sociale">Capital social</Label>
                         <MoneyInput
                             id="capitale_sociale"
                             v-model="form.capitale_sociale"
@@ -689,13 +689,13 @@ function categoriaCreata(nome: string) {
                             class="mt-1"
                         />
                         <InputError :message="form.errors.capitale_sociale" />
-                        <p class="text-[11px] text-muted-foreground mt-1 italic">Es: 10.000,00</p>
+                        <p class="text-[11px] text-muted-foreground mt-1 italic">Ej.: 10.000,00</p>
                     </div>
                     
                     <div class="sm:col-span-3">
-                        <Label for="codice_ateco">Codice ATECO</Label>
+                        <Label for="codice_ateco">Código ATECO / Actividad</Label>
                         <div class="mt-1 flex items-center gap-2">
-                          <Input id="codice_ateco" v-model="form.codice_ateco" placeholder="Inserisci codice ATECO" class="bg-white" />
+                          <Input id="codice_ateco" v-model="form.codice_ateco" placeholder="Introduce código ATECO" class="bg-white" />
                           <CercaAteco @scelto="atecoScelto" />
                         </div>
                         <InputError :message="form.errors.codice_ateco" />
@@ -704,7 +704,7 @@ function categoriaCreata(nome: string) {
                     <div class="sm:col-span-6 mt-2 mb-2 border-t border-dashed"></div>
 
                     <div class="sm:col-span-3">
-                        <Label for="categoria_id">Categoria fornitore</Label>
+                        <Label for="categoria_id">Categoría de proveedor</Label>
                         <!--
                           Il «+» accanto alla tendina: la categoria che manca ci si accorge che manca
                           **qui**, con mezza scheda già compilata, non nella pagina delle categorie.
@@ -718,7 +718,7 @@ function categoriaCreata(nome: string) {
                                 v-model="form.categoria_id"
                                 :reduce="(d: Categoria) => d.id"
                                 label="name"
-                                placeholder="Seleziona categoria..."
+                                placeholder="Selecciona categoría..."
                             />
                             <NuovaCategoriaFornitore @creata="categoriaCreata" />
                         </div>
@@ -726,8 +726,8 @@ function categoriaCreata(nome: string) {
                     </div>
 
                     <div class="sm:col-span-3">
-                        <Label for="numero_iscrizione_ordine">Iscrizione Albo/Ordine (se professionista)</Label>
-                        <Input id="numero_iscrizione_ordine" v-model="form.numero_iscrizione_ordine" placeholder="Numero iscrizione albo" class="mt-1 bg-white" />
+                        <Label for="numero_iscrizione_ordine">Colegio profesional (si es profesional)</Label>
+                        <Input id="numero_iscrizione_ordine" v-model="form.numero_iscrizione_ordine" placeholder="Número de colegiado" class="mt-1 bg-white" />
                         <InputError :message="form.errors.numero_iscrizione_ordine" />
                     </div>
 
@@ -739,7 +739,7 @@ function categoriaCreata(nome: string) {
                                 @update:checked="(val: boolean ) => form.certificazione_iso = val"
                             />
                             <Label for="certificazione_iso" class="cursor-pointer font-medium text-sm text-slate-700 dark:text-slate-300">
-                                L'azienda possiede la certificazione ISO conforme alle normative europee
+                                La empresa posee certificación ISO conforme a la normativa europea
                             </Label>
                         </div>
                     </div>
@@ -752,7 +752,7 @@ function categoriaCreata(nome: string) {
                 :href="route(generateRoute('fornitori.index'))"
                 class="inline-flex items-center justify-center h-9 px-6 rounded-md border border-input bg-background text-sm font-semibold hover:bg-accent hover:text-accent-foreground transition-all shadow-sm select-none"
             >
-                Annulla
+                Cancelar
             </Link>
 
             <Button 
@@ -762,7 +762,7 @@ function categoriaCreata(nome: string) {
             >
                 <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
                 <Save v-else class="h-4 w-4" />
-                Salva modifiche
+                Guardar cambios
             </Button>
         </div>
 

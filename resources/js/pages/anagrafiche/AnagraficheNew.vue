@@ -48,7 +48,7 @@ const ritorno = computed(() => route(generateRoute(consultaElenco.value ? 'anagr
 // la registrazione chiede «Crea condomini» (`CondominioPolicy`, Coda 403): il collegamento e «per registrarlo» compaiono
 // solo con tutti e due i permessi; senza, la frase dice soltanto quali condomìni compaiono nella tendina.
 const puoRegistrareCondomini = computed(() => hasPermission([Permission.VIEW_CONDOMINI]) && hasPermission([Permission.CREATE_CONDOMINI]));
-const testoRitorno = computed(() => consultaElenco.value ? "Indietro all'elenco" : trans('anagrafiche.actions.back_to_dashboard'));
+const testoRitorno = computed(() => consultaElenco.value ? "Volver al listado" : trans('anagrafiche.actions.back_to_dashboard'));
 
 // Dopo «Salva», chi non consulta l'elenco torna qui con il messaggio (`AnagraficaController::dopoIlSalvataggio`). Il modulo
 // resta montato fra due salvataggi: l'avviso si rimonta a ogni visita riuscita, perché il secondo messaggio compaia.
@@ -197,9 +197,9 @@ const submit = () => {
                                             <Separator class="my-2 border-slate-100 dark:border-slate-800"/>
                                             
                                             <div class="text-xs">
-                                                <span class="font-semibold text-slate-700 dark:text-slate-300">Manca un condominio?</span><br>
+                                                <span class="font-semibold text-slate-700 dark:text-slate-300">¿Falta un condominio?</span><br>
                                                 <template v-if="puoRegistrareCondomini">
-                                                    Vai in <Link :href="route('condomini.index')" class="text-indigo-600 dark:text-indigo-400 hover:underline">gestione condomini</Link> per registrarlo a sistema.
+                                                    Ve a <Link :href="route('condomini.index')" class="text-indigo-600 dark:text-indigo-400 hover:underline">gestión de condominios</Link> para registrarlo en el sistema.
                                                 </template>
                                                 <template v-else>
                                                     {{ trans('anagrafiche.tooltip.buildings_missing_registered_only') }}
@@ -240,7 +240,7 @@ const submit = () => {
                             class="w-full mt-1 h-10"
                             format="dd/MM/yyyy"
                             position="left" 
-                            locale="it"
+                            locale="es"
                             :enable-time-picker="false"
                             auto-apply
                             :placeholder="trans('anagrafiche.placeholder.birthday')" 
@@ -265,8 +265,8 @@ const submit = () => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-              <CardTitle class="text-base font-semibold">Recapiti e sede</CardTitle>
-              <CardDescription>Indirizzo di residenza e contatti principali dell'anagrafica.</CardDescription>
+              <CardTitle class="text-base font-semibold">Contactos y domicilio</CardTitle>
+              <CardDescription>Dirección de residencia y contactos principales de la persona.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
               <div class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-6">
@@ -453,7 +453,7 @@ const submit = () => {
                             class="w-full mt-1 h-10"
                             format="dd/MM/yyyy"
                             position="left" 
-                            locale="it"
+                            locale="es"
                             :enable-time-picker="false"
                             auto-apply
                             :placeholder="trans('anagrafiche.placeholder.document_expiry')" 
@@ -470,7 +470,7 @@ const submit = () => {
                 :href="ritorno"
                 class="inline-flex items-center justify-center h-9 px-6 rounded-md border border-input bg-background text-sm font-semibold hover:bg-accent hover:text-accent-foreground transition-all shadow-sm"
             >
-                Annulla
+                Cancelar
             </Link>
 
             <Button 

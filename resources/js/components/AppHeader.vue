@@ -329,7 +329,7 @@ const isMobileItemExpanded = (title: string) =>
                                     <TooltipContent side="bottom" :side-offset="5"> <p>
                                             {{ item.title }}
                                             <span v-if="item.hasBadge" class="ml-1 text-xs text-orange-400 font-medium">
-                                                (Update)
+                                                (Actualización)
                                             </span>
                                         </p>
                                     </TooltipContent>

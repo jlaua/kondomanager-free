@@ -7,13 +7,13 @@ return [
     /* ------------------------------------------------------------------
      | Backend notifications
      | ------------------------------------------------------------------ */
-    'success_create_anagrafica' => 'The new resident record has been created successfully.',
-    'error_create_anagrafica'   => 'An error occurred while creating the new resident record.',
-    'success_update_anagrafica' => 'The resident record has been updated successfully.',
-    'error_update_anagrafica'   => 'An error occurred while updating the resident record.',
-    'success_delete_anagrafica' => 'The resident record has been deleted successfully.',
-    'error_delete_anagrafica'   => 'An error occurred while deleting the resident record.',
-    'anagrafica_has_building'   => 'The resident record cannot be deleted because it is associated with one or more buildings',
+    'success_create_anagrafica' => 'La nueva ficha de residente se ha creado correctamente.',
+    'error_create_anagrafica'   => 'Se ha producido un error al crear la nueva ficha de residente.',
+    'success_update_anagrafica' => 'La ficha de residente se ha actualizado correctamente.',
+    'error_update_anagrafica'   => 'Se ha producido un error al actualizar la ficha de residente.',
+    'success_delete_anagrafica' => 'La ficha de residente se ha eliminado correctamente.',
+    'error_delete_anagrafica'   => 'Se ha producido un error al eliminar la ficha de residente.',
+    'anagrafica_has_building'   => 'No se puede eliminar la ficha de residente porque está asociada a uno o más edificios.',
 
     // El portal de una cuenta sin ficha (CheckHasAnagrafica): la página de los propios datos dice por qué se llega allí.
     'account_without_anagrafica' => 'Tu cuenta aún no está vinculada a una ficha: para usar el portal, rellena aquí tus datos.',
@@ -32,43 +32,43 @@ return [
      | Front‑end strings (headings, titles, descriptions)
      | ------------------------------------------------------------------ */
     'header' => [
-        'list_residents_head'         => 'Residents list',
-        'list_residents_title'        => 'Residents in address book',
-        'list_residents_description'  => 'Below is the table listing all resident records registered in the address book',
-        'new_resident_head'           => 'Create resident record',
-        'new_resident_title'          => 'Create new resident record',
-        'new_resident_description'    => 'Fill out the following form to create a new resident record',
-        'edit_resident_head'          => 'Edit resident record',
-        'edit_resident_title'         => 'Edit resident record',
-        'edit_resident_description'   => 'Fill out the following form to edit the resident record registered in the address book',
-        'resident_info_heading'       => 'Personal information',
-        'resident_info_description'   => 'Below you can enter the general personal details of the resident',
-        'resident_fiscal_heading'     => 'Tax information',
-        'resident_fiscal_description' => 'Below you can enter the tax details of the resident',
+        'list_residents_head'         => 'Lista de residentes',
+        'list_residents_title'        => 'Residentes en el directorio',
+        'list_residents_description'  => 'A continuación se muestra la tabla con todas las fichas de residentes registradas en el directorio',
+        'new_resident_head'           => 'Crear ficha de residente',
+        'new_resident_title'          => 'Crear nueva ficha de residente',
+        'new_resident_description'    => 'Completa el siguiente formulario para crear una nueva ficha de residente',
+        'edit_resident_head'          => 'Editar ficha de residente',
+        'edit_resident_title'         => 'Editar ficha de residente',
+        'edit_resident_description'   => 'Completa el siguiente formulario para editar la ficha de residente registrada en el directorio',
+        'resident_info_heading'       => 'Información personal',
+        'resident_info_description'   => 'A continuación puedes introducir los datos personales generales del residente',
+        'resident_fiscal_heading'     => 'Información fiscal',
+        'resident_fiscal_description' => 'A continuación puedes introducir los datos fiscales del residente',
     ],
 
     /* ------------------------------------------------------------------
      | Table
      | ------------------------------------------------------------------ */
     'table' => [
-        'name'      => 'Full name',
-        'contacts'  => 'Contacts',
-        'address'   => 'Address',
-        'buildings' => 'Buildings',
-        'actions'   => 'Actions',
-        'filter'    => 'Filter by name...',
-        'no_contacts' => 'No contacts',
+        'name'      => 'Nombre completo',
+        'contacts'  => 'Contactos',
+        'address'   => 'Dirección',
+        'buildings' => 'Edificios',
+        'actions'   => 'Acciones',
+        'filter'    => 'Filtrar por nombre...',
+        'no_contacts' => 'Sin contactos',
     ],
 
     /* ------------------------------------------------------------------
      | Actions
      | ------------------------------------------------------------------ */
     'actions' => [
-        'new_resident'    => 'Create',
-        'edit_resident'   => 'Edit',
-        'delete_resident' => 'Delete',
-        'save_resident'   => 'Save',
-        'list_residents'  => 'List',
+        'new_resident'    => 'Crear',
+        'edit_resident'   => 'Editar',
+        'delete_resident' => 'Eliminar',
+        'save_resident'   => 'Guardar',
+        'list_residents'  => 'Lista',
         'back_to_dashboard' => 'Volver al panel',
     ],
 
@@ -76,77 +76,77 @@ return [
      | Labels for form fields
      | ------------------------------------------------------------------ */
     'label' => [
-        'name'              => 'Full name',
-        'address'           => 'Residential address',
-        'telephone'         => 'Landline phone',
-        'mobile'            => 'Mobile phone',
-        'primary_email'     => 'Primary email address',
-        'secondary_email'   => 'Secondary email address',
-        'pec'               => 'Certified email (PEC) address',
-        'document_type'     => 'Document type',
-        'document_number'   => 'Document number',
-        'document_expiry'   => 'Document expiry date',
-        'fiscal_code'       => 'Tax code',
-        'birth_place'       => 'Place of birth',
-        'birthday'          => 'Date of birth',
-        'buildings'         => 'Buildings',
-        'notes'             => 'Additional notes',
-        'passport'          => 'Passport',
-        'id_card'           => 'ID card',
+        'name'              => 'Nombre completo',
+        'address'           => 'Dirección de residencia',
+        'telephone'         => 'Teléfono fijo',
+        'mobile'            => 'Teléfono móvil',
+        'primary_email'     => 'Correo electrónico principal',
+        'secondary_email'   => 'Correo electrónico secundario',
+        'pec'               => 'Correo electrónico certificado (PEC)',
+        'document_type'     => 'Tipo de documento',
+        'document_number'   => 'Número de documento',
+        'document_expiry'   => 'Fecha de vencimiento del documento',
+        'fiscal_code'       => 'Código fiscal',
+        'birth_place'       => 'Lugar de nacimiento',
+        'birthday'          => 'Fecha de nacimiento',
+        'buildings'         => 'Edificios',
+        'notes'             => 'Notas adicionales',
+        'passport'          => 'Pasaporte',
+        'id_card'           => 'Documento de identidad',
     ],
 
     /* ------------------------------------------------------------------
      | Placeholders for inputs
      | ------------------------------------------------------------------ */
     'placeholder' => [
-        'name'              => 'Enter full name',
-        'address'           => 'Enter residential address',
-        'telephone'         => 'Enter landline phone number',
-        'mobile'            => 'Enter mobile phone number',
-        'primary_email'     => 'Enter primary email address',
-        'secondary_email'   => 'Enter secondary email address',
-        'pec'               => 'Enter certified email (PEC) address',
-        'document_type'     => 'Select document type',
-        'document_number'   => 'Enter document number',
-        'document_expiry'   => 'Document expiry date',
-        'fiscal_code'       => 'Enter tax code',
-        'birth_place'       => 'Enter place of birth',
-        'birthday'          => 'Enter date of birth',
-        'buildings'         => 'Select buildings',
-        'notes'             => 'Enter an additional note',
+        'name'              => 'Introduce el nombre completo',
+        'address'           => 'Introduce la dirección de residencia',
+        'telephone'         => 'Introduce el número de teléfono fijo',
+        'mobile'            => 'Introduce el número de teléfono móvil',
+        'primary_email'     => 'Introduce el correo electrónico principal',
+        'secondary_email'   => 'Introduce el correo electrónico secundario',
+        'pec'               => 'Introduce el correo electrónico certificado (PEC)',
+        'document_type'     => 'Selecciona el tipo de documento',
+        'document_number'   => 'Introduce el número de documento',
+        'document_expiry'   => 'Fecha de vencimiento del documento',
+        'fiscal_code'       => 'Introduce el código fiscal',
+        'birth_place'       => 'Introduce el lugar de nacimiento',
+        'birthday'          => 'Introduce la fecha de nacimiento',
+        'buildings'         => 'Selecciona los edificios',
+        'notes'             => 'Introduce una nota adicional',
     ],
 
     /* ------------------------------------------------------------------
      | Tooltips
      | ------------------------------------------------------------------ */
     'tooltip' => [
-        'buildings_header'      => 'Select and associate buildings',
-        'buildings_description' => 'You can select one or more buildings to associate with this resident record. This will allow the resident to view data related to the associated buildings.',
+        'buildings_header'      => 'Seleccionar y asociar edificios',
+        'buildings_description' => 'Puedes seleccionar uno o más edificios para asociarlos a esta ficha de residente. Esto permitirá al residente ver los datos relacionados con los edificios asociados.',
         'buildings_missing_registered_only' => "Aquí solo aparecen los condominios ya registrados en el sistema.",
-        'system_notifications'  => 'System notifications',
-        'primary_email_desc'    => 'All system notifications for this resident (e.g. new tickets) will be sent to this address. The email address the associated user uses to log in may be different.',
-        'secondary_email_desc'  => 'Additional address to receive a copy of system notifications sent to this resident.',
+        'system_notifications'  => 'Notificaciones del sistema',
+        'primary_email_desc'    => 'Todas las notificaciones del sistema para este residente (por ejemplo, nuevas incidencias) se enviarán a esta dirección. El correo que usa el usuario asociado para iniciar sesión puede ser diferente.',
+        'secondary_email_desc'  => 'Dirección adicional para recibir una copia de las notificaciones del sistema enviadas a este residente.',
     ],
 
     /* ------------------------------------------------------------------
      | Dialogs
      | ------------------------------------------------------------------ */
     'dialogs' => [
-        'delete_resident_title'       => 'Are you sure you want to delete this resident record?',
-        'delete_resident_description' => 'This action is irreversible. It will delete the resident record and all associated data.',
-        'no_residents_created'        => 'No resident records created yet',
+        'delete_resident_title'       => '¿Estás seguro de que deseas eliminar esta ficha de residente?',
+        'delete_resident_description' => 'Esta acción es irreversible. Eliminará la ficha de residente y todos los datos asociados.',
+        'no_residents_created'        => 'Todavía no se han creado fichas de residentes',
     ],
 
     /* ------------------------------------------------------------------
      | Page Guides (Cards)
      | ------------------------------------------------------------------ */
     'guides' => [
-        'centralized_book_title' => 'Centralized Address Book',
-        'centralized_book_desc'  => 'Manage all contacts (owners, tenants, suppliers) of your studio in a single shared archive.',
-        'building_link_title'    => 'Building Association',
-        'building_link_desc'     => 'Link contacts to their respective buildings to simplify successions and unit assignments.',
-        'fiscal_data_title'      => 'Fiscal Data & Documents',
-        'fiscal_data_desc'       => 'Keep tax codes and ID documents up to date to ensure compliance for all procedures and invoices.',
-        'come_si_convoca_desc'   => 'En «Come si convoca» eliges cómo se convoca a la persona a las asambleas (PEC, carta certificada, en mano, fax): vacío, lo propone el programa a partir de los datos. El correo simple no vale.',
+        'centralized_book_title' => 'Directorio centralizado',
+        'centralized_book_desc'  => 'Gestiona todos los contactos (propietarios, inquilinos, proveedores) de tu administración en un único archivo compartido.',
+        'building_link_title'    => 'Asociación de edificios',
+        'building_link_desc'     => 'Vincula los contactos con sus respectivos edificios para simplificar traspasos y asignaciones de unidades.',
+        'fiscal_data_title'      => 'Datos fiscales y documentos',
+        'fiscal_data_desc'       => 'Mantén actualizados los códigos fiscales y documentos de identidad para garantizar el cumplimiento en todos los trámites y facturas.',
+        'come_si_convoca_desc'   => 'En «Cómo se convoca» eliges cómo se convoca a la persona a las asambleas (PEC, carta certificada, en mano, fax): si queda vacío, lo propone el programa a partir de los datos. El correo simple no vale.',
     ],
 ];

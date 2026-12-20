@@ -15,16 +15,16 @@ return [
     |
     */
 
-    'failed'                    => 'The credentials you entered are incorrect.',
+    'failed'                    => 'Las credenciales introducidas son incorrectas.',
     'suspended'                 => 'Tu cuenta ha sido suspendida. Contacta con el administrador de la finca.',
-    'password'                  => 'The password you entered is incorrect.',
-    'throttle'                  => 'Too many failed attempts. Please try again in :seconds seconds.',
-    'reset_link_sent'           => 'A reset link will be sent to the email address if an associated account exists.',
-    'not_authenticated'         => 'The user has not been authenticated or an associated profile is missing.',
-    'missing_2fa_code'          => 'Please enter a valid two-factor authentication code.',
-    'invalid_2fa_code'          => 'The provided two-factor authentication code is invalid.',
-    'invalid_2fa_recovery_code' => 'The provided two-factor authentication recovery code is invalid.',
-    'too_many_2fa_attempts'     => 'Too many two-factor authentication attempts. Try again in :seconds seconds.',
+    'password'                  => 'La contraseña introducida es incorrecta.',
+    'throttle'                  => 'Demasiados intentos fallidos. Inténtalo de nuevo en :seconds segundos.',
+    'reset_link_sent'           => 'Se enviará un enlace de restablecimiento a la dirección de correo electrónico si existe una cuenta asociada.',
+    'not_authenticated'         => 'El usuario no está autenticado o falta un perfil asociado.',
+    'missing_2fa_code'          => 'Introduce un código de autenticación de dos factores válido.',
+    'invalid_2fa_code'          => 'El código de autenticación de dos factores proporcionado no es válido.',
+    'invalid_2fa_recovery_code' => 'El código de recuperación de autenticación de dos factores proporcionado no es válido.',
+    'too_many_2fa_attempts'     => 'Demasiados intentos de autenticación de dos factores. Inténtalo de nuevo en :seconds segundos.',
     'two_factor_expired'        => 'La verificación del código ha caducado: introduce de nuevo email y contraseña.',
     'two_factor_restart'        => 'Demasiados códigos erróneos: introduce de nuevo email y contraseña.',
     'two_factor_key_changed'    => 'La clave de esta instalación ha cambiado: el código no se puede comprobar. Quien gestiona la instalación tiene que volver a poner la clave anterior.',
@@ -35,51 +35,51 @@ return [
      | ------------------------------------------------------------------ */
     'header' => [
         'login' => [
-            'head'        => 'Login',
-            'title'       => 'Sign in to your account',
-            'description' => 'Enter your email and password to sign in',
+            'head'        => 'Iniciar sesión',
+            'title'       => 'Inicia sesión en tu cuenta',
+            'description' => 'Introduce tu correo electrónico y contraseña para iniciar sesión',
         ],
         'forgot_password' => [
-            'head'        => 'Password reset',
-            'title'       => 'Reset password',
-            'description' => 'Enter your email address to receive the password reset link',
+            'head'        => 'Restablecer contraseña',
+            'title'       => 'Restablecer contraseña',
+            'description' => 'Introduce tu dirección de correo electrónico para recibir el enlace de restablecimiento de contraseña',
         ],
         'confirm_password' => [
-            'head'        => 'Confirm password',
-            'title'       => 'Confirm your password',
-            'description' => 'This is a secure area. Please confirm your password before continuing.',
+            'head'        => 'Confirmar contraseña',
+            'title'       => 'Confirma tu contraseña',
+            'description' => 'Esta es un área segura. Confirma tu contraseña antes de continuar.',
         ],
         'register' => [
-            'head'        => 'Register',
-            'title'       => 'Create an account',
-            'description' => 'Enter your details to create a new account',
+            'head'        => 'Registrarse',
+            'title'       => 'Crear una cuenta',
+            'description' => 'Introduce tus datos para crear una nueva cuenta',
         ],
         'reset_password' => [
-            'head'        => 'Password reset',
-            'title'       => 'Reset password',
-            'description' => 'Please enter your new password',
+            'head'        => 'Restablecer contraseña',
+            'title'       => 'Restablecer contraseña',
+            'description' => 'Introduce tu nueva contraseña',
         ],
         'two_factor_challenge' => [
-            'head'                             => 'Two-factor authentication',
-            'title_authentication_code'        => 'Authentication code',
-            'title_recovery_code'              => 'Recovery code',
-            'description_authentication_code'  => 'Enter the authentication code provided by your authentication application.',
-            'description_recovery_code'        => 'Confirm access to your account by entering one of your emergency recovery codes.',
+            'head'                             => 'Autenticación de dos factores',
+            'title_authentication_code'        => 'Código de autenticación',
+            'title_recovery_code'              => 'Código de recuperación',
+            'description_authentication_code'  => 'Introduce el código de autenticación proporcionado por tu aplicación de autenticación.',
+            'description_recovery_code'        => 'Confirma el acceso a tu cuenta introduciendo uno de tus códigos de recuperación de emergencia.',
         ],
         'verification_notice' => [
-            'head'        => 'Email verification',
-            'title'       => 'Verify email address',
-            'description' => 'Please verify your email address by clicking the link we sent to your email.',
+            'head'        => 'Verificación de correo electrónico',
+            'title'       => 'Verificar dirección de correo electrónico',
+            'description' => 'Verifica tu dirección de correo electrónico haciendo clic en el enlace que te enviamos.',
         ],
         'invitation_register' => [
-            'head'        => 'Register',
-            'title'       => 'Create an account',
-            'description' => 'Enter your details to create a new account',
+            'head'        => 'Registrarse',
+            'title'       => 'Crear una cuenta',
+            'description' => 'Introduce tus datos para crear una nueva cuenta',
         ],
         'set_password' => [
-            'head'        => 'Set password',
-            'title'       => 'Reset password',
-            'description' => 'Please set a new password',
+            'head'        => 'Establecer contraseña',
+            'title'       => 'Restablecer contraseña',
+            'description' => 'Establece una nueva contraseña',
         ],
     ],
     
@@ -88,38 +88,38 @@ return [
      | ------------------------------------------------------------------ */
     'label' => [
         'login' => [
-            'email'    => 'Email address',
-            'password' => 'Password',
-            'remember' => 'Remember me',
+            'email'    => 'Correo electrónico',
+            'password' => 'Contraseña',
+            'remember' => 'Recuérdame',
         ],
         'confirm_password' => [
-            'password' => 'Password',
+            'password' => 'Contraseña',
         ],
         'register' => [
-            'name'                  => 'Full name',
-            'email'                 => 'Email address',
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'name'                  => 'Nombre completo',
+            'email'                 => 'Correo electrónico',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
         'reset_password' => [
-            'email'                 => 'Email address',
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'email'                 => 'Correo electrónico',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
         'two_factor_challenge' => [
-            'code'          => 'Authentication code',
-            'recovery_code' => 'Recovery code',
+            'code'          => 'Código de autenticación',
+            'recovery_code' => 'Código de recuperación',
         ],
         'invitation_register' => [
-            'name'                  => 'Full name',
-            'email'                 => 'Email address',
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'name'                  => 'Nombre completo',
+            'email'                 => 'Correo electrónico',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
         'set_password' => [
-            'email'                 => 'Email address',
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'email'                 => 'Correo electrónico',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
     ],
     
@@ -127,16 +127,16 @@ return [
      | Buttons
      | ------------------------------------------------------------------ */
     'button' => [
-        'login'                => 'Sign in',
-        'forgot_password'      => 'Send reset link',
-        'confirm_password'     => 'Confirm password',
-        'register'             => 'Create account',
-        'reset_password'       => 'Reset password',
-        'two_factor_challenge' => 'Continue',
-        'verification_notice'  => 'Resend verification email',
-        'logout'               => 'Log out',
-        'invitation_register'  => 'Create account',
-        'set_password'         => 'Save password',
+        'login'                => 'Iniciar sesión',
+        'forgot_password'      => 'Enviar enlace de restablecimiento',
+        'confirm_password'     => 'Confirmar contraseña',
+        'register'             => 'Crear cuenta',
+        'reset_password'       => 'Restablecer contraseña',
+        'two_factor_challenge' => 'Continuar',
+        'verification_notice'  => 'Reenviar correo de verificación',
+        'logout'               => 'Cerrar sesión',
+        'invitation_register'  => 'Crear cuenta',
+        'set_password'         => 'Guardar contraseña',
     ],
     
     /* ------------------------------------------------------------------
@@ -144,33 +144,33 @@ return [
      | ------------------------------------------------------------------ */
     'placeholder' => [
         'login' => [
-            'email'    => 'example@email.com',
-            'password' => 'Enter your password',
+            'email'    => 'ejemplo@correo.com',
+            'password' => 'Introduce tu contraseña',
         ],
         'confirm_password' => [
-            'password' => 'Enter your password',
+            'password' => 'Introduce tu contraseña',
         ],
         'register' => [
-            'name'                  => 'Full name',
-            'email'                 => 'email@example.com',
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'name'                  => 'Nombre completo',
+            'email'                 => 'correo@ejemplo.com',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
         'reset_password' => [
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
         'two_factor_challenge' => [
-            'recovery_code' => 'Enter recovery code',
+            'recovery_code' => 'Introduce el código de recuperación',
         ],
         'invitation_register' => [
-            'name'                  => 'Full name',
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'name'                  => 'Nombre completo',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
         'set_password' => [
-            'password'              => 'Password',
-            'password_confirmation' => 'Confirm password',
+            'password'              => 'Contraseña',
+            'password_confirmation' => 'Confirmar contraseña',
         ],
     ],
     
@@ -178,18 +178,18 @@ return [
      | Links
      | ------------------------------------------------------------------ */
     'link' => [
-        'forgot_password' => 'Forgot password?',
-        'register'        => 'Register',
-        'no_account'      => 'Don’t have an account yet?',
-        'back_to_login'   => 'log in',
-        'or_back_to_login'=> 'Or, go back to',
-        'have_account'    => 'Already have an account?',
-        'login'           => 'Sign in',
-        'logout'          => 'Log out',
+        'forgot_password' => '¿Olvidaste tu contraseña?',
+        'register'        => 'Registrarse',
+        'no_account'      => '¿Aún no tienes una cuenta?',
+        'back_to_login'   => 'iniciar sesión',
+        'or_back_to_login'=> 'O vuelve a',
+        'have_account'    => '¿Ya tienes una cuenta?',
+        'login'           => 'Iniciar sesión',
+        'logout'          => 'Cerrar sesión',
         'two_factor_challenge' => [
-            'toggle_authentication_code' => 'sign in using an authentication code',
-            'toggle_recovery_code'       => 'sign in using a recovery code',
-            'or'                         => 'or you can',
+            'toggle_authentication_code' => 'iniciar sesión con un código de autenticación',
+            'toggle_recovery_code'       => 'iniciar sesión con un código de recuperación',
+            'or'                         => 'o puedes',
         ],
     ],
 
@@ -220,8 +220,8 @@ return [
      | Status Messages
      | ------------------------------------------------------------------ */
     'status' => [
-        'verification_link_sent' => 'A new verification link has been sent to the email address used during registration.',
-        'verification_required'  => 'Verify your email address to continue.',
-        'already_verified'       => 'Your email address has already been verified.',
+        'verification_link_sent' => 'Se ha enviado un nuevo enlace de verificación a la dirección de correo electrónico utilizada durante el registro.',
+        'verification_required'  => 'Verifica tu dirección de correo electrónico para continuar.',
+        'already_verified'       => 'Tu dirección de correo electrónico ya ha sido verificada.',
     ],
 ];

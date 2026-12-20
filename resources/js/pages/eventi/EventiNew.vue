@@ -48,20 +48,20 @@ const showRecurrence = ref(false);
 
 
 const frequencies = [
-  { label: 'Giornaliera', value: 'daily' },
-  { label: 'Settimanale', value: 'weekly' },
-  { label: 'Mensile', value: 'monthly' },
-  { label: 'Annuale', value: 'yearly' },
+  { label: 'Diaria', value: 'daily' },
+  { label: 'Semanal', value: 'weekly' },
+  { label: 'Mensual', value: 'monthly' },
+  { label: 'Anual', value: 'yearly' },
 ];
 
 const weekdays = [
-  { label: 'Luned\u00ec', value: 'MO' },
-  { label: 'Marted\u00ec', value: 'TU' },
-  { label: 'Mercoled\u00ec', value: 'WE' },
-  { label: 'Gioved\u00ec', value: 'TH' },
-  { label: 'Venerd\u00ec', value: 'FR' },
-  { label: 'Sabato', value: 'SA' },
-  { label: 'Domenica', value: 'SU' },
+  { label: 'Lunes', value: 'MO' },
+  { label: 'Martes', value: 'TU' },
+  { label: 'Miércoles', value: 'WE' },
+  { label: 'Jueves', value: 'TH' },
+  { label: 'Viernes', value: 'FR' },
+  { label: 'Sábado', value: 'SA' },
+  { label: 'Domingo', value: 'SU' },
 ];
 
 const form = useForm({
@@ -116,11 +116,11 @@ const submit = () => {
 </script>
 
 <template>
-  <Head title="Crea nuovo evento" />
+  <Head title="Crear nuevo evento" />
 
   <AppLayout>
     <div class="px-4 py-6">
-      <Heading title="Crea scadenza in agenda" description="Compila il seguente modulo per la creazione di una nuova scadenza per l'agenda condominiale" />
+      <Heading title="Crear vencimiento en agenda" description="Completa el siguiente formulario para crear un nuevo vencimiento en la agenda del condominio" />
 
       <form class="space-y-2" @submit.prevent="submit">
 
@@ -129,7 +129,7 @@ const submit = () => {
             <Button :disabled="form.processing" class="h-8 w-full lg:w-auto">
                 <Plus class="w-4 h-4" v-if="!form.processing" />
                 <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
-                Salva
+                Guardar
             </Button>
 
             <Link
@@ -138,7 +138,7 @@ const submit = () => {
                 class="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
                 <List class="w-4 h-4" />
-                <span>Elenco</span>
+                <span>Listado</span>
             </Link>
         </div>
 
@@ -148,23 +148,23 @@ const submit = () => {
           <div class="lg:col-span-3 space-y-4 bg-white p-4 border rounded">
 
             <div>
-              <Label for="title">Oggetto</Label>
+              <Label for="title">Asunto</Label>
               <Input id="title" v-model="form.title" @focus="form.clearErrors('title')" />
               <InputError :message="form.errors.title" />
             </div>
 
             <div>
-              <Label for="description">Descrizione</Label>
+              <Label for="description">Descripción</Label>
               <Textarea id="description" v-model="form.description" class="min-h-[120px]" @focus="form.clearErrors('description')" />
               <InputError :message="form.errors.description" />
             </div>
 
             <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
               <div class="sm:col-span-6">
-                <Label for="note">Note aggiuntive</Label>
+                <Label for="note">Notas adicionales</Label>
                 <Textarea 
                     id="note" 
-                    placeholder="Inserisci una nota qui" 
+                    placeholder="Escribe una nota aquí" 
                     v-model="form.note" 
                     v-on:focus="form.clearErrors('note')"
                 />
@@ -176,12 +176,12 @@ const submit = () => {
 
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <Label>Inizio</Label>
+                <Label>Inicio</Label>
                 <Input type="datetime-local" v-model="form.start_time" />
                 <InputError :message="form.errors.start_time" />
               </div>
               <div>
-                <Label>Fine</Label>
+                <Label>Fin</Label>
                 <Input type="datetime-local" v-model="form.end_time" />
                 <InputError :message="form.errors.end_time" />
               </div>
@@ -189,7 +189,7 @@ const submit = () => {
 
             <div class="flex items-center space-x-2">
               <Checkbox class="size-4"  id="recurrenceToggle" v-model="showRecurrence" />
-              <Label for="recurrenceToggle">Imposta evento ricorrente</Label>
+              <Label for="recurrenceToggle">Configurar evento recurrente</Label>
               <HoverCard>
                 <HoverCardTrigger as-child>
                   <button type="button" class="cursor-pointer">
@@ -200,10 +200,10 @@ const submit = () => {
                 <div class="flex justify-between space-x-4">
                   <div class="space-y-1">
                       <h4 class="text-sm font-semibold">
-                          Evento ricorrente
+                          Evento recurrente
                       </h4>
                       <p class="text-sm">
-                          Quando viene selezionata questa opzione verrano abilitati i campi per la configurazione della ricorrenza dell'evento.
+                          Al seleccionar esta opción se habilitarán los campos para configurar la recurrencia del evento.
                       </p>
                   </div>
                 </div>
@@ -213,20 +213,20 @@ const submit = () => {
             </div>
 
             <div v-if="showRecurrence">
-              <Label>Ricorrenza</Label>
+              <Label>Recurrencia</Label>
               <div class="grid grid-cols-2 gap-4">
                 <v-select 
                   :options="frequencies" 
                   label="label" 
                   v-model="form.recurrence_frequency" 
                   :reduce="(opt: OpzioneSelect) => opt.value"
-                  placeholder="Frequenza" 
+                  placeholder="Frecuencia" 
                 />
-                <Input type="number" min="1" v-model="form.recurrence_interval" placeholder="Intervallo" />
+                <Input type="number" min="1" v-model="form.recurrence_interval" placeholder="Intervalo" />
               </div>
 
               <div class="mt-4">
-                <Label>Giorni specifici</Label>
+                <Label>Días específicos</Label>
                 <div class="grid grid-cols-3 gap-2 mt-2">
                   <div v-for="day in weekdays" :key="day.value" class="flex items-center gap-2">
                     <input
@@ -241,7 +241,7 @@ const submit = () => {
               </div>
 
               <div class="mt-4">
-                <Label>Ripeti fino al</Label>
+                <Label>Repetir hasta</Label>
                 <Input type="datetime-local" v-model="form.recurrence_until" />
 
                  <InputError :message="form.errors.recurrence_until" />
@@ -258,7 +258,7 @@ const submit = () => {
               <div class="sm:col-span-6">
                   <!-- Label text and icon in a flex row -->
                   <div class="flex items-center text-sm font-medium mb-1 gap-x-2">
-                      <Label for="stato">Stato pubblicazione</Label>
+                      <Label for="stato">Estado de publicación</Label>
 
                       <HoverCard>
                           <HoverCardTrigger as-child>
@@ -270,10 +270,10 @@ const submit = () => {
                           <div class="flex justify-between space-x-4">
                               <div class="space-y-1">
                               <h4 class="text-sm font-semibold">
-                                  Stato pubblicazione
+                                  Estado de publicación
                               </h4>
                               <p class="text-sm">
-                                  Scegli se rendere visibile la scadenza nella bacheca o mantenerla nascosta.
+                                  Elige si hacer visible el vencimiento en el tablón o mantenerlo oculto.
                               </p>
                               </div>
                           </div>
@@ -287,7 +287,7 @@ const submit = () => {
                       :options="visibilityConstants" 
                       label="label" 
                       v-model="form.visibility"
-                      placeholder="Stato pubblicazione"
+                      placeholder="Estado de publicación"
                       @update:modelValue="form.clearErrors('visibility')" 
                       :reduce="(visibility: VisibilityType) => visibility.value"
                   />
@@ -297,14 +297,14 @@ const submit = () => {
             </div>
 
             <div>
-              <Label>Categorie</Label>
+              <Label>Categorías</Label>
 
                   <v-select
                     :options="categorie"
                     label="name"
                     v-model="form.category_id"
                     :reduce="(option: CategoriaEvento) => option.id"
-                    placeholder="Seleziona categoria"
+                    placeholder="Selecciona categoría"
                     class="flex-1"
                     @update:modelValue="form.clearErrors('category_id')" 
                   />
@@ -313,7 +313,7 @@ const submit = () => {
             </div>
 
             <div>
-              <Label>Condomini</Label>
+              <Label>Condominios</Label>
               <v-select 
                 multiple 
                 :options="condomini" 
@@ -321,13 +321,13 @@ const submit = () => {
                 v-model="form.condomini_ids" 
                 :reduce="(option: Building) => option.id"
                 @update:modelValue="form.clearErrors('condomini_ids')" 
-                placeholder="Seleziona condomini" 
+                placeholder="Selecciona condominios" 
               />
               <InputError :message="form.errors.condomini_ids" />
             </div>
 
             <div>
-              <Label>Anagrafiche</Label>
+              <Label>Contactos</Label>
               <v-select 
                 multiple 
                 :options="anagraficheOptions" 
@@ -335,7 +335,7 @@ const submit = () => {
                 v-model="form.anagrafiche" 
                 :reduce="(option: Anagrafica) => option.id"
                 :disabled="form.condomini_ids.length === 0" 
-                placeholder="Seleziona anagrafiche" 
+                placeholder="Selecciona contactos" 
               />
               <InputError :message="form.errors.anagrafiche" />
             </div>

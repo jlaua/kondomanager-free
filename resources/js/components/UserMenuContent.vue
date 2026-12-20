@@ -25,8 +25,8 @@ defineProps<Props>();
  */
 async function handleLogout() {
     const nonArrivati = await contaIlLavoroNonArrivato();
-    if (nonArrivati > 0 && !globalThis.confirm?.(`${nonArrivati === 1 ? '1 gesto della sala non è ancora arrivato' : `${nonArrivati} gesti della sala non sono ancora arrivati`} `
-        + 'al server: uscendo si cancellano da questo computer. Per mandarli, resta e aspetta la rete. Esci lo stesso?')) {
+    if (nonArrivati > 0 && !globalThis.confirm?.(`${nonArrivati === 1 ? '1 acción de la sala aún no ha llegado' : `${nonArrivati} acciones de la sala aún no han llegado`} `
+        + 'al servidor: al salir se borrarán de este equipo. Para enviarlas, permanece aquí y espera la conexión. ¿Salir de todos modos?')) {
         return;
     }
     await cancellaIlLavoroSenzaRete({ ancheLaCoda: true });

@@ -26,7 +26,7 @@ import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Nuova anagrafica',
+        title: 'Nuevo perfil personal',
         href: '/user/anagrafiche/create',
     },
 ];
@@ -45,11 +45,11 @@ type DocumentType = {
 
 const documents = [
   {
-      label: 'Passaporto',
+      label: 'Pasaporte',
       id: 'passport',
   },
   {
-      label: "Carta d'identità",
+      label: 'Documento de identidad',
       id: 'id_card',
   }
 ];
@@ -86,13 +86,13 @@ const submit = () => {
 
 <template>
 
-    <Head title="Crea nuova anagrafica" />
+    <Head title="Crear nuevo perfil" />
   
     <AppLayout :breadcrumbs="breadcrumbs">
   
       <div class="px-4 py-6">
         
-        <Heading title="Crea anagrafica" description="Compila il seguente modulo per la creazione di una nuova anagrafica" />
+        <Heading title="Crear perfil personal" description="Completa el siguiente formulario para crear tus datos personales" />
 
         <div v-if="flashMessage" class="py-2">
             <Alert :message="flashMessage.message" :type="flashMessage.type" />
@@ -105,8 +105,8 @@ const submit = () => {
                             <form class="space-y-2 p-2" @submit.prevent="submit">
 
                                 <div class="pt-3">
-                                    <h3 class="text-lg font-medium leading-6 text-gray-900">Dati anagrafici</h3>
-                                    <p class="mt-1 text-sm text-gray-500">Di seguito è possibile specificare i dati anagrafici</p>
+                                    <h3 class="text-lg font-medium leading-6 text-gray-900">Datos personales</h3>
+                                    <p class="mt-1 text-sm text-gray-500">A continuación puedes especificar tus datos personales</p>
                                 </div>
 
                                 <Separator class="my-4" />
@@ -116,13 +116,13 @@ const submit = () => {
                                     <!--  Name field -->
                                     <div class="mt-2 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                                         <div class="sm:col-span-3">
-                                          <Label for="nome">Nome e cognome</Label>
+                                          <Label for="nome">Nombre y apellidos</Label>
                                           <Input 
                                             id="nome" 
                                             class="mt-1 block w-full"
                                              v-model="form.nome" 
                                              v-on:focus="form.clearErrors('nome')"
-                                             placeholder="Nome e cognome" 
+                                             placeholder="Nombre y apellidos" 
                                           />
                                           
                                           <InputError :message="form.errors.nome" />
@@ -133,13 +133,13 @@ const submit = () => {
                                     <!--  Indirizzo field -->
                                     <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                                         <div class="sm:col-span-6">
-                                          <Label for="indirizzo">Indirizzo di residenza</Label>
+                                          <Label for="indirizzo">Dirección de residencia</Label>
                                           <Input 
                                             id="indirizzo" 
                                             class="mt-1 block w-full"
                                              v-model="form.indirizzo" 
                                              v-on:focus="form.clearErrors('indirizzo')"
-                                             placeholder="Indirizzo di residenza" 
+                                             placeholder="Dirección de residencia" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.indirizzo" />
@@ -150,13 +150,13 @@ const submit = () => {
                                     <!-- telefoni field -->
                                     <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                                         <div class="sm:col-span-2">
-                                          <Label for="telefono">Telefono fisso</Label>
+                                          <Label for="telefono">Teléfono fijo</Label>
                                           <Input 
                                             id="telefono" 
                                             class="mt-1 block w-full"
                                              v-model="form.telefono" 
                                              v-on:focus="form.clearErrors('telefono')"
-                                             placeholder="Telefono fisso" 
+                                             placeholder="Teléfono fijo" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.telefono" />
@@ -164,13 +164,13 @@ const submit = () => {
                                         </div>
 
                                         <div class="sm:col-span-2">
-                                          <Label for="cellulare">Telefono cellulare</Label>
+                                          <Label for="cellulare">Teléfono móvil</Label>
                                           <Input 
                                             id="cellulare" 
                                             class="mt-1 block w-full"
                                              v-model="form.cellulare" 
                                              v-on:focus="form.clearErrors('cellulare')"
-                                             placeholder="Telefono cellulare" 
+                                             placeholder="Teléfono móvil" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.cellulare" />
@@ -182,13 +182,13 @@ const submit = () => {
                                     <!--  Contatti fields -->
                                     <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                                         <div class="sm:col-span-2">
-                                          <Label for="email">Indirizzo email primario</Label>
+                                          <Label for="email">Correo electrónico principal</Label>
                                           <Input 
                                             id="email" 
                                             class="mt-1 block w-full"
                                              v-model="form.email" 
                                              v-on:focus="form.clearErrors('email')"
-                                             placeholder="Indirizzo email primario" 
+                                             placeholder="Correo electrónico principal" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.email" />
@@ -196,13 +196,13 @@ const submit = () => {
                                         </div>
 
                                         <div class="sm:col-span-2">
-                                          <Label for="email_secondaria">Indirizzo email secondario</Label>
+                                          <Label for="email_secondaria">Correo electrónico secundario</Label>
                                           <Input 
                                             id="email_secondaria" 
                                             class="mt-1 block w-full"
                                              v-model="form.email_secondaria" 
                                              v-on:focus="form.clearErrors('email_secondaria')"
-                                             placeholder="Indirizzo email secondario" 
+                                             placeholder="Correo electrónico secundario" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.email_secondaria" />
@@ -210,13 +210,13 @@ const submit = () => {
                                         </div>
 
                                         <div class="sm:col-span-2">
-                                          <Label for="pec">Indirizzo email pec</Label>
+                                          <Label for="pec">Correo electrónico certificado (PEC)</Label>
                                           <Input 
                                             id="pec" 
                                             class="mt-1 block w-full"
                                              v-model="form.pec" 
                                              v-on:focus="form.clearErrors('pec')"
-                                             placeholder="Indirizzo email pec" 
+                                             placeholder="Correo electrónico certificado (PEC)" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.pec" />
@@ -227,13 +227,13 @@ const submit = () => {
                                     <!--  documenti fields -->
                                     <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                                         <div class="sm:col-span-2">
-                                          <Label for="tipologia_documento">Tipologia documento</Label>
+                                          <Label for="tipologia_documento">Tipo de documento</Label>
 
                                           <v-select 
                                             :options="documents" 
                                             label="label" 
                                             v-model="form.tipologia_documento"
-                                            placeholder="Seleziona tipologia documento"
+                                            placeholder="Selecciona tipo de documento"
                                             :reduce="(document: DocumentType) => document.id"
 
                                           />
@@ -241,13 +241,13 @@ const submit = () => {
                                         </div>
 
                                         <div class="sm:col-span-2">
-                                          <Label for="numero_documento">Numero documento</Label>
+                                          <Label for="numero_documento">Número de documento</Label>
                                           <Input 
                                             id="numero_documento" 
                                             class="mt-1 block w-full"
                                              v-model="form.numero_documento" 
                                              v-on:focus="form.clearErrors('numero_documento')"
-                                             placeholder="Numero documento" 
+                                             placeholder="Número de documento" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.numero_documento" />
@@ -255,18 +255,18 @@ const submit = () => {
                                         </div>
 
                                         <div class="sm:col-span-2">
-                                          <Label for="scadenza_documento">Data scadenza documento</Label>
+                                          <Label for="scadenza_documento">Fecha de vencimiento</Label>
 
                                           <VueDatePicker 
                                             v-model="form.scadenza_documento" 
                                             format="dd/MM/yyyy" 
-                                            locale="it"
+                                            locale="es"
                                             :enable-time-picker="false"
                                             position="left"
                                             auto-position="bottom"
                                             :action-row="{ showSelect: false, showCancel: false, }"
                                             auto-apply
-                                            placeholder="Data scadenza documento"
+                                            placeholder="Fecha de vencimiento"
                                             class="block w-full py-1" 
   
                                           />
@@ -279,14 +279,14 @@ const submit = () => {
                                     <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                                         <div class="sm:col-span-2">
                                          
-                                          <Label for="codice_fiscale">Codice fiscale</Label>
+                                          <Label for="codice_fiscale">Código fiscal / NIF</Label>
 
                                           <Input 
                                             id="codice_fiscale" 
                                             class="mt-1 block w-full"
                                              v-model="form.codice_fiscale" 
                                              v-on:focus="form.clearErrors('codice_fiscale')"
-                                             placeholder="Codice fiscale" 
+                                             placeholder="Código fiscal / NIF" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.codice_fiscale" />
@@ -294,13 +294,13 @@ const submit = () => {
                                         </div>
 
                                         <div class="sm:col-span-2">
-                                          <Label for="luogo_nascita">Luogo di nascita</Label>
+                                          <Label for="luogo_nascita">Lugar de nacimiento</Label>
                                           <Input 
                                             id="luogo_nascita" 
                                             class="mt-1 block w-full"
                                              v-model="form.luogo_nascita" 
                                              v-on:focus="form.clearErrors('luogo_nascita')"
-                                             placeholder="Luogo di nascita" 
+                                             placeholder="Lugar de nacimiento" 
                                           />
                                           
                                           <InputError class="mt-2" :message="form.errors.luogo_nascita" />
@@ -308,18 +308,18 @@ const submit = () => {
                                         </div>
 
                                         <div class="sm:col-span-2">
-                                          <Label for="scadenza_documento">Data nascita</Label>
+                                          <Label for="scadenza_documento">Fecha de nacimiento</Label>
 
                                           <VueDatePicker 
                                             v-model="form.data_nascita" 
                                             format="dd/MM/yyyy" 
-                                            locale="it"
+                                            locale="es"
                                             :enable-time-picker="false"
                                             position="left"
                                             auto-position="bottom"
                                             :action-row="{ showSelect: false, showCancel: false, }"
                                             auto-apply
-                                            placeholder="Data nascita"
+                                            placeholder="Fecha de nacimiento"
                                             class="block w-full py-1" 
   
                                           />
@@ -332,10 +332,10 @@ const submit = () => {
                                      <!--  Note -->
                                      <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                                         <div class="sm:col-span-6">
-                                            <Label for="note">Note aggiuntive</Label>
+                                            <Label for="note">Notas adicionales</Label>
                                             <Textarea 
                                                 id="note" 
-                                                placeholder="Inserisci una nota qui" 
+                                                placeholder="Escribe una nota aquí" 
                                                 v-model="form.note" 
                                                 v-on:focus="form.clearErrors('note')"
                                             />
@@ -352,7 +352,7 @@ const submit = () => {
 
                                       <Button :disabled="form.processing">
                                           <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
-                                          Crea anagrafica
+                                          Crear perfil
                                       </Button>
 
                                     </div>
