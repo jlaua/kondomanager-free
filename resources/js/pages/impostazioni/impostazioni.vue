@@ -9,7 +9,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue'
 import Heading from '@/components/Heading.vue'
 import { ref, computed } from 'vue'
-import { Users, Settings, DatabaseBackup, RefreshCw, Timer, Mail, Activity, Printer, Heart, Server, History, Gavel } from 'lucide-vue-next'
+import { Users, Settings, DatabaseBackup, RefreshCw, Timer, Mail, Activity, Printer, Heart, Server, History, Gavel, Globe } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { trans } from 'laravel-vue-i18n';
@@ -75,6 +75,13 @@ const apps = computed(() => [
     logo: Settings,
     desc: 'impostazioni.dialogs.general_settings_description',
     href: "/impostazioni/generali", 
+  }] : []),
+  ...(mostra('regionale') ? [{
+    name: 'Configuración regional y tributaria',
+    logo: Globe,
+    desc: 'País, moneda (S/ PEN), RUC/DNI, IGV y módulos fiscales opcionales.',
+    href: "/impostazioni/regionale",
+    highlight: true,
   }] : []),
   ...(mostra('registro') ? [{
     name: 'impostazioni.dialogs.registro_modifiche_title',

@@ -400,6 +400,64 @@ Route::get('/system/run-scheduler', function (Request $request) {
 
 /*
 |--------------------------------------------------------------------------
+| Lecturas de Medidores (Agua / Luz / Gas)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin/medidores')
+    ->as('admin.medidores.')
+    ->middleware(['auth', 'verified', 'role_or_permission:amministratore|collaboratore|Accesso pannello amministratore'])
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\Medidores\MedidorController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\Medidores\MedidorController::class, 'store'])->name('store');
+        Route::get('/masivo', [\App\Http\Controllers\Medidores\LecturaMedidorController::class, 'bulkForm'])->name('masivo');
+        Route::post('/masivo', [\App\Http\Controllers\Medidores\LecturaMedidorController::class, 'storeBatch'])->name('masivo.store');
+        Route::get('/exportar', [\App\Http\Controllers\Medidores\LecturaMedidorController::class, 'exportCsv'])->name('exportar');
+        Route::patch('/lecturas/{lectura}/estado', [\App\Http\Controllers\Medidores\LecturaMedidorController::class, 'updateEstado'])->name('lecturas.estado');
+        Route::put('/{medidor}', [\App\Http\Controllers\Medidores\MedidorController::class, 'update'])->name('update');
+        Route::delete('/{medidor}', [\App\Http\Controllers\Medidores\MedidorController::class, 'destroy'])->name('destroy');
+        Route::get('/{medidor}/historial', [\App\Http\Controllers\Medidores\LecturaMedidorController::class, 'showHistory'])->name('historial');
+        Route::post('/{medidor}/lecturas', [\App\Http\Controllers\Medidores\LecturaMedidorController::class, 'store'])->name('lecturas.store');
+    });
+
+Route::get('/medidores/lecturas/{lectura}/foto', [\App\Http\Controllers\Medidores\LecturaMedidorController::class, 'showPhoto'])
+    ->middleware(['auth', 'verified'])
+    ->name('medidores.lecturas.foto');
+
+Route::prefix('user/medidores')
+    ->as('user.medidores.')
+    ->middleware(['auth', 'verified'])
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\Medidores\PortalMedidoresController::class, 'index'])->name('index');
+        Route::post('/{medidor}/reportar', [\App\Http\Controllers\Medidores\PortalMedidoresController::class, 'reportarLectura'])->name('reportar');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Reserva de Áreas Comunes (Administración y Portal de Residentes)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/areas-comunes', [\App\Http\Controllers\AreasComunes\AreaComunController::class, 'index'])->name('areas-comunes.index');
+    Route::post('/areas-comunes', [\App\Http\Controllers\AreasComunes\AreaComunController::class, 'store'])->name('areas-comunes.store');
+    Route::put('/areas-comunes/{areaComun}', [\App\Http\Controllers\AreasComunes\AreaComunController::class, 'update'])->name('areas-comunes.update');
+    Route::delete('/areas-comunes/{areaComun}', [\App\Http\Controllers\AreasComunes\AreaComunController::class, 'destroy'])->name('areas-comunes.destroy');
+    Route::post('/areas-comunes/{areaComun}/bloqueos', [\App\Http\Controllers\AreasComunes\AreaComunController::class, 'storeBloqueo'])->name('areas-comunes.bloqueos.store');
+    Route::delete('/bloqueos-areas-comunes/{bloqueo}', [\App\Http\Controllers\AreasComunes\AreaComunController::class, 'destroyBloqueo'])->name('areas-comunes.bloqueos.destroy');
+
+    Route::get('/reservas-areas-comunes', [\App\Http\Controllers\AreasComunes\ReservaAreaComunController::class, 'index'])->name('reservas-areas-comunes.index');
+    Route::post('/reservas-areas-comunes', [\App\Http\Controllers\AreasComunes\ReservaAreaComunController::class, 'store'])->name('reservas-areas-comunes.store');
+    Route::post('/reservas-areas-comunes/{reserva}/aprobar', [\App\Http\Controllers\AreasComunes\ReservaAreaComunController::class, 'aprobar'])->name('reservas-areas-comunes.aprobar');
+    Route::post('/reservas-areas-comunes/{reserva}/rechazar', [\App\Http\Controllers\AreasComunes\ReservaAreaComunController::class, 'rechazar'])->name('reservas-areas-comunes.rechazar');
+    Route::post('/reservas-areas-comunes/{reserva}/cancelar', [\App\Http\Controllers\AreasComunes\ReservaAreaComunController::class, 'cancelar'])->name('reservas-areas-comunes.cancelar');
+
+    Route::get('/portal/reservas', [\App\Http\Controllers\AreasComunes\PortalReservasController::class, 'index'])->name('portal.reservas.index');
+    Route::get('/portal/reservas/disponibilidad/{areaComun}', [\App\Http\Controllers\AreasComunes\PortalReservasController::class, 'disponibilidad'])->name('portal.reservas.disponibilidad');
+    Route::post('/portal/reservas', [\App\Http\Controllers\AreasComunes\PortalReservasController::class, 'store'])->name('portal.reservas.store');
+    Route::post('/portal/reservas/{reserva}/cancelar', [\App\Http\Controllers\AreasComunes\PortalReservasController::class, 'cancelar'])->name('portal.reservas.cancelar');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Settings nd Auth Routes
 |--------------------------------------------------------------------------
 */

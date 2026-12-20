@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { getInitials } from '@/composables/useInitials';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Settings, BookText, Folders, Megaphone, LayoutGrid, Menu, CalendarClock, House, SquareLibrary, Tags, ChevronRight, BriefcaseBusiness, UsersRound, List, DownloadCloud, Files, MessageSquare } from 'lucide-vue-next';
+import { Settings, BookText, Folders, Megaphone, LayoutGrid, Menu, CalendarClock, House, SquareLibrary, Tags, ChevronRight, BriefcaseBusiness, UsersRound, List, DownloadCloud, Files, MessageSquare, Gauge, CalendarCheck } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { usePermission } from "@/composables/permissions";
 import { Permission } from '@/enums/Permission';
@@ -92,9 +92,18 @@ const mainNavItems = computed<NavItem[]>(() => [
         icon: House,
         children: [
             { type: 'link', title: trans('appHeader.elencoCondomini'), icon: List, href: '/condomini', permissions: [Permission.VIEW_CONDOMINI] },
+            { type: 'link', title: 'Medidores y lecturas', icon: Gauge, href: '/admin/medidores', permissions: [Permission.ACCESS_ADMIN_PANEL] },
+            { type: 'link', title: 'Áreas comunes', icon: House, href: '/areas-comunes', permissions: [Permission.ACCESS_ADMIN_PANEL] },
+            { type: 'link', title: 'Reservas', icon: CalendarCheck, href: '/reservas-areas-comunes', permissions: [Permission.ACCESS_ADMIN_PANEL] },
             { type: 'link', title: trans('appHeader.importaDati'), icon: DownloadCloud, href: '/importa-dati', permissions: [Permission.IMPORTA_DATI] },
         ],
     },
+    ...(!hasPermission([Permission.ACCESS_ADMIN_PANEL])
+        ? [
+            { type: 'link' as const, title: 'Mis medidores', href: '/user/medidores', icon: Gauge },
+            { type: 'link' as const, title: 'Reservas', href: '/portal/reservas', icon: CalendarCheck },
+        ]
+        : []),
     {
         type: 'parent',
         title: trans('appHeader.rubrica'),

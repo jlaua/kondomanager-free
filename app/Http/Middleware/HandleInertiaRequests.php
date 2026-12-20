@@ -52,6 +52,15 @@ class HandleInertiaRequests extends Middleware
             // Dati per Vue I18n
             'locale' => app()->getLocale(),
 
+            // Configuración regional y tributaria administrable (Perú por defecto)
+            'regional_tax' => function () {
+                try {
+                    return app(\App\Settings\RegionalTaxSettings::class)->toPublicArray();
+                } catch (\Throwable) {
+                    return \App\Settings\RegionalTaxSettings::defaults();
+                }
+            },
+
             // I valori che il selettore righe-per-pagina può offrire. Condivisi una volta invece
             // che scritti a mano nel componente: erano già divergenti — il menu partiva da 15
             // mentre il valore predefinito era 10, così chi si spostava a 50 non trovava più

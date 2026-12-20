@@ -69,6 +69,12 @@ Route::middleware('auth')->group(function () {
             ->name('impostazioni.assemblee');
         Route::patch('impostazioni/assemblee', [\App\Http\Controllers\Assemblee\Sala\ImpostazioniDellaSalaController::class, 'update'])
             ->name('impostazioni.assemblee.update');
+
+        // Configuración regional y tributaria (Perú / multi-país)
+        Route::get('impostazioni/regionale', [\App\Http\Controllers\Impostazioni\ImpostazioniRegionaliController::class, 'edit'])
+            ->name('impostazioni.regionale');
+        Route::put('impostazioni/regionale', [\App\Http\Controllers\Impostazioni\ImpostazioniRegionaliController::class, 'update'])
+            ->name('impostazioni.regionale.update');
     });
 
     // I modelli delle lettere ai condòmini (1.12.0-beta.4), da «Impostazioni → Stampe»: li vede chi entra nel pannello, come nella finestra
