@@ -133,8 +133,8 @@ const parametri = computed(() => ({ condominio: props.condominio.id, assemblea: 
 /** «Indietro» all'elenco delle assemblee del condominio, come in «Prepara l'assemblea». */
 const elenco = computed(() => route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }));
 const breadcrumbs = computed(() => [
-    { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-    { title: 'Assemblee', href: elenco.value },
+    { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+    { title: 'Asambleas', href: elenco.value },
     { title: props.assemblea.nome },
 ]);
 
@@ -196,9 +196,9 @@ const passiDellaPagina = computed<PassoDellaStrada[]>(() => {
     }
     if (proposti.value === 0 || !props.assemblea.in_preparazione) return props.passi;
     const n = proposti.value;
-    const aspettano = n === 1 ? '1 proposto aspetta' : `${n} proposti aspettano`;
+    const aspettano = n === 1 ? '1 propuesto pendiente' : `${n} propuestos pendientes`;
     const conIProposti = (v: VoceCheCosaManca): VoceCheCosaManca => (v.chiave !== 'ordine' ? v
-        : { ...v, dettaglio: `${v.dettaglio} · ${aspettano}`, informa: v.fatto, collegamento: { testo: 'Vedili', url: '#proposti', passo: null } });
+        : { ...v, dettaglio: `${v.dettaglio} · ${aspettano}`, informa: v.fatto, collegamento: { testo: 'Verlos', url: '#proposti', passo: null } });
 
     return props.passi.map((p) => (p.chiave === 'date' ? { ...p, manca: p.manca.map(conIProposti) } : p));
 });
@@ -268,7 +268,7 @@ function componiIlFascicolo() {
             esitoDelFascicolo.value = testoDelFile(arrivato);
             router.reload({ only: props.fascicolo === undefined ? ['diario'] : SOLO_FASCICOLO });
         })
-        .catch(async (e) => { esitoDelFascicolo.value = await fraseDaErroreConFile(e, 'Il fascicolo non si è composto. Riprova.'); })
+        .catch(async (e) => { esitoDelFascicolo.value = await fraseDaErroreConFile(e, 'No se pudo generar el expediente. Inténtalo de nuevo.'); })
         .finally(() => { fascicoloInCorso.value = false; });
 }
 
@@ -281,9 +281,9 @@ function elimina() {
 /** «Dall'assemblea del 15/12/2026, verbale n. 42.»; per la riunione su carta «Dall'assemblea tenuta su carta il 15/12/2026 · verbale da caricare.» */
 const sottotitoloDelSeguito = computed(() => {
     const giorno = props.assemblea.data ? props.assemblea.data.split('-').reverse().join('/') : '';
-    const verbale = props.assemblea.verbale_da_caricare ? 'verbale da caricare' : props.assemblea.numero_verbale ? `verbale n. ${props.assemblea.numero_verbale}` : null;
+    const verbale = props.assemblea.verbale_da_caricare ? 'acta por cargar' : props.assemblea.numero_verbale ? `acta n.º ${props.assemblea.numero_verbale}` : null;
 
-    return `Dall'assemblea${props.assemblea.tenuta_fuori ? ` tenuta su carta il ${giorno}` : ` del ${giorno}`}${verbale ? `${props.assemblea.tenuta_fuori ? ' ·' : ','} ${verbale}` : ''}.`;
+    return `De la asamblea${props.assemblea.tenuta_fuori ? ` celebrada en papel el ${giorno}` : ` del ${giorno}`}${verbale ? `${props.assemblea.tenuta_fuori ? ' ·' : ','} ${verbale}` : ''}.`;
 });
 const evidenzia = computed(() => ({ delibera: props.delibera ?? null, cosa: props.cosa ?? null }));
 /**
@@ -308,7 +308,7 @@ function chiudiIlPiano(aperta: boolean) {
 /** Le cose da fare di ogni delibera, per la finestra di «Elimina» nella riunione registrata a mano o tenuta su carta. */
 const coseDelleDelibere = computed(() => Object.fromEntries((props.seguito?.tabella ?? []).map((r) => [r.delibera_id, r.cose])));
 
-const titoloDelDiario = computed(() => `Il diario dell'${props.assemblea.nome.charAt(0).toLowerCase()}${props.assemblea.nome.slice(1)}`);
+const titoloDelDiario = computed(() => `Diario de la ${props.assemblea.nome.charAt(0).toLowerCase()}${props.assemblea.nome.slice(1)}`);
 /** Il sottotitolo del cassetto: «Ordinaria del 15/12/2026». */
 const sottotitoloDelDiario = computed(() => {
     const nome = props.assemblea.nome.replace(/^Assemblea\s+/u, '');
@@ -336,65 +336,65 @@ const iconaDellaVoce = 'mt-0.5 h-3.5 w-3.5 shrink-0';
                 :condomini="condomini"
                 condominio-fisso
                 :back-url="elenco"
-                back-text="Assemblee"
+                back-text="Asambleas"
                 has-text-guide
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 una-fila
                 @open-text-guide="mostraGuida = true"
             >
                 <!-- Lo stato accanto al titolo: è ciò che la scheda è, non un'azione, e fra i pulsanti allungava la fila fino a mandarla a capo. -->
                 <template #accanto-al-titolo>
                     <span :class="[BADGE, CLASSI_DEL_BADGE[coloreDelloStato(assemblea.stato, assemblea.tenuta_fuori)], 'py-0.5']" data-testid="stato">{{ assemblea.stato_parola }}</span>
-                    <span v-if="assemblea.tenuta_fuori && assemblea.verbale_da_caricare" :class="[BADGE, CLASSI_DEL_BADGE.ambra, 'py-0.5']" data-testid="verbale-da-caricare-in-testa">Verbale da caricare</span>
+                    <span v-if="assemblea.tenuta_fuori && assemblea.verbale_da_caricare" :class="[BADGE, CLASSI_DEL_BADGE.ambra, 'py-0.5']" data-testid="verbale-da-caricare-in-testa">Acta por cargar</span>
                 </template>
                 <template #actions>
                     <!-- Il menu «Azioni» c'è sempre, con le voci che servono a chi guarda; ogni voce ha la sua icona e la riga grigia sotto. -->
                     <DropdownMenu :modal="false">
                         <DropdownMenuTrigger as-child>
                             <button type="button" :class="pulsanteDellaTesta" data-testid="menu-assemblea">
-                                <Zap class="h-3.5 w-3.5 text-slate-500" aria-hidden="true" /> Azioni <ChevronDown class="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                                <Zap class="h-3.5 w-3.5 text-slate-500" aria-hidden="true" /> Acciones <ChevronDown class="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                             </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" class="w-64">
                             <DropdownMenuItem :class="voce" data-testid="voce-diario" @select="cassettoDelDiario = true">
                                 <History :class="iconaDellaVoce" aria-hidden="true" />
-                                <span><span class="block" data-testid="nome-voce">Diario</span><span class="block text-xs text-slate-500 dark:text-slate-400">Le modifiche e gli invii, in un cassetto</span></span>
+                                <span><span class="block" data-testid="nome-voce">Diario</span><span class="block text-xs text-slate-500 dark:text-slate-400">Cambios y envíos en un panel lateral</span></span>
                             </DropdownMenuItem>
                             <template v-if="!registrata">
                                 <!-- «Fascicolo»: il PDF unico del fascicolo, per chi gestisce le assemblee. -->
                                 <DropdownMenuItem v-if="puo.gestire" :class="voce" :disabled="fascicoloInCorso" data-innesto="pulsante-fascicolo" data-testid="pulsante-fascicolo"
                                     @select="componiIlFascicolo">
                                     <FileText :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span><span class="block" data-testid="nome-voce">{{ fascicoloInCorso ? 'Un momento…' : 'Fascicolo' }}</span><span class="block text-xs text-slate-500 dark:text-slate-400">Copertina, avviso e documenti in un PDF</span></span>
+                                    <span><span class="block" data-testid="nome-voce">{{ fascicoloInCorso ? 'Un momento…' : 'Expediente' }}</span><span class="block text-xs text-slate-500 dark:text-slate-400">Portada, aviso y documentos en un PDF</span></span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem v-if="assemblea.apri_la_sala.attiva && assemblea.apri_la_sala.url" as-child :class="voce">
                                     <Link :href="assemblea.apri_la_sala.url" data-testid="apri-la-sala">
                                         <DoorOpen :class="iconaDellaVoce" aria-hidden="true" />
-                                        <span><span class="block" data-testid="nome-voce">{{ assemblea.apri_la_sala.testo ?? 'Apri la sala' }}</span><span class="block text-xs text-slate-500 dark:text-slate-400">{{ assemblea.apri_la_sala.perche }}</span></span>
+                                        <span><span class="block" data-testid="nome-voce">{{ assemblea.apri_la_sala.testo ?? 'Abrir la sala' }}</span><span class="block text-xs text-slate-500 dark:text-slate-400">{{ assemblea.apri_la_sala.perche }}</span></span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <!-- Spenta, dice il perché sotto la voce: un suggerimento del browser non si legge al tocco. -->
                                 <DropdownMenuItem v-else :disabled="true" :class="voce" data-testid="apri-la-sala">
                                     <DoorOpen :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span><span class="block" data-testid="nome-voce">Apri la sala</span><span class="block text-xs" data-testid="perche-sala">{{ assemblea.apri_la_sala.perche }}</span></span>
+                                    <span><span class="block" data-testid="nome-voce">Abrir la sala</span><span class="block text-xs" data-testid="perche-sala">{{ assemblea.apri_la_sala.perche }}</span></span>
                                 </DropdownMenuItem>
                             </template>
                             <template v-if="puo.gestire && assemblea.stato === 'convocata'">
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem :class="[voce, 'text-rose-700 dark:text-rose-400']" data-testid="voce-riconvoca" @select="riconvoca">
                                     <RotateCcw :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span><span class="block" data-testid="nome-voce">Annulla e riconvoca</span><span class="block text-xs text-slate-500 dark:text-slate-400">Le date nuove, con il motivo</span></span>
+                                    <span><span class="block" data-testid="nome-voce">Anular y reconvocar</span><span class="block text-xs text-slate-500 dark:text-slate-400">Nuevas fechas, con el motivo</span></span>
                                 </DropdownMenuItem>
                             </template>
                             <template v-if="puo.gestire && assemblea.in_preparazione">
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem :class="voce" data-testid="voce-tenuta-fuori" @select="finestraTenuta = true">
                                     <FileSignature :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span><span class="block" data-testid="nome-voce">Tenuta su carta</span><span class="block text-xs text-slate-500 dark:text-slate-400">Registra gli esiti dal verbale di carta</span></span>
+                                    <span><span class="block" data-testid="nome-voce">Celebrada en papel</span><span class="block text-xs text-slate-500 dark:text-slate-400">Registrar resultados desde el acta en papel</span></span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem :class="[voce, 'text-rose-700 dark:text-rose-400']" data-testid="voce-elimina" @select="confermaElimina = true">
                                     <Trash2 :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span class="block" data-testid="nome-voce">Elimina l'assemblea</span>
+                                    <span class="block" data-testid="nome-voce">Eliminar la asamblea</span>
                                 </DropdownMenuItem>
                             </template>
                         </DropdownMenuContent>
@@ -402,15 +402,15 @@ const iconaDellaVoce = 'mt-0.5 h-3.5 w-3.5 shrink-0';
                 </template>
             </PageHeaderGuide>
 
-            <p v-if="assemblea.riconvocata_da" class="text-sm text-slate-600 dark:text-slate-300">Riconvoca la {{ assemblea.riconvocata_da.nome.toLowerCase() }}, annullata.</p>
+            <p v-if="assemblea.riconvocata_da" class="text-sm text-slate-600 dark:text-slate-300">Reconvoca la {{ assemblea.riconvocata_da.nome.toLowerCase() }}, anulada.</p>
             <p v-if="esitoDelFascicolo" class="text-xs text-slate-600 dark:text-slate-300" data-testid="esito-fascicolo">{{ esitoDelFascicolo }}</p>
 
             <!-- Il memo arrivato dall'Action inbox -->
             <div v-if="memo && assemblea.in_preparazione && puo.gestire" class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-800 dark:bg-sky-950/40"
                 data-testid="memo-da-mettere">
-                <p class="min-w-0 break-words text-sm text-sky-900 dark:text-sky-200">Il memo «{{ memo.testo }}» aspetta la prossima assemblea.</p>
+                <p class="min-w-0 break-words text-sm text-sky-900 dark:text-sky-200">La nota «{{ memo.testo }}» espera la próxima asamblea.</p>
                 <button type="button" class="inline-flex h-8 items-center rounded-md bg-slate-900 px-3 text-sm font-medium text-white dark:bg-white dark:text-slate-900" @click="mettiIlMemo">
-                    Mettilo nell'ordine del giorno
+                    Añadir al orden del día
                 </button>
             </div>
 
@@ -419,13 +419,13 @@ const iconaDellaVoce = 'mt-0.5 h-3.5 w-3.5 shrink-0';
                 <template v-if="documentiDaVedere" #azione>
                     <button type="button" class="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto dark:bg-white dark:text-slate-900"
                         :disabled="segnando" data-testid="documenti-visti" @click="documentiVisti">
-                        Avanti: Convocazione<ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+                        Siguiente: Convocatoria<ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                 </template>
                 <!-- Date e ordine del giorno -->
                 <div v-show="aperto === 'date'" class="space-y-4" data-testid="scheda-date">
                     <section id="date-dell-assemblea" class="scroll-mt-4 space-y-3.5 rounded-xl border border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-950">
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Il programma controlla le date mentre le scrivi: la seconda in un altro giorno e non oltre dieci giorni (art. 1136 c. 3). La tabella che non copre tutte le unità avvisa e non blocca.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">El programa comprueba las fechas mientras las escribes: la segunda en otro día y sin superar los diez días (art. 1136 c. 3). La tabla que no cubre todas las unidades avisa pero no bloquea.</p>
                         <DateDellAssemblea v-model="modulo" :scelte="scelte" :disabilitato="!puo.gestire || !assemblea.in_preparazione" perimetro-bloccato :termini="termini_della_prima ?? null" />
                         <div id="tabella-del-valore" class="scroll-mt-4">
                             <TabellaDiProprieta :condominio-id="condominio.id" :condominio-nome="condominio.nome" :assemblea="assemblea" :scelte="scelte" :gestisce="puo.gestire" />
@@ -434,7 +434,7 @@ const iconaDellaVoce = 'mt-0.5 h-3.5 w-3.5 shrink-0';
                         <div v-if="puo.gestire && assemblea.in_preparazione" class="flex justify-end">
                             <button type="button" class="inline-flex h-9 items-center rounded-md bg-slate-900 px-4 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-slate-900"
                                 :disabled="!cambiate || !dateValide || salvataggio" data-testid="salva-date" @click="salvaLeDate">
-                                {{ salvataggio ? 'Un momento…' : 'Salva le date' }}
+                                {{ salvataggio ? 'Un momento…' : 'Guardar las fechas' }}
                             </button>
                         </div>
                     </section>
@@ -502,8 +502,8 @@ const iconaDellaVoce = 'mt-0.5 h-3.5 w-3.5 shrink-0';
             data-innesto="crea-piano-straordinario" @update:open="chiudiIlPiano" />
         <TenutaFuoriDalProgramma v-if="puo.gestire && assemblea.in_preparazione" v-model:open="finestraTenuta" :condominio-id="condominio.id" :assemblea="assemblea"
             :ordine="ordine" :esiti="scelte.esiti" />
-        <ConfirmDialog v-model="confermaElimina" :title="`Eliminare l'${assemblea.nome.charAt(0).toLowerCase()}${assemblea.nome.slice(1)}?`" confirm-text="Elimina l'assemblea"
-            description="Si elimina solo un'assemblea in preparazione: i memo dei suoi punti tornano nella memoria del condominio, e la riga resta nel registro delle modifiche."
+        <ConfirmDialog v-model="confermaElimina" :title="`¿Eliminar la ${assemblea.nome.charAt(0).toLowerCase()}${assemblea.nome.slice(1)}?`" confirm-text="Eliminar la asamblea"
+            description="Solo se puede eliminar una asamblea en preparación: las notas de sus puntos volverán a la memoria del condominio y el registro permanecerá en el historial de cambios."
             @confirm="elimina" />
         <CassettoDelDiario v-model:open="cassettoDelDiario" :diario="diario" :sottotitolo="sottotitoloDelDiario" />
         <CassettoDelleDeleghe v-if="!registrata" v-model:open="cassettoDelleDeleghe" :sala="sala" :puo-gestire="puo.gestire" :condominio-id="condominio.id"

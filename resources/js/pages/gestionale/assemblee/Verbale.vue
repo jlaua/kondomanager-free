@@ -143,7 +143,7 @@ const dueVersioniAperte = computed(() => (v.value?.in_attesa ?? []).some((x) => 
  */
 async function primaArrivaTutto(gesto: string): Promise<boolean> {
     if (await rete.salvaOra()) return true;
-    esito.value = `Il testo scritto qui non è ancora tutto sul server (${rete.scritta.value.titolo.replace(/\.$/, '')}): ${gesto} aspetta che arrivi.`;
+    esito.value = `El texto escrito aquí aún no está todo en el servidor (${rete.scritta.value.titolo.replace(/\.$/, '')}): ${gesto} espera a que llegue.`;
     return false;
 }
 
@@ -159,15 +159,15 @@ const inStampa = ref(false);
 const esito = ref('');
 async function stampaLaBozza(ancheConLeCifre = false) {
     if (!rotte.value.bozza || !v.value) return;
-    if (dueVersioniAperte.value) { esito.value = 'Prima scegli fra le versioni in attesa: la bozza da firmare aspetta.'; return; }
+    if (dueVersioniAperte.value) { esito.value = 'Primero elige entre las versiones pendientes: el borrador para firmar espera.'; return; }
     if ((v.value.cifre.length || v.value.sala_cambiata) && !ancheConLeCifre) { confermaStampa.value = true; return; }
     inStampa.value = true;
     esito.value = '';
     // Si stampa solo il testo arrivato tutto: la bozza firmata è quello che si registra.
-    if (!(await primaArrivaTutto('la bozza'))) { inStampa.value = false; return; }
+    if (!(await primaArrivaTutto('el borrador'))) { inStampa.value = false; return; }
     apriPdfInUnaScheda(() => axios.post(rotte.value.bozza!, { anche_con_le_cifre: ancheConLeCifre }, { responseType: 'blob' }), 'verbale-bozza.pdf')
         .then(() => ricarica())
-        .catch(async (e) => { esito.value = await fraseDaErroreConFile(e, 'La bozza non si è stampata. Riprova.'); })
+        .catch(async (e) => { esito.value = await fraseDaErroreConFile(e, 'No se pudo imprimir el borrador. Inténtalo de nuevo.'); })
         .finally(() => { inStampa.value = false; });
 }
 function paginaPerIlLibro() {
@@ -180,10 +180,10 @@ function aggiornaLeParti() {
     if (rotte.value.aggiorna_sala) router.post(rotte.value.aggiorna_sala, {}, { preserveScroll: true });
 }
 async function apriGenera() {
-    if (await primaArrivaTutto('la generazione')) finestraGenera.value = true;
+    if (await primaArrivaTutto('la generación')) finestraGenera.value = true;
 }
 async function apriRegistra() {
-    if (await primaArrivaTutto('la registrazione')) finestraRegistra.value = true;
+    if (await primaArrivaTutto('el registro')) finestraRegistra.value = true;
 }
 /** Il browser che non tiene il testo (la finestra privata): la finestra si chiude quando si sceglie «Apri lo stesso». */
 const avvisoDelBrowser = ref(true);
@@ -191,22 +191,22 @@ const versioniInAttesa = ref<{ unisci: (id: number) => void } | null>(null);
 
 // ─── Le parole della testa ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const mostraGuida = ref(false);
-const titolo = computed(() => (riunione.value ? `Il verbale dell'assemblea del ${giorno(riunione.value.giorno)}` : 'Il verbale dell\'assemblea'));
+const titolo = computed(() => (riunione.value ? `Acta de la asamblea del ${giorno(riunione.value.giorno)}` : 'Acta de la asamblea'));
 const sottotitolo = computed(() => {
     const r = riunione.value;
     if (!r) return pagina.value.assemblea.titolo;
-    return `${pagina.value.assemblea.titolo} · ${r.convocazione === 'prima' ? 'prima' : 'seconda'} convocazione${r.chiusa_il ? ` · ${r.esito === 'sospesa' ? 'sospesa' : 'chiusa'} alle ${ora(r.chiusa_il)}`
-        : r.aperta_il ? ' · in corso' : ''}`;
+    return `${pagina.value.assemblea.titolo} · ${r.convocazione === 'prima' ? 'primera' : 'segunda'} convocatoria${r.chiusa_il ? ` · ${r.esito === 'sospesa' ? 'suspendida' : 'cerrada'} a las ${ora(r.chiusa_il)}`
+        : r.aperta_il ? ' · en curso' : ''}`;
 });
 const badgeDellaTesta = computed(() => {
-    if (!v.value || v.value.stato === 'in_sala') return { testo: inCorso.value ? 'In corso' : 'Da scrivere', colore: CLASSI_DEL_BADGE[inCorso.value ? 'blu' : 'ambra'] };
-    if (v.value.stato === 'registrato') return { testo: `Registrato · n. ${v.value.numero}`, colore: CLASSI_DEL_BADGE.verde };
-    if (v.value.stato === 'annullato') return { testo: 'Annullato', colore: CLASSI_DEL_BADGE.rosso };
-    if (v.value.stampata?.cambiata) return { testo: 'Cambiato dopo la stampa', colore: CLASSI_DEL_BADGE.rosso };
-    return { testo: v.value.stampata ? 'Da firmare' : 'Bozza', colore: CLASSI_DEL_BADGE.ambra };
+    if (!v.value || v.value.stato === 'in_sala') return { testo: inCorso.value ? 'En curso' : 'Por redactar', colore: CLASSI_DEL_BADGE[inCorso.value ? 'blu' : 'ambra'] };
+    if (v.value.stato === 'registrato') return { testo: `Registrada · n.º ${v.value.numero}`, colore: CLASSI_DEL_BADGE.verde };
+    if (v.value.stato === 'annullato') return { testo: 'Anulada', colore: CLASSI_DEL_BADGE.rosso };
+    if (v.value.stampata?.cambiata) return { testo: 'Modificada tras la impresión', colore: CLASSI_DEL_BADGE.rosso };
+    return { testo: v.value.stampata ? 'Por firmar' : 'Borrador', colore: CLASSI_DEL_BADGE.ambra };
 });
 const riunioni = computed(() => pagina.value.riunioni.map((r) => ({ id: r.verbale?.id ?? null, seduta: r.seduta_id,
-    etichetta: `${giorno(r.giorno)}${r.verbale?.numero ? ` · n. ${r.verbale.numero}` : ''}${r.esito === 'sospesa' ? ' · sospesa' : ''}` })));
+    etichetta: `${giorno(r.giorno)}${r.verbale?.numero ? ` · n.º ${r.verbale.numero}` : ''}${r.esito === 'sospesa' ? ' · suspendida' : ''}` })));
 function cambiaRiunione(seduta: number) {
     const r = riunioni.value.find((x) => x.seduta === seduta);
     router.get(rotte.value.pagina, r?.id ? { verbale: r.id } : {}, { preserveScroll: true });
@@ -216,22 +216,22 @@ const pulsanteDellaTesta = 'inline-flex h-8 items-center justify-center gap-1.5 
 /** Una voce del menu «Vai a»: l'icona, il nome e la riga grigia sotto, come nel menu «Azioni» della pagina dell'assemblea. */
 const voce = 'flex cursor-pointer items-start gap-2 px-2 py-1.5 text-[13px]';
 const iconaDellaVoce = 'mt-0.5 h-3.5 w-3.5 shrink-0';
-const rigaDellaSala = computed(() => (riunione.value?.chiusa_il ? 'In sola lettura' : inCorso.value ? 'La sala in corso' : 'Non ancora aperta'));
+const rigaDellaSala = computed(() => (riunione.value?.chiusa_il ? 'Solo lectura' : inCorso.value ? 'La sala en curso' : 'Aún no abierta'));
 const discussioni = computed(() => discussioniScritte(v.value?.parti ?? {}, punti.value.length));
 const breadcrumbs = computed(() => [
-    { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-    { title: 'Assemblee', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
+    { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+    { title: 'Asambleas', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
     { title: pagina.value.assemblea.nome, href: rotte.value.assemblea },
-    { title: 'Il verbale' },
+    { title: 'El acta' },
 ]);
 </script>
 
 <template>
-    <Head title="Il verbale" />
+    <Head title="El acta" />
     <GestionaleLayout>
         <div class="space-y-4 px-4 py-6 sm:px-6 sm:py-8">
             <PageHeaderGuide :page-title="titolo" :page-subtitle="sottotitolo" :guides="cardDelVerbale()" :breadcrumbs="(breadcrumbs as any)" :video-url="null" :condominio="condominio"
-                :condomini="condomini" condominio-fisso :back-url="ritorno.url" :back-text="ritorno.testo" has-text-guide text-guide-title="Guida" una-fila @open-text-guide="mostraGuida = true">
+                :condomini="condomini" condominio-fisso :back-url="ritorno.url" :back-text="ritorno.testo" has-text-guide text-guide-title="Guía" una-fila @open-text-guide="mostraGuida = true">
                 <template #accanto-al-titolo>
                     <span :class="[BADGE, badgeDellaTesta.colore, 'py-0.5']" data-testid="stato-della-testa">{{ badgeDellaTesta.testo }}</span>
                 </template>
@@ -240,7 +240,7 @@ const breadcrumbs = computed(() => [
                     <DropdownMenu :modal="false">
                         <DropdownMenuTrigger as-child>
                             <button type="button" :class="pulsanteDellaTesta" data-testid="vai-a">
-                                <Compass class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" /> Vai a <ChevronDown class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+                                <Compass class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" /> Ir a <ChevronDown class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                             </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" class="w-64">
@@ -253,13 +253,13 @@ const breadcrumbs = computed(() => [
                             <DropdownMenuItem as-child :class="voce">
                                 <Link :href="rotte.registro" data-testid="vai-al-registro">
                                     <FileText :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span data-testid="voce-vai-a"><span class="block">Il registro dei verbali</span><span class="block text-xs text-slate-500 dark:text-slate-400">I verbali di {{ condominio.nome }}</span></span>
+                                    <span data-testid="voce-vai-a"><span class="block">Registro de actas</span><span class="block text-xs text-slate-500 dark:text-slate-400">Las actas de {{ condominio.nome }}</span></span>
                                 </Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem as-child :class="voce">
                                 <Link :href="rotte.assemblea" data-testid="vai-all-assemblea">
                                     <ListChecks :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span data-testid="voce-vai-a"><span class="block">L'assemblea</span><span class="block text-xs text-slate-500 dark:text-slate-400">I sei passi</span></span>
+                                    <span data-testid="voce-vai-a"><span class="block">La asamblea</span><span class="block text-xs text-slate-500 dark:text-slate-400">Los seis pasos</span></span>
                                 </Link>
                             </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -278,16 +278,16 @@ const breadcrumbs = computed(() => [
                 </DueVersioniDelVerbale>
                 <div v-for="d in nonAccettati" :key="d.gesto" class="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
                     data-testid="testo-non-accettato">
-                    <p class="font-medium">{{ d.nome.charAt(0).toUpperCase() + d.nome.slice(1) }}: il server non l'ha accettato. Il testo resta su questo computer.</p>
+                    <p class="font-medium">{{ d.nome.charAt(0).toUpperCase() + d.nome.slice(1) }}: el servidor no lo aceptó. El texto permanece en este equipo.</p>
                     <p v-if="d.messaggio" class="text-xs">{{ d.messaggio }}</p>
                     <p class="break-words text-xs opacity-80">«{{ testoSemplice(d.documento ?? { type: 'doc' }).slice(0, 160) }}»</p>
-                    <button v-if="puo.gestire" type="button" :class="PULSANTE" data-testid="rimetti-nell-editor" @click="rimettiNellEditor(d.gesto)">Rimettilo nell'editor</button>
+                    <button v-if="puo.gestire" type="button" :class="PULSANTE" data-testid="rimetti-nell-editor" @click="rimettiNellEditor(d.gesto)">Volver a ponerlo en el editor</button>
                 </div>
                 <AvvisoDelBrowserDelVerbale v-if="puo.gestire" v-model:open="avvisoDelBrowser" :tenuta="rete.tenuta.value" @apri-lo-stesso="avvisoDelBrowser = false" />
             </div>
 
             <div v-if="riunioni.length > 1" class="max-w-sm" data-testid="le-riunioni">
-                <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Una riunione, un verbale</p>
+                <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Una reunión, un acta</p>
                 <v-select :model-value="sedutaId" :options="riunioni" label="etichetta" :reduce="(r: { seduta: number }) => r.seduta" :clearable="false" :searchable="false"
                     @update:model-value="cambiaRiunione" />
             </div>
@@ -298,48 +298,48 @@ const breadcrumbs = computed(() => [
 
             <!-- Nessuna riunione aperta -->
             <section v-if="!riunione" :class="[CARD, 'px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400']" data-testid="senza-riunione">
-                Il verbale si scrive dall'apertura della sala: la discussione di ogni punto, poi il verbale intero.
-                <Link :href="rotte.sala" class="font-medium underline underline-offset-2">Vai alla sala</Link>
+                El acta se redacta desde la apertura de la sala: primero el debate de cada punto y después el acta completa.
+                <Link :href="rotte.sala" class="font-medium underline underline-offset-2">Ir a la sala</Link>
             </section>
 
             <!-- Durante l'assemblea, e a fine assemblea prima di generare -->
             <template v-else-if="!conTesto">
                 <div v-if="!inCorso" class="space-y-3" data-testid="da-generare">
                     <div class="grid gap-3 sm:grid-cols-3">
-                        <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Il verbale</p>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-white">Da generare</p><p class="text-xs text-slate-600 dark:text-slate-400">{{ discussioni }}</p></div>
-                        <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">La copia firmata</p>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-white">Non ancora</p><p class="text-xs text-slate-600 dark:text-slate-400">dopo la bozza, firmata da presidente e segretario</p></div>
-                        <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Da registrare</p>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-white">entro il {{ entroIl(riunione.chiusa_il) }}</p><p class="text-xs text-slate-600 dark:text-slate-400">il compito è nell'Action inbox</p></div>
+                        <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">El acta</p>
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white">Por generar</p><p class="text-xs text-slate-600 dark:text-slate-400">{{ discussioni }}</p></div>
+                        <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">La copia firmada</p>
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white">Todavía no</p><p class="text-xs text-slate-600 dark:text-slate-400">tras el borrador, firmada por presidente y secretario</p></div>
+                        <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Por registrar</p>
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white">antes del {{ entroIl(riunione.chiusa_il) }}</p><p class="text-xs text-slate-600 dark:text-slate-400">la tarea está en el Action inbox</p></div>
                     </div>
                     <div :class="[CARD, 'space-y-2 px-4 py-5 text-center']">
-                        <p class="text-[15px] font-semibold text-slate-900 dark:text-white">Il verbale non c'è ancora</p>
-                        <p class="text-xs text-slate-600 dark:text-slate-400">Il programma lo compone dal modello che scegli, con i dati della sala e le discussioni dei punti. Poi lo correggi qui,
-                            come testo: le frasi con i dati della sala restano segnate.</p>
-                        <button v-if="puo.gestire" type="button" :class="[PRINCIPALE, 'w-full sm:w-auto']" data-testid="genera-il-verbale" @click="apriGenera">Genera il verbale dal modello</button>
+                        <p class="text-[15px] font-semibold text-slate-900 dark:text-white">El acta todavía no existe</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">El programa la compone desde la plantilla que elijas, con los datos de la sala y los debates de los puntos. Luego la corriges aquí,
+                            como texto: las frases con los datos de la sala permanecen marcadas.</p>
+                        <button v-if="puo.gestire" type="button" :class="[PRINCIPALE, 'w-full sm:w-auto']" data-testid="genera-il-verbale" @click="apriGenera">Generar el acta desde la plantilla</button>
                     </div>
                 </div>
 
                 <ul class="space-y-1 text-xs text-slate-600 dark:text-slate-400" data-testid="regole-della-discussione">
-                    <li>Ogni punto è una parte a sé: due persone scrivono due punti diversi nello stesso momento.</li>
-                    <li>Lo stesso punto lo scrive una persona alla volta: l'altra lo vede cambiare, e può chiederlo.</li>
-                    <li>Voti, nomi e millesimi li mette il programma; si salva pochi secondi dopo che smetti di scrivere, e almeno ogni 30 secondi.</li>
+                    <li>Cada punto es una sección independiente: dos personas pueden redactar dos puntos distintos al mismo tiempo.</li>
+                    <li>Un mismo punto lo redacta una persona a la vez: la otra lo ve cambiar y puede solicitar el control.</li>
+                    <li>Votos, nombres y coeficientes los introduce el programa; se guarda pocos segundos después de dejar de escribir y al menos cada 30 segundos.</li>
                 </ul>
                 <section v-for="p in punti" :key="p.punto_id" :class="[CARD, 'space-y-2.5 px-4 py-4']" data-testid="punto-del-verbale" :data-punto="p.numero">
                     <div class="flex flex-wrap items-start justify-between gap-2">
                         <h2 class="min-w-0 break-words text-[15px] font-semibold text-slate-900 dark:text-white">{{ p.numero }}. {{ p.testo }}</h2>
                         <span v-if="p.votazioni.at(-1)?.esito" :class="[BADGE, CLASSI_DEL_BADGE[coloreDellEsito(p.votazioni.at(-1)!.esito!)]]">{{ p.votazioni.at(-1)!.riga.split(' · ')[0] }}</span>
-                        <span v-else-if="inCorso" :class="[BADGE, CLASSI_DEL_BADGE.neutro]">Da votare</span>
+                        <span v-else-if="inCorso" :class="[BADGE, CLASSI_DEL_BADGE.neutro]">Por votar</span>
                     </div>
                     <p v-for="x in p.votazioni" :key="x.id" class="text-xs text-slate-600 dark:text-slate-400">{{ x.riga }}</p>
                     <ChiScrive :stato="statoDi(p.parte)" :numero-del-punto="p.numero" :puo-gestire="puo.gestire" @chiedi="chiedi(p.parte)"
                         @rispondi="(r) => rispondi(p.parte, r)" />
                     <DiscussioneDelPunto :numero="p.numero" :documento="documentoDi(p.parte)" :solo-lettura="leggeSolo(p.parte)"
                         :scritta="parteAttiva === p.parte ? scritta : null" :con-aiuto="false" @scrivi="(d) => scrivi(p.parte, d)" />
-                    <p v-for="d in p.dichiarazioni" :key="d.id" class="text-xs text-slate-700 dark:text-slate-300"><b class="font-semibold">Dichiarazione a verbale · {{ d.nome }}:</b> «{{ d.testo }}»</p>
+                    <p v-for="d in p.dichiarazioni" :key="d.id" class="text-xs text-slate-700 dark:text-slate-300"><b class="font-semibold">Declaración en acta · {{ d.nome }}:</b> «{{ d.testo }}»</p>
                     <button v-if="inCorso && puo.gestire" type="button" :class="PULSANTE" data-testid="aggiungi-dichiarazione"
-                        @click="dichiarazioneSu = { punto_id: p.punto_id, numero: p.numero }">Aggiungi una dichiarazione</button>
+                        @click="dichiarazioneSu = { punto_id: p.punto_id, numero: p.numero }">Añadir una declaración</button>
                 </section>
             </template>
 
@@ -350,7 +350,7 @@ const breadcrumbs = computed(() => [
                 <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
                     <div class="min-w-0 space-y-2">
                         <ChiScrive v-if="v.stato === 'bozza'" :stato="statoDi('intero')" :puo-gestire="puo.gestire" @chiedi="chiedi('intero')" @rispondi="(r) => rispondi('intero', r)" />
-                        <EditorDelVerbale v-if="v.stato === 'bozza' && !leggeSolo('intero')" :model-value="testoIntero" :scritta="scritta" alto etichetta="Il testo del verbale"
+                        <EditorDelVerbale v-if="v.stato === 'bozza' && !leggeSolo('intero')" :model-value="testoIntero" :scritta="scritta" alto etichetta="El texto del acta"
                             @update:model-value="(d) => scrivi('intero', d)" />
                         <TestoDelVerbale v-else :documento="testoIntero" :class="[CARD, 'px-4 py-3']" />
                     </div>
@@ -372,10 +372,10 @@ const breadcrumbs = computed(() => [
         <AnnullaLaRegistrazione v-if="v && rotte.annulla" v-model:open="finestraAnnulla" :verbale="v" :rotta="rotte.annulla" />
         <DichiarazioneDalVerbale v-model:open="finestraDichiarazione" :punto="dichiarazioneSu" :seduta-id="sedutaId" :rotta="`${rotte.sala}/gesti`" :dispositivo="dispositivo"
             @fatta="ricarica" />
-        <ConfirmDialog v-model="confermaStampa" :title="v?.cifre.length ? 'Una cifra non torna con i voti registrati' : 'I dati della sala sono cambiati'"
-            confirm-text="Stampa lo stesso"
-            :description="v?.cifre.length ? `${v?.cifre[0]?.frase ?? ''} Puoi rimettere la cifra dei voti, o correggere il voto in sala; oppure stampare lo stesso.`
-                : `I dati della sala sono cambiati${v?.sala_cambiata?.alle ? ` alle ${v.sala_cambiata.alle}` : ''} dopo la generazione: «Aggiorna le parti segnate» rifà le parti con i voti. Oppure stampa lo stesso.`"
+        <ConfirmDialog v-model="confermaStampa" :title="v?.cifre.length ? 'Una cifra no coincide con los votos registrados' : 'Los datos de la sala han cambiado'"
+            confirm-text="Imprimir de todas formas"
+            :description="v?.cifre.length ? `${v?.cifre[0]?.frase ?? ''} Puedes restaurar la cifra de los votos o corregir el voto en sala; o bien imprimir de todas formas.`
+                : `Los datos de la sala cambiaron${v?.sala_cambiata?.alle ? ` a las ${v.sala_cambiata.alle}` : ''} después de la generación: «Actualizar las partes marcadas» rehace las partes con los votos. O imprime de todas formas.`"
             @confirm="stampaLaBozza(true)" />
         <VerbaleGuide v-model:open="mostraGuida" />
     </GestionaleLayout>

@@ -55,18 +55,18 @@ watch([anno, stato], () => {
         only: ['assemblee', 'card', 'filtri'], reset: ['assemblee'], preserveState: true, preserveScroll: true, replace: true,
     });
 });
-const anni = computed(() => [{ valore: '', nome: 'Tutti gli anni' }, ...props.anni.map((a) => ({ valore: a, nome: a }))]);
+const anni = computed(() => [{ valore: '', nome: 'Todos los años' }, ...props.anni.map((a) => ({ valore: a, nome: a }))]);
 const stati = [
-    { valore: '', nome: 'Tutte' }, { valore: 'in_preparazione', nome: 'In preparazione' }, { valore: 'convocata', nome: 'Convocate' },
-    { valore: 'in_corso', nome: 'In corso' }, { valore: 'chiusa', nome: 'Tenute in sala' }, { valore: 'deserta', nome: 'Deserte' },
-    { valore: 'tenuta', nome: 'Tenute su carta' }, { valore: 'a_mano', nome: 'Registrate a mano' }, { valore: 'annullata', nome: 'Annullate' },
+    { valore: '', nome: 'Todas' }, { valore: 'in_preparazione', nome: 'En preparación' }, { valore: 'convocata', nome: 'Convocadas' },
+    { valore: 'in_corso', nome: 'En curso' }, { valore: 'chiusa', nome: 'Celebradas en sala' }, { valore: 'deserta', nome: 'Desiertas' },
+    { valore: 'tenuta', nome: 'Celebradas en papel' }, { valore: 'a_mano', nome: 'Registradas manualmente' }, { valore: 'annullata', nome: 'Anuladas' },
 ];
 
 /** Le righe raggruppate per anno, nell'ordine in cui arrivano. */
 const perAnno = computed(() => {
     const gruppi: { anno: string; righe: RigaDellArchivio[] }[] = [];
     for (const r of props.assemblee.data) {
-        const a = r.anno ?? 'Senza data';
+        const a = r.anno ?? 'Sin fecha';
         const ultimo = gruppi[gruppi.length - 1];
         if (ultimo && ultimo.anno === a) ultimo.righe.push(r); else gruppi.push({ anno: a, righe: [r] });
     }
@@ -77,8 +77,8 @@ const altre = computed(() => Math.max(0, totale.value - props.assemblee.data.len
 const filtrato = computed(() => anno.value !== '' || stato.value !== '');
 
 const breadcrumbs = computed(() => [
-    { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-    { title: 'Assemblee' },
+    { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+    { title: 'Asambleas' },
 ]);
 const apri = (r: RigaDellArchivio) => route(generateRoute('gestionale.assemblee.show'), { condominio: props.condominio.id, assemblea: r.id });
 const prepara = computed(() => route(generateRoute('gestionale.assemblee.create'), { condominio: props.condominio.id }));
@@ -98,19 +98,19 @@ const etichetta = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate
 </script>
 
 <template>
-    <Head title="Assemblee" />
+    <Head title="Asambleas" />
     <GestionaleLayout>
         <div class="space-y-4 px-4 py-6 sm:px-6 sm:py-8">
             <PageHeaderGuide
-                page-title="Assemblee"
-                :page-subtitle="`Le assemblee di ${condominio.nome}: quelle preparate nel programma e le riunioni di carta registrate a mano.`"
+                page-title="Asambleas"
+                :page-subtitle="`Las asambleas de ${condominio.nome}: las preparadas en el programa y las reuniones en papel registradas manualmente.`"
                 :guides="cardDellArchivio()"
                 :breadcrumbs="(breadcrumbs as any)"
                 :video-url="null"
                 :condominio="condominio"
                 :condomini="condomini"
                 has-text-guide
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 una-fila
                 @open-text-guide="mostraGuida = true"
             >
@@ -120,46 +120,46 @@ const etichetta = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate
                     <DropdownMenu :modal="false">
                         <DropdownMenuTrigger as-child>
                             <button type="button" :class="pulsanteDellaTesta" data-testid="menu-archivio">
-                                <Zap class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" /> Azioni <ChevronDown class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+                                <Zap class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" /> Acciones <ChevronDown class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                             </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" class="w-64">
                             <DropdownMenuItem as-child :class="voce">
                                 <Link :href="registroDeiVerbali" data-testid="registro-dei-verbali">
                                     <BookOpen :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span><span class="block" data-testid="nome-voce">Il registro dei verbali</span><span class="block text-xs text-slate-500 dark:text-slate-400">I verbali registrati, in ordine</span></span>
+                                    <span><span class="block" data-testid="nome-voce">Registro de actas</span><span class="block text-xs text-slate-500 dark:text-slate-400">Las actas registradas, en orden</span></span>
                                 </Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem v-if="puo.gestire" :class="voce" data-testid="registra-a-mano" @select="finestraAMano = true">
                                 <FileSignature :class="iconaDellaVoce" aria-hidden="true" />
-                                <span><span class="block" data-testid="nome-voce">Registra una delibera a mano</span><span class="block text-xs text-slate-500 dark:text-slate-400">Una riunione tenuta senza il programma</span></span>
+                                <span><span class="block" data-testid="nome-voce">Registrar un acuerdo manualmente</span><span class="block text-xs text-slate-500 dark:text-slate-400">Una reunión celebrada sin el programa</span></span>
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
                     <Link v-if="puo.gestire" :href="prepara" class="inline-flex h-8 items-center rounded-md bg-slate-900 px-3 text-sm font-medium text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900"
-                        data-testid="prepara">Prepara l'assemblea</Link>
+                        data-testid="prepara">Preparar la asamblea</Link>
                 </template>
             </PageHeaderGuide>
 
             <p v-if="raccolta && puo.gestire" class="rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200" data-testid="raccolta">
-                {{ raccolta.frase.replace(/: raccoglile$/, '') }}: <Link :href="raccogli" class="font-medium underline">raccoglile</Link>
+                {{ raccolta.frase.replace(/: raccoglile$/, '') }}: <Link :href="raccogli" class="font-medium underline">recopílalas</Link>
             </p>
 
             <div class="grid grid-cols-1 gap-3.5 md:grid-cols-3" data-testid="card-archivio">
                 <div class="flex flex-col rounded-xl border border-slate-200 bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-950">
-                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><CalendarCheck class="h-3.5 w-3.5" /> La prossima</span>
+                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><CalendarCheck class="h-3.5 w-3.5" /> La próxima</span>
                     <Link v-if="card.prossima.id" :href="route(generateRoute('gestionale.assemblee.show'), { condominio: condominio.id, assemblea: card.prossima.id })"
                         class="mt-1 text-xl font-bold text-slate-900 hover:underline dark:text-white">{{ card.prossima.valore }}</Link>
                     <span v-else class="mt-1 text-xl font-bold text-slate-900 dark:text-white">{{ card.prossima.valore }}</span>
                     <span class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ card.prossima.sotto }}</span>
                 </div>
                 <div class="flex flex-col rounded-xl border border-slate-200 bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-950">
-                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><ListTodo class="h-3.5 w-3.5" /> In attesa</span>
+                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><ListTodo class="h-3.5 w-3.5" /> Pendientes</span>
                     <span class="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ card.in_attesa.valore }}</span>
                     <span class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ card.in_attesa.sotto }}</span>
                 </div>
                 <div class="flex flex-col rounded-xl border border-slate-200 bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-950">
-                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Gavel class="h-3.5 w-3.5" /> Delibere</span>
+                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Gavel class="h-3.5 w-3.5" /> Acuerdos</span>
                     <span class="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-white">{{ card.delibere.valore }}</span>
                     <span class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ card.delibere.sotto }}</span>
                 </div>
@@ -167,17 +167,17 @@ const etichetta = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate
 
             <div class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
                 <div class="grid grid-cols-1 gap-2.5 border-b border-slate-100 px-4 py-3 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-800" data-testid="filtri">
-                    <div class="menu-campo"><span :class="etichetta">Anno</span>
+                    <div class="menu-campo"><span :class="etichetta">Año</span>
                         <v-select v-model="anno" :options="anni" label="nome" :reduce="(o: { valore: string }) => o.valore" :clearable="false" :searchable="false" />
                     </div>
-                    <div class="menu-campo"><span :class="etichetta">Stato</span>
+                    <div class="menu-campo"><span :class="etichetta">Estado</span>
                         <v-select v-model="stato" :options="stati" label="nome" :reduce="(o: { valore: string }) => o.valore" :clearable="false" :searchable="false" />
                     </div>
                 </div>
 
                 <p v-if="assemblee.data.length === 0" class="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400" data-testid="archivio-vuoto">
-                    <template v-if="filtrato">Nessuna assemblea con questi filtri. Prova «Tutti gli anni» o «Tutte».</template>
-                    <template v-else>Nessuna assemblea di {{ condominio.nome }} nel programma. Prepara la prossima, o registra a mano una riunione di carta.</template>
+                    <template v-if="filtrato">Ninguna asamblea coincide con estos filtros. Prueba «Todos los años» o «Todas».</template>
+                    <template v-else>No hay ninguna asamblea de {{ condominio.nome }} en el programa. Prepara la próxima o registra manualmente una reunión en papel.</template>
                 </p>
 
                 <InfiniteScroll v-else data="assemblee" manual preserve-url>
@@ -185,12 +185,12 @@ const etichetta = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate
                         <colgroup><col /><col class="w-[170px]" /><col class="w-[190px]" /><col class="w-[80px]" /><col class="w-[90px]" /><col class="w-[90px]" /></colgroup>
                         <thead class="bg-slate-50 text-xs font-semibold text-slate-500 dark:bg-slate-900/60 dark:text-slate-400">
                             <tr>
-                                <th class="whitespace-nowrap px-4 py-2 text-left">Assemblea</th>
-                                <th class="whitespace-nowrap px-3 py-2 text-left">Per chi</th>
-                                <th class="whitespace-nowrap px-3 py-2 text-left">Stato</th>
-                                <th class="whitespace-nowrap px-3 py-2 text-right">Punti</th>
-                                <th class="whitespace-nowrap px-3 py-2 text-right">Delibere</th>
-                                <th class="px-3 py-2"><span class="sr-only">Apri</span></th>
+                                <th class="whitespace-nowrap px-4 py-2 text-left">Asamblea</th>
+                                <th class="whitespace-nowrap px-3 py-2 text-left">Para quién</th>
+                                <th class="whitespace-nowrap px-3 py-2 text-left">Estado</th>
+                                <th class="whitespace-nowrap px-3 py-2 text-right">Puntos</th>
+                                <th class="whitespace-nowrap px-3 py-2 text-right">Acuerdos</th>
+                                <th class="px-3 py-2"><span class="sr-only">Abrir</span></th>
                             </tr>
                         </thead>
                         <tbody v-for="g in perAnno" :key="g.anno">
@@ -205,11 +205,11 @@ const etichetta = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate
                                 <td class="px-3 py-2.5 text-slate-700 dark:text-slate-300">{{ r.perimetro }}</td>
                                 <td class="px-3 py-2.5">
                                     <span :class="[BADGE, CLASSI_DEL_BADGE[coloreDelloStato(r.stato, r.stato === 'registrata_a_mano' && !r.a_mano)]]">{{ r.stato_parola }}</span>
-                                    <span v-if="r.verbale_da_caricare" :class="[BADGE, CLASSI_DEL_BADGE.ambra, 'mt-1']">Verbale da caricare</span>
+                                    <span v-if="r.verbale_da_caricare" :class="[BADGE, CLASSI_DEL_BADGE.ambra, 'mt-1']">Acta por cargar</span>
                                 </td>
                                 <td class="px-3 py-2.5 text-right tabular-nums">{{ r.punti }}</td>
                                 <td class="px-3 py-2.5 text-right tabular-nums">{{ r.delibere }}</td>
-                                <td class="px-3 py-2.5 text-right"><Link :href="apri(r)" class="inline-flex h-7 w-[70px] items-center justify-center rounded-md border border-slate-200 text-xs font-medium dark:border-slate-700">Apri</Link></td>
+                                <td class="px-3 py-2.5 text-right"><Link :href="apri(r)" class="inline-flex h-7 w-[70px] items-center justify-center rounded-md border border-slate-200 text-xs font-medium dark:border-slate-700">Abrir</Link></td>
                             </tr>
                         </tbody>
                     </table>
@@ -220,10 +220,10 @@ const etichetta = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate
                             <p class="px-1 text-xs font-semibold text-slate-600 dark:text-slate-300">{{ g.anno }}</p>
                             <Link v-for="r in g.righe" :key="`t-${r.id}`" :href="apri(r)" class="block rounded-lg border border-slate-200 p-3 dark:border-slate-700">
                                 <span class="block break-words font-medium text-slate-900 dark:text-slate-100">{{ r.nome }}</span>
-                                <span class="block break-words text-xs text-slate-500 dark:text-slate-400">{{ r.perimetro }} · {{ quanti(r.punti, 'punto', 'punti') }} · {{ quanti(r.delibere, 'delibera', 'delibere') }}</span>
+                                <span class="block break-words text-xs text-slate-500 dark:text-slate-400">{{ r.perimetro }} · {{ quanti(r.punti, 'punto', 'puntos') }} · {{ quanti(r.delibere, 'acuerdo', 'acuerdos') }}</span>
                                 <span class="mt-1.5 flex flex-wrap gap-1.5">
                                     <span :class="[BADGE, CLASSI_DEL_BADGE[coloreDelloStato(r.stato, r.stato === 'registrata_a_mano' && !r.a_mano)]]">{{ r.stato_parola }}</span>
-                                    <span v-if="r.verbale_da_caricare" :class="[BADGE, CLASSI_DEL_BADGE.ambra]">Verbale da caricare</span>
+                                    <span v-if="r.verbale_da_caricare" :class="[BADGE, CLASSI_DEL_BADGE.ambra]">Acta por cargar</span>
                                 </span>
                             </Link>
                         </template>
@@ -231,8 +231,8 @@ const etichetta = 'mb-1 block text-xs font-medium text-slate-600 dark:text-slate
 
                     <template #next="{ fetch, hasMore, loading }">
                         <div v-if="hasMore && altre > 0" class="border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
-                            {{ altre === 1 ? 'e un\'altra assemblea' : `e altre ${altre} assemblee` }} ·
-                            <button type="button" class="underline" :disabled="loading" @click="fetch">{{ loading ? 'Arrivano…' : 'Mostra altre' }}</button>
+                            {{ altre === 1 ? 'y otra asamblea más' : `y otras ${altre} asambleas` }} ·
+                            <button type="button" class="underline" :disabled="loading" @click="fetch">{{ loading ? 'Cargando…' : 'Mostrar más' }}</button>
                         </div>
                     </template>
                 </InfiniteScroll>

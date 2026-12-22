@@ -17,6 +17,7 @@ import { i18nVue, loadLanguageAsync } from 'laravel-vue-i18n';
 import FinestraConfermaPassword from './components/FinestraConfermaPassword.vue';
 import { conConferma } from './lib/clientHttpConConferma';
 import { montaDopoLaLingua } from './lib/montaDopoLaLingua';
+import { iniciarTraductor, aplicarTraducciones } from './lib/traductorInterfaz';
 // Beta.12: i menu `v-select` si chiudono dopo la scelta, anche dentro una finestra (prima di ogni pagina).
 import './lib/vSelectChiusoDopoLaScelta';
 // Con un menu aperto Esc chiude il menu e non la finestra; una ricerca senza risultati lo dice nella lingua della pagina.
@@ -51,6 +52,13 @@ createInertiaApp({
             // dopo tre secondi si monta lo stesso.
             const quandoArrivaLaLingua = montaDopoLaLingua(() => {
                 app.mount(el);
+
+                // Traducciones administrables desde base de datos (Configuración → Traducciones de interfaz)
+                iniciarTraductor((props.initialPage.props as any).ui_traducciones);
+                watch(
+                    () => (usePage().props as any).ui_traducciones,
+                    (mapa) => aplicarTraducciones(mapa),
+                );
 
                 // Usiamo un watcher dopo il mount per intercettare i cambiamenti di Inertia
                 watch(

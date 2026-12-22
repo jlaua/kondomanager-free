@@ -145,10 +145,10 @@ const giorni = ref<Record<string, string | null>>(Object.fromEntries(props.righe
  */
 const aChi = ref<Record<string, string | null>>(Object.fromEntries(props.righe.map(r => [r.chiave, r.a_chi ?? null])));
 const note = ref<Record<string, string>>(Object.fromEntries(props.righe.map(r => [r.chiave, r.nota ?? ''])));
-const NOME_DEL_RUOLO: Record<string, string> = { usufruttuario: 'usufrutto', nuda_proprietario: 'nuda proprietà', proprietario: 'proprietà' };
+const NOME_DEL_RUOLO: Record<string, string> = { usufruttuario: 'usufructo', nuda_proprietario: 'nuda propiedad', proprietario: 'propiedad' };
 const elencoDi = (nomi: string[]) => (nomi.length === 1 ? nomi[0]
-  : `${nomi.slice(0, -1).join(', ')} ${/^[eE]/.test(nomi[nomi.length - 1]) ? 'ed' : 'e'} ${nomi[nomi.length - 1]}`);
-const scelteDiAChi = (chi: string[]) => [{ valore: 'voce', etichetta: chi.length ? `Chi paga la voce: ${elencoDi(chi)}` : 'Chi paga la voce' }, { valore: 'quote', etichetta: 'Metà per uno' }];
+  : `${nomi.slice(0, -1).join(', ')} ${/^(i|hi)/i.test(nomi[nomi.length - 1]) ? 'e' : 'y'} ${nomi[nomi.length - 1]}`);
+const scelteDiAChi = (chi: string[]) => [{ valore: 'voce', etichetta: chi.length ? `Quien paga la partida: ${elencoDi(chi)}` : 'Quien paga la partida' }, { valore: 'quote', etichetta: 'Mitad cada uno' }];
 /**
  * La frase sotto la riga senza persona con il giorno: a chi va il versamento, o che quel giorno l'unità non aveva un titolare (ambra). Con titolari di
  * ruoli diversi quel giorno (usufrutto e nuda proprietà) chiede a chi va (`ruoli`). Nulla senza giorno, con la persona o prima del primo titolare.
@@ -159,16 +159,16 @@ const fraseDelGiorno = (r: Riga): { testo: string; ambra: boolean; ruoli: boolea
   const tratto = (props.titolari_nel_tempo?.[r.immobile_id] ?? []).find(t => t.dal <= g && (t.al === null || t.al >= g));
   if (!tratto) return null;
   const quando = giornoItaliano(g);
-  if (tratto.persone.length === 0) return { testo: `Il ${quando} l'unità non aveva un titolare: si divide per giorni.`, ambra: true, ruoli: false };
+  if (tratto.persone.length === 0) return { testo: `El ${quando} la unidad no tenía titular: se divide por días.`, ambra: true, ruoli: false };
   const persone = tratto.persone.filter((p, i, tutte) => tutte.findIndex(q => q.id === p.id && q.ruolo === p.ruolo) === i);
   const capitale = (p: { ruolo?: string }) => (p.ruolo === 'usufruttuario' ? 'godimento' : 'capitale');
   if (new Set(persone.map(capitale)).size > 1) {
-    return { testo: `Quel giorno: ${elencoDi(persone.map(p => `${p.nome ?? ''} (${NOME_DEL_RUOLO[p.ruolo ?? ''] ?? p.ruolo})`))}. A chi va?`, ambra: false, ruoli: true, paga: tratto.paga_la_voce ?? [] };
+    return { testo: `Ese día: ${elencoDi(persone.map(p => `${p.nome ?? ''} (${NOME_DEL_RUOLO[p.ruolo ?? ''] ?? p.ruolo})`))}. ¿A quién corresponde?`, ambra: false, ruoli: true, paga: tratto.paga_la_voce ?? [] };
   }
   const nomi = [...new Set(persone.map(p => p.nome ?? ''))];
   return nomi.length === 1
-    ? { testo: `Va a ${nomi[0]}, titolare il ${quando}.`, ambra: false, ruoli: false }
-    : { testo: `Va a ${elencoDi(nomi)}, per quote: titolari il ${quando}.`, ambra: false, ruoli: false };
+    ? { testo: `Corresponde a ${nomi[0]}, titular el ${quando}.`, ambra: false, ruoli: false }
+    : { testo: `Corresponde a ${elencoDi(nomi)}, por cuotas: titulares el ${quando}.`, ambra: false, ruoli: false };
 };// La parte della persona nella spesa dell'unità, per giorni nell'esercizio su cui si calcola (`parteDi`); senza, la sua quota di possesso.
 // La quota lorda della riga è la spesa dell'unità per quella parte: è il tetto che il piano applica al suo versato.
 const parteDi = (immobileId: number, anagraficaId: number | null): number => {
@@ -187,7 +187,7 @@ const quotaLordaPer = (r: Riga, anagraficaId: number | null) =>
 const cambiaPersona = (r: Riga, anagraficaId: number | null) => {
   const nuovaChiave = `${r.immobile_id}:${anagraficaId ?? 0}`;
   if (righe.value.some(x => x !== r && x.chiave === nuovaChiave)) {
-    toast({ title: 'Persona già presente', description: 'Questa persona ha già una riga su questa unità.', variant: 'destructive' });
+    toast({ title: 'Persona ya registrada', description: 'Esta persona ya tiene una fila en esta unidad.', variant: 'destructive' });
     return;
   }
   versato.value[nuovaChiave] = versato.value[r.chiave] ?? '0.00';
@@ -202,7 +202,7 @@ const cambiaPersona = (r: Riga, anagraficaId: number | null) => {
   r.anagrafica_id = anagraficaId;
   r.quota_lorda = quotaLordaPer(r, anagraficaId);
 };
-const ETICHETTE_RUOLO: Record<string, string> = { proprietario: 'proprietario', nuda_proprietario: 'nudo proprietario', usufruttuario: 'usufruttuario', inquilino: 'inquilino' };
+const ETICHETTE_RUOLO: Record<string, string> = { proprietario: 'propietario', nuda_proprietario: 'nudo propietario', usufruttuario: 'usufructuario', inquilino: 'inquilino' };
 
 /** Una persona di questa unità senza ancora la sua riga, di oggi o di prima (in elenco quelle di oggi vengono prima): solo allora «+ persona». */
 const personaLibera = (immobileId: number): Titolare | undefined => {
@@ -211,17 +211,17 @@ const personaLibera = (immobileId: number): Titolare | undefined => {
 };
 
 /** Il periodo di chi non è più titolare, scritto accanto al nome. */
-const giorno = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const giorno = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const periodiInParole = (periodi: Periodo[]) => periodi
-  .map(p => p.al === null ? 'riga non attiva' : p.dal === null ? `fino al ${giorno(p.al)}` : `dal ${giorno(p.dal)} al ${giorno(p.al)}`)
-  .join(' e ');
+  .map(p => p.al === null ? 'fila inactiva' : p.dal === null ? `hasta el ${giorno(p.al)}` : `del ${giorno(p.dal)} al ${giorno(p.al)}`)
+  .join(' y ');
 
 // ── Le voci dei due menu ───────────────────────────────────────────────────
 type OpzioneValePer = { valore: number | 'tutti'; etichetta: string };
 type OpzionePersona = { valore: number; etichetta: string };
 const opzioniValePer = computed<OpzioneValePer[]>(() => [
   ...props.esercizi.map(e => ({ valore: e.id, etichetta: e.nome })),
-  { valore: 'tutti', etichetta: 'Tutti gli esercizi' },
+  { valore: 'tutti', etichetta: 'Todos los ejercicios' },
 ]);
 
 /** «L'unità (senza persona)»: nel menu vale 0, perché un valore nullo si legge come nessuna scelta. */
@@ -229,7 +229,7 @@ const SENZA_PERSONA = 0;
 const etichettaTitolare = (t: Titolare) => `${t.nome ?? ''} · ${ETICHETTE_RUOLO[t.tipologia] ?? t.tipologia} ${t.quota} %`
   + (t.periodi?.length ? ` · ${periodiInParole(t.periodi)}` : '');
 const opzioniVersatoDa = (immobileId: number): OpzionePersona[] => [
-  { valore: SENZA_PERSONA, etichetta: 'L\'unità (senza persona)' },
+  { valore: SENZA_PERSONA, etichetta: 'La unidad (sin persona)' },
   ...titolariDi(immobileId).map(t => ({ valore: t.id, etichetta: etichettaTitolare(t) })),
 ];
 /** La scelta mostrata: nulla se la persona della riga non è fra le scelte (il menu resta vuoto). */
@@ -276,10 +276,10 @@ const piuEsercizi = computed(() => props.esercizi.length > 1);
 const titoloEffetto = computed(() => {
   if (typeof valePer.value === 'number') {
     const esercizio = props.esercizi.find(e => e.id === valePer.value);
-    if (esercizio) return `Effetto sui piani rate di «${esercizio.nome}»`;
+    if (esercizio) return `Efecto en los planes de cuotas de «${esercizio.nome}»`;
   }
-  if (valePer.value === 'tutti' && piuEsercizi.value) return 'Effetto sui piani rate della voce, in tutti gli esercizi';
-  return 'Effetto sul prossimo piano rate';
+  if (valePer.value === 'tutti' && piuEsercizi.value) return 'Efecto en los planes de cuotas de la partida, en todos los ejercicios';
+  return 'Efecto en el próximo plan de cuotas';
 });
 // Riparte da quanto già salvato: senza questo, ogni ri-salvataggio che non
 // tocca il campo lo azzererebbe (il backend sostituisce, non fa merge).
@@ -438,7 +438,7 @@ const richiedeDichiarazioneLiquidita = computed(() =>
 
 const salva = () => {
   if (valePer.value === null) {
-    toast({ title: 'Scegli l\'esercizio', description: 'Scegli per quale esercizio vale il già versato.', variant: 'destructive' });
+    toast({ title: 'Elige el ejercicio', description: 'Elige para qué ejercicio aplica el aporte ya pagado.', variant: 'destructive' });
     return;
   }
   if (richiedeDichiarazioneLiquidita.value) {
@@ -490,7 +490,7 @@ const eseguiSalvataggio = () => {
       onSuccess: () => {
         // Consumata: non deve essere rimandata su un eventuale prossimo resave.
         notaAccontoTransiente.value = '';
-        toast({ title: 'Salvato', description: 'Contributi già versati aggiornati.', variant: 'default' });
+        toast({ title: 'Guardado', description: 'Aportes ya pagados actualizados.', variant: 'default' });
       },
       // Senza questo handler un 422 (validazione fallita, es. un immobile non
       // di questo condominio) non dava alcun segnale: il pulsante si
@@ -498,8 +498,8 @@ const eseguiSalvataggio = () => {
       onError: (errors) => {
         const primo = Object.values(errors)[0];
         toast({
-          title: 'Salvataggio non riuscito',
-          description: typeof primo === 'string' ? primo : 'Controlla i dati inseriti e riprova.',
+          title: 'Error al guardar',
+          description: typeof primo === 'string' ? primo : 'Revisa los datos ingresados e inténtalo de nuevo.',
           variant: 'destructive',
         });
         // Se l'errore riguarda proprio la dichiarazione (es. cassa_id), la
@@ -516,27 +516,27 @@ const eseguiSalvataggio = () => {
 };
 
 const headerBreadcrumbs = computed(() => [
-  { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-  { title: 'Struttura', href: '#' },
-  { title: 'Già versato', href: '#' },
+  { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+  { title: 'Estructura', href: '#' },
+  { title: 'Ya pagado', href: '#' },
 ]);
 
 const guide = [
   {
-    title: 'A cosa serve',
-    description: 'Registra quanto ogni unità ha già versato per questa spesa, tipicamente un accantonamento raccolto prima di passare a Kondomanager.',
+    title: 'Para qué sirve',
+    description: 'Registra cuánto ha pagado ya cada unidad para este gasto, normalmente una provisión recaudada antes de migrar a Kondomanager.',
     icon: Wallet,
     colorVariant: 'emerald' as const,
   },
   {
-    title: 'Effetto immediato',
-    description: 'Il riparto chiederà a ciascuno solo il residuo. Senza questo dato, la spesa verrebbe richiesta una seconda volta.',
+    title: 'Efecto inmediato',
+    description: 'El reparto cobrará a cada uno solo el saldo restante. Sin este dato, el gasto se volvería a cobrar por segunda vez.',
     icon: Scale,
     colorVariant: 'blue' as const,
   },
   {
-    title: 'Compilazione rapida',
-    description: 'Se conosci solo il totale raccolto, digitalo una volta sola: lo distribuiamo per millesimi, penny-perfect. Ogni riga resta comunque correggibile a mano.',
+    title: 'Carga rápida',
+    description: 'Si solo conoces el total recaudado, ingrésalo una sola vez: lo distribuimos por coeficientes al céntimo. Cada fila sigue siendo editable manualmente.',
     icon: Sparkles,
     colorVariant: 'amber' as const,
   },
@@ -544,20 +544,20 @@ const guide = [
 </script>
 
 <template>
-  <Head :title="`Già versato — ${voce.nome}`" />
+  <Head :title="`Ya pagado — ${voce.nome}`" />
 
   <GestionaleLayout>
     <div class="px-6 py-8 space-y-6">
 
       <PageHeaderGuide
         :storia="props.voce.gestione_id ? { tipo: 'gestione', id: props.voce.gestione_id } : null"
-        page-title="Quanto è già stato versato"
-        :page-subtitle="`Voce di spesa: ${voce.nome}`"
+        page-title="Cuánto ya se ha pagado"
+        :page-subtitle="`Partida de gasto: ${voce.nome}`"
         :guides="guide"
         :breadcrumbs="headerBreadcrumbs"
         :condominio="condominio"
         has-text-guide
-        text-guide-title="Guida"
+        text-guide-title="Guía"
         @open-text-guide="mostraGuida = true"
       />
 
@@ -569,7 +569,7 @@ const guide = [
       <div class="bg-white dark:bg-slate-900 border rounded-2xl p-6 dark:border-slate-800">
         <div class="flex items-start gap-2 mb-4">
           <span class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            1. Che cosa sono questi versamenti?
+            1. ¿Qué son estos pagos?
           </span>
         </div>
 
@@ -582,16 +582,16 @@ const guide = [
             <div class="flex items-start justify-between mb-2">
               <span class="font-bold text-sm"
                 :class="natura === 'fondo_vincolato' ? 'text-emerald-800 dark:text-emerald-200' : 'text-slate-700 dark:text-slate-200'">
-                Fondo deliberato
+                Fondo aprobado en asamblea
               </span>
               <input type="radio" v-model="natura" value="fondo_vincolato"
                 class="w-4 h-4 mt-0.5 text-emerald-600 dark:text-emerald-400 focus:ring-emerald-600" />
             </div>
             <p class="text-xs leading-relaxed"
               :class="natura === 'fondo_vincolato' ? 'text-emerald-700/80 dark:text-emerald-300/80' : 'text-slate-500 dark:text-slate-400'">
-              L'assemblea ha costituito un fondo per quest'opera (art. 1135 c.c.).
-              Le somme hanno un <strong>vincolo di destinazione</strong>: non possono
-              essere usate per altro senza una nuova delibera.
+              La asamblea constituyó un fondo para esta obra.
+              Las sumas tienen un <strong>destino específico</strong>: no pueden
+              usarse para otro fin sin un nuevo acuerdo.
             </p>
           </label>
 
@@ -603,15 +603,15 @@ const guide = [
             <div class="flex items-start justify-between mb-2">
               <span class="font-bold text-sm"
                 :class="natura === 'avanzo' ? 'text-blue-800 dark:text-blue-200' : 'text-slate-700 dark:text-slate-200'">
-                Rate già riscosse
+                Cuotas ya cobradas
               </span>
               <input type="radio" v-model="natura" value="avanzo"
                 class="w-4 h-4 mt-0.5 text-blue-600 focus:ring-blue-600" />
             </div>
             <p class="text-xs leading-relaxed"
               :class="natura === 'avanzo' ? 'text-blue-700/80 dark:text-blue-300/80' : 'text-slate-500 dark:text-slate-400'">
-              Somme incassate dai condòmini ma non ancora spese, <strong>senza un fondo
-              deliberato</strong>. Restano conguagliabili a fine gestione.
+              Sumas cobradas a los propietarios pero aún no gastadas, <strong>sin un fondo
+              acordado</strong>. Pueden liquidarse al cierre de la gestión.
             </p>
           </label>
         </div>
@@ -619,9 +619,9 @@ const guide = [
         <div class="mt-4 flex gap-2.5 p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 rounded-xl">
           <Info class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
           <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            La distinzione la stabilisce la <strong>delibera</strong>, non il software:
-            attribuire un vincolo che l'assemblea non ha deliberato — o ignorarne uno
-            esistente — è un problema legale, non contabile.
+            La distinción la establece el <strong>acuerdo de asamblea</strong>, no el software:
+            asignar una restricción que la asamblea no aprobó — o ignorar una
+            existente — es un problema legal, no contable.
           </p>
         </div>
 
@@ -629,11 +629,11 @@ const guide = [
           class="mt-3 flex gap-2.5 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl">
           <AlertTriangle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <p class="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
-            Questa voce ha una <strong>ripartizione per soggetto</strong> (proprietario/
-            inquilino). Una riga registrata come «L'unità» viene sottratta dal totale
-            dell'immobile <strong>prima</strong> di dividerlo fra proprietario e inquilino,
-            quindi sconta entrambi. Se il versamento è di una persona sola, scegli chi in
-            «Versato da»: lo sconto va solo alla sua quota, e l'eventuale avanzo resta a suo nome.
+            Esta partida tiene un <strong>reparto por sujeto</strong> (propietario/
+            inquilino). Una fila registrada como «La unidad» se descuenta del total
+            del inmueble <strong>antes</strong> de dividirlo entre propietario e inquilino,
+            por lo que descuenta a ambos. Si el pago es de una sola persona, elige quién en
+            «Pagado por»: el descuento se aplica solo a su cuota y el posible excedente queda a su nombre.
           </p>
         </div>
       </div>
@@ -642,33 +642,33 @@ const guide = [
       <div class="bg-white dark:bg-slate-900 border rounded-2xl p-6 dark:border-slate-800">
         <div class="flex items-start gap-2 mb-1">
           <span class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            Per quale esercizio vale?
+            ¿Para qué ejercicio aplica?
           </span>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-          Il piano rate di un esercizio toglie solo il già versato di quell'esercizio. Con «Tutti gli esercizi» lo tolgono tutti i piani della
-          voce, ognuno per la sua parte: è il caso di un fondo lavori che si chiede in più anni.
+          El plan de cuotas de un ejercicio descuenta solo lo ya pagado de ese ejercicio. Con «Todos los ejercicios» lo descuentan todos los planes de la
+          partida, cada uno en su parte: es el caso de un fondo de obras que se cobra en varios años.
         </p>
         <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
-          <Label for="vale-per" class="text-xs font-bold text-slate-600 dark:text-slate-300">Vale per</Label>
+          <Label for="vale-per" class="text-xs font-bold text-slate-600 dark:text-slate-300">Aplica para</Label>
           <div class="menu-campo menu-vale-per w-full max-w-xs text-sm">
             <v-select input-id="vale-per" v-model="valePer" :options="opzioniValePer" label="etichetta" :reduce="(o: OpzioneValePer) => o.valore"
-              :clearable="false" :searchable="false" placeholder="Scegli l'esercizio…" class="w-full bg-white dark:bg-slate-950" />
+              :clearable="false" :searchable="false" placeholder="Elige el ejercicio…" class="w-full bg-white dark:bg-slate-950" />
           </div>
         </div>
         <div v-if="vale_per_diversi.length > 0"
           class="mt-3 flex gap-2.5 p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl">
           <AlertTriangle class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <p class="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
-            Le righe di questa voce valgono per esercizi diversi: {{ vale_per_diversi.join(', ') }}. Salvando, varranno tutte per l'esercizio che scegli qui.
+            Las filas de esta partida aplican para ejercicios distintos: {{ vale_per_diversi.join(', ') }}. Al guardar, todas aplicarán para el ejercicio que elijas aquí.
           </p>
         </div>
         <div v-else-if="piuEsercizi && valePer === 'tutti'"
           class="mt-3 flex gap-2.5 p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 rounded-xl">
           <Info class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
           <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            La gestione di questa voce è in più esercizi: con «Tutti gli esercizi» i piani di ogni esercizio si dividono questo già versato, e la loro
-            somma sulla voce non può superare l'importo della voce. Se il versamento era per la spesa di un anno solo, scegli quell'esercizio.
+            La gestión de esta partida abarca varios ejercicios: con «Todos los ejercicios» los planes de cada ejercicio se reparten este importe ya pagado, y su
+            suma en la partida no puede superar el importe de la partida. Si el pago era solo para el gasto de un año, elige ese ejercicio.
           </p>
         </div>
       </div>
@@ -678,17 +678,17 @@ const guide = [
         <div class="flex items-center gap-2 mb-1">
           <Sparkles class="w-4 h-4 text-indigo-500" />
           <span class="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-            2. Compilazione rapida
+            2. Carga rápida
           </span>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
-          L'accantonamento si raccoglie quasi sempre per millesimi: digita il totale una
-          volta sola e lo distribuiamo noi, al centesimo.
+          La provisión se recauda casi siempre por coeficientes: ingresa el total una
+          sola vez y lo distribuimos automáticamente al céntimo.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
           <div class="flex-1 max-w-xs">
-            <Label class="text-xs font-bold text-slate-600 dark:text-slate-300">Totale già raccolto</Label>
+            <Label class="text-xs font-bold text-slate-600 dark:text-slate-300">Total ya recaudado</Label>
             <div class="relative mt-1">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-bold">{{ ($page.props as any).regional_tax?.moneda_simbolo ?? 'S/' }}</span>
               <MoneyInput v-model="totaleRaccolto" :money-options="moneyOptions"
@@ -696,10 +696,10 @@ const guide = [
             </div>
           </div>
           <Button type="button" class="h-10 gap-2" @click="ripartisciPerMillesimi">
-            <Scale class="w-4 h-4" /> Ripartisci per millesimi
+            <Scale class="w-4 h-4" /> Repartir por coeficientes
           </Button>
           <Button type="button" variant="outline" class="h-10" @click="azzera">
-            Azzera
+            Poner en cero
           </Button>
         </div>
 
@@ -709,10 +709,10 @@ const guide = [
                              : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900'">
           <AlertTriangle class="w-3.5 h-3.5" />
           <span v-if="scarto > 0">
-            Mancano {{ euro(scarto) }} rispetto al totale dichiarato.
+            Faltan {{ euro(scarto) }} respecto al total declarado.
           </span>
           <span v-else>
-            Hai distribuito {{ euro(-scarto) }} in più rispetto al totale dichiarato.
+            Has distribuido {{ euro(-scarto) }} de más respecto al total declarado.
           </span>
         </div>
       </div>
@@ -722,10 +722,10 @@ const guide = [
         <div class="px-6 py-4 border-b bg-slate-50/60 dark:bg-slate-800/40 flex items-center justify-between">
           <div>
             <span class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              3. Dettaglio per unità
+              3. Detalle por unidad
             </span>
             <p class="text-xs text-slate-400 mt-0.5">
-              Spesa totale {{ euro(voce.importo_cents) }} — puoi correggere i singoli importi
+              Gasto total {{ euro(voce.importo_cents) }} — puedes corregir los importes individuales
             </p>
           </div>
         </div>
@@ -734,11 +734,11 @@ const guide = [
           class="mx-6 mt-4 flex items-start gap-2 text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg px-3 py-2.5">
           <AlertTriangle class="w-3.5 h-3.5 shrink-0 mt-0.5" />
           <span>
-            Questa voce ha ripartizioni per soggetto (proprietario/inquilino) o unità
-            senza un proprietario attivo: la <strong>quota dovuta</strong> qui sotto è
-            una stima sui soli millesimi. Il piano rate reale, generato dal motore di
-            riparto, può calcolare un importo diverso per le unità coinvolte — il
-            "già versato" resta comunque corretto e verrà applicato regolarmente.
+            Esta partida tiene repartos por sujeto (propietario/inquilino) o unidades
+            sin un propietario activo: la <strong>cuota correspondiente</strong> mostrada abajo es
+            una estimación basada solo en coeficientes. El plan de cuotas real, generado por el motor de
+            reparto, puede calcular un importe distinto para las unidades involucradas — el
+            "ya pagado" sigue siendo correcto y se aplicará con normalidad.
           </span>
         </div>
 
@@ -746,14 +746,14 @@ const guide = [
           <table class="w-full text-sm">
             <thead>
               <tr class="text-xs uppercase tracking-wide text-slate-400 border-b">
-                <th class="text-left px-6 py-3 font-bold">Unità</th>
-                <th class="text-left px-3 py-3 font-bold">Versato da</th>
-                <th class="text-left px-3 py-3 font-bold">Data del versamento</th>
-                <th class="text-right px-3 py-3 font-bold">Millesimi</th>
-                <th class="text-right px-3 py-3 font-bold">Quota dovuta</th>
-                <th class="text-right px-3 py-3 font-bold">Già versato</th>
+                <th class="text-left px-6 py-3 font-bold">Unidad</th>
+                <th class="text-left px-3 py-3 font-bold">Pagado por</th>
+                <th class="text-left px-3 py-3 font-bold">Fecha del pago</th>
+                <th class="text-right px-3 py-3 font-bold">Coeficientes</th>
+                <th class="text-right px-3 py-3 font-bold">Cuota debida</th>
+                <th class="text-right px-3 py-3 font-bold">Ya pagado</th>
                 <th class="text-right px-6 py-3 font-bold bg-emerald-50/60 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400">
-                  Da chiedere ora
+                  Por cobrar ahora
                 </th>
               </tr>
             </thead>
@@ -778,13 +778,13 @@ const guide = [
                         :clearable="false" :searchable="false" append-to-body :calculate-position="menuSulCorpo" class="w-full bg-white dark:bg-slate-950"
                         @update:model-value="(v: number) => scegliPersona(r.chiave, v)" />
                     </div>
-                    <button v-if="personaLibera(r.immobile_id)" type="button" @click="aggiungiPersona(righe.find(x => x.chiave === r.chiave)!)" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap" title="Un'altra persona ha versato su questa unità">+ persona</button>
-                    <button v-if="righe.filter(x => x.immobile_id === r.immobile_id).length > 1" type="button" @click="togliRiga(righe.find(x => x.chiave === r.chiave)!)" class="text-xs text-slate-400 hover:text-rose-600">togli</button>
+                    <button v-if="personaLibera(r.immobile_id)" type="button" @click="aggiungiPersona(righe.find(x => x.chiave === r.chiave)!)" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap" title="Otra persona realizó un pago en esta unidad">+ persona</button>
+                    <button v-if="righe.filter(x => x.immobile_id === r.immobile_id).length > 1" type="button" @click="togliRiga(righe.find(x => x.chiave === r.chiave)!)" class="text-xs text-slate-400 hover:text-rose-600">quitar</button>
                   </div>
                 </td>
                 <!-- Il giorno del versamento, facoltativo: senza persona va a chi era titolare quel giorno. -->
                 <td class="px-3 py-2.5">
-                  <CampoGiorno v-model="giorni[r.chiave]" :max="oggi" svuotabile class="w-36 text-xs" aria-label="Data del versamento"
+                  <CampoGiorno v-model="giorni[r.chiave]" :max="oggi" svuotabile class="w-36 text-xs" aria-label="Fecha del pago"
                     :data-testid="`data-versamento-${r.chiave}`" />
                 </td>
                 <td class="px-3 py-2.5 text-right text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -806,7 +806,7 @@ const guide = [
                     {{ euro(r.residuo) }}
                   </span>
                   <div v-if="r.eccedenza > 0" class="text-xs text-amber-600 font-semibold mt-0.5">
-                    +{{ euro(r.eccedenza) }} in eccesso
+                    +{{ euro(r.eccedenza) }} en exceso
                   </div>
                 </td>
               </tr>
@@ -815,9 +815,9 @@ const guide = [
                 <td class="px-3 pb-2 pt-0" colspan="6" :class="fraseDelGiorno(r)!.ambra ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'">
                   <div v-if="fraseDelGiorno(r)!.ruoli" class="flex flex-wrap items-center gap-2" data-testid="a-chi-va">
                     <span>{{ fraseDelGiorno(r)!.testo }}</span>
-                    <BarraDelleScelte :model-value="aChi[r.chiave] ?? 'voce'" legenda="A chi va il versamento" :scelte="scelteDiAChi(fraseDelGiorno(r)!.paga ?? [])"
+                    <BarraDelleScelte :model-value="aChi[r.chiave] ?? 'voce'" legenda="A quién corresponde el pago" :scelte="scelteDiAChi(fraseDelGiorno(r)!.paga ?? [])"
                       @update:model-value="v => (aChi[r.chiave] = v === 'quote' ? 'quote' : null)" />
-                    <Input v-model="note[r.chiave]" maxlength="255" class="h-8 w-full sm:w-64 text-xs" placeholder="Perché (si vede qui e nel Registro)" data-testid="perche-a-chi" />
+                    <Input v-model="note[r.chiave]" maxlength="255" class="h-8 w-full sm:w-64 text-xs" placeholder="Motivo (visible aquí y en el Registro)" data-testid="perche-a-chi" />
                   </div>
                   <template v-else>{{ fraseDelGiorno(r)!.testo }}</template>
                 </td>
@@ -825,7 +825,7 @@ const guide = [
               <!-- La parte dell'unità di chi non ha una riga: la paga lui, come nel piano (dopo una vendita, chi ha comprato per i suoi giorni). -->
               <tr v-if="restoDopo(r)" data-testid="resto-dell-unita" class="text-xs text-slate-500 dark:text-slate-400">
                 <td class="px-6 py-2"></td>
-                <td class="px-3 py-2" colspan="3">Gli altri titolari dell'unità, per la loro parte</td>
+                <td class="px-3 py-2" colspan="3">Los demás titulares de la unidad, por su parte</td>
                 <td class="px-3 py-2 text-right tabular-nums">{{ euro(restoDopo(r)!.quota) }}</td>
                 <td class="px-3 py-2"></td>
                 <td class="px-6 py-2 text-right tabular-nums font-bold text-slate-800 dark:text-slate-100 bg-emerald-50/40 dark:bg-emerald-950/20">{{ euro(restoDopo(r)!.residuo) }}</td>
@@ -833,7 +833,7 @@ const guide = [
               <!-- I giorni in cui il piano non trova nessun titolare: la loro parte non si chiede a nessuno, va fra le quote non assegnate. -->
               <tr v-if="senzaDopo(r) > 0" data-testid="senza-titolare-dell-unita" class="text-xs text-slate-500 dark:text-slate-400">
                 <td class="px-6 py-2"></td>
-                <td class="px-3 py-2" colspan="3">Giorni senza titolare: non si chiedono a nessuno, il piano li mette fra le quote non assegnate</td>
+                <td class="px-3 py-2" colspan="3">Días sin titular: no se cobran a nadie, el plan los coloca entre las cuotas sin asignar</td>
                 <td class="px-3 py-2 text-right tabular-nums">{{ euro(senzaDopo(r)) }}</td>
                 <td class="px-3 py-2"></td>
                 <td class="px-6 py-2 text-right tabular-nums text-slate-400 bg-emerald-50/40 dark:bg-emerald-950/20">—</td>
@@ -842,7 +842,7 @@ const guide = [
             </tbody>
             <tfoot>
               <tr class="border-t-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 font-bold text-xs">
-                <td class="px-6 py-3" colspan="3">Totali</td>
+                <td class="px-6 py-3" colspan="3">Totales</td>
                 <td class="px-3 py-3 text-right tabular-nums text-slate-500 dark:text-slate-400">{{ millesimiTotali.toFixed(2) }}</td>
                 <td class="px-3 py-3 text-right tabular-nums">{{ euro(totali.lordo) }}</td>
                 <td class="px-3 py-3 text-right tabular-nums text-indigo-700 dark:text-indigo-300">{{ euro(totali.versato) }}</td>
@@ -867,17 +867,17 @@ const guide = [
 
           <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <div class="flex-1 bg-white/5 border border-white/10 rounded-xl p-4">
-              <div class="text-xs uppercase tracking-wide text-slate-400 font-bold">Senza questo dato</div>
+              <div class="text-xs uppercase tracking-wide text-slate-400 font-bold">Sin este dato</div>
               <div class="text-2xl font-black mt-1 tabular-nums text-rose-300">{{ euro(totali.lordo - totali.senza) }}</div>
-              <div class="text-xs text-slate-400 mt-1">richiesti ai condòmini</div>
+              <div class="text-xs text-slate-400 mt-1">cobrados a los propietarios</div>
             </div>
 
             <ArrowRight class="w-6 h-6 text-slate-500 dark:text-slate-400 mx-auto shrink-0 rotate-90 sm:rotate-0" />
 
             <div class="flex-1 bg-emerald-500/10 border border-emerald-400/30 rounded-xl p-4">
-              <div class="text-xs uppercase tracking-wide text-emerald-300/80 font-bold">Con il già versato</div>
+              <div class="text-xs uppercase tracking-wide text-emerald-300/80 font-bold">Con lo ya pagado</div>
               <div class="text-2xl font-black mt-1 tabular-nums text-emerald-300">{{ euro(totali.residuo) }}</div>
-              <div class="text-xs text-emerald-200/60 mt-1">solo il residuo dovuto</div>
+              <div class="text-xs text-emerald-200/60 mt-1">solo el saldo pendiente</div>
             </div>
           </div>
 
@@ -885,8 +885,8 @@ const guide = [
             class="mt-4 flex items-center gap-2 text-xs text-slate-300">
             <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
             <span>
-              <strong class="text-white">{{ euro(totali.versato) }}</strong> già versati non
-              verranno richiesti una seconda volta.
+              <strong class="text-white">{{ euro(totali.versato) }}</strong> ya pagados no
+              se volverán a cobrar una segunda vez.
             </span>
           </div>
 
@@ -894,8 +894,8 @@ const guide = [
             class="mt-2 flex items-center gap-2 text-xs text-amber-300">
             <AlertTriangle class="w-4 h-4 shrink-0" />
             <span>
-              <strong>{{ euro(totali.eccedenza) }}</strong> versati in eccesso: da restituire
-              o conguagliare, non vengono persi.
+              <strong>{{ euro(totali.eccedenza) }}</strong> pagados en exceso: para devolver
+              o compensar, no se pierden.
             </span>
           </div>
         </div>
@@ -904,20 +904,20 @@ const guide = [
       <!-- ═══ 5. NOTA + SALVA ═══ -->
       <div class="bg-white dark:bg-slate-900 border rounded-2xl p-6 flex flex-col sm:flex-row gap-4 sm:items-end dark:border-slate-800">
         <div v-if="conLaDelibera" class="flex-1 max-w-xl" data-testid="gia-versato-con-la-delibera">
-          <ScegliLaDelibera v-model="delibera" :condominio-id="condominio.id" :condominio-nome="condominio.nome" ruolo="nota" etichetta="La delibera (facoltativa)"
-            per-questo="questa voce" :con-memo="false" />
+          <ScegliLaDelibera v-model="delibera" :condominio-id="condominio.id" :condominio-nome="condominio.nome" ruolo="nota" etichetta="El acuerdo (opcional)"
+            per-questo="esta partida" :con-memo="false" />
         </div>
         <div class="flex-1">
           <Label class="text-xs font-bold text-slate-600 dark:text-slate-300">
-            {{ delibera ? 'Nota (facoltativa): la frase della delibera ci va in testa' : 'Nota (facoltativa) — es. estremi della delibera' }}
+            {{ delibera ? 'Nota (opcional): la frase del acuerdo irá al inicio' : 'Nota (opcional) — ej. referencia del acuerdo de asamblea' }}
           </Label>
           <Input v-model="descrizione" class="mt-1 h-10 text-sm"
-            placeholder="Delibera assembleare del 12/05/2025" />
+            placeholder="Acuerdo de asamblea del 12/05/2025" />
         </div>
         <Button class="h-11 px-8 font-bold gap-2" :disabled="salvando" @click="salva">
           <LoaderCircle v-if="salvando" class="w-4 h-4 animate-spin" />
           <CheckCircle2 v-else class="w-4 h-4" />
-          Salva
+          Guardar
         </Button>
       </div>
 

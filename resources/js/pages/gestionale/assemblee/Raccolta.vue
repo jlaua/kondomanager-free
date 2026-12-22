@@ -45,9 +45,9 @@ const inCorso = ref(false);
 /** «Per chi» di ogni riunione proposta: `condominio`, `palazzina:3`, `scala:7`. */
 const perChi = ref<Record<string, string>>(Object.fromEntries(props.anteprima.map((g) => [g.chiave, 'condominio'])));
 const opzioniPerChi = computed(() => [
-    { valore: 'condominio', nome: 'Tutto il condominio' },
-    ...(props.palazzine ?? []).map((p) => ({ valore: `palazzina:${p.id}`, nome: `Solo la palazzina ${p.nome}` })),
-    ...(props.scale ?? []).map((sc) => ({ valore: `scala:${sc.id}`, nome: `Solo la scala ${sc.nome}` })),
+    { valore: 'condominio', nome: 'Todo el condominio' },
+    ...(props.palazzine ?? []).map((p) => ({ valore: `palazzina:${p.id}`, nome: `Solo el bloque ${p.nome}` })),
+    ...(props.scale ?? []).map((sc) => ({ valore: `scala:${sc.id}`, nome: `Solo la escalera ${sc.nome}` })),
 ]);
 function perimetroDi(valore: string) {
     const [ambito, id] = valore.split(':');
@@ -55,7 +55,7 @@ function perimetroDi(valore: string) {
 }
 
 const parolaDelTipo: Record<string, string> = {
-    piano_rate: 'Piano rate', dispensa_sei_mesi: 'Dispensa dei sei mesi', accordo_rientro: 'Accordo di rientro', fattura_passiva: 'Spesa imprevista',
+    piano_rate: 'Plan de cuotas', dispensa_sei_mesi: 'Dispensa de seis meses', accordo_rientro: 'Acuerdo de pago', fattura_passiva: 'Gasto imprevisto',
 };
 
 function raccogli() {
@@ -68,45 +68,45 @@ function raccogli() {
 }
 
 const breadcrumbs = computed(() => [
-    { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-    { title: 'Assemblee', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
-    { title: 'Raccogli le date scritte a mano' },
+    { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+    { title: 'Asambleas', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
+    { title: 'Recopilar fechas registradas manualmente' },
 ]);
 </script>
 
 <template>
-    <Head title="Raccogli le date scritte a mano" />
+    <Head title="Recopilar fechas registradas manualmente" />
     <GestionaleLayout>
         <div class="space-y-4 px-4 py-6 sm:px-6 sm:py-8">
             <PageHeaderGuide
-                page-title="Raccogli le date scritte a mano"
-                :page-subtitle="`Le date di delibera scritte a mano in ${condominio.nome}, raccolte in riunioni registrate a mano. Niente cambia finché non confermi.`"
+                page-title="Recopilar fechas registradas manualmente"
+                :page-subtitle="`Las fechas de acuerdo registradas manualmente en ${condominio.nome}, agrupadas en reuniones registradas manualmente. Nada cambia hasta que confirmes.`"
                 :guides="[]"
                 :breadcrumbs="(breadcrumbs as any)"
                 :video-url="null"
                 :condominio="condominio"
                 :condomini="condomini"
                 has-text-guide
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 una-fila
                 @open-text-guide="mostraGuida = true"
             />
 
             <p v-if="anteprima.length === 0" class="rounded-xl border border-slate-200 bg-white px-4 py-10 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
-                data-testid="raccolta-vuota">In {{ condominio.nome }} non ci sono date scritte a mano da raccogliere.</p>
+                data-testid="raccolta-vuota">En {{ condominio.nome }} no hay fechas registradas manualmente para recopilar.</p>
 
             <template v-else>
                 <section v-for="g in anteprima" :key="g.chiave" class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" data-testid="riunione-proposta">
                     <header class="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                         <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
-                            Riunione del {{ giornoItaliano(g.giorno) }}{{ g.numero_verbale ? ` · verbale n. ${g.numero_verbale}` : ' · senza numero del verbale' }}
+                            Reunión del {{ giornoItaliano(g.giorno) }}{{ g.numero_verbale ? ` · acta n.º ${g.numero_verbale}` : ' · sin número de acta' }}
                         </h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400">
-                            <template v-if="perChi[g.chiave] !== 'condominio'">Entra nella riunione a mano dello stesso giorno, verbale e perimetro se c'è; altrimenti ne nasce una, con «Verbale da caricare».</template>
-                            <template v-else>{{ g.riunione ? `Entra nella ${g.riunione.nome.toLowerCase()}, già registrata a mano.` : 'Nasce una riunione registrata a mano, con «Verbale da caricare».' }}</template>
+                            <template v-if="perChi[g.chiave] !== 'condominio'">Entra en la reunión manual del mismo día, acta y ámbito si existe; de lo contrario se crea una con «Acta por cargar».</template>
+                            <template v-else>{{ g.riunione ? `Entra en ${g.riunione.nome.toLowerCase()}, ya registrada manualmente.` : 'Se crea una reunión registrada manualmente, con «Acta por cargar».' }}</template>
                         </p>
                         <label v-if="opzioniPerChi.length > 1" class="mt-2 block max-w-xs">
-                            <span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Per chi era la riunione</span>
+                            <span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Para quién era la reunión</span>
                             <div class="menu-campo" :data-testid="`per-chi-${g.chiave}`">
                                 <v-select v-model="perChi[g.chiave]" :options="opzioniPerChi" label="nome" :reduce="(o: { valore: string }) => o.valore" :clearable="false" :searchable="false" />
                             </div>
@@ -119,7 +119,7 @@ const breadcrumbs = computed(() => [
                                 <p class="break-words text-sm text-slate-900 dark:text-slate-100">{{ s.nome }}</p>
                                 <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                                     <span :class="[BADGE, CLASSI_DEL_BADGE.neutro]">{{ parolaDelTipo[s.oggetto_tipo] ?? s.oggetto_tipo }}</span>
-                                    <span>Scritta a mano: {{ giornoItaliano(s.giorno) }}{{ s.numero_verbale ? `, verbale n. ${s.numero_verbale}` : '' }}</span>
+                                    <span>Escrita manualmente: {{ giornoItaliano(s.giorno) }}{{ s.numero_verbale ? `, acta n.º ${s.numero_verbale}` : '' }}</span>
                                 </p>
                                 <p v-if="s.sospetta" class="mt-1 flex items-start gap-1.5 text-xs text-amber-800 dark:text-amber-300" data-testid="data-sospetta">
                                     <AlertTriangle class="mt-px h-3.5 w-3.5 shrink-0" /> {{ s.sospetta }}.
@@ -130,9 +130,9 @@ const breadcrumbs = computed(() => [
                 </section>
                 <p v-for="(m, k) in errori" :key="k" class="text-sm text-rose-700 dark:text-rose-400">{{ m }}</p>
                 <div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
-                    <p class="text-xs text-slate-500 dark:text-slate-400 sm:mr-auto">Ogni scheda collegata ha la sua riga nel registro delle modifiche; le date delle schede non cambiano.</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 sm:mr-auto">Cada ficha vinculada tiene su línea en el historial de cambios; las fechas de las fichas no cambian.</p>
                     <button type="button" class="inline-flex h-10 items-center justify-center rounded-md bg-slate-900 px-4 text-sm font-medium text-white disabled:opacity-50 dark:bg-white dark:text-slate-900"
-                        :disabled="quante === 0 || inCorso" data-testid="raccogli" @click="raccogli">{{ inCorso ? 'Un momento…' : (quante === 1 ? 'Raccogli 1 data' : `Raccogli ${quante} date`) }}</button>
+                        :disabled="quante === 0 || inCorso" data-testid="raccogli" @click="raccogli">{{ inCorso ? 'Un momento…' : (quante === 1 ? 'Recopilar 1 fecha' : `Recopilar ${quante} fechas`) }}</button>
                 </div>
             </template>
         </div>

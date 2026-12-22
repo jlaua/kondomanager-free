@@ -40,29 +40,29 @@ const props = defineProps<{
 const { generatePath, generateRoute } = usePermission();
 
 const breadcrumbs = computed<BreadcrumbItem[]>(() => [
-  { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+  { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
   { title: props.condominio.nome, href: '#' },
-  { title: 'Immobili', href: generatePath('gestionale/:condominio/immobili', { condominio: props.condominio.id }) },
+  { title: 'Inmuebles', href: generatePath('gestionale/:condominio/immobili', { condominio: props.condominio.id }) },
   { title: props.immobile.nome, href: generatePath('gestionale/:condominio/immobili/:immobile', { condominio: props.condominio.id, immobile: props.immobile.id }) },
-  { title: 'Modifica', href: '#' },
+  { title: 'Editar', href: '#' },
 ]);
 
 const pageGuides = computed(() => [
   {
-    title: 'Aggiornamento Dati',
-    description: "Modifica le informazioni generali, la tipologia o la collocazione dell'unità.",
+    title: 'Actualización de Datos',
+    description: "Modifica la información general, el tipo o la ubicación de la unidad.",
     icon: Home,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Consistenza',
-    description: "Rivedi i dati tecnici come superficie e vani, essenziali per i calcoli millesimali.",
+    title: 'Características',
+    description: "Revisa los datos técnicos como superficie y ambientes, esenciales para los cálculos de alícuotas.",
     icon: Info,
     colorVariant: 'emerald' as const
   },
   {
-    title: 'Riferimenti Catastali',
-    description: "Aggiorna i dati identificativi ufficiali per la conformità dell'anagrafe condominiale.",
+    title: 'Datos Catastrales / Registrales',
+    description: "Actualiza los datos identificativos oficiales para el padrón del condominio.",
     icon: Hash,
     colorVariant: 'amber' as const
   }
@@ -123,33 +123,33 @@ const submit = () => {
 </script>
 
 <template>
-  <Head title="Modifica immobile" />
+  <Head title="Editar inmueble" />
 
   <GestionaleLayout>
     <div class="px-6 py-8 space-y-6">
 
       <PageHeaderGuide
         :storia="{ tipo: 'immobile', id: props.immobile.id }"
-        page-title="Modifica immobile"
-        :page-subtitle="`Stai modificando l'unità immobiliare: ${props.immobile.nome}`"
+        page-title="Editar inmueble"
+        :page-subtitle="`Estás editando la unidad inmobiliaria: ${props.immobile.nome}`"
         :guides="pageGuides"
         :breadcrumbs="breadcrumbs"
         :back-url="generatePath('gestionale/:condominio/immobili/:immobile', { condominio: props.condominio.id, immobile: props.immobile.id })"
-        back-text="Annulla e torna al dettaglio"
+        back-text="Cancelar y volver al detalle"
       />
 
       <form @submit.prevent="submit" class="space-y-6">
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Ubicazione e Tipologia</CardTitle>
-            <CardDescription>Aggiorna il nome e la posizione dell'unità.</CardDescription>
+            <CardTitle class="text-base font-semibold">Ubicación y Tipo</CardTitle>
+            <CardDescription>Actualiza el nombre y la ubicación de la unidad.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-6">
               
               <div class="sm:col-span-3">
-                <Label for="nome">Nome immobile</Label>
+                <Label for="nome">Nombre del inmueble</Label>
                 <Input 
                     id="nome" 
                     v-model="form.nome" 
@@ -160,7 +160,7 @@ const submit = () => {
               </div>
 
               <div class="sm:col-span-3">
-                <Label for="tipologia">Tipologia</Label>
+                <Label for="tipologia">Tipo</Label>
                 <v-select 
                   class="mt-1 bg-white dark:bg-slate-950 text-sm"
                   :options="tipologie" label="nome" v-model="form.tipologia_id"
@@ -180,7 +180,7 @@ const submit = () => {
               />
 
               <div class="sm:col-span-6">
-                <Label for="descrizione">Descrizione</Label>
+                <Label for="descrizione">Descripción</Label>
                 <Input 
                     id="descrizione" 
                     v-model="form.descrizione" 
@@ -191,7 +191,7 @@ const submit = () => {
               </div>
 
               <div class="sm:col-span-3">
-                <Label for="palazzina">Palazzina</Label>
+                <Label for="palazzina">Torre / Bloque</Label>
                 <v-select 
                     class="mt-1 bg-white dark:bg-slate-950 text-sm" 
                     :options="palazzine" 
@@ -203,7 +203,7 @@ const submit = () => {
               </div>
 
               <div class="sm:col-span-3">
-                <Label for="scala">Scala</Label>
+                <Label for="scala">Escalera / Ala</Label>
                 <v-select 
                     class="mt-1 bg-white dark:bg-slate-950 text-sm" 
                     :options="scale" 
@@ -219,14 +219,14 @@ const submit = () => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Dettagli strutturali</CardTitle>
-            <CardDescription>Consistenza e informazioni di servizio.</CardDescription>
+            <CardTitle class="text-base font-semibold">Detalles estructurales</CardTitle>
+            <CardDescription>Características físicas e información de servicio.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-8">
               
               <div class="sm:col-span-2">
-                <Label for="interno">Interno</Label>
+                <Label for="interno">Interior / Dpto.</Label>
                 <Input 
                     id="interno" 
                     v-model="form.interno" 
@@ -237,7 +237,7 @@ const submit = () => {
               </div>
               
               <div class="sm:col-span-2">
-                <Label for="piano">Piano</Label>
+                <Label for="piano">Piso</Label>
                 <Input 
                     id="piano" 
                     v-model="form.piano" 
@@ -257,7 +257,7 @@ const submit = () => {
               </div>
               
               <div class="sm:col-span-2">
-                <Label for="numero_vani">Numero vani</Label>
+                <Label for="numero_vani">Número de ambientes</Label>
                 <Input 
                     id="numero_vani" 
                     v-model="form.numero_vani" 
@@ -267,7 +267,7 @@ const submit = () => {
               </div>
 
               <div class="sm:col-span-8">
-                <Label for="note">Note riservate</Label>
+                <Label for="note">Notas reservadas</Label>
                 <Textarea 
                     id="note" 
                     v-model="form.note" 
@@ -282,14 +282,14 @@ const submit = () => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-              <CardTitle class="text-base font-semibold">Identificativi catastali</CardTitle>
-              <CardDescription>Dati catastali dell'unità immobiliare.</CardDescription>
+              <CardTitle class="text-base font-semibold">Datos catastrales / registrales</CardTitle>
+              <CardDescription>Datos registrales y tributarios de la unidad.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-4">
               
               <div class="sm:col-span-3 font-sans">
-                <Label for="comune_catasto">Comune catastale</Label>
+                <Label for="comune_catasto">Distrito / Ubicación</Label>
                 <div class="mt-1 flex items-center gap-2">
                   <Input 
                       id="comune_catasto" 
@@ -302,7 +302,7 @@ const submit = () => {
               </div>
               
               <div class="sm:col-span-1 font-sans">
-                <Label for="codice_catasto">Codice</Label>
+                <Label for="codice_catasto">Código</Label>
                 <Input 
                     id="codice_catasto" 
                     v-model="form.codice_catasto" 
@@ -312,7 +312,7 @@ const submit = () => {
               </div>
               
               <div class="sm:col-span-1 font-sans">
-                <Label for="sezione_catasto">Sezione</Label>
+                <Label for="sezione_catasto">Sección</Label>
                 <Input 
                     id="sezione_catasto" 
                     v-model="form.sezione_catasto" 
@@ -322,7 +322,7 @@ const submit = () => {
               </div>
               
               <div class="sm:col-span-1 font-sans">
-                <Label for="foglio_catasto">Foglio</Label>
+                <Label for="foglio_catasto">Partida</Label>
                 <Input 
                     id="foglio_catasto" 
                     v-model="form.foglio_catasto" 
@@ -332,7 +332,7 @@ const submit = () => {
               </div>
               
               <div class="sm:col-span-1 font-sans">
-                <Label for="particella_catasto">Particella</Label>
+                <Label for="particella_catasto">Lote</Label>
                 <Input 
                     id="particella_catasto" 
                     v-model="form.particella_catasto" 
@@ -342,7 +342,7 @@ const submit = () => {
               </div>
               
               <div class="sm:col-span-1 font-sans">
-                <Label for="subalterno_catasto">Subalterno</Label>
+                <Label for="subalterno_catasto">Sublote</Label>
                 <Input 
                     id="subalterno_catasto" 
                     v-model="form.subalterno_catasto" 
@@ -360,7 +360,7 @@ const submit = () => {
             :href="generatePath('gestionale/:condominio/immobili/:immobile', { condominio: props.condominio.id, immobile: props.immobile.id })"
             class="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
           >
-            Annulla
+            Cancelar
           </Link>
 
           <Button 
@@ -370,7 +370,7 @@ const submit = () => {
           >
             <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
             <Save v-else class="h-4 w-4" />
-            Salva modifiche
+            Guardar cambios
           </Button>
         </div>
 

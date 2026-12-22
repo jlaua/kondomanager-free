@@ -136,9 +136,9 @@ function badgeDel(d: DatiDelPunto): { testo: string; colore: keyof typeof CLASSI
     const maggioranza = nome(props.scelte.maggioranze, d.maggioranza);
     return [
         ...(nome(props.scelte.materie, d.materia) ? [{ testo: nome(props.scelte.materie, d.materia)!, colore: 'neutro' as const }] : []),
-        ...(perimetro ? [{ testo: `Solo la ${d.ambito} ${perimetro}`, colore: 'viola' as const }] : []),
-        ...(d.conduttore ? [{ testo: d.conduttore === 'vota' ? 'Votano i conduttori' : 'Intervengono i conduttori', colore: 'viola' as const }] : []),
-        maggioranza ? { testo: maggioranza, colore: coloreDellaMaggioranza(d.maggioranza) } : { testo: 'Maggioranza da scegliere', colore: 'ambra' as const },
+        ...(perimetro ? [{ testo: `Solo ${d.ambito === 'scala' ? 'la escalera' : 'el bloque'} ${perimetro}`, colore: 'viola' as const }] : []),
+        ...(d.conduttore ? [{ testo: d.conduttore === 'vota' ? 'Votan los inquilinos' : 'Intervienen los inquilinos', colore: 'viola' as const }] : []),
+        maggioranza ? { testo: maggioranza, colore: coloreDellaMaggioranza(d.maggioranza) } : { testo: 'Mayoría por elegir', colore: 'ambra' as const },
     ];
 }
 // L'ordine dei punti che entreranno: `posizioni` è l'ordine scelto con le frecce (le chiavi dei proposti e `#<chiave>` dei punti scritti); ciò che non
@@ -180,7 +180,7 @@ const conErroriNeiPunti = computed(() => Object.keys(erroriDeiPunti.value).lengt
 
 const quante = computed(() => Object.values(spuntate.value).filter(Boolean).length + scritti.value.length);
 const controllo = computed(() => controllaLeDate(seduteDaControllare(modulo.value.sedute)));
-const tabelle = computed(() => [{ valore: null as number | null, nome: 'Nessuna, la scelgo dopo' }, ...props.scelte.tabelle.map((t) => ({
+const tabelle = computed(() => [{ valore: null as number | null, nome: 'Ninguna, la elijo después' }, ...props.scelte.tabelle.map((t) => ({
     valore: t.id as number | null, nome: t.nome, sotto: t.controlli[modulo.value.perimetro]?.frase ?? '' }))]);
 const memoMesso = (p: PuntoProposto) => props.memo !== null && p.memo_id === props.memo.id;
 
@@ -188,12 +188,13 @@ const intestazione = computed(() => {
     const prima = modulo.value.sedute.find((s) => s.convocazione === 'prima' && s.numero === 1)?.giorno;
     const seconda = modulo.value.sedute.find((s) => s.convocazione === 'seconda' && s.numero === 1)?.giorno;
     const it = (d?: string) => (d ? d.split('-').reverse().join('/') : '');
-    return `Assemblea ${modulo.value.tipo}${gruppo.value ? ` dei condòmini della tabella «${gruppo.value.nome}»` : ''} di ${props.condominio.nome}${prima ? ` · prima convocazione ${it(prima)}` : ''}${seconda ? `, seconda ${it(seconda)}` : ''}`;
+    const tipoLabel = modulo.value.tipo === 'ordinaria' ? 'ordinaria' : modulo.value.tipo === 'straordinaria' ? 'extraordinaria' : modulo.value.tipo;
+    return `Asamblea ${tipoLabel}${gruppo.value ? ` de los copropietarios de la tabla «${gruppo.value.nome}»` : ''} de ${props.condominio.nome}${prima ? ` · primera convocatoria ${it(prima)}` : ''}${seconda ? `, segunda ${it(seconda)}` : ''}`;
 });
 
 // Lasciare la pagina con i punti scritti non ancora preparati li perde: il browser chiede conferma prima di chiudere la scheda, e un clic verso un'altra
 // pagina del programma chiede «vuoi uscire lo stesso?». Non mentre l'assemblea si prepara (quella visita li porta con sé).
-const DOMANDA_USCITA = 'Hai dei punti scritti non ancora salvati: vuoi uscire lo stesso?';
+const DOMANDA_USCITA = 'Tienes puntos escritos sin guardar todavía: ¿quieres salir de todas formas?';
 const conPuntiDaSalvare = () => scritti.value.length > 0 && !inCorso.value;
 function primaDiChiudere(e: BeforeUnloadEvent) {
     if (!conPuntiDaSalvare()) return;
@@ -248,14 +249,14 @@ function prepara() {
 /** Il passo 1 dice le date e i punti spuntati mentre si scrivono; il piede, quanti punti e che niente parte. */
 const passiDellaPagina = computed<PassoDellaStrada[]>(() => props.passi.map((p) => (p.chiave !== 'date' ? p : {
     ...p, riga: rigaDelleDate(modulo.value.sedute, quante.value),
-    piede: `Adesso: ${quante.value === 1 ? '1 punto' : `${quante.value} punti`} nell'ordine del giorno. ${p.piede}`,
+    piede: `Ahora: ${quante.value === 1 ? '1 punto' : `${quante.value} puntos`} en el orden del día. ${p.piede}`,
 })));
 const elenco = computed(() => route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }));
 
 const breadcrumbs = computed(() => [
-    { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-    { title: 'Assemblee', href: elenco.value },
-    { title: 'Prepara l\'assemblea' },
+    { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+    { title: 'Asambleas', href: elenco.value },
+    { title: 'Preparar la asamblea' },
 ]);
 const coloreDelGruppo: Record<string, keyof typeof CLASSI_DEL_BADGE> = { di_serie: 'neutro', da_te: 'viola', dal_programma: 'blu', dalla_nota: 'ambra' };
 const BOTTONE = 'inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800';
@@ -265,21 +266,21 @@ const pulsanteTogli = `${BOTTONE} text-rose-700 dark:text-rose-400`;
 </script>
 
 <template>
-    <Head title="Prepara l'assemblea" />
+    <Head title="Preparar la asamblea" />
     <GestionaleLayout>
         <div class="space-y-4 px-4 py-6 sm:px-6 sm:py-8">
             <PageHeaderGuide
-                page-title="Prepara l'assemblea"
-                :page-subtitle="`Le date, dove, la tabella e i punti che aspettano un'assemblea di ${condominio.nome}. Fino alla convocazione cambi tutto.`"
+                page-title="Preparar la asamblea"
+                :page-subtitle="`Las fechas, el lugar, la tabla y los puntos pendientes de una asamblea de ${condominio.nome}. Hasta la convocatoria puedes cambiarlo todo.`"
                 :guides="cardDellaPreparazione()"
                 :breadcrumbs="(breadcrumbs as any)"
                 :video-url="null"
                 :condominio="condominio"
                 :condomini="condomini"
                 :back-url="elenco"
-                back-text="Assemblee"
+                back-text="Asambleas"
                 has-text-guide
-                text-guide-title="Guida"
+                text-guide-title="Guía"
                 una-fila
                 @open-text-guide="mostraGuida = true"
             />
@@ -289,16 +290,16 @@ const pulsanteTogli = `${BOTTONE} text-rose-700 dark:text-rose-400`;
                 <div class="space-y-4">
                     <section class="space-y-3.5 rounded-xl border border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-950" data-testid="prepara-date">
                         <DateDellAssemblea v-model="modulo" :scelte="scelte" :mostra-mancanti="tentato" :termini="termini_della_prima ?? null" />
-                        <div class="menu-campo max-w-xl"><span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">La tabella del valore</span>
+                        <div class="menu-campo max-w-xl"><span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Tabla de cuotas</span>
                             <v-select v-model="tabella" :options="tabelle" label="nome" :reduce="(o: { valore: number | null }) => o.valore" :clearable="false" :searchable="tabelle.length > 8" :disabled="gruppo !== null">
                                 <template #option="o"><span class="block">{{ o.nome }}</span><span v-if="o.sotto" class="block text-xs opacity-70">{{ o.sotto }}</span></template>
                             </v-select>
-                            <span v-if="gruppo" class="mt-1 block text-xs text-slate-600 dark:text-slate-300" data-testid="tabella-del-gruppo">{{ rigaDellaTabellaDelGruppo(scelte, gruppo) }}</span><span v-else-if="!tabella_di_proprieta" class="mt-1 block text-xs text-slate-500 dark:text-slate-400" data-testid="nota-tabella">Nessuna tabella di {{ condominio.nome }} è segnata come di proprietà generale.</span>
+                            <span v-if="gruppo" class="mt-1 block text-xs text-slate-600 dark:text-slate-300" data-testid="tabella-del-gruppo">{{ rigaDellaTabellaDelGruppo(scelte, gruppo) }}</span><span v-else-if="!tabella_di_proprieta" class="mt-1 block text-xs text-slate-500 dark:text-slate-400" data-testid="nota-tabella">Ninguna tabla de {{ condominio.nome }} está marcada como de propiedad general.</span>
                             <!-- La tabella scelta qui vale per questa assemblea; la casella la segna anche per il condominio, così è già scelta nelle prossime. -->
                             <label v-if="puoiSegnare" class="mt-2 flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300" data-testid="segna-proprieta">
                                 <Checkbox v-model="segnaProprieta" class="mt-px rounded" />
-                                <span>Segna «{{ nomeDellaTabella }}» come tabella di proprietà generale di {{ condominio.nome }}
-                                    <span class="block text-slate-500 dark:text-slate-400">Così è già scelta nelle prossime assemblee. Si cambia nella pagina della tabella.</span></span>
+                                <span>Marcar «{{ nomeDellaTabella }}» como tabla de propiedad general de {{ condominio.nome }}
+                                    <span class="block text-slate-500 dark:text-slate-400">Así quedará preseleccionada en las próximas asambleas. Se puede cambiar en la página de la tabla.</span></span>
                             </label>
                         </div>
                     </section>
@@ -307,12 +308,12 @@ const pulsanteTogli = `${BOTTONE} text-rose-700 dark:text-rose-400`;
                         <!-- «Aggiungi un punto» in alto a destra, come nell'ordine del giorno della pagina dell'assemblea. -->
                         <header class="flex flex-col gap-2 border-b border-slate-100 px-4 py-3 dark:border-slate-800 sm:flex-row sm:items-start sm:justify-between" data-testid="intestazione-ordine">
                             <div class="min-w-0 flex-1">
-                                <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Ordine del giorno proposto</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">{{ intestazione }}. Spunta i punti proposti. I tuoi li scrivi qui con «Aggiungi un punto», o dopo nella pagina dell'assemblea.</p>
+                                <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Orden del día propuesto</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">{{ intestazione }}. Marca los puntos propuestos. Los tuyos puedes escribirlos aquí con «Añadir un punto» o después en la página de la asamblea.</p>
                             </div>
-                            <button type="button" :class="[pulsante, 'shrink-0']" data-testid="aggiungi-punto" @click="aggiungiUnPunto"><Plus class="h-3.5 w-3.5" /> Aggiungi un punto</button>
+                            <button type="button" :class="[pulsante, 'shrink-0']" data-testid="aggiungi-punto" @click="aggiungiUnPunto"><Plus class="h-3.5 w-3.5" /> Añadir un punto</button>
                         </header>
-                        <p v-if="gruppi.length === 0" class="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">Niente aspetta un'assemblea di {{ condominio.nome }}.</p>
+                        <p v-if="gruppi.length === 0" class="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400">No hay nada pendiente para una asamblea de {{ condominio.nome }}.</p>
                         <div v-for="g in gruppi" :key="g.chiave" class="border-b border-slate-100 px-4 py-3 last:border-b-0 dark:border-slate-800" data-testid="gruppo-proposte">
                             <p class="mb-2"><span :class="[BADGE, CLASSI_DEL_BADGE[coloreDelGruppo[g.chiave] ?? 'neutro']]">{{ g.titolo }}</span></p>
                             <div v-for="p in g.punti" :key="p.chiave_fonte" class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 gap-y-1.5 py-1.5 sm:grid-cols-[auto_minmax(0,1fr)_230px]"
@@ -320,21 +321,21 @@ const pulsanteTogli = `${BOTTONE} text-rose-700 dark:text-rose-400`;
                                 <Checkbox v-model="spuntate[p.chiave_fonte]" class="mt-1 rounded" :aria-label="p.testo" />
                                 <div class="min-w-0">
                                     <p class="break-words text-sm text-slate-900 dark:text-slate-100">{{ p.testo }}</p>
-                                    <p v-if="!spuntate[p.chiave_fonte]" class="text-xs text-slate-500 dark:text-slate-400">Non spuntato: resta per la prossima assemblea.</p>
+                                    <p v-if="!spuntate[p.chiave_fonte]" class="text-xs text-slate-500 dark:text-slate-400">Sin marcar: queda para la próxima asamblea.</p>
                                     <p v-else-if="p.frase" class="text-xs text-slate-500 dark:text-slate-400">{{ p.frase }}</p>
                                     <p v-if="p.avviso" class="text-xs text-amber-800 dark:text-amber-300">{{ p.avviso }}</p>
                                 </div>
                                 <div class="menu-campo col-start-2 sm:col-start-3">
                                     <v-select v-model="maggioranze[p.chiave_fonte]" :options="scelte.maggioranze" label="nome" :reduce="(s: { valore: string }) => s.valore"
-                                        :clearable="true" :searchable="false" placeholder="Maggioranza" />
+                                        :clearable="true" :searchable="false" placeholder="Mayoría" />
                                 </div>
                             </div>
                         </div>
 
                         <!-- I punti scritti qui: nella pagina finché l'assemblea nasce. -->
                         <div v-if="scritti.length" class="border-b border-slate-100 px-4 py-3 dark:border-slate-800" data-testid="scritti-da-te">
-                            <p class="mb-1"><span :class="[BADGE, CLASSI_DEL_BADGE.verde]">Scritti da te</span></p>
-                            <p class="mb-2 text-xs text-slate-500 dark:text-slate-400">Di serie vengono dopo i punti proposti spuntati, prima di «Varie ed eventuali»; li sposti con le frecce in «L'ordine del giorno», qui sotto.</p>
+                            <p class="mb-1"><span :class="[BADGE, CLASSI_DEL_BADGE.verde]">Escritos por ti</span></p>
+                            <p class="mb-2 text-xs text-slate-500 dark:text-slate-400">Por defecto van después de los puntos propuestos marcados y antes de «Ruegos y preguntas»; puedes moverlos con las flechas en «Orden del día», aquí abajo.</p>
                             <div v-for="p in scritti" :key="p.chiave" class="flex flex-col gap-2 py-1.5 sm:flex-row sm:items-start sm:justify-between" data-testid="punto-scritto">
                                 <div class="min-w-0">
                                     <p class="break-words text-sm text-slate-900 dark:text-slate-100">{{ p.dati.testo }}</p>
@@ -344,8 +345,8 @@ const pulsanteTogli = `${BOTTONE} text-rose-700 dark:text-rose-400`;
                                     <p v-for="(m, campo) in erroriDeiPunti[p.chiave] ?? {}" :key="campo" class="mt-1 text-xs text-rose-700 dark:text-rose-400" data-testid="errore-punto-scritto">{{ m }}</p>
                                 </div>
                                 <div class="flex shrink-0 gap-1.5">
-                                    <button type="button" :class="pulsante" data-testid="modifica-punto-scritto" @click="modificaIlPunto(p)"><Pencil class="h-3.5 w-3.5" /> Modifica</button>
-                                    <button type="button" :class="pulsanteTogli" data-testid="togli-punto-scritto" @click="togliIlPunto(p)"><Trash2 class="h-3.5 w-3.5" /> Togli</button>
+                                    <button type="button" :class="pulsante" data-testid="modifica-punto-scritto" @click="modificaIlPunto(p)"><Pencil class="h-3.5 w-3.5" /> Editar</button>
+                                    <button type="button" :class="pulsanteTogli" data-testid="togli-punto-scritto" @click="togliIlPunto(p)"><Trash2 class="h-3.5 w-3.5" /> Quitar</button>
                                 </div>
                             </div>
                         </div>
@@ -354,36 +355,36 @@ const pulsanteTogli = `${BOTTONE} text-rose-700 dark:text-rose-400`;
                     <!-- L'ordine in cui i punti entreranno, con le frecce della pagina dell'assemblea; si salva con «Prepara l'assemblea». -->
                     <section class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" data-testid="ordine-del-giorno-preparato">
                         <header class="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">L'ordine del giorno</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">I punti che entreranno, in quest'ordine; li sposti con le frecce. «Varie ed eventuali» resta in fondo.</p>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Orden del día</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Los puntos que entrarán, en este orden; puedes moverlos con las flechas. «Ruegos y preguntas» permanece al final.</p>
                         </header>
                         <p v-if="voci.length === 0" class="px-4 py-6 text-center text-sm text-slate-500 dark:text-slate-400" data-testid="ordine-preparato-vuoto">
-                            Nessun punto: spunta quelli proposti o «Aggiungi un punto».
+                            Ningún punto: marca los propuestos o pulsa «Añadir un punto».
                         </p>
                         <ol v-else class="divide-y divide-slate-100 dark:divide-slate-800">
                             <li v-for="(v, i) in voci" :key="v.token" class="flex items-start gap-3 px-4 py-2.5" data-testid="voce-dell-ordine">
                                 <span class="w-6 shrink-0 pt-0.5 text-right text-sm font-semibold tabular-nums text-slate-500 dark:text-slate-400" data-testid="numero-della-voce">{{ i + 1 }}</span>
                                 <div class="min-w-0 flex-1">
                                     <p class="break-words text-sm text-slate-900 dark:text-slate-100" data-testid="testo-della-voce">{{ v.testo }}</p>
-                                    <p class="mt-1"><span :class="[BADGE, v.scritto ? CLASSI_DEL_BADGE.verde : CLASSI_DEL_BADGE.neutro]">{{ v.scritto ? 'Scritto da te' : v.gruppo }}</span></p>
+                                    <p class="mt-1"><span :class="[BADGE, v.scritto ? CLASSI_DEL_BADGE.verde : CLASSI_DEL_BADGE.neutro]">{{ v.scritto ? 'Escrito por ti' : v.gruppo }}</span></p>
                                 </div>
                                 <div v-if="v.token !== CHIAVE_VARIE" class="flex shrink-0 gap-1.5">
-                                    <button type="button" :class="frecciaClassi" :disabled="i === 0" :aria-label="`Sposta su il punto ${i + 1}`" title="Sposta su" data-testid="sposta-su"
+                                    <button type="button" :class="frecciaClassi" :disabled="i === 0" :aria-label="`Subir el punto ${i + 1}`" title="Subir" data-testid="sposta-su"
                                         @click="sposta(i, -1)"><ArrowUp class="h-4 w-4" /></button>
-                                    <button type="button" :class="frecciaClassi" :disabled="i >= ultimaPrimaDelleVarie" :aria-label="`Sposta giù il punto ${i + 1}`" title="Sposta giù" data-testid="sposta-giu"
+                                    <button type="button" :class="frecciaClassi" :disabled="i >= ultimaPrimaDelleVarie" :aria-label="`Bajar el punto ${i + 1}`" title="Bajar" data-testid="sposta-giu"
                                         @click="sposta(i, 1)"><ArrowDown class="h-4 w-4" /></button>
                                 </div>
                             </li>
                         </ol>
                     </section>
                     <p v-if="conErroriNeiPunti" class="text-sm text-rose-700 dark:text-rose-400" data-testid="errore-dei-punti-scritti">
-                        L'assemblea non è ancora nata: correggi il punto segnato in rosso con «Modifica», poi di nuovo «Prepara l'assemblea».
+                        La asamblea aún no se ha creado: corrige el punto marcado en rojo con «Editar» y pulsa de nuevo «Preparar la asamblea».
                     </p>
                     <p v-for="(m, k) in errori" :key="k" class="text-sm text-rose-700 dark:text-rose-400" data-testid="errore-della-pagina">{{ m }}</p>
                 </div>
                 <template #azione>
                     <button type="button" class="inline-flex h-8 w-full items-center justify-center rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto dark:bg-white dark:text-slate-900"
-                        :disabled="inCorso" data-testid="prepara-assemblea" @click="prepara">{{ inCorso ? 'Un momento…' : 'Prepara l\'assemblea' }}</button>
+                        :disabled="inCorso" data-testid="prepara-assemblea" @click="prepara">{{ inCorso ? 'Un momento…' : 'Preparar la asamblea' }}</button>
                 </template>
             </StradaDellAssemblea>
         </div>

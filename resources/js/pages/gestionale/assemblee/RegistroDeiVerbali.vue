@@ -49,7 +49,7 @@ const mostraGuida = ref(false);
 // ─── Il registro e l'anno ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const base = computed(() => r.value.rotte.partenza.replace(/\/partenza$/, ''));
 const registri = computed(() => r.value.registri.map((x) => ({ chiave: x.chiave, etichetta: x.nome })));
-const anni = computed(() => [{ anno: null as number | null, etichetta: 'Tutti gli anni' }, ...r.value.anni.map((a) => ({ anno: a as number | null, etichetta: String(a) }))]);
+const anni = computed(() => [{ anno: null as number | null, etichetta: 'Todos los años' }, ...r.value.anni.map((a) => ({ anno: a as number | null, etichetta: String(a) }))]);
 function vai(dati: { registro?: string; anno?: number | null }) {
     const anno = 'anno' in dati ? dati.anno : r.value.anno;
     router.get(base.value, { registro: dati.registro ?? r.value.perimetro.chiave, ...(anno ? { anno } : {}) }, { preserveScroll: true, only: ['registro'] });
@@ -87,105 +87,105 @@ function annulla() {
     router.post(rottaDellaRiga(daAnnullare.value, '/annulla'), { motivo: motivo.value.trim() }, { preserveScroll: true,
         onSuccess: () => { daAnnullare.value = null; motivo.value = ''; }, onError: (e) => { erroreMotivo.value = (e as Record<string, string>).motivo ?? ''; } });
 }
-const fraseDellaProposta = (n: RigaDiNomina) => `Dal verbale ${n.verbale?.numero ? `n. ${n.verbale.numero}` : ''}${n.estremi ? `, ${n.estremi.replace(/^verbale n\. \d+, /, '')}` : ''}, approvato: «${n.evento_parola}: ${n.amministratore}, dal ${giorno(n.dal)}».`;
+const fraseDellaProposta = (n: RigaDiNomina) => `Del acta ${n.verbale?.numero ? `n.º ${n.verbale.numero}` : ''}${n.estremi ? `, ${n.estremi.replace(/^verbale n\. \d+, /, '')}` : ''}, aprobada: «${n.evento_parola}: ${n.amministratore}, desde el ${giorno(n.dal)}».`;
 
 const breadcrumbs = computed(() => [
-    { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-    { title: 'Assemblee', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
-    { title: 'Registro dei verbali' },
+    { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+    { title: 'Asambleas', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
+    { title: 'Registro de actas' },
 ]);
 const linguetta = (attiva: boolean) => ['h-9 rounded-md px-3 text-sm font-medium', attiva ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white'
     : 'text-slate-600 dark:text-slate-400'];
 </script>
 
 <template>
-    <Head title="Registro dei verbali" />
+    <Head title="Registro de actas" />
     <GestionaleLayout>
         <div class="space-y-4 px-4 py-6 sm:px-6 sm:py-8">
-            <PageHeaderGuide page-title="Registro dei verbali" :page-subtitle="`${r.perimetro.nome} · i verbali delle assemblee, le mancate costituzioni e le dichiarazioni (art. 1130 n. 7 c.c.)`"
+            <PageHeaderGuide page-title="Registro de actas" :page-subtitle="`${r.perimetro.nome} · las actas de las asambleas, las faltas de constitución y las declaraciones (art. 1130 n. 7 c.c.)`"
                 :guides="cardDelRegistro()" :breadcrumbs="(breadcrumbs as any)" :video-url="null" :condominio="condominio" :condomini="condomini" :back-url="ritorno.url"
-                :back-text="ritorno.testo" has-text-guide text-guide-title="Guida" una-fila @open-text-guide="mostraGuida = true">
+                :back-text="ritorno.testo" has-text-guide text-guide-title="Guía" una-fila @open-text-guide="mostraGuida = true">
                 <template #accanto-al-titolo>
-                    <span v-if="r.partenza === null" :class="[BADGE, CLASSI_DEL_BADGE.ambra, 'py-0.5']" data-testid="da-impostare">Da impostare</span>
+                    <span v-if="r.partenza === null" :class="[BADGE, CLASSI_DEL_BADGE.ambra, 'py-0.5']" data-testid="da-impostare">Por configurar</span>
                 </template>
                 <template #actions>
-                    <a :href="r.rotte.stampa" target="_blank" rel="noopener" :class="PULSANTE" data-testid="stampa-il-registro">Stampa il registro</a>
+                    <a :href="r.rotte.stampa" target="_blank" rel="noopener" :class="PULSANTE" data-testid="stampa-il-registro">Imprimir el registro</a>
                 </template>
             </PageHeaderGuide>
 
             <div class="grid gap-3 sm:grid-cols-2">
                 <div v-if="registri.length > 1">
-                    <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Il registro</p>
+                    <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">El registro</p>
                     <v-select :model-value="r.perimetro.chiave" :options="registri" label="etichetta" :reduce="(x: { chiave: string }) => x.chiave" :clearable="false" :searchable="false"
                         data-testid="scegli-il-registro" @update:model-value="(k: string) => vai({ registro: k, anno: null })" />
                 </div>
                 <div v-if="r.anni.length">
-                    <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">L'anno</p>
+                    <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Año</p>
                     <v-select :model-value="r.anno" :options="anni" label="etichetta" :reduce="(x: { anno: number | null }) => x.anno" :clearable="false" :searchable="false"
                         data-testid="scegli-l-anno" @update:model-value="(a: number | null) => vai({ anno: a })" />
                 </div>
             </div>
 
             <div class="grid gap-3 sm:grid-cols-3">
-                <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Verbali registrati qui</p>
-                    <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ registrati || 'Nessuno' }}</p>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">il prossimo prende il n. {{ r.prossimo_numero }}</p></div>
-                <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Annotazioni</p>
+                <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Actas registradas aquí</p>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ registrati || 'Ninguna' }}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">la próxima toma el n.º {{ r.prossimo_numero }}</p></div>
+                <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Anotaciones</p>
                     <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ annotazioni }}</p>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">le mancate costituzioni, senza numero</p></div>
-                <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Nomina in corso</p>
-                    <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ nominaInCorso ? nominaInCorso.amministratore : 'Da indicare' }}</p>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">{{ nominaInCorso ? `dal ${giorno(nominaInCorso.dal)}` : 'nella scheda «Nomina e revoca»' }}</p></div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">las faltas de constitución, sin número</p></div>
+                <div :class="[CARD, 'px-4 py-3']"><p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Nombramiento actual</p>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ nominaInCorso ? nominaInCorso.amministratore : 'Por indicar' }}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">{{ nominaInCorso ? `desde el ${giorno(nominaInCorso.dal)}` : 'en la pestaña «Nombramiento y revocación»' }}</p></div>
             </div>
 
-            <div class="flex gap-1 rounded-lg bg-slate-100 p-1 sm:w-fit dark:bg-slate-900" role="tablist" aria-label="Il registro">
+            <div class="flex gap-1 rounded-lg bg-slate-100 p-1 sm:w-fit dark:bg-slate-900" role="tablist" aria-label="El registro">
                 <button type="button" role="tab" :aria-selected="scheda === 'verbali'" :class="[linguetta(scheda === 'verbali'), 'flex-1 sm:flex-none']" data-testid="scheda-verbali"
-                    @click="scheda = 'verbali'">Verbali</button>
+                    @click="scheda = 'verbali'">Actas</button>
                 <button type="button" role="tab" :aria-selected="scheda === 'nomine'" :class="[linguetta(scheda === 'nomine'), 'flex-1 sm:flex-none']" data-testid="scheda-nomine"
-                    @click="scheda = 'nomine'">Nomina e revoca</button>
+                    @click="scheda = 'nomine'">Nombramiento y revocación</button>
             </div>
 
             <!-- I verbali -->
             <section v-if="scheda === 'verbali'" class="space-y-3" data-testid="i-verbali">
                 <div v-if="r.partenza === null && r.puo.registrare" class="flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-amber-900 dark:bg-amber-950/30"
                     data-testid="da-dove-parte-il-numero">
-                    <span class="text-sm text-amber-950 dark:text-amber-100"><b class="font-semibold">Da dove parte il numero?</b> Prima del primo verbale dimmi se continua un libro dei
-                        verbali di carta.</span>
-                    <button type="button" :class="PRINCIPALE" data-testid="indica-da-dove-parte" @click="finestraPartenza = true">Indica da dove parte</button>
+                    <span class="text-sm text-amber-950 dark:text-amber-100"><b class="font-semibold">¿Desde qué número empieza?</b> Antes de la primera acta indícame si continúa un libro de
+                        actas en papel.</span>
+                    <button type="button" :class="PRINCIPALE" data-testid="indica-da-dove-parte" @click="finestraPartenza = true">Indicar desde dónde empieza</button>
                 </div>
-                <p v-else-if="r.partenza" class="text-xs text-slate-600 dark:text-slate-400">{{ r.partenza.scelta === 'libro' ? `Il registro continua il libro di carta, dopo il n. ${r.partenza.ultimo}${r.partenza.del
-                    ? ` del ${giorno(r.partenza.del)}` : ''}.` : 'Il registro comincia dal n. 1.' }}<button v-if="r.partenza.si_cambia && r.puo.registrare" type="button"
-                    class="ml-1 font-medium underline underline-offset-2" @click="finestraPartenza = true">Cambia da dove parte</button></p>
+                <p v-else-if="r.partenza" class="text-xs text-slate-600 dark:text-slate-400">{{ r.partenza.scelta === 'libro' ? `El registro continúa el libro en papel, después del n.º ${r.partenza.ultimo}${r.partenza.del
+                    ? ` del ${giorno(r.partenza.del)}` : ''}.` : 'El registro comienza desde el n.º 1.' }}<button v-if="r.partenza.si_cambia && r.puo.registrare" type="button"
+                    class="ml-1 font-medium underline underline-offset-2" @click="finestraPartenza = true">Cambiar inicio</button></p>
 
                 <ul :class="[CARD, 'divide-y divide-slate-100 dark:divide-slate-800']">
                     <li class="hidden grid-cols-[4rem_6rem_minmax(0,1fr)_8rem_minmax(0,12rem)] gap-3 px-4 py-2 text-xs font-semibold text-slate-500 md:grid dark:text-slate-400">
-                        <span>N.</span><span>Data</span><span>Assemblea</span><span>Stato</span><span>Nel libro di carta</span></li>
+                        <span>N.º</span><span>Fecha</span><span>Asamblea</span><span>Estado</span><span>En el libro en papel</span></li>
                     <li v-for="x in r.righe" :key="`${x.tipo}:${x.id}`" class="grid gap-x-3 gap-y-1 px-4 py-3 text-sm md:grid-cols-[4rem_6rem_minmax(0,1fr)_8rem_minmax(0,12rem)] md:items-start"
                         data-testid="riga-del-registro" :data-tipo="x.tipo" :data-stato="x.stato">
                         <span class="font-semibold text-slate-900 dark:text-white">{{ x.numero ?? '—' }}</span>
                         <span class="text-slate-700 dark:text-slate-300">{{ giorno(x.giorno) }}</span>
                         <span class="min-w-0 break-words text-slate-700 dark:text-slate-300"><a v-if="paginaDelVerbale(x)" :href="paginaDelVerbale(x)!"
                             class="font-medium underline underline-offset-2 hover:text-slate-900 dark:hover:text-white" data-testid="apri-il-verbale">{{ x.assemblea.parola }}</a><template v-else>{{ x.assemblea.parola }}</template><template v-if="x.assemblea.perimetro"> · {{ x.assemblea.perimetro }}</template>
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">{{ x.contenuto }}<template v-if="x.sostituisce"> · sostituisce il n. {{ x.sostituisce }}</template></span>
-                            <span v-if="x.annullato" class="block text-xs text-rose-700 dark:text-rose-400">annullato il {{ giorno(x.annullato.il) }}<template v-if="x.annullato.da"> da {{ x.annullato.da }}</template>:
+                            <span class="block text-xs text-slate-500 dark:text-slate-400">{{ x.contenuto }}<template v-if="x.sostituisce"> · sustituye al n.º {{ x.sostituisce }}</template></span>
+                            <span v-if="x.annullato" class="block text-xs text-rose-700 dark:text-rose-400">anulada el {{ giorno(x.annullato.il) }}<template v-if="x.annullato.da"> por {{ x.annullato.da }}</template>:
                                 «{{ x.annullato.motivo }}»</span>
                         </span>
                         <span><span :class="[BADGE, coloreDi(x)]">{{ x.parola }}</span></span>
                         <span class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-700 dark:text-slate-300">
                             <template v-if="x.tipo === 'a_mano'">—</template>
-                            <template v-else-if="x.nel_libro_il">Incollata nel libro il {{ giorno(x.nel_libro_il) }}</template>
+                            <template v-else-if="x.nel_libro_il">Pegada en el libro el {{ giorno(x.nel_libro_il) }}</template>
                             <template v-else>
-                                <span>Da incollare</span>
-                                <a v-if="paginaDelLibro(x)" :href="paginaDelLibro(x)!" target="_blank" rel="noopener" class="font-medium underline underline-offset-2" data-testid="stampa-la-pagina">Stampa la pagina</a>
-                                <button v-if="r.puo.registrare" type="button" class="font-medium underline underline-offset-2" data-testid="segna-incollata" @click="incollata(x)">Segna incollata nel libro</button>
+                                <span>Pendiente de pegar</span>
+                                <a v-if="paginaDelLibro(x)" :href="paginaDelLibro(x)!" target="_blank" rel="noopener" class="font-medium underline underline-offset-2" data-testid="stampa-la-pagina">Imprimir la página</a>
+                                <button v-if="r.puo.registrare" type="button" class="font-medium underline underline-offset-2" data-testid="segna-incollata" @click="incollata(x)">Marcar como pegada en el libro</button>
                             </template>
                         </span>
                     </li>
-                    <li v-if="r.righe.length === 0" class="px-4 py-5 text-center text-sm text-slate-500 dark:text-slate-400">Il registro è vuoto: il primo verbale registrato lo apre.</li>
+                    <li v-if="r.righe.length === 0" class="px-4 py-5 text-center text-sm text-slate-500 dark:text-slate-400">El registro está vacío: la primera acta registrada lo abrirá.</li>
                 </ul>
                 <ul class="space-y-0.5 text-xs text-slate-600 dark:text-slate-400">
-                    <li>Ogni verbale e ogni annotazione ha la sua pagina da incollare nel libro di carta; il numero della pagina del libro lo scrivi a mano.</li>
-                    <li>«Segna incollata nel libro» lo fai tu: è un promemoria, non ferma niente. Nella stampa del registro la riga annullata c'è, con il perché.</li>
+                    <li>Cada acta y cada anotación tiene su página para pegar en el libro en papel; el número de página del libro se escribe a mano.</li>
+                    <li>«Marcar como pegada en el libro» lo haces tú: es un recordatorio, no bloquea nada. En la impresión del registro la línea anulada aparece con el motivo.</li>
                 </ul>
             </section>
 
@@ -193,40 +193,40 @@ const linguetta = (attiva: boolean) => ['h-9 rounded-md px-3 text-sm font-medium
             <section v-else class="space-y-3" data-testid="nomina-e-revoca">
                 <div v-if="r.senza_la_nomina_in_corso && r.puo.registrare" class="flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-amber-900 dark:bg-amber-950/30"
                     data-testid="nomina-da-indicare">
-                    <span class="text-sm text-amber-950 dark:text-amber-100"><b class="font-semibold">La nomina in corso.</b> Il registro di nomina e revoca comincia qui: chi amministra oggi, e
-                        da quando?</span>
-                    <button type="button" :class="PRINCIPALE" data-testid="scrivi-la-nomina-in-corso" @click="finestraNomina = { modo: 'in_corso', riga: null }">Scrivi la nomina in corso</button>
+                    <span class="text-sm text-amber-950 dark:text-amber-100"><b class="font-semibold">Nombramiento actual.</b> El registro de nombramiento y revocación comienza aquí: ¿quién administra hoy y
+                        desde cuándo?</span>
+                    <button type="button" :class="PRINCIPALE" data-testid="scrivi-la-nomina-in-corso" @click="finestraNomina = { modo: 'in_corso', riga: null }">Indicar nombramiento actual</button>
                 </div>
                 <div v-for="n in proposte" :key="n.id" class="space-y-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-100"
                     data-testid="riga-proposta">
                     <p class="font-medium">{{ fraseDellaProposta(n) }}</p>
-                    <p class="text-xs">Il nome viene da quello detto in sala, o da chi amministra oggi: controllalo. Conferma la riga, o correggila prima.</p>
+                    <p class="text-xs">El nombre proviene de lo indicado en sala o de quien administra hoy: revísalo. Confirma la línea o corrígela antes.</p>
                     <div v-if="r.puo.registrare" class="flex flex-col gap-2 sm:flex-row">
-                        <button type="button" :class="PRINCIPALE" data-testid="correggi-la-riga" @click="finestraNomina = { modo: 'correggi', riga: n }">Correggi</button>
-                        <button type="button" :class="PULSANTE" data-testid="conferma-la-riga" @click="conferma(n)">Conferma la riga</button>
+                        <button type="button" :class="PRINCIPALE" data-testid="correggi-la-riga" @click="finestraNomina = { modo: 'correggi', riga: n }">Corregir</button>
+                        <button type="button" :class="PULSANTE" data-testid="conferma-la-riga" @click="conferma(n)">Confirmar la línea</button>
                     </div>
                 </div>
                 <ul :class="[CARD, 'divide-y divide-slate-100 dark:divide-slate-800']">
                     <li class="hidden grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)_7rem_auto] gap-3 px-4 py-2 text-xs font-semibold text-slate-500 md:grid dark:text-slate-400">
-                        <span>Dal</span><span>Che cosa</span><span>Da dove</span><span>Stato</span><span /></li>
+                        <span>Desde</span><span>Qué</span><span>Origen</span><span>Estado</span><span /></li>
                     <li v-for="n in [...proposte, ...altre]" :key="n.id" class="grid gap-x-3 gap-y-1 px-4 py-3 text-sm md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)_7rem_auto] md:items-start"
                         data-testid="riga-di-nomina" :data-stato="n.stato">
                         <span class="text-slate-700 dark:text-slate-300">{{ giorno(n.dal) }}</span>
                         <span class="min-w-0 break-words"><b class="font-medium text-slate-900 dark:text-white">{{ n.evento_parola }}</b> · {{ n.amministratore }}</span>
-                        <span class="min-w-0 break-words text-xs text-slate-600 dark:text-slate-400">{{ n.estremi ?? '—' }}<template v-if="n.annullata_motivo"> · annullata: «{{ n.annullata_motivo }}»</template></span>
+                        <span class="min-w-0 break-words text-xs text-slate-600 dark:text-slate-400">{{ n.estremi ?? '—' }}<template v-if="n.annullata_motivo"> · anulada: «{{ n.annullata_motivo }}»</template></span>
                         <span><span :class="[BADGE, CLASSI_DEL_BADGE[n.stato === 'confermata' ? 'verde' : n.stato === 'proposta' ? 'blu' : 'rosso']]">{{ n.stato_parola }}</span></span>
                         <span class="flex gap-2 md:justify-end">
                             <button v-if="r.puo.registrare && n.stato !== 'annullata'" type="button" class="text-xs font-medium underline underline-offset-2" data-testid="annulla-la-riga"
-                                @click="daAnnullare = n; motivo = ''; erroreMotivo = ''">Annulla</button>
+                                @click="daAnnullare = n; motivo = ''; erroreMotivo = ''">Anular</button>
                         </span>
                     </li>
-                    <li v-if="r.nomine.length === 0" class="px-4 py-5 text-center text-sm text-slate-500 dark:text-slate-400">Ancora nessuna riga.</li>
+                    <li v-if="r.nomine.length === 0" class="px-4 py-5 text-center text-sm text-slate-500 dark:text-slate-400">Todavía no hay ninguna línea.</li>
                 </ul>
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p class="text-xs text-slate-600 dark:text-slate-400">Le date della nomina e della revoca di ciascun amministratore, e gli estremi del decreto se c'è (art. 1130 n. 7 c.c.).
-                        Finché non la confermi, una riga proposta non va nella stampa.</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Las fechas de nombramiento y revocación de cada administrador y los datos del decreto si existe (art. 1130 n. 7 c.c.).
+                        Mientras no la confirmes, una línea propuesta no se incluye en la impresión.</p>
                     <button v-if="r.puo.registrare && !r.senza_la_nomina_in_corso" type="button" :class="PULSANTE" data-testid="riga-a-mano"
-                        @click="finestraNomina = { modo: 'nuova', riga: null }">Una riga a mano</button>
+                        @click="finestraNomina = { modo: 'nuova', riga: null }">Añadir línea manualmente</button>
                 </div>
             </section>
         </div>
@@ -236,12 +236,12 @@ const linguetta = (attiva: boolean) => ['h-9 rounded-md px-3 text-sm font-medium
             :rotta="finestraNomina?.modo === 'correggi' && finestraNomina.riga ? rottaDellaRiga(finestraNomina.riga) : r.rotte.nomine" />
         <Dialog :open="daAnnullare !== null" @update:open="(a: boolean) => { if (!a) daAnnullare = null; }">
             <DialogContent class="top-[5vh] translate-y-0 sm:max-w-md" data-testid="finestra-annulla-riga">
-                <DialogHeader><DialogTitle>Annulla la riga</DialogTitle>
-                    <DialogDescription>{{ daAnnullare?.evento_parola }} · {{ daAnnullare?.amministratore }}, dal {{ giorno(daAnnullare?.dal) }}. Resta nel registro, annullata, con il perché.</DialogDescription></DialogHeader>
-                <Textarea v-model="motivo" rows="2" class="min-h-[60px] resize-none text-sm" placeholder="Perché la annulli" data-testid="motivo-riga" />
+                <DialogHeader><DialogTitle>Anular la línea</DialogTitle>
+                    <DialogDescription>{{ daAnnullare?.evento_parola }} · {{ daAnnullare?.amministratore }}, desde el {{ giorno(daAnnullare?.dal) }}. Permanece en el registro, anulada, con el motivo.</DialogDescription></DialogHeader>
+                <Textarea v-model="motivo" rows="2" class="min-h-[60px] resize-none text-sm" placeholder="Por qué la anulas" data-testid="motivo-riga" />
                 <InputError :message="erroreMotivo" />
-                <div class="flex justify-end gap-2"><Button variant="outline" @click="daAnnullare = null">Chiudi</Button>
-                    <Button variant="destructive" :disabled="!motivo.trim()" data-testid="conferma-annulla-riga" @click="annulla">Annulla la riga</Button></div>
+                <div class="flex justify-end gap-2"><Button variant="outline" @click="daAnnullare = null">Cerrar</Button>
+                    <Button variant="destructive" :disabled="!motivo.trim()" data-testid="conferma-annulla-riga" @click="annulla">Anular la línea</Button></div>
             </DialogContent>
         </Dialog>
         <RegistroDeiVerbaliGuide v-model:open="mostraGuida" />

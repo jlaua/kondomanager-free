@@ -36,28 +36,28 @@ const flashMessage = computed(() => page.props.flash.message);
 
 // Breadcrumbs testuali per il nuovo componente Header
 const headerBreadcrumbs = computed(() => [
-  { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-  { title: 'Struttura', href: '#' },
-  { title: 'Risorse e Fondi' }
+  { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+  { title: 'Estructura', href: '#' },
+  { title: 'Cajas y Fondos' }
 ]);
 
 // Configurazione della guida per Risorse e Fondi
 const pageGuides = [
   {
-    title: 'Conti Correnti',
-    description: 'Scrivi con cura l\'IBAN e i dati della banca: l\'IBAN si può mettere nelle lettere, per il bonifico, e compare nella distinta dei pagamenti.',
+    title: 'Cuentas Corrientes',
+    description: 'Escribe con cuidado el IBAN/CCI y los datos del banco: el número de cuenta se puede incluir en las comunicaciones para transferencias y aparece en los comprobantes de pago.',
     icon: Landmark,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Fondi e Riserve',
-    description: 'Oltre al conto principale, puoi gestire casse contanti o fondi accantonati (es. Fondo TFR Portiere o Fondo Morosità).',
+    title: 'Fondos y Reservas',
+    description: 'Además de la cuenta principal, puedes gestionar cajas de efectivo o fondos reservados (ej. Fondo laboral o Fondo de morosidad).',
     icon: Wallet,
     colorVariant: 'emerald' as const
   },
   {
-    title: 'Saldi Iniziali',
-    description: 'Assicurati di inserire il saldo di partenza corretto per ogni risorsa per garantire la quadratura perfetta tra software e banca.',
+    title: 'Saldos Iniciales',
+    description: 'Asegúrate de ingresar el saldo inicial correcto para cada cuenta para garantizar el cuadre exacto entre el sistema y el banco.',
     icon: ShieldCheck,
     colorVariant: 'amber' as const
   }
@@ -65,7 +65,7 @@ const pageGuides = [
 </script>
 
 <template>
-  <Head title="Elenco risorse e fondi" />
+  <Head title="Listado de cajas y fondos" />
 
   <GestionaleLayout>
 
@@ -73,8 +73,8 @@ const pageGuides = [
       
       <PageHeaderGuide
         :storia="{ tipo: 'casse', id: props.condominio.id }"
-        page-title="Risorse e fondi"
-        page-subtitle="Configura i conti bancari, le casse e i fondi del condominio. Una corretta impostazione è la base per una tesoreria sana."
+        page-title="Cajas y fondos"
+        page-subtitle="Configura las cuentas bancarias, las cajas y los fondos del condominio. Una correcta configuración es la base para una tesorería ordenada."
         :guides="pageGuides"
         :breadcrumbs="headerBreadcrumbs"
         :video-url="null /* 'https://youtube.com/...' */"

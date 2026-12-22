@@ -32,10 +32,10 @@ const props = defineProps<{
 
 const righe = computed(() => props.righeAQuotaZero ?? []);
 const unaSola = computed(() => righe.value.length === 1);
-const titoloRiquadro = computed(() => unaSola.value ? '1 riga di proprietà chiusa con quota 0 %' : `${righe.value.length} righe di proprietà chiuse con quota 0 %`);
+const titoloRiquadro = computed(() => unaSola.value ? '1 registro de propiedad cerrado con participación 0 %' : `${righe.value.length} registros de propiedad cerrados con participación 0 %`);
 const codaRiquadro = computed(() => unaSola.value
-  ? ', seguita da un altro proprietario: nei suoi giorni nessuno paga per quell\'unità.'
-  : ', seguite da un altro proprietario: nei loro giorni nessuno paga per quelle unità.');
+  ? ', seguido por otro propietario: durante esos días nadie paga por esa unidad.'
+  : ', seguidos por otro propietario: durante esos días nadie paga por esas unidades.');
 
 const { generatePath } = usePermission();
 
@@ -46,27 +46,27 @@ const flashMessage = computed(() => page.props.flash.message);
 
 // Breadcrumbs testuali per il componente Header
 const headerBreadcrumbs = computed(() => [
-  { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-  { title: 'Unità Immobiliari' }
+  { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+  { title: 'Unidades Inmobiliarias' }
 ]);
 
 // Configurazione della guida
 const pageGuides = [
   {
-    title: 'Anagrafica immobile',
-    description: 'Registra i dati catastali e le informazioni principali degli appartamenti, box e locali commerciali che compongono il condominio.',
+    title: 'Registro del inmueble',
+    description: 'Registra los datos catastrales y la información principal de los departamentos, estacionamientos y locales comerciales que componen el condominio.',
     icon: Home,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Date di competenza',
-    description: 'Le date di inizio e fine di ogni titolare entrano nel riparto: chi esce paga fino al suo ultimo giorno, chi entra dal primo. Una riga di proprietà chiusa a quota 0 % lascia i suoi giorni senza pagante: se compare nel riquadro sopra l\'elenco, aprila dallo storico. Un cambio di proprietà o inquilino si registra da «Registra passaggio».',
+    title: 'Fechas de vigencia',
+    description: 'Las fechas de inicio y fin de cada titular entran en el prorrateo: quien sale paga hasta su último día, quien entra desde el primero. Un registro de propiedad cerrado al 0 % deja sus días sin pagador: si aparece en el recuadro superior, ábrelo desde el historial. Un cambio de propietario o inquilino se registra en «Registrar traspaso».',
     icon: UsersRound,
     colorVariant: 'amber' as const
   },
   {
-    title: 'Associazione Tabelle',
-    description: 'Ogni unità sarà successivamente collegata alle tabelle millesimali per permettere al motore contabile di ripartire correttamente le spese.',
+    title: 'Asociación de Tablas',
+    description: 'Cada unidad se vinculará posteriormente a las tablas de alícuotas para permitir que el motor contable distribuya correctamente los gastos.',
     icon: LinkIcon,
     colorVariant: 'emerald' as const
   }
@@ -74,7 +74,7 @@ const pageGuides = [
 </script>
 
 <template>
-  <Head title="Elenco immobili" />
+  <Head title="Listado de inmuebles" />
 
   <GestionaleLayout>
 
@@ -85,8 +85,8 @@ const pageGuides = [
     <div class="px-6 py-8 space-y-4">
       
       <PageHeaderGuide
-        page-title="Unità Immobiliari"
-        page-subtitle="Gestisci l'anagrafica fisica del condominio. Aggiungi le unità immobiliari e preparati ad assegnare i soggetti."
+        page-title="Unidades Inmobiliarias"
+        page-subtitle="Gestiona el registro físico del condominio. Agrega las unidades inmobiliarias y prepárate para asignar a los titulares."
         :guides="pageGuides"
         :breadcrumbs="headerBreadcrumbs"
         :video-url="null /* 'https://youtube.com/...' */"
@@ -109,10 +109,10 @@ const pageGuides = [
               <table class="w-full text-[13px]">
                 <thead>
                   <tr class="text-left text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    <th class="px-2 py-1.5 whitespace-nowrap">Unità</th>
+                    <th class="px-2 py-1.5 whitespace-nowrap">Unidad</th>
                     <th class="px-2 py-1.5 whitespace-nowrap">Persona</th>
-                    <th class="px-2 py-1.5 whitespace-nowrap">Periodo</th>
-                    <th class="px-2 py-1.5 whitespace-nowrap text-right">Giorni che nessuno paga</th>
+                    <th class="px-2 py-1.5 whitespace-nowrap">Período</th>
+                    <th class="px-2 py-1.5 whitespace-nowrap text-right">Días sin pagador</th>
                     <th class="px-2 py-1.5"></th>
                   </tr>
                 </thead>
@@ -123,18 +123,18 @@ const pageGuides = [
                     <td class="px-2 py-1.5 whitespace-nowrap">{{ riga.periodo }}</td>
                     <td class="px-2 py-1.5 text-right tabular-nums">{{ riga.giorni }}</td>
                     <td class="px-2 py-1.5 text-right whitespace-nowrap">
-                      <Link :href="riga.url_storico" class="text-indigo-600 dark:text-indigo-400 hover:underline">Apri lo storico</Link>
+                      <Link :href="riga.url_storico" class="text-indigo-600 dark:text-indigo-400 hover:underline">Abrir historial</Link>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <details class="text-[13px] text-slate-600 dark:text-slate-400">
-              <summary class="cursor-pointer text-indigo-600 dark:text-indigo-400">Perché ci sono</summary>
+              <summary class="cursor-pointer text-indigo-600 dark:text-indigo-400">Por qué aparecen</summary>
               <ul class="mt-1.5 list-disc space-y-1 pl-5">
-                <li>Nelle versioni fino alla 1.10 il programma non accettava due proprietari al 100 % sulla stessa unità, anche in periodi diversi.</li>
-                <li>Per andare avanti si abbassava a 0 % chi aveva venduto.</li>
-                <li>Oggi il controllo è giorno per giorno: la quota giusta si può rimettere.</li>
+                <li>En versiones hasta la 1.10 el programa no aceptaba dos propietarios al 100 % en la misma unidad, incluso en períodos distintos.</li>
+                <li>Para continuar, se bajaba a 0 % a quien había vendido.</li>
+                <li>Hoy el control es día por día: se puede restablecer el porcentaje correcto.</li>
               </ul>
             </details>
           </div>

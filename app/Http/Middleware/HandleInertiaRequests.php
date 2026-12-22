@@ -52,6 +52,9 @@ class HandleInertiaRequests extends Middleware
             // Dati per Vue I18n
             'locale' => app()->getLocale(),
 
+            // Traducciones de interfaz administrables desde base de datos, según el idioma activo
+            'ui_traducciones' => fn () => \App\Models\TraduccionInterfaz::mapa(app()->getLocale()),
+
             // Configuración regional y tributaria administrable (Perú por defecto)
             'regional_tax' => function () {
                 try {

@@ -75,6 +75,16 @@ Route::middleware('auth')->group(function () {
             ->name('impostazioni.regionale');
         Route::put('impostazioni/regionale', [\App\Http\Controllers\Impostazioni\ImpostazioniRegionaliController::class, 'update'])
             ->name('impostazioni.regionale.update');
+
+        // Traducciones de interfaz administrables desde base de datos
+        Route::get('impostazioni/traducciones', [\App\Http\Controllers\Impostazioni\TraduccionesInterfazController::class, 'index'])
+            ->name('impostazioni.traducciones.index');
+        Route::post('impostazioni/traducciones', [\App\Http\Controllers\Impostazioni\TraduccionesInterfazController::class, 'store'])
+            ->name('impostazioni.traducciones.store');
+        Route::put('impostazioni/traducciones/{traduccion}', [\App\Http\Controllers\Impostazioni\TraduccionesInterfazController::class, 'update'])
+            ->name('impostazioni.traducciones.update');
+        Route::delete('impostazioni/traducciones/{traduccion}', [\App\Http\Controllers\Impostazioni\TraduccionesInterfazController::class, 'destroy'])
+            ->name('impostazioni.traducciones.destroy');
     });
 
     // I modelli delle lettere ai condòmini (1.12.0-beta.4), da «Impostazioni → Stampe»: li vede chi entra nel pannello, come nella finestra

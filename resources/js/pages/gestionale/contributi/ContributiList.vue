@@ -54,27 +54,27 @@ const percentuale = (v: Voce) =>
   v.importo_cents > 0 ? Math.min(100, Math.round((v.coperto_cents / v.importo_cents) * 100)) : 0;
 
 const headerBreadcrumbs = computed(() => [
-  { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-  { title: 'Struttura', href: '#' },
-  { title: 'Già versato', href: '#' },
+  { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+  { title: 'Estructura', href: '#' },
+  { title: 'Ya pagado', href: '#' },
 ]);
 
 const guide = [
   {
-    title: 'Quando serve',
-    description: 'Se il condominio arriva da un altro gestionale portandosi un accantonamento già raccolto, registralo qui: il riparto chiederà solo la differenza.',
+    title: 'Cuándo se usa',
+    description: 'Si el condominio migra desde otro sistema trayendo una provisión ya recaudada, regístrala aquí: el reparto cobrará solo la diferencia.',
     icon: Wallet,
     colorVariant: 'emerald' as const,
   },
   {
-    title: 'Quali voci vedi qui',
-    description: 'Solo le voci marcate "da esercizio precedente" al momento della creazione. Non trovi quella che cerchi? Aprila nel piano dei conti e attiva l\'opzione.',
+    title: 'Qué partidas ves aquí',
+    description: 'Solo las partidas marcadas como "de ejercicio anterior" al momento de crearlas. ¿No encuentras la que buscas? Ábrela en el plan de cuentas y activa la opción.',
     icon: ListFilter,
     colorVariant: 'blue' as const,
   },
   {
-    title: 'Effetto sul riparto',
-    description: 'Una volta registrato il già versato, il piano rate per quella voce chiede automaticamente solo il residuo — nessun ricalcolo manuale.',
+    title: 'Efecto en el reparto',
+    description: 'Una vez registrado lo ya pagado, el plan de cuotas para esa partida cobra automáticamente solo el saldo restante — sin recálculos manuales.',
     icon: Scale,
     colorVariant: 'amber' as const,
   },
@@ -82,14 +82,14 @@ const guide = [
 </script>
 
 <template>
-  <Head title="Già versato" />
+  <Head title="Ya pagado" />
 
   <GestionaleLayout>
     <div class="px-6 py-8 space-y-6">
 
       <PageHeaderGuide
-        page-title="Già versato per voce di spesa"
-        page-subtitle="Quanto i condòmini hanno versato prima che la spesa venga ripartita"
+        page-title="Ya pagado por partida de gasto"
+        page-subtitle="Cuánto han pagado los propietarios antes de que el gasto sea repartido"
         :guides="guide"
         :breadcrumbs="headerBreadcrumbs"
         :condominio="condominio"
@@ -101,7 +101,7 @@ const guide = [
           punti in cui serve.
         -->
         <template #actions>
-          <PulsanteGuida testo="Guida completa" @click="mostraGuida = true" />
+          <PulsanteGuida testo="Guía completa" @click="mostraGuida = true" />
         </template>
       </PageHeaderGuide>
 
@@ -114,16 +114,16 @@ const guide = [
 
             <div class="relative max-w-sm">
               <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <Input v-model="search" placeholder="Cerca una voce di spesa..." class="pl-9 h-10" />
+              <Input v-model="search" placeholder="Buscar una partida de gasto..." class="pl-9 h-10" />
             </div>
 
             <div class="bg-white dark:bg-slate-900 border rounded-2xl overflow-hidden overflow-x-auto dark:border-slate-800">
               <table class="w-full text-sm min-w-[640px]">
                 <thead>
                   <tr class="text-xs uppercase tracking-wide text-slate-400 border-b bg-slate-50/60 dark:bg-slate-800/40">
-                    <th class="text-left px-6 py-3 font-bold">Voce di spesa</th>
-                    <th class="text-right px-3 py-3 font-bold">Importo</th>
-                    <th class="text-left px-6 py-3 font-bold w-56">Già versato</th>
+                    <th class="text-left px-6 py-3 font-bold">Partida de gasto</th>
+                    <th class="text-right px-3 py-3 font-bold">Importe</th>
+                    <th class="text-left px-6 py-3 font-bold w-56">Ya pagado</th>
                     <th class="px-6 py-3"></th>
                   </tr>
                 </thead>
@@ -146,10 +146,10 @@ const guide = [
                             {{ euro(v.coperto_cents) }}
                           </span>
                           <span class="text-xs text-slate-400">
-                            su {{ v.unita_coperte }} {{ v.unita_coperte === 1 ? 'unità' : 'unità' }}
+                            en {{ v.unita_coperte }} {{ v.unita_coperte === 1 ? 'unidad' : 'unidades' }}
                           </span>
                         </div>
-                        <div v-if="v.vale_per" class="text-xs text-slate-500 dark:text-slate-400 mb-1">Vale per: {{ v.vale_per }}</div>
+                        <div v-if="v.vale_per" class="text-xs text-slate-500 dark:text-slate-400 mb-1">Aplica para: {{ v.vale_per }}</div>
                         <div class="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                           <div class="h-full bg-emerald-500 rounded-full transition-all"
                             :style="{ width: percentuale(v) + '%' }"></div>
@@ -157,7 +157,7 @@ const guide = [
                       </div>
                       <div v-else class="flex items-center gap-2 text-xs text-slate-400">
                         <Circle class="w-3.5 h-3.5 shrink-0" />
-                        Nessun versamento registrato
+                        Ningún pago registrado
                       </div>
                     </td>
                     <td class="px-6 py-3 text-right">
@@ -165,13 +165,13 @@ const guide = [
                         :href="generatePath('gestionale/:condominio/contributi/:conto', {
                           condominio: condominio.id, conto: v.id })"
                         class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:gap-2.5 transition-all">
-                        Gestisci <ArrowRight class="w-3.5 h-3.5" />
+                        Gestionar <ArrowRight class="w-3.5 h-3.5" />
                       </Link>
                     </td>
                   </tr>
                   <tr v-if="filtrate.length === 0">
                     <td colspan="4" class="px-6 py-12 text-center text-slate-400 text-sm">
-                      Nessuna voce di spesa trovata
+                      No se encontraron partidas de gasto
                     </td>
                   </tr>
                 </tbody>

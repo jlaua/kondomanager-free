@@ -43,28 +43,28 @@ const page = usePage<{ flash: { message?: Flash } }>();
 const flashMessage = computed(() => page.props.flash.message);
 
 const breadcrumbs = computed<BreadcrumbItem[]>(() => [
-  { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+  { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
   { title: props.condominio.nome, href: '#' },
-  { title: 'Immobili', href: generatePath('gestionale/:condominio/immobili', { condominio: props.condominio.id }) },
-  { title: 'Nuovo Immobile', href: '#' },
+  { title: 'Inmuebles', href: generatePath('gestionale/:condominio/immobili', { condominio: props.condominio.id }) },
+  { title: 'Nuevo Inmueble', href: '#' },
 ]);
 
 const pageGuides = computed(() => [
   {
-    title: 'Dati Identificativi',
-    description: "Definisci il nome, la tipologia e l'ubicazione fisica all'interno del complesso.",
+    title: 'Datos Identificativos',
+    description: "Define el nombre, el tipo y la ubicación física dentro del complejo.",
     icon: Home,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Caratteristiche Fisiche',
-    description: "Inserisci piano, interno e consistenza (vani/superficie) per i riparti millesimali.",
+    title: 'Características Físicas',
+    description: "Ingresa piso, interior y medidas (ambientes/superficie) para los prorrateos de alícuotas.",
     icon: Info,
     colorVariant: 'emerald' as const
   },
   {
-    title: 'Dati Catastali',
-    description: "Informazioni legali necessarie per l'Anagrafe Condominiale e i modelli fiscali.",
+    title: 'Datos Catastrales / Registrales',
+    description: "Información registral necesaria para el padrón del condominio y reportes tributarios.",
     icon: Hash,
     colorVariant: 'amber' as const
   }
@@ -126,18 +126,18 @@ const submit = (associa: boolean = false) => {
 </script>
 
 <template>
-  <Head title="Crea nuovo immobile" />
+  <Head title="Crear nuevo inmueble" />
 
   <GestionaleLayout>
     <div class="px-6 py-8 space-y-6">
 
       <PageHeaderGuide
-        page-title="Nuovo immobile"
-        :page-subtitle="`Registrazione unità immobiliare per: ${props.condominio.nome}`"
+        page-title="Nuevo inmueble"
+        :page-subtitle="`Registro de unidad inmobiliaria para: ${props.condominio.nome}`"
         :guides="pageGuides"
         :breadcrumbs="breadcrumbs"
         :back-url="generatePath('gestionale/:condominio/immobili', { condominio: props.condominio.id })"
-        back-text="Torna all'elenco"
+        back-text="Volver al listado"
       >
       </PageHeaderGuide>
 
@@ -149,17 +149,17 @@ const submit = (associa: boolean = false) => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Ubicazione e tipologia</CardTitle>
-            <CardDescription>Definisci come l'unità è posizionata nel complesso.</CardDescription>
+            <CardTitle class="text-base font-semibold">Ubicación y tipo</CardTitle>
+            <CardDescription>Define cómo está ubicada la unidad dentro del complejo.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-6">
               <div class="sm:col-span-3">
-                <Label for="nome">Nome immobile</Label>
+                <Label for="nome">Nombre del inmueble</Label>
                 <Input 
                   id="nome" 
                   v-model="form.nome" 
-                  placeholder="es. Interno 1A" 
+                  placeholder="ej. Dpto. 101" 
                   class="mt-1 bg-white dark:bg-slate-950" 
                   v-on:focus="form.clearErrors('nome')" 
                 />
@@ -167,11 +167,11 @@ const submit = (associa: boolean = false) => {
               </div>
 
               <div class="sm:col-span-3">
-                <Label for="tipologia">Tipologia</Label>
+                <Label for="tipologia">Tipo</Label>
                 <v-select 
                   class="mt-1 bg-white dark:bg-slate-950 text-sm"
                   :options="tipologie" label="nome" v-model="form.tipologia_id"
-                  :reduce="(t: TipologiaImmobile) => t.id" placeholder="Seleziona..."
+                  :reduce="(t: TipologiaImmobile) => t.id" placeholder="Seleccionar..."
                   @update:modelValue="form.clearErrors('tipologia_id')" 
                 />
                 <InputError :message="form.errors.tipologia_id" />
@@ -187,11 +187,11 @@ const submit = (associa: boolean = false) => {
               />
 
               <div class="sm:col-span-6">
-                <Label for="descrizione">Descrizione</Label>
+                <Label for="descrizione">Descripción</Label>
                 <Input 
                 id="descrizione" 
                 v-model="form.descrizione" 
-                placeholder="es. Appartamento trilocale vista parco" 
+                placeholder="ej. Departamento de 3 ambientes con vista al parque" 
                 class="mt-1 bg-white dark:bg-slate-950" 
                 v-on:focus="form.clearErrors('descrizione')"
                 />
@@ -199,25 +199,25 @@ const submit = (associa: boolean = false) => {
               </div>
 
               <div class="sm:col-span-3">
-                <Label for="palazzina">Palazzina</Label>
+                <Label for="palazzina">Torre / Bloque</Label>
                 <v-select 
                   class="mt-1 bg-white dark:bg-slate-950 text-sm" 
                   :options="palazzine" label="name" 
                   v-model="form.palazzina_id" 
                   :reduce="(p: Palazzina) => p.id" 
-                  placeholder="Associa palazzina..." 
+                  placeholder="Asociar torre / bloque..." 
                 />
                 <InputError :message="form.errors.palazzina_id" />
               </div>
 
               <div class="sm:col-span-3">
-                <Label for="scala">Scala</Label>
+                <Label for="scala">Escalera / Ala</Label>
                 <v-select 
                   class="mt-1 bg-white dark:bg-slate-950 text-sm" 
                   :options="scale" 
                   label="name" 
                   v-model="form.scala_id" 
-                  :reduce="(s: Scala) => s.id" placeholder="Associa scala..." 
+                  :reduce="(s: Scala) => s.id" placeholder="Asociar escalera / ala..." 
                 />
                 <InputError :message="form.errors.scala_id" />
               </div>
@@ -227,28 +227,28 @@ const submit = (associa: boolean = false) => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Dettagli strutturali</CardTitle>
-            <CardDescription>Caratteristiche fisiche e note interne.</CardDescription>
+            <CardTitle class="text-base font-semibold">Detalles estructurales</CardTitle>
+            <CardDescription>Características físicas y notas internas.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-8">
               <div class="sm:col-span-2">
-                <Label for="interno">Interno</Label>
+                <Label for="interno">Interior / Dpto.</Label>
                 <Input 
                   id="interno" 
                   v-model="form.interno" 
-                  placeholder="es. 10" 
+                  placeholder="ej. 101" 
                   class="mt-1 bg-white dark:bg-slate-950" 
                   v-on:focus="form.clearErrors('interno')"
                 />
                 <InputError :message="form.errors.interno" />
               </div>
               <div class="sm:col-span-2">
-                <Label for="piano">Piano</Label>
+                <Label for="piano">Piso</Label>
                 <Input 
                   id="piano"
                   v-model="form.piano" 
-                  placeholder="es. T, 1, 2..." 
+                  placeholder="ej. PB, 1, 2..." 
                   class="mt-1 bg-white dark:bg-slate-950" 
                 />
                 <InputError :message="form.errors.piano" />
@@ -258,28 +258,28 @@ const submit = (associa: boolean = false) => {
                 <Input 
                   id="superficie" 
                   v-model="form.superficie" 
-                  placeholder="es. 90" 
+                  placeholder="ej. 90" 
                   class="mt-1 bg-white dark:bg-slate-950" 
                 />
                 <InputError :message="form.errors.superficie" />
               </div>
               <div class="sm:col-span-2">
-                <Label for="numero_vani">Numero vani</Label>
+                <Label for="numero_vani">Número de ambientes</Label>
                 <Input 
                   id="numero_vani" 
                   v-model="form.numero_vani"
-                  placeholder="es. 5" 
+                  placeholder="ej. 5" 
                   class="mt-1 bg-white dark:bg-slate-950" 
                 />
                 <InputError :message="form.errors.numero_vani" />
               </div>
 
               <div class="sm:col-span-8">
-                <Label for="note">Note riservate</Label>
+                <Label for="note">Notas reservadas</Label>
                 <Textarea 
                   id="note" 
                   v-model="form.note" 
-                  placeholder="Note visibili solo agli amministratori..." 
+                  placeholder="Notas visibles solo para los administradores..." 
                   class="mt-1 bg-white dark:bg-slate-950"
                 />
                 <InputError :message="form.errors.note" />
@@ -290,72 +290,72 @@ const submit = (associa: boolean = false) => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-              <CardTitle class="text-base font-semibold">Identificativi catastali</CardTitle>
-              <CardDescription>Dati catastali dell'unità immobiliare.</CardDescription>
+              <CardTitle class="text-base font-semibold">Datos catastrales / registrales</CardTitle>
+              <CardDescription>Datos registrales y tributarios de la unidad.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             <div class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-4">
               <div class="sm:col-span-3 font-sans">
-                <Label for="comune_catasto">Comune catastale</Label>
+                <Label for="comune_catasto">Distrito / Ubicación</Label>
                 <div class="mt-1 flex items-center gap-2">
                   <Input 
                     id="comune_catasto" 
                     v-model="form.comune_catasto" 
                     class="bg-white dark:bg-slate-950" 
-                    placeholder="es. Milano, Roma..."
+                    placeholder="ej. Miraflores, San Isidro..."
                   />
                   <CercaComune @scelto="comuneScelto" />
                 </div>
                 <InputError :message="form.errors.comune_catasto" />
               </div>
               <div class="sm:col-span-1 font-sans">
-                <Label for="codice_catasto">Codice</Label>
+                <Label for="codice_catasto">Código</Label>
                 <Input 
                   id="codice_catasto" 
                   v-model="form.codice_catasto" 
                   class="mt-1 bg-white dark:bg-slate-950" 
-                  placeholder="es. H501"
+                  placeholder="ej. 150122"
                 />
                 <InputError :message="form.errors.codice_catasto" />
               </div>
               
               <div class="sm:col-span-1 font-sans">
-                <Label for="sezione_catasto">Sezione</Label>
+                <Label for="sezione_catasto">Sección</Label>
                 <Input 
                   id="sezione_catasto" 
                   v-model="form.sezione_catasto" 
                   class="mt-1 bg-white dark:bg-slate-950" 
-                  placeholder="es. A, B..."
+                  placeholder="ej. A, B..."
                 />
                 <InputError :message="form.errors.sezione_catasto" />
               </div>
               <div class="sm:col-span-1 font-sans">
-                <Label for="foglio_catasto">Foglio</Label>
+                <Label for="foglio_catasto">Partida</Label>
                 <Input 
                   id="foglio_catasto" 
                   v-model="form.foglio_catasto" 
                   class="mt-1 bg-white dark:bg-slate-950" 
-                  placeholder="es. 123"
+                  placeholder="ej. 12345678"
                 />
                 <InputError :message="form.errors.foglio_catasto" />
               </div>
               <div class="sm:col-span-1 font-sans">
-                <Label for="particella_catasto">Particella</Label>
+                <Label for="particella_catasto">Lote</Label>
                 <Input 
                   id="particella_catasto" 
                   v-model="form.particella_catasto" 
                   class="mt-1 bg-white dark:bg-slate-950" 
-                  placeholder="es. 1234"
+                  placeholder="ej. 12"
                 />
                 <InputError :message="form.errors.particella_catasto" />
               </div>
               <div class="sm:col-span-1 font-sans">
-                <Label for="subalterno_catasto">Subalterno</Label>
+                <Label for="subalterno_catasto">Sublote</Label>
                 <Input 
                   id="subalterno_catasto" 
                   v-model="form.subalterno_catasto" 
                   class="mt-1 bg-white dark:bg-slate-950" 
-                  placeholder="es. 12345"
+                  placeholder="ej. 01"
                 />
                 <InputError :message="form.errors.subalterno_catasto" />
               </div>
@@ -368,7 +368,7 @@ const submit = (associa: boolean = false) => {
               :href="generatePath('gestionale/:condominio/immobili', { condominio: props.condominio.id })"
               class="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
-              Annulla
+              Cancelar
             </Link>
 
             <Button
@@ -380,7 +380,7 @@ const submit = (associa: boolean = false) => {
             >
               <LoaderCircle v-if="form.processing && associaAnagrafiche" class="h-4 w-4 animate-spin" />
               <Users v-else class="h-3.5 w-3.5" />
-              Salva e associa le anagrafiche
+              Guardar y asociar titulares
             </Button>
 
             <Button
@@ -390,7 +390,7 @@ const submit = (associa: boolean = false) => {
             >
               <LoaderCircle v-if="form.processing && !associaAnagrafiche" class="h-4 w-4 animate-spin" />
               <Plus v-else class="h-3.5 w-3.5" />
-              Salva Immobile
+              Guardar Inmueble
             </Button>
         </div>
 

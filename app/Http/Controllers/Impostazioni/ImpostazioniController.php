@@ -33,6 +33,7 @@ class ImpostazioniController extends Controller
     public const SCHEDE = [
         'generali'      => Permission::MANAGE_GENERAL_SETTINGS,
         'regionale'     => Role::AMMINISTRATORE,
+        'traducciones'  => Role::AMMINISTRATORE,
         'registro'      => Permission::VIEW_REGISTRO_MODIFICHE,
         'stampe'        => Permission::MANAGE_GENERAL_SETTINGS,
         'assemblee'     => Role::AMMINISTRATORE,

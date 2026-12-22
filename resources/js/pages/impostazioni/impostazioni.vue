@@ -9,7 +9,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue'
 import Heading from '@/components/Heading.vue'
 import { ref, computed } from 'vue'
-import { Users, Settings, DatabaseBackup, RefreshCw, Timer, Mail, Activity, Printer, Heart, Server, History, Gavel, Globe } from 'lucide-vue-next'
+import { Users, Settings, DatabaseBackup, RefreshCw, Timer, Mail, Activity, Printer, Heart, Server, History, Gavel, Globe, Languages } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { trans } from 'laravel-vue-i18n';
@@ -81,6 +81,13 @@ const apps = computed(() => [
     logo: Globe,
     desc: 'País, moneda (S/ PEN), RUC/DNI, IGV y módulos fiscales opcionales.',
     href: "/impostazioni/regionale",
+    highlight: true,
+  }] : []),
+  ...(mostra('traducciones') ? [{
+    name: 'Traducciones de interfaz',
+    logo: Languages,
+    desc: 'Diccionario administrable desde base de datos para textos de pantallas según el idioma.',
+    href: "/impostazioni/traducciones",
     highlight: true,
   }] : []),
   ...(mostra('registro') ? [{

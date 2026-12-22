@@ -116,11 +116,11 @@ watch(() => rete.foto.value.esiti, (esiti) => {
         if (risposteViste.has(r.gesto)) continue;
         risposteViste.add(r.gesto);
         if (r.esito === 'rifiutato' && r.messaggio) nuovi.push({ tipo: 'errore', testo: r.messaggio });
-        else if (r.esito === 'in_conflitto') nuovi.push({ tipo: 'avviso', testo: r.messaggio ?? 'Due versioni: scegli quale tenere.' });
+        else if (r.esito === 'in_conflitto') nuovi.push({ tipo: 'avviso', testo: r.messaggio ?? 'Dos versiones: elige cuál conservar.' });
         else if (r.esito === 'applicato' && r.messaggio && !r.messaggio.startsWith('Era già così')) nuovi.push({ tipo: 'avviso', testo: r.messaggio });
         const nuova = r.numeri?.assemblea_nuova_id;
         if (typeof nuova === 'number') {
-            nuovi.push({ tipo: 'info', testo: 'L\'assemblea è rinviata e riconvocata.', link: { testo: 'Apri la nuova assemblea',
+            nuovi.push({ tipo: 'info', testo: 'La asamblea ha sido aplazada y reconvocada.', link: { testo: 'Abrir la nueva asamblea',
                 url: route(generateRoute('gestionale.assemblee.show'), { condominio: props.condominio.id, assemblea: nuova }) } });
         }
     }
@@ -170,8 +170,8 @@ function stampaIlProspetto() {
     if (vista.value.rotte.prospetto) globalThis.open?.(vista.value.rotte.prospetto, '_blank', 'noopener');
 }
 /** Il foglio con quello che c'è non sa dei gesti ancora in coda: finché partono resta spento, e dice perché. */
-const gestiCheStannoPartendo = computed(() => (inCoda.value.length === 0 ? null : inCoda.value.length === 1 ? '1 gesto sta ancora partendo'
-    : `${inCoda.value.length} gesti stanno ancora partendo`));
+const gestiCheStannoPartendo = computed(() => (inCoda.value.length === 0 ? null : inCoda.value.length === 1 ? '1 acción todavía enviándose'
+    : `${inCoda.value.length} acciones todavía enviándose`));
 /** Il foglio stampato a sala aperta: da lì «Registra dal foglio della sala» riporta solo ciò che è scritto a mano dopo. */
 const foglioCompilatoAlle = computed(() => {
     const stampato = vista.value.foglio?.stampato_il;
@@ -233,14 +233,14 @@ const mostraGuida = ref(false);
 const apriDeserta = /[?&]deserta=1\b/.test(page.url ?? '');
 
 const breadcrumbs = computed(() => [
-    { title: 'Gestionale', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
-    { title: 'Assemblee', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
+    { title: 'Gestión', href: generatePath('gestionale/:condominio', { condominio: props.condominio.id }) },
+    { title: 'Asambleas', href: route(generateRoute('gestionale.assemblee.index'), { condominio: props.condominio.id }) },
     { title: vista.value.assemblea.nome, href: vista.value.rotte.assemblea },
     { title: 'La sala' },
 ]);
 const sottotitolo = computed(() => {
     const s = sedutaDelGesto.value;
-    return `${vista.value.assemblea.titolo}${s ? ` · ${s.convocazione === 'prima' ? 'prima' : 'seconda'} convocazione, ${giornoDellaSeduta(s.giorno)}` : ''}`;
+    return `${vista.value.assemblea.titolo}${s ? ` · ${s.convocazione === 'prima' ? 'primera' : 'segunda'} convocatoria, ${giornoDellaSeduta(s.giorno)}` : ''}`;
 });
 /** Una voce del menu «Vai a»: l'icona, il nome e la riga grigia sotto, come nel verbale. */
 const voceDiVaiA = 'flex cursor-pointer items-start gap-2 px-2 py-1.5 text-[13px]';
@@ -255,33 +255,33 @@ const linguetta = (attiva: boolean) => ['h-9 flex-1 rounded-md text-sm font-medi
     <GestionaleLayout>
         <div class="space-y-4 px-4 py-6 sm:px-6 sm:py-8">
             <PageHeaderGuide page-title="La sala" :page-subtitle="sottotitolo" :guides="cardDellaSala()" :breadcrumbs="(breadcrumbs as any)" :video-url="null" :condominio="condominio"
-                :condomini="condomini" condominio-fisso has-text-guide text-guide-title="Guida" una-fila @open-text-guide="mostraGuida = true">
+                :condomini="condomini" condominio-fisso has-text-guide text-guide-title="Guía" una-fila @open-text-guide="mostraGuida = true">
                 <template #actions>
                     <!-- «Vai a»: l'assemblea, il verbale e il registro in un menu solo, perché la testa resti su una riga, come nella pagina del verbale. -->
                     <DropdownMenu :modal="false">
                         <DropdownMenuTrigger as-child>
                             <button type="button" :class="pulsanteDellaTesta" data-testid="vai-a">
-                                <Compass class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" /> Vai a <ChevronDown class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+                                <Compass class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" /> Ir a <ChevronDown class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                             </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" class="w-64">
                             <DropdownMenuItem as-child :class="voceDiVaiA">
                                 <Link :href="vista.rotte.assemblea" data-testid="torna-all-assemblea">
                                     <ListChecks :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span data-testid="voce-vai-a"><span class="block">L'assemblea</span><span class="block text-xs text-slate-500 dark:text-slate-400">I sei passi</span></span>
+                                    <span data-testid="voce-vai-a"><span class="block">La asamblea</span><span class="block text-xs text-slate-500 dark:text-slate-400">Los seis pasos</span></span>
                                 </Link>
                             </DropdownMenuItem>
                             <!-- La pagina del verbale: la stessa discussione dei punti, che un segretario può tenere su un altro computer. -->
                             <DropdownMenuItem v-if="vista.rotte.verbale" as-child :class="voceDiVaiA">
                                 <Link :href="vista.rotte.verbale" data-testid="vai-al-verbale">
                                     <FileText :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span data-testid="voce-vai-a"><span class="block">Il verbale</span><span class="block text-xs text-slate-500 dark:text-slate-400">Il testo e la registrazione</span></span>
+                                    <span data-testid="voce-vai-a"><span class="block">El acta</span><span class="block text-xs text-slate-500 dark:text-slate-400">El texto y el registro</span></span>
                                 </Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem v-if="vista.rotte.registro" as-child :class="voceDiVaiA">
                                 <Link :href="vista.rotte.registro" data-testid="vai-al-registro">
                                     <DoorOpen :class="iconaDellaVoce" aria-hidden="true" />
-                                    <span data-testid="voce-vai-a"><span class="block">Il registro dei verbali</span><span class="block text-xs text-slate-500 dark:text-slate-400">I verbali di {{ condominio.nome }}</span></span>
+                                    <span data-testid="voce-vai-a"><span class="block">Registro de actas</span><span class="block text-xs text-slate-500 dark:text-slate-400">Las actas de {{ condominio.nome }}</span></span>
                                 </Link>
                             </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -292,30 +292,30 @@ const linguetta = (attiva: boolean) => ['h-9 flex-1 rounded-md text-sm font-medi
                         <DropdownMenuTrigger as-child>
                             <button type="button" :class="pulsanteDellaTesta" data-testid="menu-sala">
                                 <component :is="menuDiGestione ? Zap : Printer" class="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-                                {{ menuDiGestione ? 'Azioni' : 'Stampe' }}
+                                {{ menuDiGestione ? 'Acciones' : 'Impresiones' }}
                                 <ChevronDown class="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                             </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" class="w-64">
                             <template v-if="menuDiGestione">
-                            <DropdownMenuItem v-if="!dalFoglio" data-testid="voce-foglio" @select="dalFoglio = true">Registra dal foglio della sala</DropdownMenuItem>
-                            <DropdownMenuItem v-if="aperta && vista.rotte.foglio" data-testid="voce-foglio-vuoto" @select="stampaIlFoglio">Stampa il foglio</DropdownMenuItem>
+                            <DropdownMenuItem v-if="!dalFoglio" data-testid="voce-foglio" @select="dalFoglio = true">Registrar desde la hoja de sala</DropdownMenuItem>
+                            <DropdownMenuItem v-if="aperta && vista.rotte.foglio" data-testid="voce-foglio-vuoto" @select="stampaIlFoglio">Imprimir la hoja</DropdownMenuItem>
                             <DropdownMenuItem v-if="aperta && vista.rotte.foglio_compilato" :disabled="gestiCheStannoPartendo !== null" data-testid="voce-foglio-compilato"
                                 @select="stampaIlFoglioCompilato">
                                 <span class="flex flex-col">
-                                    <span>Stampa il foglio con quello che c'è</span>
-                                    <span v-if="gestiCheStannoPartendo" class="text-xs text-slate-500 dark:text-slate-400">{{ gestiCheStannoPartendo }}: aspetta che arrivino</span>
+                                    <span>Imprimir la hoja con lo registrado</span>
+                                    <span v-if="gestiCheStannoPartendo" class="text-xs text-slate-500 dark:text-slate-400">{{ gestiCheStannoPartendo }}: espera a que lleguen</span>
                                 </span>
                             </DropdownMenuItem>
                             </template>
-                            <DropdownMenuItem v-if="conIlProspetto" data-testid="voce-prospetto" @select="stampaIlProspetto">Stampa il prospetto</DropdownMenuItem>
+                            <DropdownMenuItem v-if="conIlProspetto" data-testid="voce-prospetto" @select="stampaIlProspetto">Imprimir el resumen</DropdownMenuItem>
                             <template v-if="menuDiGestione">
                             <DropdownMenuItem v-if="aperta && desertaDopoLAppello" data-testid="voce-deserta" @select="finestraDeserta = true">
-                                {{ sedutaAperta?.convocazione === 'seconda' ? 'Segna deserta la seconda convocazione' : 'Segna deserta la prima convocazione' }}
+                                {{ sedutaAperta?.convocazione === 'seconda' ? 'Marcar desierta la segunda convocatoria' : 'Marcar desierta la primera convocatoria' }}
                             </DropdownMenuItem>
-                            <DropdownMenuItem v-if="aperta" data-testid="voce-sospendi" @select="finestraSospendi = true">Sospendi, prosegue il …</DropdownMenuItem>
-                            <DropdownMenuItem v-if="puoRinviare" data-testid="voce-rinvia" @select="finestraRinvia = true">Rinvia l'assemblea</DropdownMenuItem>
-                            <DropdownMenuItem v-if="aperta" data-testid="voce-chiudi" @select="finestraChiudi = true">Chiudi l'assemblea</DropdownMenuItem>
+                            <DropdownMenuItem v-if="aperta" data-testid="voce-sospendi" @select="finestraSospendi = true">Suspender, continúa el…</DropdownMenuItem>
+                            <DropdownMenuItem v-if="puoRinviare" data-testid="voce-rinvia" @select="finestraRinvia = true">Aplazar la asamblea</DropdownMenuItem>
+                            <DropdownMenuItem v-if="aperta" data-testid="voce-chiudi" @select="finestraChiudi = true">Cerrar la asamblea</DropdownMenuItem>
                             </template>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -342,15 +342,15 @@ const linguetta = (attiva: boolean) => ['h-9 flex-1 rounded-md text-sm font-medi
             <div v-if="dalFoglio" class="flex flex-col gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-sky-800
                 dark:bg-sky-950/40" data-testid="foglio-banner">
                 <div class="text-sm text-sky-950 dark:text-sky-100">
-                    <p class="font-semibold">Registri dal foglio della sala di {{ sedutaDelGesto ? giornoDellaSeduta(sedutaDelGesto.giorno) : '' }}.</p>
+                    <p class="font-semibold">Registras desde la hoja de sala del {{ sedutaDelGesto ? giornoDellaSeduta(sedutaDelGesto.giorno) : '' }}.</p>
                     <ul class="mt-0.5 list-disc pl-4 text-xs">
-                        <li>Le ore sono quelle scritte sul foglio: decidono chi conta per ogni voto, come in sala.</li>
-                        <li>Nel diario ogni riga dice «registrato dal foglio della sala», con l'ora di oggi.</li>
-                        <li v-if="foglioCompilatoAlle">Il foglio stampato alle {{ foglioCompilatoAlle }} aveva già i segni fino a quell'ora: registra solo ciò che è scritto a mano.</li>
+                        <li>Las horas son las escritas en la hoja: determinan quién cuenta para cada voto, como en sala.</li>
+                        <li>En el diario cada línea indica «registrado desde la hoja de sala», con la hora de hoy.</li>
+                        <li v-if="foglioCompilatoAlle">La hoja impresa a las {{ foglioCompilatoAlle }} ya incluía las anotaciones hasta esa hora: registra solo lo escrito a mano.</li>
                     </ul>
                 </div>
                 <div class="flex items-center gap-2">
-                    <Label for="ora-del-foglio" class="text-xs text-sky-950 dark:text-sky-100">Il prossimo gesto alle</Label>
+                    <Label for="ora-del-foglio" class="text-xs text-sky-950 dark:text-sky-100">Próxima acción a las</Label>
                     <Input id="ora-del-foglio" v-model="oraDelFoglio" type="time" class="h-9 w-28 bg-white text-sm dark:bg-slate-950" data-testid="ora-del-foglio" />
                 </div>
             </div>
@@ -364,7 +364,7 @@ const linguetta = (attiva: boolean) => ['h-9 flex-1 rounded-md text-sm font-medi
                     <span class="min-w-0 break-words">{{ m.testo }}</span>
                     <span class="flex items-center gap-3">
                         <Link v-if="m.link" :href="m.link.url" class="text-xs font-semibold underline underline-offset-2">{{ m.link.testo }}</Link>
-                        <button type="button" class="text-xs underline underline-offset-2" @click="messaggi.splice(i, 1)">Chiudi</button>
+                        <button type="button" class="text-xs underline underline-offset-2" @click="messaggi.splice(i, 1)">Cerrar</button>
                     </span>
                 </li>
             </ul>
@@ -381,9 +381,9 @@ const linguetta = (attiva: boolean) => ['h-9 flex-1 rounded-md text-sm font-medi
                 <DelegheDaDecidere />
                 <div class="flex gap-1 rounded-lg bg-slate-100 p-1 sm:hidden dark:bg-slate-900" role="tablist" aria-label="La sala">
                     <button type="button" role="tab" :aria-selected="scheda === 'presenze'" :class="linguetta(scheda === 'presenze')" data-testid="scheda-presenze"
-                        @click="scheda = 'presenze'">Presenze</button>
+                        @click="scheda = 'presenze'">Asistencias</button>
                     <button type="button" role="tab" :aria-selected="scheda === 'punto'" :class="linguetta(scheda === 'punto')" data-testid="scheda-punto"
-                        @click="scheda = 'punto'">Punto {{ punto?.numero ?? '' }} di {{ vista.punti.length }}</button>
+                        @click="scheda = 'punto'">Punto {{ punto?.numero ?? '' }} de {{ vista.punti.length }}</button>
                 </div>
                 <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                     <div :class="scheda === 'presenze' ? '' : 'hidden sm:block'">
