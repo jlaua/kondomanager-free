@@ -661,6 +661,8 @@ class TraduccionesInterfazSeeder extends Seeder
                 'Da impostare' => 'Por configurar',
                 'le convocazioni e le lettere per PEC partono da qui' => 'las notificaciones certificadas se envían desde aquí',
                 'Adesso: acceso, ma senza un server di posta il promemoria non parte.' => 'Activo, pero requiere un servidor SMTP configurado para enviar recordatorios.',
+                'Adesso: acceso. A chi ha preparato l\'assemblea, due giorni lavorativi prima del giorno limite per spedire la convocazione e la mattina di quel giorno, se restano avvisi da spedire.' => 'Activo: se envía un recordatorio a quien preparó la asamblea dos días hábiles antes de la fecha límite de convocatoria y la mañana de ese mismo día, si quedan avisos pendientes por enviar.',
+                'Adesso: spento. Nessun promemoria via email per le convocazioni.' => 'Desactivado: no se enviarán recordatorios por correo para las convocatorias.',
             ],
         ];
 
