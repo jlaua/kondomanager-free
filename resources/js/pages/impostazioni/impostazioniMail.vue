@@ -13,11 +13,12 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
  * Sotto le caselle, «I promemoria per email»: «Promemoria per email delle convocazioni da spedire», che si cambia da solo, al clic.
  */
 import { computed, nextTick, ref, watch } from 'vue';
-import { Head, Link, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { trans } from 'laravel-vue-i18n';
 import { Mail, MailCheck, Send } from 'lucide-vue-next';
 import AppLayout from '@/layouts/AppLayout.vue';
 import Alert from '@/components/Alert.vue';
+import { Switch } from '@/components/ui/switch';
 import PageHeaderGuide from '@/components/PageHeaderGuide.vue';
 import MailSetupGuide from '@/components/guides/MailSetupGuide.vue';
 import CasellaDellaPosta from '@/components/impostazioni/caselle/CasellaDellaPosta.vue';
@@ -44,6 +45,37 @@ const props = defineProps<{
 const page = usePage();
 const flashMessage = computed(() => (page.props as { flash?: { message?: { message: string; type: string } } }).flash?.message);
 const emailDiChiEntra = computed(() => (page.props as { auth?: { user?: { email?: string } } }).auth?.user?.email ?? '');
+const regionalTax = computed<Record<string, any>>(() => ((page.props as any).regional_tax ?? {}));
+const mostrarPec = ref<boolean>(Boolean(regionalTax.value?.mostrar_pec ?? false));
+const guardandoPec = ref(false);
+watch(() => regionalTax.value?.mostrar_pec, (val) => {
+    mostrarPec.value = Boolean(val ?? false);
+    if (!mostrarPec.value && scheda.value === 'pec') scheda.value = 'posta';
+});
+
+function toggleMostrarPec(activo: boolean) {
+    mostrarPec.value = activo;
+    if (!activo && scheda.value === 'pec') scheda.value = 'posta';
+    guardandoPec.value = true;
+    router.put('/impostazioni/regionale', {
+        pais_codigo: regionalTax.value.pais_codigo ?? 'PE',
+        pais_nombre: regionalTax.value.pais_nombre ?? 'Perú',
+        moneda_codigo: regionalTax.value.moneda_codigo ?? 'PEN',
+        moneda_simbolo: regionalTax.value.moneda_simbolo ?? 'S/',
+        formato_locale: regionalTax.value.formato_locale ?? 'es-PE',
+        etiqueta_id_fiscal: regionalTax.value.etiqueta_id_fiscal ?? 'RUC',
+        longitud_id_fiscal: regionalTax.value.longitud_id_fiscal ?? 11,
+        etiqueta_doc_identidad: regionalTax.value.etiqueta_doc_identidad ?? 'DNI / CE',
+        nombre_impuesto: regionalTax.value.nombre_impuesto ?? 'IGV',
+        tasa_impuesto_defecto: regionalTax.value.tasa_impuesto_defecto ?? 18,
+        mostrar_f24: Boolean(regionalTax.value.mostrar_f24 ?? false),
+        mostrar_pec: activo,
+        mostrar_ateco: Boolean(regionalTax.value.mostrar_ateco ?? false),
+    }, {
+        preserveScroll: true,
+        onFinish: () => { guardandoPec.value = false; },
+    });
+}
 
 const guidaAperta = ref(false);
 type Scheda = 'posta' | 'pec';
@@ -88,14 +120,14 @@ const breadcrumbs = computed(() => [
                 <Alert :message="flashMessage.message" :type="flashMessage.type" />
             </div>
 
-            <!-- Le tre card: la posta, la PEC, gli invii del mese (proposta 12). Lo stato delle caselle si dice qui, e le due card aprono la loro scheda. -->
-            <div class="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            <!-- Le tre card: la posta, la PEC (opcional), gli invii del mese. -->
+            <div class="grid grid-cols-1 gap-3.5" :class="mostrarPec ? 'md:grid-cols-3' : 'md:grid-cols-2'">
                 <button type="button" :class="cardCliccabile" data-testid="card-posta" @click="apriScheda('posta')">
                     <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><Mail class="h-3.5 w-3.5" /> Correo de la administración</span>
                     <span class="mt-1 block text-lg font-bold md:text-xl" :class="classiValore(caselle.posta.stato)">{{ caselle.posta.card.valore }}</span>
                     <span class="mt-0.5 block text-xs text-slate-500 [overflow-wrap:anywhere] dark:text-slate-400">{{ caselle.posta.card.sotto }}</span>
                 </button>
-                <button type="button" :class="cardCliccabile" data-testid="card-pec" @click="apriScheda('pec')">
+                <button v-if="mostrarPec" type="button" :class="cardCliccabile" data-testid="card-pec" @click="apriScheda('pec')">
                     <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"><MailCheck class="h-3.5 w-3.5" /> Correo certificado (PEC)</span>
                     <span class="mt-1 block text-lg font-bold md:text-xl" :class="classiValore(caselle.pec.stato)">{{ caselle.pec.card.valore }}</span>
                     <span class="mt-0.5 block text-xs text-slate-500 [overflow-wrap:anywhere] dark:text-slate-400">{{ caselle.pec.card.sotto }}</span>
@@ -112,19 +144,23 @@ const breadcrumbs = computed(() => [
 
             <!-- Le caselle dello studio, una scheda per volta. Niente `overflow-hidden`: la barra in fondo alla scheda deve potersi fermare in fondo allo schermo. -->
             <div class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950" data-testid="elenco-caselle">
-                <div id="le-schede" class="border-b border-slate-100 px-4 py-3 sm:px-5 dark:border-slate-800">
+                <div id="le-schede" class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5 dark:border-slate-800">
                     <div class="flex gap-1 rounded-lg bg-slate-100 p-1 sm:w-fit dark:bg-slate-900" role="tablist" aria-label="Buzones de la administración">
                         <button id="scheda-posta" type="button" role="tab" :aria-selected="scheda === 'posta'" aria-controls="pannello-posta" :class="linguetta(scheda === 'posta')"
                             data-testid="scheda-posta" @click="scheda = 'posta'">Correo de la administración</button>
-                        <button id="scheda-pec" type="button" role="tab" :aria-selected="scheda === 'pec'" aria-controls="pannello-pec" :class="linguetta(scheda === 'pec')"
+                        <button v-if="mostrarPec" id="scheda-pec" type="button" role="tab" :aria-selected="scheda === 'pec'" aria-controls="pannello-pec" :class="linguetta(scheda === 'pec')"
                             data-testid="scheda-pec" @click="scheda = 'pec'">Correo certificado (PEC)</button>
                     </div>
+                    <label class="flex cursor-pointer items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+                        <Switch :model-value="mostrarPec" :disabled="guardandoPec" @update:model-value="toggleMostrarPec" />
+                        <span>Habilitar correo certificado (PEC)</span>
+                    </label>
                 </div>
                 <div v-show="scheda === 'posta'" id="pannello-posta" role="tabpanel" aria-labelledby="scheda-posta">
                     <CasellaDellaPosta :settings="settings" :password-set="password_set" :casella="caselle.posta"
                         :password-illeggibile="password_illeggibile" :destinatario-di-serie="emailDiChiEntra" />
                 </div>
-                <div v-show="scheda === 'pec'" id="pannello-pec" role="tabpanel" aria-labelledby="scheda-pec">
+                <div v-if="mostrarPec" v-show="scheda === 'pec'" id="pannello-pec" role="tabpanel" aria-labelledby="scheda-pec">
                     <CasellaPecDelloStudio :casella="caselle.pec" />
                 </div>
             </div>
