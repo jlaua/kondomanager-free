@@ -23,11 +23,11 @@ class AsambleaAsistenciaController extends Controller
     public function index(Request $request): Response
     {
         $condominios = Condominio::query()
-            ->orderBy('denominazione')
-            ->get(['id', 'denominazione', 'codice_identificativo']);
+            ->orderBy('nome')
+            ->get(['id', 'nome', 'codice_identificativo']);
 
         $sesiones = AsambleaSesion::query()
-            ->with(['condominio:id,denominazione', 'registros' => fn ($q) => $q->orderByDesc('check_in_en')])
+            ->with(['condominio:id,nome', 'registros' => fn ($q) => $q->orderByDesc('check_in_en')])
             ->orderByDesc('fecha_hora')
             ->get()
             ->map(function (AsambleaSesion $sesion) {
@@ -38,7 +38,7 @@ class AsambleaAsistenciaController extends Controller
                 return [
                     'id' => $sesion->id,
                     'condominio_id' => $sesion->condominio_id,
-                    'condominio_nombre' => $sesion->condominio?->denominazione ?? 'Condominio',
+                    'condominio_nombre' => $sesion->condominio?->nome ?? 'Condominio',
                     'titulo' => $sesion->titulo,
                     'descripcion' => $sesion->descripcion,
                     'fecha_hora' => $sesion->fecha_hora?->format('Y-m-d\TH:i'),
@@ -194,7 +194,7 @@ class AsambleaAsistenciaController extends Controller
     public function publicForm(Request $request, string $codigo): Response
     {
         $sesion = AsambleaSesion::query()
-            ->with('condominio:id,denominazione')
+            ->with('condominio:id,nome')
             ->where('codigo_publico', $codigo)
             ->firstOrFail();
 
@@ -211,7 +211,7 @@ class AsambleaAsistenciaController extends Controller
             'sesion' => [
                 'id' => $sesion->id,
                 'codigo_publico' => $sesion->codigo_publico,
-                'condominio_nombre' => $sesion->condominio?->denominazione ?? 'Condominio',
+                'condominio_nombre' => $sesion->condominio?->nome ?? 'Condominio',
                 'titulo' => $sesion->titulo,
                 'descripcion' => $sesion->descripcion,
                 'fecha_hora_legible' => $sesion->fecha_hora?->format('d/m/Y H:i'),
@@ -226,7 +226,7 @@ class AsambleaAsistenciaController extends Controller
     public function publicStore(Request $request, string $codigo): RedirectResponse
     {
         $sesion = AsambleaSesion::query()
-            ->with('condominio:id,denominazione')
+            ->with('condominio:id,nome')
             ->where('codigo_publico', $codigo)
             ->firstOrFail();
 
@@ -304,7 +304,7 @@ class AsambleaAsistenciaController extends Controller
         $correoEnviado = false;
 
         try {
-            $condominioNombre = $sesion->condominio?->denominazione ?? 'Condominio';
+            $condominioNombre = $sesion->condominio?->nome ?? 'Condominio';
             $fechaLegible = $sesion->fecha_hora?->format('d/m/Y H:i') ?? '';
             $teamsUrl = $sesion->enlace_videollamada;
 

@@ -17,7 +17,7 @@ import {
 
 interface CondominioItem {
     id: number;
-    denominazione: string;
+    nome: string;
     codice_identificativo?: string | null;
 }
 
@@ -365,7 +365,7 @@ const claseValidacion = (estado: string) => {
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Condominio</label>
                         <select v-model="form.condominio_id" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                            <option v-for="c in condominios" :key="c.id" :value="c.id">{{ c.denominazione }}</option>
+                            <option v-for="c in condominios" :key="c.id" :value="c.id">{{ c.nome }}</option>
                         </select>
                     </div>
 
