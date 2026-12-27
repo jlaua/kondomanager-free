@@ -18,7 +18,7 @@ trait FirmaDelloStudio
 {
     public static function chiusuraDelloStudio(string $condominio): string
     {
-        return 'Cordiali saluti, ' . self::testoComeTesto(CartaDiStampa::studio()['nome'] ?? $condominio);
+        return 'Atentamente, ' . self::testoComeTesto(CartaDiStampa::studio()['nome'] ?? $condominio);
     }
 
     protected static function rispondiAlloStudio(MailMessage $messaggio): MailMessage

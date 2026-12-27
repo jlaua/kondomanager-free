@@ -32,7 +32,7 @@ class ProvaDellaPostaNotification extends Notification
 
     public static function oggetto(): string
     {
-        return NomeNelleEmail::nome().' — Prova della posta del '.self::adesso()->format('d/m/Y');
+        return NomeNelleEmail::nome().' — Prueba de correo del '.self::adesso()->format('d/m/Y');
     }
 
     public function toMail(object $notifiable): MailMessage
@@ -40,13 +40,13 @@ class ProvaDellaPostaNotification extends Notification
         $adesso = self::adesso();
         $messaggio = (new MailMessage)
             ->subject(self::oggetto())
-            ->greeting('Buongiorno,')
-            ->line('questa è una prova mandata il '.$adesso->format('d/m/Y').' alle '.$adesso->format('H:i').' dall\'indirizzo '.self::testoComeTesto($this->mittente).'.')
-            ->line('Se la stai leggendo, le email dello studio partono da qui.');
+            ->greeting('Hola,')
+            ->line('Este es un correo de prueba enviado el '.$adesso->format('d/m/Y').' a las '.$adesso->format('H:i').' desde la dirección '.self::testoComeTesto($this->mittente).'.')
+            ->line('Si estás leyendo este mensaje, la configuración de correo del condominio funciona correctamente.');
 
         $risposte = CartaDiStampa::studio()['email'];
         if ($risposte !== null && filter_var($risposte, FILTER_VALIDATE_EMAIL) !== false) {
-            $messaggio->line('Se rispondi, la risposta arriva a '.self::testoComeTesto($risposte).'.');
+            $messaggio->line('Si respondes, tu mensaje llegará a '.self::testoComeTesto($risposte).'.');
         }
 
         return self::rispondiAlloStudio($messaggio->salutation(self::chiusuraDelloStudio(NomeNelleEmail::nome())));
@@ -54,6 +54,6 @@ class ProvaDellaPostaNotification extends Notification
 
     private static function adesso(): Carbon
     {
-        return Carbon::now((string) config('app.user_timezone', 'Europe/Rome'));
+        return Carbon::now((string) config('app.user_timezone', 'America/Lima'));
     }
 }

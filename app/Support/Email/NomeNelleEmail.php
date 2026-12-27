@@ -33,6 +33,15 @@ final class NomeNelleEmail
             return self::testoComeTesto($studio) ?: self::DI_SERIE;
         }
 
+        try {
+            $fromName = trim((string) app(\App\Settings\MailSettings::class)->mail_from_name);
+        } catch (\Throwable) {
+            $fromName = '';
+        }
+        if ($fromName !== '' && strcasecmp($fromName, self::DI_SERIE) !== 0) {
+            return self::testoComeTesto($fromName) ?: self::DI_SERIE;
+        }
+
         $applicazione = trim((string) config('app.name'));
 
         return $applicazione === '' || strcasecmp($applicazione, self::DI_SERIE) === 0 ? self::DI_SERIE : self::testoComeTesto($applicazione);
