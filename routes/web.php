@@ -528,6 +528,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 /*
 |--------------------------------------------------------------------------
+| Asistencia a Asambleas (Check-in público y consola de quórum)
+|--------------------------------------------------------------------------
+*/
+Route::get('/asamblea/{codigo}/asistencia', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'publicForm'])
+    ->name('asamblea.asistencia.publica');
+Route::post('/asamblea/{codigo}/asistencia', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'publicStore'])
+    ->name('asamblea.asistencia.store');
+
+Route::prefix('asambleas/asistencia')
+    ->as('asambleas.asistencia.')
+    ->middleware(['auth', 'verified', 'role_or_permission:amministratore|collaboratore|Accesso pannello amministratore'])
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'store'])->name('store');
+        Route::patch('/{sesion}/estado', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'updateEstado'])->name('estado');
+        Route::patch('/registros/{registro}/validar', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'validarRegistro'])->name('validar');
+        Route::get('/registros/{registro}/carta-poder', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'descargarCartaPoder'])->name('carta-poder');
+        Route::get('/{sesion}/exportar', [\App\Http\Controllers\Asambleas\AsambleaAsistenciaController::class, 'exportCsv'])->name('exportar');
+    });
+
+/*
+|--------------------------------------------------------------------------
 | Settings nd Auth Routes
 |--------------------------------------------------------------------------
 */
