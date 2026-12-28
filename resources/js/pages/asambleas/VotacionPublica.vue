@@ -18,6 +18,7 @@ interface VotacionPublicaData {
     inicia_en_legible: string | null;
     termina_en_legible: string | null;
     estado: 'borrador' | 'abierta' | 'cerrada';
+    estado_ventana?: 'borrador' | 'antes_de_inicio' | 'activa' | 'finalizada' | 'cerrada';
     requerir_selfie_dni: boolean;
     esta_en_ventana_activa: boolean;
     url_escrutinio: string;
@@ -183,7 +184,15 @@ const emitirVoto = () => {
             <div v-else-if="!votacion.esta_en_ventana_activa" class="rounded-2xl border border-slate-200 bg-white p-6 text-center space-y-3 shadow-sm">
                 <Lock class="mx-auto h-9 w-9 text-slate-400" />
                 <h2 class="text-lg font-bold text-slate-900">
-                    {{ votacion.estado === 'cerrada' ? 'Votación cerrada' : 'Votación aún no habilitada en este horario' }}
+                    {{
+                        votacion.estado_ventana === 'cerrada' || votacion.estado === 'cerrada'
+                            ? 'Votación cerrada'
+                            : votacion.estado_ventana === 'finalizada'
+                              ? 'Horario de votación finalizado'
+                              : votacion.estado_ventana === 'borrador'
+                                ? 'Votación pendiente de apertura'
+                                : 'Votación aún no iniciada'
+                    }}
                 </h2>
                 <p class="text-sm text-slate-600">
                     Horario habilitado: <strong>{{ votacion.inicia_en_legible }}</strong> al <strong>{{ votacion.termina_en_legible }}</strong>.

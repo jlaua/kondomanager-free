@@ -66,14 +66,30 @@ class AsambleaVotacion extends Model
 
     public function estaEnVentanaActiva(): bool
     {
+        return $this->estadoVentana() === 'activa';
+    }
+
+    public function estadoVentana(): string
+    {
+        if ($this->estado === 'cerrada') {
+            return 'cerrada';
+        }
+
         if ($this->estado !== 'abierta') {
-            return false;
+            return 'borrador';
         }
 
         $ahora = now();
 
-        return $ahora->greaterThanOrEqualTo($this->inicia_en)
-            && $ahora->lessThanOrEqualTo($this->termina_en);
+        if ($this->inicia_en && $ahora->lessThan($this->inicia_en)) {
+            return 'antes_de_inicio';
+        }
+
+        if ($this->termina_en && $ahora->greaterThan($this->termina_en)) {
+            return 'finalizada';
+        }
+
+        return 'activa';
     }
 
     public function puedeMostrarResultados(): bool

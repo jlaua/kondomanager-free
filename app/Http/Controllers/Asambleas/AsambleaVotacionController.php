@@ -431,6 +431,7 @@ class AsambleaVotacionController extends Controller
                 'inicia_en_legible' => $votacion->inicia_en?->format('d/m/Y H:i'),
                 'termina_en_legible' => $votacion->termina_en?->format('d/m/Y H:i'),
                 'estado' => $votacion->estado,
+                'estado_ventana' => $votacion->estadoVentana(),
                 'requerir_selfie_dni' => (bool) $votacion->requerir_selfie_dni,
                 'esta_en_ventana_activa' => $votacion->estaEnVentanaActiva(),
                 'url_escrutinio' => url('/votacion/'.$votacion->codigo_publico.'/escrutinio'),
