@@ -124,6 +124,10 @@ class AsambleaVotacionController extends Controller
         return Inertia::render('asambleas/VotacionesAdmin', [
             'condominios' => $condominios,
             'votaciones' => $votaciones,
+            'flash' => [
+                'success' => session('success'),
+                'error' => session('error'),
+            ],
         ]);
     }
 

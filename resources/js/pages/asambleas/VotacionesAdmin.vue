@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import {
+    AlertCircle,
     Camera,
     CheckCircle2,
     Clock,
@@ -81,6 +82,10 @@ interface VotacionItem {
 const props = defineProps<{
     condominios: CondominioItem[];
     votaciones: VotacionItem[];
+    flash?: {
+        success?: string | null;
+        error?: string | null;
+    };
 }>();
 
 const selectedId = ref<number | null>(props.votaciones[0]?.id ?? null);
@@ -88,6 +93,21 @@ const showCreateModal = ref(false);
 const showEditModal = ref(false);
 const showElectorModal = ref(false);
 const copiedKey = ref<string | null>(null);
+const sendingElectorId = ref<number | null>(null);
+const sendingBulk = ref(false);
+const notice = ref<{ type: 'success' | 'error'; message: string } | null>(null);
+
+watch(
+    () => [props.flash?.success, props.flash?.error],
+    ([ok, err]) => {
+        if (ok) {
+            notice.value = { type: 'success', message: ok };
+        } else if (err) {
+            notice.value = { type: 'error', message: err };
+        }
+    },
+    { immediate: true }
+);
 
 const activeVotacion = computed(() =>
     props.votaciones.find((v) => v.id === selectedId.value) ?? props.votaciones[0] ?? null
@@ -204,12 +224,34 @@ const toggleElector = (elector: ElectorItem) => {
 };
 
 const enviarInvitacion = (elector: ElectorItem) => {
-    router.post(`/asambleas/votaciones/electores/${elector.id}/invitar`, {}, { preserveScroll: true });
+    sendingElectorId.value = elector.id;
+    notice.value = null;
+    router.post(
+        `/asambleas/votaciones/electores/${elector.id}/invitar`,
+        {},
+        {
+            preserveScroll: true,
+            onFinish: () => {
+                sendingElectorId.value = null;
+            },
+        }
+    );
 };
 
 const enviarMasivas = (v: VotacionItem) => {
     if (!confirm('¿Enviar el enlace personal de votación por correo a todos los propietarios habilitados que aún no han votado?')) return;
-    router.post(`/asambleas/votaciones/${v.id}/invitar-todos`, {}, { preserveScroll: true });
+    sendingBulk.value = true;
+    notice.value = null;
+    router.post(
+        `/asambleas/votaciones/${v.id}/invitar-todos`,
+        {},
+        {
+            preserveScroll: true,
+            onFinish: () => {
+                sendingBulk.value = false;
+            },
+        }
+    );
 };
 
 const copiarTexto = async (key: string, text: string) => {
@@ -453,6 +495,18 @@ const copiarTexto = async (key: string, text: string) => {
 
                     <!-- Padrón de electores -->
                     <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                        <div
+                            v-if="notice"
+                            class="flex items-center justify-between gap-3 border-b px-5 py-3 text-sm font-medium"
+                            :class="notice.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'"
+                        >
+                            <div class="flex items-center gap-2">
+                                <CheckCircle2 v-if="notice.type === 'success'" class="h-4 w-4 text-emerald-600 shrink-0" />
+                                <AlertCircle v-else class="h-4 w-4 text-rose-600 shrink-0" />
+                                <span>{{ notice.message }}</span>
+                            </div>
+                            <button type="button" @click="notice = null" class="text-xs font-bold opacity-70 hover:opacity-100">&times;</button>
+                        </div>
                         <div class="border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm font-semibold text-slate-900">Padrón de propietarios ({{ activeVotacion.electores.length }})</h3>
                             <div class="flex items-center gap-2">
@@ -466,11 +520,12 @@ const copiarTexto = async (key: string, text: string) => {
                                 </button>
                                 <button
                                     type="button"
+                                    :disabled="sendingBulk"
                                     @click="enviarMasivas(activeVotacion)"
-                                    class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                                    class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
                                 >
                                     <Send class="h-3.5 w-3.5" />
-                                    Enviar enlaces por correo
+                                    {{ sendingBulk ? 'Enviando correos...' : 'Enviar enlaces por correo' }}
                                 </button>
                             </div>
                         </div>
@@ -495,6 +550,10 @@ const copiarTexto = async (key: string, text: string) => {
                                         <td class="px-4 py-3">
                                             <div class="font-medium text-slate-900">{{ el.nombre_elector }}</div>
                                             <div class="text-xs text-slate-500">{{ el.email }}</div>
+                                            <div v-if="el.invitacion_enviada_en" class="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                                                <CheckCircle2 class="h-3 w-3" />
+                                                Correo enviado: {{ el.invitacion_enviada_en }}
+                                            </div>
                                         </td>
                                         <td class="px-4 py-3 font-mono text-xs text-slate-700">{{ el.alicuota_porcentaje.toFixed(4) }}%</td>
                                         <td class="px-4 py-3 whitespace-nowrap">
@@ -534,11 +593,12 @@ const copiarTexto = async (key: string, text: string) => {
                                                 <button
                                                     v-if="el.habilitado && !el.voto_emitido_en"
                                                     type="button"
+                                                    :disabled="sendingElectorId === el.id"
                                                     @click="enviarInvitacion(el)"
-                                                    class="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                                                    class="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
                                                 >
                                                     <Mail class="h-3.5 w-3.5" />
-                                                    Enviar
+                                                    {{ sendingElectorId === el.id ? 'Enviando...' : (el.invitacion_enviada_en ? 'Reenviar' : 'Enviar') }}
                                                 </button>
                                             </div>
                                         </td>
