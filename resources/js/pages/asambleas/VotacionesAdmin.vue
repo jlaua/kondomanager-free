@@ -9,7 +9,9 @@ import {
     Copy,
     Download,
     ExternalLink,
+    Lock,
     Mail,
+    Pencil,
     Plus,
     Send,
     Settings2,
@@ -57,10 +59,13 @@ interface VotacionItem {
     codigo_publico: string;
     url_escrutinio: string;
     modo_computo: 'alicuota' | 'unidad';
+    inicia_en: string | null;
+    termina_en: string | null;
     inicia_en_legible: string | null;
     termina_en_legible: string | null;
     ocultar_resultados_hasta_cierre: boolean;
     requerir_selfie_dni: boolean;
+    puede_editar: boolean;
     puede_mostrar_resultados: boolean;
     esta_en_ventana_activa: boolean;
     estado: 'borrador' | 'abierta' | 'cerrada';
@@ -80,6 +85,7 @@ const props = defineProps<{
 
 const selectedId = ref<number | null>(props.votaciones[0]?.id ?? null);
 const showCreateModal = ref(false);
+const showEditModal = ref(false);
 const showElectorModal = ref(false);
 const copiedKey = ref<string | null>(null);
 
@@ -109,6 +115,47 @@ const electorForm = useForm({
     alicuota_porcentaje: '' as string | number,
     habilitado: true,
 });
+
+const editForm = useForm({
+    titulo: '',
+    descripcion: '',
+    modo_computo: 'alicuota' as 'alicuota' | 'unidad',
+    inicia_en: '',
+    termina_en: '',
+    ocultar_resultados_hasta_cierre: true,
+    requerir_selfie_dni: false,
+    opciones: [] as string[],
+});
+
+const abrirEditar = (v: VotacionItem) => {
+    editForm.titulo = v.titulo;
+    editForm.descripcion = v.descripcion ?? '';
+    editForm.modo_computo = v.modo_computo;
+    editForm.inicia_en = v.inicia_en ?? '';
+    editForm.termina_en = v.termina_en ?? '';
+    editForm.ocultar_resultados_hasta_cierre = v.ocultar_resultados_hasta_cierre;
+    editForm.requerir_selfie_dni = v.requerir_selfie_dni;
+    editForm.opciones = v.resultados.map((r) => r.titulo);
+    if (editForm.opciones.length < 2) {
+        editForm.opciones = ['', ''];
+    }
+    showEditModal.value = true;
+};
+
+const addEditOption = () => editForm.opciones.push('');
+const removeEditOption = (idx: number) => {
+    if (editForm.opciones.length > 2) editForm.opciones.splice(idx, 1);
+};
+
+const guardarEdicion = () => {
+    if (!activeVotacion.value) return;
+    editForm.put(`/asambleas/votaciones/${activeVotacion.value.id}`, {
+        preserveScroll: true,
+        onSuccess: () => {
+            showEditModal.value = false;
+        },
+    });
+};
 
 const onCondoChange = () => {
     const c = props.condominios.find((x) => x.id === Number(createForm.condominio_id));
@@ -282,6 +329,23 @@ const copiarTexto = async (key: string, text: string) => {
                                 </div>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button
+                                    v-if="activeVotacion.puede_editar"
+                                    type="button"
+                                    @click="abrirEditar(activeVotacion)"
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                                >
+                                    <Pencil class="h-3.5 w-3.5" />
+                                    Editar
+                                </button>
+                                <span
+                                    v-else
+                                    title="Bloqueada por integridad: ya existen votos emitidos o la votación está cerrada"
+                                    class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-500"
+                                >
+                                    <Lock class="h-3.5 w-3.5" />
+                                    Edición bloqueada
+                                </span>
                                 <select
                                     :value="activeVotacion.modo_computo"
                                     @change="actualizarConfig(activeVotacion, { modo_computo: ($event.target as HTMLSelectElement).value })"
@@ -551,6 +615,71 @@ const copiarTexto = async (key: string, text: string) => {
                     <div class="flex justify-end gap-2 pt-2">
                         <button type="button" @click="showCreateModal = false" class="rounded-lg border border-slate-300 px-4 py-2 text-sm">Cancelar</button>
                         <button type="submit" :disabled="createForm.processing" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Crear votación</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal editar votación (solo sin votos emitidos) -->
+        <div v-if="showEditModal && activeVotacion" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto">
+            <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-slate-900">Editar votación</h3>
+                    <button type="button" @click="showEditModal = false" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+                </div>
+                <form @submit.prevent="guardarEdicion" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Título</label>
+                        <input v-model="editForm.titulo" type="text" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Regla de cómputo</label>
+                        <select v-model="editForm.modo_computo" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                            <option value="alicuota">Ponderado por alícuota (%)</option>
+                            <option value="unidad">1 voto por unidad</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Inicia</label>
+                            <input v-model="editForm.inicia_en" type="datetime-local" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Termina</label>
+                            <input v-model="editForm.termina_en" type="datetime-local" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción (opcional)</label>
+                        <textarea v-model="editForm.descripcion" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-semibold text-slate-700">Opciones de voto</label>
+                            <button type="button" @click="addEditOption" class="text-xs font-semibold text-indigo-600 hover:underline">+ Agregar opción</button>
+                        </div>
+                        <div v-for="(_, idx) in editForm.opciones" :key="idx" class="flex gap-2">
+                            <input v-model="editForm.opciones[idx]" type="text" required class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm" :placeholder="`Opción ${idx + 1}`" />
+                            <button v-if="editForm.opciones.length > 2" type="button" @click="removeEditOption(idx)" class="text-xs text-rose-600 px-2">Quitar</button>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 text-xs text-slate-700">
+                            <input v-model="editForm.requerir_selfie_dni" type="checkbox" />
+                            Solicitar selfie mostrando DNI antes de elegir opción
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-slate-700">
+                            <input v-model="editForm.ocultar_resultados_hasta_cierre" type="checkbox" />
+                            Ocultar resultados públicos hasta la hora de cierre
+                        </label>
+                    </div>
+                    <p v-if="editForm.errors.titulo" class="text-xs text-rose-600">{{ editForm.errors.titulo }}</p>
+                    <p v-if="editForm.errors.termina_en" class="text-xs text-rose-600">{{ editForm.errors.termina_en }}</p>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" @click="showEditModal = false" class="rounded-lg border border-slate-300 px-4 py-2 text-sm">Cancelar</button>
+                        <button type="submit" :disabled="editForm.processing" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">
+                            {{ editForm.processing ? 'Guardando...' : 'Guardar cambios' }}
+                        </button>
                     </div>
                 </form>
             </div>

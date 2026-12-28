@@ -85,6 +85,7 @@ class AsambleaVotacionController extends Controller
                     'termina_en_legible' => $v->termina_en?->format('d/m/Y H:i'),
                     'ocultar_resultados_hasta_cierre' => (bool) $v->ocultar_resultados_hasta_cierre,
                     'requerir_selfie_dni' => (bool) $v->requerir_selfie_dni,
+                    'puede_editar' => $urnas->count() === 0 && $v->estado !== 'cerrada',
                     'puede_mostrar_resultados' => $v->puedeMostrarResultados(),
                     'esta_en_ventana_activa' => $v->estaEnVentanaActiva(),
                     'estado' => $v->estado,
@@ -189,6 +190,54 @@ class AsambleaVotacionController extends Controller
         });
 
         return back()->with('success', 'Votación creada correctamente.');
+    }
+
+    public function update(Request $request, AsambleaVotacion $votacion): RedirectResponse
+    {
+        if ($votacion->urnas()->exists() || $votacion->estado === 'cerrada') {
+            return back()->withErrors([
+                'titulo' => 'No se puede editar una votación que ya tiene votos emitidos o está cerrada.',
+            ]);
+        }
+
+        $validated = $request->validate([
+            'titulo' => ['required', 'string', 'max:200'],
+            'descripcion' => ['nullable', 'string', 'max:2000'],
+            'modo_computo' => ['required', 'in:alicuota,unidad'],
+            'inicia_en' => ['required', 'date'],
+            'termina_en' => ['required', 'date', 'after:inicia_en'],
+            'ocultar_resultados_hasta_cierre' => ['boolean'],
+            'requerir_selfie_dni' => ['boolean'],
+            'opciones' => ['required', 'array', 'min:2'],
+            'opciones.*' => ['required', 'string', 'max:160'],
+        ]);
+
+        DB::transaction(function () use ($votacion, $validated) {
+            $votacion->update([
+                'titulo' => $validated['titulo'],
+                'descripcion' => $validated['descripcion'] ?? null,
+                'modo_computo' => $validated['modo_computo'],
+                'inicia_en' => $validated['inicia_en'],
+                'termina_en' => $validated['termina_en'],
+                'ocultar_resultados_hasta_cierre' => (bool) ($validated['ocultar_resultados_hasta_cierre'] ?? true),
+                'requerir_selfie_dni' => (bool) ($validated['requerir_selfie_dni'] ?? false),
+            ]);
+
+            $votacion->opciones()->delete();
+            foreach (array_values($validated['opciones']) as $idx => $tituloOpcion) {
+                $limpio = trim($tituloOpcion);
+                if ($limpio === '') {
+                    continue;
+                }
+                AsambleaVotacionOpcion::create([
+                    'votacion_id' => $votacion->id,
+                    'titulo' => $limpio,
+                    'orden' => $idx + 1,
+                ]);
+            }
+        });
+
+        return back()->with('success', 'Votación actualizada correctamente.');
     }
 
     public function updateConfig(Request $request, AsambleaVotacion $votacion): RedirectResponse

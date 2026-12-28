@@ -566,6 +566,7 @@ Route::prefix('asambleas/votaciones')
     ->group(function () {
         Route::get('/', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'index'])->name('index');
         Route::post('/', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'store'])->name('store');
+        Route::put('/{votacion}', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'update'])->name('update');
         Route::patch('/condominio/{condominio}/modo', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'updateCondominioModo'])->name('condominio.modo');
         Route::patch('/{votacion}/config', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'updateConfig'])->name('config');
         Route::post('/{votacion}/electores', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'storeElector'])->name('electores.store');
