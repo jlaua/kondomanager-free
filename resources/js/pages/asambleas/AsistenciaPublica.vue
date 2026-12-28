@@ -18,6 +18,7 @@ interface Confirmacion {
     nombre_asistente: string;
     unidad_texto: string;
     email: string;
+    modalidad_asistencia?: 'presencial' | 'virtual';
     estado_validacion: string;
     alicuota_porcentaje: number;
     enlace_videollamada: string | null;
@@ -36,7 +37,10 @@ const form = useForm<{
     nombre_asistente: string;
     dni: string;
     email: string;
-    tipo_participacion: 'propietario' | 'carta_poder' | 'inquilino' | 'invitado';
+    telefono: string;
+    tipo_participacion: 'propietario' | 'copropietario' | 'carta_poder' | 'inquilino' | 'invitado';
+    modalidad_asistencia: 'presencial' | 'virtual';
+    propietario_representado: string;
     carta_poder: File | null;
     observaciones: string;
 }>({
@@ -44,7 +48,10 @@ const form = useForm<{
     nombre_asistente: '',
     dni: '',
     email: '',
+    telefono: '',
     tipo_participacion: 'propietario',
+    modalidad_asistencia: 'presencial',
+    propietario_representado: '',
     carta_poder: null,
     observaciones: '',
 });
@@ -104,6 +111,10 @@ const enviar = () => {
 
                 <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 space-y-1.5">
                     <div><strong>Fecha y hora:</strong> {{ confirmacion.fecha_hora_legible }}</div>
+                    <div v-if="confirmacion.modalidad_asistencia">
+                        <strong>Modalidad:</strong>
+                        {{ confirmacion.modalidad_asistencia === 'presencial' ? 'Presencial (SUM – Torre C)' : 'Virtual (Microsoft Teams)' }}
+                    </div>
                     <div>
                         <strong>Estado:</strong>
                         {{ confirmacion.estado_validacion === 'confirmado' ? 'Confirmado para quórum' : 'Pendiente de validación de Carta Poder por administración' }}
@@ -197,39 +208,80 @@ const enviar = () => {
                     </div>
 
                     <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Celular / WhatsApp (opcional)</label>
+                        <input
+                            v-model="form.telefono"
+                            type="tel"
+                            placeholder="Ej. 999 888 777"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+                        />
+                        <p v-if="form.errors.telefono" class="mt-1 text-xs text-rose-600">{{ form.errors.telefono }}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Condición de participación *</label>
                         <select
                             v-model="form.tipo_participacion"
                             class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
                         >
                             <option value="propietario">Propietario titular</option>
-                            <option value="carta_poder">Apoderado con Carta Poder</option>
-                            <option value="inquilino">Inquilino / Residente</option>
+                            <option value="copropietario">Copropietario</option>
+                            <option value="carta_poder">Apoderado / Representante (con Carta Poder simple)</option>
+                            <option value="inquilino">Inquilino / Residente (solo oyente)</option>
                             <option value="invitado">Invitado</option>
                         </select>
                     </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Modalidad de asistencia *</label>
+                        <select
+                            v-model="form.modalidad_asistencia"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
+                        >
+                            <option value="presencial">Presencial (SUM – Torre C)</option>
+                            <option value="virtual">Virtual (Microsoft Teams)</option>
+                        </select>
+                        <p v-if="form.errors.modalidad_asistencia" class="mt-1 text-xs text-rose-600">{{ form.errors.modalidad_asistencia }}</p>
+                    </div>
                 </div>
 
-                <div v-if="form.tipo_participacion === 'carta_poder'" class="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2">
-                    <label class="flex items-center gap-2 text-xs font-semibold text-amber-900">
-                        <Upload class="h-4 w-4" />
-                        Adjuntar Carta Poder (PDF o foto, máx. 5 MB)
-                    </label>
-                    <input
-                        type="file"
-                        accept=".pdf,.jpg,.jpeg,.png,.webp"
-                        @change="onFileChange"
-                        class="block w-full text-xs text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-amber-200 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-950 hover:file:bg-amber-300"
-                    />
-                    <p v-if="form.errors.carta_poder" class="text-xs text-rose-600">{{ form.errors.carta_poder }}</p>
+                <div v-if="form.tipo_participacion === 'carta_poder'" class="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-900 mb-1">
+                            Nombre completo del propietario titular representado
+                        </label>
+                        <input
+                            v-model="form.propietario_representado"
+                            type="text"
+                            placeholder="Nombres y apellidos del propietario titular"
+                            class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm focus:border-amber-700 focus:outline-none"
+                        />
+                        <p v-if="form.errors.propietario_representado" class="mt-1 text-xs text-rose-600">{{ form.errors.propietario_representado }}</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="flex items-center gap-2 text-xs font-semibold text-amber-900">
+                            <Upload class="h-4 w-4" />
+                            Adjuntar Carta Poder simple (PDF o foto, máx. 5 MB — opcional)
+                        </label>
+                        <input
+                            type="file"
+                            accept=".pdf,.jpg,.jpeg,.png,.webp"
+                            @change="onFileChange"
+                            class="block w-full text-xs text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-amber-200 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-950 hover:file:bg-amber-300"
+                        />
+                        <p v-if="form.errors.carta_poder" class="text-xs text-rose-600">{{ form.errors.carta_poder }}</p>
+                    </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Observaciones o consulta para la agenda (opcional)</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Preguntas o consultas anticipadas para las empresas administradoras / agenda (opcional)</label>
                     <textarea
                         v-model="form.observaciones"
-                        rows="2"
-                        placeholder="Opcional"
+                        rows="3"
+                        placeholder="Escribe aquí tus preguntas o consultas..."
                         class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
                     />
                 </div>

@@ -59,7 +59,10 @@ class AsambleaAsistenciaController extends Controller
                         'nombre_asistente' => $r->nombre_asistente,
                         'dni' => $r->dni,
                         'email' => $r->email,
+                        'telefono' => $r->telefono,
                         'tipo_participacion' => $r->tipo_participacion,
+                        'modalidad_asistencia' => $r->modalidad_asistencia ?? 'virtual',
+                        'propietario_representado' => $r->propietario_representado,
                         'alicuota_porcentaje' => $r->alicuota_porcentaje,
                         'tiene_carta_poder' => ! empty($r->carta_poder_path),
                         'carta_poder_url' => $r->carta_poder_path
@@ -164,11 +167,14 @@ class AsambleaAsistenciaController extends Controller
                 'Nombre completo',
                 'DNI / CE',
                 'Correo',
+                'Celular / WhatsApp',
                 'Condición',
+                'Modalidad',
+                'Propietario representado',
                 'Alícuota (%)',
                 'Estado validación',
                 'Fecha/Hora check-in',
-                'Observaciones',
+                'Observaciones / Consultas',
             ]);
 
             foreach ($sesion->registros as $r) {
@@ -177,7 +183,10 @@ class AsambleaAsistenciaController extends Controller
                     $r->nombre_asistente,
                     $r->dni,
                     $r->email,
+                    $r->telefono ?? '',
                     $r->tipo_participacion,
+                    $r->modalidad_asistencia ?? 'virtual',
+                    $r->propietario_representado ?? '',
                     number_format((float) $r->alicuota_porcentaje, 4, '.', ''),
                     $r->estado_validacion,
                     $r->check_in_en?->format('d/m/Y H:i:s'),
@@ -241,15 +250,19 @@ class AsambleaAsistenciaController extends Controller
             'nombre_asistente' => ['required', 'string', 'max:150'],
             'dni' => ['required', 'string', 'max:30'],
             'email' => ['required', 'email', 'max:150'],
-            'tipo_participacion' => ['required', 'in:propietario,carta_poder,inquilino,invitado'],
+            'telefono' => ['nullable', 'string', 'max:40'],
+            'tipo_participacion' => ['required', 'in:propietario,copropietario,carta_poder,inquilino,invitado'],
+            'modalidad_asistencia' => ['required', 'in:presencial,virtual'],
+            'propietario_representado' => ['nullable', 'string', 'max:160'],
             'carta_poder' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
-            'observaciones' => ['nullable', 'string', 'max:500'],
+            'observaciones' => ['nullable', 'string', 'max:1000'],
         ], [
             'unidad_texto.required' => 'Indica tu número de departamento o unidad.',
             'nombre_asistente.required' => 'Indica tu nombre completo.',
             'dni.required' => 'Indica tu número de DNI o Carné de Extranjería.',
             'email.required' => 'Indica un correo electrónico válido para enviarte la confirmación.',
             'email.email' => 'El formato del correo electrónico no es válido.',
+            'modalidad_asistencia.required' => 'Indica si asistirás de forma presencial o virtual.',
             'carta_poder.mimes' => 'La carta poder debe ser un archivo PDF o imagen (JPG, PNG, WEBP).',
             'carta_poder.max' => 'La carta poder no puede superar los 5 MB.',
         ]);
@@ -292,7 +305,10 @@ class AsambleaAsistenciaController extends Controller
             'nombre_asistente' => trim($validated['nombre_asistente']),
             'dni' => trim($validated['dni']),
             'email' => Str::lower(trim($validated['email'])),
+            'telefono' => ! empty($validated['telefono']) ? trim($validated['telefono']) : null,
             'tipo_participacion' => $validated['tipo_participacion'],
+            'modalidad_asistencia' => $validated['modalidad_asistencia'],
+            'propietario_representado' => ! empty($validated['propietario_representado']) ? trim($validated['propietario_representado']) : null,
             'alicuota_porcentaje' => $alicuota,
             'carta_poder_path' => $cartaPoderPath,
             'estado_validacion' => $estadoValidacion,
@@ -325,6 +341,7 @@ class AsambleaAsistenciaController extends Controller
                             <li><strong>Asamblea:</strong> '.e($sesion->titulo).'</li>
                             <li><strong>Fecha y hora:</strong> '.e($fechaLegible).'</li>
                             <li><strong>Unidad / Departamento:</strong> '.e($registro->unidad_texto).'</li>
+                            <li><strong>Modalidad:</strong> '.($registro->modalidad_asistencia === 'presencial' ? 'Presencial (SUM – Torre C)' : 'Virtual (Microsoft Teams)').'</li>
                             <li><strong>Código de registro:</strong> '.e($codigoConfirmacion).'</li>
                             <li><strong>Estado:</strong> '.($estadoValidacion === 'confirmado' ? 'Confirmado' : 'Pendiente de validación de Carta Poder').'</li>
                         </ul>
@@ -347,6 +364,7 @@ class AsambleaAsistenciaController extends Controller
             'nombre_asistente' => $registro->nombre_asistente,
             'unidad_texto' => $registro->unidad_texto,
             'email' => $registro->email,
+            'modalidad_asistencia' => $registro->modalidad_asistencia,
             'estado_validacion' => $registro->estado_validacion,
             'alicuota_porcentaje' => $registro->alicuota_porcentaje,
             'enlace_videollamada' => $sesion->enlace_videollamada,

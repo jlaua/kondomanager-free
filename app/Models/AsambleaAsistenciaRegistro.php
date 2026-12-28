@@ -16,7 +16,10 @@ class AsambleaAsistenciaRegistro extends Model
         'nombre_asistente',
         'dni',
         'email',
+        'telefono',
         'tipo_participacion',
+        'modalidad_asistencia',
+        'propietario_representado',
         'alicuota_porcentaje',
         'carta_poder_path',
         'estado_validacion',
@@ -29,7 +32,8 @@ class AsambleaAsistenciaRegistro extends Model
         'check_in_en' => 'datetime',
     ];
 
-    public const TIPOS = ['propietario', 'carta_poder', 'inquilino', 'invitado'];
+    public const TIPOS = ['propietario', 'copropietario', 'carta_poder', 'inquilino', 'invitado'];
+    public const MODALIDADES = ['presencial', 'virtual'];
     public const ESTADOS_VALIDACION = ['confirmado', 'pendiente', 'observado'];
 
     public function sesion(): BelongsTo

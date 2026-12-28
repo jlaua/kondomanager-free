@@ -28,7 +28,10 @@ interface RegistroItem {
     nombre_asistente: string;
     dni: string;
     email: string;
-    tipo_participacion: 'propietario' | 'carta_poder' | 'inquilino' | 'invitado';
+    telefono: string | null;
+    tipo_participacion: 'propietario' | 'copropietario' | 'carta_poder' | 'inquilino' | 'invitado';
+    modalidad_asistencia: 'presencial' | 'virtual';
+    propietario_representado: string | null;
     alicuota_porcentaje: number;
     tiene_carta_poder: boolean;
     carta_poder_url: string | null;
@@ -112,6 +115,7 @@ const validarRegistro = (registro: RegistroItem, estado_validacion: 'confirmado'
 const etiquetaTipo = (tipo: string) => {
     const map: Record<string, string> = {
         propietario: 'Propietario',
+        copropietario: 'Copropietario',
         carta_poder: 'Carta Poder',
         inquilino: 'Inquilino',
         invitado: 'Invitado',
@@ -301,10 +305,23 @@ const claseValidacion = (estado: string) => {
                                         </td>
                                         <td class="px-4 py-3">
                                             <div class="font-medium text-slate-900">{{ reg.nombre_asistente }}</div>
-                                            <div class="text-xs text-slate-500">DNI/CE: {{ reg.dni }} · {{ reg.email }}</div>
+                                            <div class="text-xs text-slate-500">
+                                                DNI/CE: {{ reg.dni }} · {{ reg.email }}<span v-if="reg.telefono"> · {{ reg.telefono }}</span>
+                                            </div>
+                                            <div v-if="reg.propietario_representado" class="text-[11px] text-amber-700 mt-0.5">
+                                                Representa a: {{ reg.propietario_representado }}
+                                            </div>
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap">
-                                            <span class="text-xs font-medium text-slate-700">{{ etiquetaTipo(reg.tipo_participacion) }}</span>
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                <span class="text-xs font-medium text-slate-700">{{ etiquetaTipo(reg.tipo_participacion) }}</span>
+                                                <span
+                                                    class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                                                    :class="reg.modalidad_asistencia === 'presencial' ? 'bg-slate-100 text-slate-700' : 'bg-indigo-50 text-indigo-700'"
+                                                >
+                                                    {{ reg.modalidad_asistencia === 'presencial' ? 'Presencial' : 'Virtual' }}
+                                                </span>
+                                            </div>
                                             <div v-if="reg.tiene_carta_poder && reg.carta_poder_url" class="mt-1">
                                                 <a :href="reg.carta_poder_url" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline">
                                                     <FileText class="h-3.5 w-3.5" />
