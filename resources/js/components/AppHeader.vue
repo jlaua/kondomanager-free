@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { getInitials } from '@/composables/useInitials';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Settings, BookText, Folders, Megaphone, LayoutGrid, Menu, CalendarClock, House, SquareLibrary, Tags, ChevronRight, BriefcaseBusiness, UsersRound, List, DownloadCloud, Files, MessageSquare, Gauge, CalendarCheck, Receipt, QrCode, Package, UserCheck } from 'lucide-vue-next';
+import { Settings, BookText, Folders, Megaphone, LayoutGrid, Menu, CalendarClock, House, SquareLibrary, Tags, ChevronRight, BriefcaseBusiness, UsersRound, List, DownloadCloud, Files, MessageSquare, Gauge, CalendarCheck, Receipt, QrCode, Package, UserCheck, Vote } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { usePermission } from "@/composables/permissions";
 import { Permission } from '@/enums/Permission';
@@ -99,6 +99,7 @@ const mainNavItems = computed<NavItem[]>(() => [
             { type: 'link', title: 'Control de visitas', icon: QrCode, href: '/accesos/invitaciones', permissions: [Permission.ACCESS_ADMIN_PANEL] },
             { type: 'link', title: 'Paquetería', icon: Package, href: '/conserjeria/paquetes', permissions: [Permission.ACCESS_ADMIN_PANEL] },
             { type: 'link', title: 'Asistencia a asambleas', icon: UserCheck, href: '/asambleas/asistencia', permissions: [Permission.ACCESS_ADMIN_PANEL] },
+            { type: 'link', title: 'Votaciones', icon: Vote, href: '/asambleas/votaciones', permissions: [Permission.ACCESS_ADMIN_PANEL] },
             { type: 'link', title: trans('appHeader.importaDati'), icon: DownloadCloud, href: '/importa-dati', permissions: [Permission.IMPORTA_DATI] },
         ],
     },

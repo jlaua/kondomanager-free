@@ -550,6 +550,33 @@ Route::prefix('asambleas/asistencia')
 
 /*
 |--------------------------------------------------------------------------
+| Votaciones Electrónicas Verificables (Público + Consola)
+|--------------------------------------------------------------------------
+*/
+Route::get('/votacion/{codigo}/escrutinio', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'publicEscrutinio'])
+    ->name('votacion.publica.escrutinio');
+Route::get('/votacion/{codigo}/{token}', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'publicVoteForm'])
+    ->name('votacion.publica.form');
+Route::post('/votacion/{codigo}/{token}', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'publicVoteStore'])
+    ->name('votacion.publica.store');
+
+Route::prefix('asambleas/votaciones')
+    ->as('asambleas.votaciones.')
+    ->middleware(['auth', 'verified', 'role_or_permission:amministratore|collaboratore|Accesso pannello amministratore'])
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'store'])->name('store');
+        Route::patch('/condominio/{condominio}/modo', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'updateCondominioModo'])->name('condominio.modo');
+        Route::patch('/{votacion}/config', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'updateConfig'])->name('config');
+        Route::post('/{votacion}/electores', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'storeElector'])->name('electores.store');
+        Route::patch('/electores/{elector}/toggle', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'toggleElector'])->name('electores.toggle');
+        Route::post('/electores/{elector}/invitar', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'enviarInvitacion'])->name('electores.invitar');
+        Route::post('/{votacion}/invitar-todos', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'enviarInvitacionesMasivas'])->name('invitar-todos');
+        Route::get('/{votacion}/exportar', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'exportCsv'])->name('exportar');
+    });
+
+/*
+|--------------------------------------------------------------------------
 | Settings nd Auth Routes
 |--------------------------------------------------------------------------
 */
