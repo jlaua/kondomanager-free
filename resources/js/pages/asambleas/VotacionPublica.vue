@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3';
-import { Building2, Calendar, CheckCircle2, ExternalLink, Lock, ShieldCheck, Vote } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
+import { Building2, Calendar, Camera, CheckCircle2, ExternalLink, Lock, RefreshCw, ShieldCheck, Upload, Vote } from 'lucide-vue-next';
 
 interface Opcion {
     id: number;
@@ -17,6 +18,7 @@ interface VotacionPublicaData {
     inicia_en_legible: string | null;
     termina_en_legible: string | null;
     estado: 'borrador' | 'abierta' | 'cerrada';
+    requerir_selfie_dni: boolean;
     esta_en_ventana_activa: boolean;
     url_escrutinio: string;
     opciones: Opcion[];
@@ -44,13 +46,40 @@ const props = defineProps<{
     recibo?: ReciboData | null;
 }>();
 
-const form = useForm<{ opcion_id: number | null }>({
+const form = useForm<{ opcion_id: number | null; selfie_dni: File | null }>({
     opcion_id: null,
+    selfie_dni: null,
 });
 
+const previewUrl = ref<string | null>(null);
+
+const onSelfieSelected = (event: Event) => {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    form.selfie_dni = file;
+    if (previewUrl.value) {
+        URL.revokeObjectURL(previewUrl.value);
+        previewUrl.value = null;
+    }
+    if (file) {
+        previewUrl.value = URL.createObjectURL(file);
+    }
+};
+
+const limpiarSelfie = () => {
+    form.selfie_dni = null;
+    if (previewUrl.value) {
+        URL.revokeObjectURL(previewUrl.value);
+        previewUrl.value = null;
+    }
+};
+
+const identidadVerificada = computed(() => !props.votacion.requerir_selfie_dni || form.selfie_dni !== null);
+
 const emitirVoto = () => {
-    if (!form.opcion_id) return;
+    if (!form.opcion_id || !identidadVerificada.value) return;
     form.post(`/votacion/${props.votacion.codigo_publico}/${props.elector.token}`, {
+        forceFormData: true,
         preserveScroll: true,
     });
 };
@@ -169,47 +198,105 @@ const emitirVoto = () => {
             </div>
 
             <!-- Boleta de votación -->
-            <form v-else @submit.prevent="emitirVoto" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
-                <div>
-                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                        <Vote class="h-5 w-5 text-indigo-600" />
-                        Selecciona una opción
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-1">
-                        Tu voto es secreto e irreversible. Una vez emitido, recibirás un código verificable.
-                    </p>
-                </div>
-
-                <div class="space-y-3">
-                    <label
-                        v-for="op in votacion.opciones"
-                        :key="op.id"
-                        class="flex items-start gap-3 rounded-xl border p-4 cursor-pointer transition"
-                        :class="form.opcion_id === op.id ? 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600' : 'border-slate-200 hover:border-slate-300 bg-white'"
-                    >
-                        <input
-                            v-model="form.opcion_id"
-                            :value="op.id"
-                            type="radio"
-                            name="opcion_id"
-                            class="mt-1 h-4 w-4 text-indigo-600 focus:ring-indigo-500"
-                        />
-                        <div class="min-w-0">
-                            <div class="font-semibold text-slate-900">{{ op.titulo }}</div>
-                            <p v-if="op.descripcion" class="text-xs text-slate-600 mt-0.5">{{ op.descripcion }}</p>
+            <form v-else @submit.prevent="emitirVoto" class="space-y-5">
+                <!-- Paso 1: Selfie con DNI (si está activo para el condominio/votación) -->
+                <div v-if="votacion.requerir_selfie_dni" class="rounded-2xl border bg-white p-6 shadow-sm space-y-4" :class="form.selfie_dni ? 'border-emerald-300' : 'border-indigo-300'">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold" :class="form.selfie_dni ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800'">
+                                {{ form.selfie_dni ? 'Paso 1 completado' : 'Paso 1 obligatorio' }}
+                            </span>
+                            <h2 class="mt-1.5 text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <Camera class="h-5 w-5 text-indigo-600" />
+                                Verificación de identidad (Selfie con DNI)
+                            </h2>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Antes de seleccionar una opción, tómate una selfie sosteniendo tu <strong>DNI o Carné de Extranjería</strong> junto a tu rostro. Esta foto solo valida tu identidad en el padrón y <strong>nunca se asocia a tu voto secreto</strong>.
+                            </p>
                         </div>
-                    </label>
+                    </div>
+
+                    <div v-if="previewUrl" class="space-y-3">
+                        <div class="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                            <img :src="previewUrl" alt="Vista previa selfie con DNI" class="mx-auto max-h-72 object-contain" />
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                                <CheckCircle2 class="h-4 w-4" />
+                                Foto lista · Ya puedes elegir tu opción abajo
+                            </span>
+                            <button type="button" @click="limpiarSelfie" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50">
+                                <RefreshCw class="h-3.5 w-3.5" />
+                                Tomar otra foto
+                            </button>
+                        </div>
+                    </div>
+
+                    <div v-else class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition">
+                            <Camera class="h-5 w-5" />
+                            Tomar selfie con cámara
+                            <input type="file" accept="image/*" capture="user" class="hidden" @change="onSelfieSelected" />
+                        </label>
+                        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+                            <Upload class="h-4 w-4" />
+                            Subir foto desde archivo
+                            <input type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onSelfieSelected" />
+                        </label>
+                    </div>
+
+                    <p v-if="form.errors.selfie_dni" class="text-sm font-medium text-rose-600">{{ form.errors.selfie_dni }}</p>
                 </div>
 
-                <p v-if="form.errors.opcion_id" class="text-sm font-medium text-rose-600">{{ form.errors.opcion_id }}</p>
+                <!-- Paso 2 (o único paso): Selección de empresa -->
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5 transition" :class="!identidadVerificada ? 'opacity-55 pointer-events-none select-none' : ''">
+                    <div>
+                        <span v-if="votacion.requerir_selfie_dni" class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 mb-1.5">
+                            Paso 2
+                        </span>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <Vote class="h-5 w-5 text-indigo-600" />
+                            Selecciona una opción
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">
+                            {{ !identidadVerificada
+                                ? 'Completa primero la selfie con tu DNI en el Paso 1 para desbloquear la boleta de votación.'
+                                : 'Tu voto es secreto e irreversible. Una vez emitido, recibirás un código verificable.' }}
+                        </p>
+                    </div>
 
-                <button
-                    type="submit"
-                    :disabled="!form.opcion_id || form.processing"
-                    class="w-full rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition"
-                >
-                    {{ form.processing ? 'Registrando voto secreto...' : 'Confirmar y emitir voto secreto' }}
-                </button>
+                    <div class="space-y-3">
+                        <label
+                            v-for="op in votacion.opciones"
+                            :key="op.id"
+                            class="flex items-start gap-3 rounded-xl border p-4 cursor-pointer transition"
+                            :class="form.opcion_id === op.id ? 'border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600' : 'border-slate-200 hover:border-slate-300 bg-white'"
+                        >
+                            <input
+                                v-model="form.opcion_id"
+                                :value="op.id"
+                                :disabled="!identidadVerificada"
+                                type="radio"
+                                name="opcion_id"
+                                class="mt-1 h-4 w-4 text-indigo-600 focus:ring-indigo-500"
+                            />
+                            <div class="min-w-0">
+                                <div class="font-semibold text-slate-900">{{ op.titulo }}</div>
+                                <p v-if="op.descripcion" class="text-xs text-slate-600 mt-0.5">{{ op.descripcion }}</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <p v-if="form.errors.opcion_id" class="text-sm font-medium text-rose-600">{{ form.errors.opcion_id }}</p>
+
+                    <button
+                        type="submit"
+                        :disabled="!form.opcion_id || !identidadVerificada || form.processing"
+                        class="w-full rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50 transition"
+                    >
+                        {{ form.processing ? 'Registrando voto secreto...' : 'Confirmar y emitir voto secreto' }}
+                    </button>
+                </div>
             </form>
 
             <p class="text-center text-xs text-slate-500">

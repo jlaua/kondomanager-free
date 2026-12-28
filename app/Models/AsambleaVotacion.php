@@ -20,6 +20,7 @@ class AsambleaVotacion extends Model
         'inicia_en',
         'termina_en',
         'ocultar_resultados_hasta_cierre',
+        'requerir_selfie_dni',
         'estado',
         'creado_por',
     ];
@@ -28,6 +29,7 @@ class AsambleaVotacion extends Model
         'inicia_en' => 'datetime',
         'termina_en' => 'datetime',
         'ocultar_resultados_hasta_cierre' => 'boolean',
+        'requerir_selfie_dni' => 'boolean',
     ];
 
     public const MODOS = ['alicuota', 'unidad'];

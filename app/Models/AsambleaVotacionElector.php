@@ -21,6 +21,7 @@ class AsambleaVotacionElector extends Model
         'token_acceso',
         'invitacion_enviada_en',
         'voto_emitido_en',
+        'selfie_dni_path',
     ];
 
     protected $casts = [

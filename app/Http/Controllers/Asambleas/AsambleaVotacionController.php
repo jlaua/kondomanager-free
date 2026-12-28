@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -25,7 +26,14 @@ class AsambleaVotacionController extends Controller
     {
         $condominios = Condominio::query()
             ->orderBy('nome')
-            ->get(['id', 'nome', 'codice_identificativo', 'modo_votacion_default']);
+            ->get(['id', 'nome', 'codice_identificativo', 'modo_votacion_default', 'requerir_selfie_dni_default'])
+            ->map(fn ($c) => [
+                'id' => $c->id,
+                'nome' => $c->nome,
+                'codice_identificativo' => $c->codice_identificativo,
+                'modo_votacion_default' => $c->modo_votacion_default ?? 'alicuota',
+                'requerir_selfie_dni_default' => (bool) ($c->requerir_selfie_dni_default ?? false),
+            ]);
 
         $votaciones = AsambleaVotacion::query()
             ->with([
@@ -76,6 +84,7 @@ class AsambleaVotacionController extends Controller
                     'inicia_en_legible' => $v->inicia_en?->format('d/m/Y H:i'),
                     'termina_en_legible' => $v->termina_en?->format('d/m/Y H:i'),
                     'ocultar_resultados_hasta_cierre' => (bool) $v->ocultar_resultados_hasta_cierre,
+                    'requerir_selfie_dni' => (bool) $v->requerir_selfie_dni,
                     'puede_mostrar_resultados' => $v->puedeMostrarResultados(),
                     'esta_en_ventana_activa' => $v->estaEnVentanaActiva(),
                     'estado' => $v->estado,
@@ -95,6 +104,10 @@ class AsambleaVotacionController extends Controller
                         'url_voto' => url('/votacion/'.$v->codigo_publico.'/'.$e->token_acceso),
                         'invitacion_enviada_en' => $e->invitacion_enviada_en?->format('d/m/Y H:i'),
                         'voto_emitido_en' => $e->voto_emitido_en?->format('d/m/Y H:i'),
+                        'tiene_selfie_dni' => ! empty($e->selfie_dni_path),
+                        'selfie_dni_url' => $e->selfie_dni_path
+                            ? route('asambleas.votaciones.electores.selfie-dni', $e->id)
+                            : null,
                     ])->values(),
                     'recibos' => $urnas->sortByDesc('emitido_en')->map(fn (AsambleaVotacionUrna $u) => [
                         'codigo_recibo' => $u->codigo_recibo,
@@ -116,14 +129,17 @@ class AsambleaVotacionController extends Controller
     public function updateCondominioModo(Request $request, Condominio $condominio): RedirectResponse
     {
         $validated = $request->validate([
-            'modo_votacion_default' => ['required', 'in:alicuota,unidad'],
+            'modo_votacion_default' => ['sometimes', 'in:alicuota,unidad'],
+            'requerir_selfie_dni_default' => ['sometimes', 'boolean'],
         ]);
 
-        DB::table('condomini')
-            ->where('id', $condominio->id)
-            ->update(['modo_votacion_default' => $validated['modo_votacion_default']]);
+        if (! empty($validated)) {
+            DB::table('condomini')
+                ->where('id', $condominio->id)
+                ->update($validated);
+        }
 
-        return back()->with('success', 'Regla de votación predeterminada actualizada para '.$condominio->nome.'.');
+        return back()->with('success', 'Configuración de votación actualizada para '.$condominio->nome.'.');
     }
 
     public function store(Request $request): RedirectResponse
@@ -136,6 +152,7 @@ class AsambleaVotacionController extends Controller
             'inicia_en' => ['required', 'date'],
             'termina_en' => ['required', 'date', 'after:inicia_en'],
             'ocultar_resultados_hasta_cierre' => ['boolean'],
+            'requerir_selfie_dni' => ['boolean'],
             'codigo_publico' => ['nullable', 'string', 'max:60', 'alpha_dash', 'unique:asamblea_votaciones,codigo_publico'],
             'opciones' => ['required', 'array', 'min:2'],
             'opciones.*' => ['required', 'string', 'max:160'],
@@ -153,6 +170,7 @@ class AsambleaVotacionController extends Controller
                 'inicia_en' => $validated['inicia_en'],
                 'termina_en' => $validated['termina_en'],
                 'ocultar_resultados_hasta_cierre' => (bool) ($validated['ocultar_resultados_hasta_cierre'] ?? true),
+                'requerir_selfie_dni' => (bool) ($validated['requerir_selfie_dni'] ?? false),
                 'estado' => 'abierta',
                 'creado_por' => $request->user()?->id,
             ]);
@@ -179,11 +197,21 @@ class AsambleaVotacionController extends Controller
             'estado' => ['sometimes', 'in:borrador,abierta,cerrada'],
             'modo_computo' => ['sometimes', 'in:alicuota,unidad'],
             'ocultar_resultados_hasta_cierre' => ['sometimes', 'boolean'],
+            'requerir_selfie_dni' => ['sometimes', 'boolean'],
         ]);
 
         $votacion->update($validated);
 
         return back()->with('success', 'Configuración de votación actualizada.');
+    }
+
+    public function verSelfieDni(AsambleaVotacionElector $elector)
+    {
+        if (empty($elector->selfie_dni_path) || ! Storage::disk('local')->exists($elector->selfie_dni_path)) {
+            abort(404, 'Foto de verificación no encontrada.');
+        }
+
+        return Storage::disk('local')->response($elector->selfie_dni_path);
     }
 
     public function storeElector(Request $request, AsambleaVotacion $votacion): RedirectResponse
@@ -350,6 +378,7 @@ class AsambleaVotacionController extends Controller
                 'inicia_en_legible' => $votacion->inicia_en?->format('d/m/Y H:i'),
                 'termina_en_legible' => $votacion->termina_en?->format('d/m/Y H:i'),
                 'estado' => $votacion->estado,
+                'requerir_selfie_dni' => (bool) $votacion->requerir_selfie_dni,
                 'esta_en_ventana_activa' => $votacion->estaEnVentanaActiva(),
                 'url_escrutinio' => url('/votacion/'.$votacion->codigo_publico.'/escrutinio'),
                 'opciones' => $votacion->opciones->map(fn ($o) => [
@@ -384,10 +413,19 @@ class AsambleaVotacionController extends Controller
             ]);
         }
 
-        $validated = $request->validate([
+        $rules = [
             'opcion_id' => ['required', 'integer', 'exists:asamblea_votacion_opciones,id'],
-        ], [
+        ];
+        if ($votacion->requerir_selfie_dni) {
+            $rules['selfie_dni'] = ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:6144'];
+        }
+
+        $validated = $request->validate($rules, [
             'opcion_id.required' => 'Debes seleccionar una opción para emitir tu voto.',
+            'selfie_dni.required' => 'Debes tomarte o subir una foto (selfie) mostrando tu documento de identidad antes de votar.',
+            'selfie_dni.image' => 'El archivo de verificación debe ser una imagen válida.',
+            'selfie_dni.mimes' => 'La foto debe estar en formato JPG, PNG o WEBP.',
+            'selfie_dni.max' => 'La foto no puede superar los 6 MB.',
         ]);
 
         $opcionValida = AsambleaVotacionOpcion::query()
@@ -399,10 +437,15 @@ class AsambleaVotacionController extends Controller
             return back()->withErrors(['opcion_id' => 'La opción seleccionada no pertenece a esta votación.']);
         }
 
+        $selfiePath = null;
+        if ($votacion->requerir_selfie_dni && $request->hasFile('selfie_dni')) {
+            $selfiePath = $request->file('selfie_dni')->store('votaciones/verificaciones/'.$votacion->id, 'local');
+        }
+
         $reciboData = null;
 
         try {
-            $reciboData = DB::transaction(function () use ($votacion, $token, $validated) {
+            $reciboData = DB::transaction(function () use ($votacion, $token, $validated, $selfiePath) {
                 $elector = AsambleaVotacionElector::query()
                     ->where('votacion_id', $votacion->id)
                     ->where('token_acceso', $token)
@@ -418,7 +461,11 @@ class AsambleaVotacionController extends Controller
                 }
 
                 $ahora = now();
-                $elector->update(['voto_emitido_en' => $ahora]);
+                $updateElector = ['voto_emitido_en' => $ahora];
+                if ($selfiePath !== null) {
+                    $updateElector['selfie_dni_path'] = $selfiePath;
+                }
+                $elector->update($updateElector);
 
                 $urna = AsambleaVotacionUrna::create([
                     'votacion_id' => $votacion->id,

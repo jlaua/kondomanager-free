@@ -571,6 +571,7 @@ Route::prefix('asambleas/votaciones')
         Route::post('/{votacion}/electores', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'storeElector'])->name('electores.store');
         Route::patch('/electores/{elector}/toggle', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'toggleElector'])->name('electores.toggle');
         Route::post('/electores/{elector}/invitar', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'enviarInvitacion'])->name('electores.invitar');
+        Route::get('/electores/{elector}/selfie-dni', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'verSelfieDni'])->name('electores.selfie-dni');
         Route::post('/{votacion}/invitar-todos', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'enviarInvitacionesMasivas'])->name('invitar-todos');
         Route::get('/{votacion}/exportar', [\App\Http\Controllers\Asambleas\AsambleaVotacionController::class, 'exportCsv'])->name('exportar');
     });

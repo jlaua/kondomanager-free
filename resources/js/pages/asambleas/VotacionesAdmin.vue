@@ -3,6 +3,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import {
+    Camera,
     CheckCircle2,
     Clock,
     Copy,
@@ -20,6 +21,7 @@ interface CondominioItem {
     id: number;
     nome: string;
     modo_votacion_default: 'alicuota' | 'unidad';
+    requerir_selfie_dni_default: boolean;
 }
 
 interface ResultadoItem {
@@ -42,6 +44,8 @@ interface ElectorItem {
     url_voto: string;
     invitacion_enviada_en: string | null;
     voto_emitido_en: string | null;
+    tiene_selfie_dni: boolean;
+    selfie_dni_url: string | null;
 }
 
 interface VotacionItem {
@@ -56,6 +60,7 @@ interface VotacionItem {
     inicia_en_legible: string | null;
     termina_en_legible: string | null;
     ocultar_resultados_hasta_cierre: boolean;
+    requerir_selfie_dni: boolean;
     puede_mostrar_resultados: boolean;
     esta_en_ventana_activa: boolean;
     estado: 'borrador' | 'abierta' | 'cerrada';
@@ -92,6 +97,7 @@ const createForm = useForm({
     inicia_en: '2027-01-10T08:00',
     termina_en: '2027-01-10T16:00',
     ocultar_resultados_hasta_cierre: true,
+    requerir_selfie_dni: firstCondo?.requerir_selfie_dni_default ?? false,
     codigo_publico: '',
     opciones: ['Empresa Dragon', 'Empresa Copropiedad', 'Empresa Vision and Work', 'Empresa Company'],
 });
@@ -106,7 +112,10 @@ const electorForm = useForm({
 
 const onCondoChange = () => {
     const c = props.condominios.find((x) => x.id === Number(createForm.condominio_id));
-    if (c) createForm.modo_computo = c.modo_votacion_default;
+    if (c) {
+        createForm.modo_computo = c.modo_votacion_default;
+        createForm.requerir_selfie_dni = c.requerir_selfie_dni_default;
+    }
 };
 
 const addOption = () => createForm.opciones.push('');
@@ -135,8 +144,8 @@ const guardarElector = () => {
     });
 };
 
-const actualizarModoCondominio = (condo: CondominioItem, modo: 'alicuota' | 'unidad') => {
-    router.patch(`/asambleas/votaciones/condominio/${condo.id}/modo`, { modo_votacion_default: modo }, { preserveScroll: true });
+const actualizarConfigCondominio = (condo: CondominioItem, payload: Record<string, any>) => {
+    router.patch(`/asambleas/votaciones/condominio/${condo.id}/modo`, payload, { preserveScroll: true });
 };
 
 const actualizarConfig = (v: VotacionItem, payload: Record<string, any>) => {
@@ -195,19 +204,29 @@ const copiarTexto = async (key: string, text: string) => {
             <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
                     <Settings2 class="h-4 w-4" />
-                    Regla de cómputo predeterminada por condominio
+                    Reglas predeterminadas por condominio (cómputo y verificación selfie + DNI)
                 </div>
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    <div v-for="c in condominios" :key="c.id" class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                    <div v-for="c in condominios" :key="c.id" class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
                         <span class="text-sm font-medium text-slate-800 truncate">{{ c.nome }}</span>
-                        <select
-                            :value="c.modo_votacion_default"
-                            @change="actualizarModoCondominio(c, ($event.target as HTMLSelectElement).value as any)"
-                            class="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800"
-                        >
-                            <option value="alicuota">Por alícuota (%)</option>
-                            <option value="unidad">1 voto por unidad</option>
-                        </select>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <select
+                                :value="c.modo_votacion_default"
+                                @change="actualizarConfigCondominio(c, { modo_votacion_default: ($event.target as HTMLSelectElement).value })"
+                                class="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800"
+                            >
+                                <option value="alicuota">Por alícuota (%)</option>
+                                <option value="unidad">1 voto por unidad</option>
+                            </select>
+                            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    :checked="c.requerir_selfie_dni_default"
+                                    @change="actualizarConfigCondominio(c, { requerir_selfie_dni_default: ($event.target as HTMLInputElement).checked })"
+                                />
+                                Pedir Selfie + DNI
+                            </label>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -298,7 +317,15 @@ const copiarTexto = async (key: string, text: string) => {
                                     {{ activeVotacion.url_escrutinio }}
                                 </a>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
+                            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                                <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        :checked="activeVotacion.requerir_selfie_dni"
+                                        @change="actualizarConfig(activeVotacion, { requerir_selfie_dni: ($event.target as HTMLInputElement).checked })"
+                                    />
+                                    Selfie + DNI
+                                </label>
                                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
                                     <input
                                         type="checkbox"
@@ -423,6 +450,15 @@ const copiarTexto = async (key: string, text: string) => {
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap text-right">
                                             <div class="inline-flex items-center gap-1.5">
+                                                <a
+                                                    v-if="el.tiene_selfie_dni && el.selfie_dni_url"
+                                                    :href="el.selfie_dni_url"
+                                                    target="_blank"
+                                                    class="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                                                >
+                                                    <Camera class="h-3.5 w-3.5" />
+                                                    Selfie DNI
+                                                </a>
                                                 <button
                                                     type="button"
                                                     @click="copiarTexto(`el-${el.id}`, el.url_voto)"
@@ -502,10 +538,16 @@ const copiarTexto = async (key: string, text: string) => {
                             <button v-if="createForm.opciones.length > 2" type="button" @click="removeOption(idx)" class="text-xs text-rose-600 px-2">Quitar</button>
                         </div>
                     </div>
-                    <label class="inline-flex items-center gap-2 text-xs text-slate-700">
-                        <input v-model="createForm.ocultar_resultados_hasta_cierre" type="checkbox" />
-                        Ocultar resultados públicos hasta la hora de cierre
-                    </label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 text-xs text-slate-700">
+                            <input v-model="createForm.requerir_selfie_dni" type="checkbox" />
+                            Solicitar selfie mostrando DNI antes de elegir opción
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-slate-700">
+                            <input v-model="createForm.ocultar_resultados_hasta_cierre" type="checkbox" />
+                            Ocultar resultados públicos hasta la hora de cierre
+                        </label>
+                    </div>
                     <div class="flex justify-end gap-2 pt-2">
                         <button type="button" @click="showCreateModal = false" class="rounded-lg border border-slate-300 px-4 py-2 text-sm">Cancelar</button>
                         <button type="submit" :disabled="createForm.processing" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Crear votación</button>
