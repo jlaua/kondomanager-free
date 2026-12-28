@@ -18,6 +18,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 
 const LICENZA = 'https://www.gnu.org/licenses/agpl-3.0.html';
 const CODICE = 'https://github.com/vince844/kondomanager-free';
+const CODICE_FORK = 'https://github.com/jlaua/kondomanager-free';
+const DATA_MODIFICA = '2026-12-27';
 
 // `versione`: la sola riga del piè di pagina dell'area privata la chiede (a sinistra, con le icone a destra); le pagine d'accesso no.
 const props = defineProps<{ conVersione?: boolean }>();
@@ -32,24 +34,27 @@ defineExpose({ noteAperte });
 
 <template>
     <div data-nota-di-licenza class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-muted-foreground" :class="props.conVersione ? 'md:justify-start md:text-left' : ''">
-        <span>© Vincenzo Vecchio — KondoManager<template v-if="props.conVersione && versione"> v{{ versione }}</template></span>
+        <span>© Vincenzo Vecchio — KondoManager<template v-if="props.conVersione && versione"> v{{ versione }}</template> (versión modificada, {{ DATA_MODIFICA }})</span>
         <span aria-hidden="true">·</span>
         <a :href="LICENZA" target="_blank" rel="noopener noreferrer" class="underline-offset-2 transition-colors hover:text-foreground hover:underline">Licencia GNU AGPL-3.0</a>
         <span aria-hidden="true">·</span>
         <button type="button" data-note-legali class="underline-offset-2 transition-colors hover:text-foreground hover:underline" @click="noteAperte = true">Avisos legales</button>
         <span aria-hidden="true">·</span>
-        <a :href="CODICE" target="_blank" rel="noopener noreferrer" class="underline-offset-2 transition-colors hover:text-foreground hover:underline">Código fuente</a>
+        <a :href="CODICE" target="_blank" rel="noopener noreferrer" class="underline-offset-2 transition-colors hover:text-foreground hover:underline">Código fuente (original)</a>
+        <span aria-hidden="true">·</span>
+        <a :href="CODICE_FORK" target="_blank" rel="noopener noreferrer" class="underline-offset-2 transition-colors hover:text-foreground hover:underline">Código fuente (esta versión)</a>
 
         <Dialog v-model:open="noteAperte">
             <DialogContent data-note-legali-finestra :show-close-button="false" class="top-[10vh] max-h-[80vh] translate-y-0 gap-0 overflow-y-auto p-0 text-left sm:max-w-[520px]">
                 <div class="border-b px-[18px] py-3.5">
                     <DialogTitle class="text-[15px] font-semibold">Avisos legales</DialogTitle>
-                    <DialogDescription class="text-xs text-muted-foreground">KondoManager<template v-if="versione">, versión {{ versione }}</template></DialogDescription>
+                    <DialogDescription class="text-xs text-muted-foreground">KondoManager<template v-if="versione">, versión {{ versione }}</template> — versión modificada ({{ DATA_MODIFICA }})</DialogDescription>
                 </div>
                 <div class="px-[18px] py-1.5">
                     <section data-gruppo="copyright" class="border-b py-3">
                         <h3 class="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Copyright</h3>
                         <p class="text-[13px]">© Vincenzo Vecchio — KondoManager.</p>
+                        <p class="mt-1 text-[13px] text-muted-foreground">Versión modificada (fork) por Jean Lau Arce — última modificación: {{ DATA_MODIFICA }}. No es el KondoManager original ni una versión oficial publicada por su autor.</p>
                     </section>
                     <section data-gruppo="licenza" class="border-b py-3">
                         <h3 class="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Licencia</h3>
@@ -66,7 +71,8 @@ defineExpose({ noteAperte });
                         <h3 class="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Cómo leer la licencia</h3>
                         <p class="text-[13px]">
                             El texto completo está en <a :href="LICENZA" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline underline-offset-2 dark:text-sky-300">gnu.org/licenses/agpl-3.0</a>;
-                            el código fuente está en <a :href="CODICE" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline underline-offset-2 dark:text-sky-300">GitHub</a>.
+                            el código fuente original está en <a :href="CODICE" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline underline-offset-2 dark:text-sky-300">GitHub (original)</a>
+                            y el código fuente completo de esta versión modificada está disponible en <a :href="CODICE_FORK" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline underline-offset-2 dark:text-sky-300">GitHub (fork)</a>.
                         </p>
                     </section>
                 </div>

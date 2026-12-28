@@ -11,6 +11,8 @@
 
 # KondoManager - Software gratuito e open source per la gestione condominiale
 
+> **Aviso de versión modificada (2026-12-27):** Este repositorio ([`jlaua/kondomanager-free`](https://github.com/jlaua/kondomanager-free)) es una **versión modificada (fork)** de [KondoManager](https://github.com/vince844/kondomanager-free) (obra original de Vincenzo Vecchio), con adaptaciones en español y módulos adicionales. **No es el KondoManager original ni una versión oficial publicada por su autor.** Se distribuye bajo la misma licencia **GNU AGPL-3.0-or-later** (consulta [`LICENSE`](LICENSE) y [`NOTICE`](NOTICE)).
+
 **KondoManager** è il primo software open source e self-hosted per la gestione condominiale, **sviluppato in Laravel, Vue 3, Inertia.js e MySQL**. Progettato per amministratori di condominio che vogliono uno strumento serio: contabilità in partita doppia, piani rate, portale digitale per i condòmini e aggiornamenti automatici — senza abbonamenti, senza vendor lock-in.
 
 ---

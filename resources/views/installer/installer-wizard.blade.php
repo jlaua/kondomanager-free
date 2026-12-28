@@ -72,6 +72,8 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
                             <button type="button" class="hover:text-gray-700 hover:underline" x-on:click="noteAperte = ! noteAperte" x-bind:aria-expanded="noteAperte">{{ __('installer.wizard.footer_notes') }}</button>
                             ·
                             <a href="https://github.com/vince844/kondomanager-free" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700 hover:underline">{{ __('installer.wizard.footer_source') }}</a>
+                            ·
+                            <a href="https://github.com/jlaua/kondomanager-free" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700 hover:underline">{{ __('installer.wizard.footer_source') }} (fork)</a>
                         </p>
                         <p x-show="noteAperte" style="display: none" class="mt-2 text-left">{{ __('installer.wizard.footer_notes_text') }}</p>
                     </div>
