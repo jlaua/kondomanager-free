@@ -40,6 +40,8 @@ defineExpose({ noteAperte });
         <span aria-hidden="true">·</span>
         <button type="button" data-note-legali class="underline-offset-2 transition-colors hover:text-foreground hover:underline" @click="noteAperte = true">Avisos legales</button>
         <span aria-hidden="true">·</span>
+        <a href="/privacidad" class="underline-offset-2 transition-colors hover:text-foreground hover:underline">Política de Privacidad (Ley 29733)</a>
+        <span aria-hidden="true">·</span>
         <a :href="CODICE" target="_blank" rel="noopener noreferrer" class="underline-offset-2 transition-colors hover:text-foreground hover:underline">Código fuente (original)</a>
         <span aria-hidden="true">·</span>
         <a :href="CODICE_FORK" target="_blank" rel="noopener noreferrer" class="underline-offset-2 transition-colors hover:text-foreground hover:underline">Código fuente (esta versión)</a>

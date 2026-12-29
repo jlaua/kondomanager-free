@@ -34,6 +34,9 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at',
         'restricted_condominio_id',
         'is_read_only_demo',
+        'privacy_accepted_at',
+        'privacy_version',
+        'privacy_accepted_ip',
     ];
 
     /**
@@ -59,6 +62,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
             'restricted_condominio_id' => 'integer',
             'is_read_only_demo' => 'boolean',
+            'privacy_accepted_at' => 'datetime',
         ];
     }
 

@@ -31,6 +31,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', WelcomeController::class)
     ->name('home');
 
+Route::get('/privacidad', [\App\Http\Controllers\Legal\PrivacyController::class, 'show'])
+    ->name('privacy.show');
+
+Route::post('/privacidad/aceptar', [\App\Http\Controllers\Legal\PrivacyController::class, 'accept'])
+    ->middleware(['auth'])
+    ->name('privacy.accept');
+
 /*
 |--------------------------------------------------------------------------
 | User Routes

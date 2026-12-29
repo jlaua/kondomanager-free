@@ -31,6 +31,10 @@ class UserResource extends JsonResource
             'restricted_condominio_name' => $this->restricted_condominio_id
                 ? $this->restrictedCondominio?->nome
                 : null,
+            'privacy_accepted_at'       => $this->privacy_accepted_at?->toIso8601String(),
+            'privacy_version'           => $this->privacy_version,
+            'needs_privacy_consent'     => ! $this->isReadOnlyDemo()
+                && ($this->privacy_accepted_at === null || $this->privacy_version !== \App\Http\Controllers\Legal\PrivacyController::CURRENT_VERSION),
         ];
     }
 }

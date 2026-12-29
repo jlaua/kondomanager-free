@@ -8,6 +8,7 @@ import AppContent from '@/components/AppContent.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppShell from '@/components/AppShell.vue';
 import DemoReadOnlyBanner from '@/components/DemoReadOnlyBanner.vue';
+import PrivacyConsentModal from '@/components/PrivacyConsentModal.vue';
 import type { BreadcrumbItemType } from '@/types';
 import Footer from '@/components/Footer.vue';
 
@@ -23,6 +24,7 @@ withDefaults(defineProps<Props>(), {
 <template>
     <AppShell class="flex-col">
         <DemoReadOnlyBanner />
+        <PrivacyConsentModal />
         <AppHeader :breadcrumbs="breadcrumbs" />
         <AppContent>
             <slot />

@@ -109,6 +109,13 @@ const submit = () => {
                  {{ trans('auth.link.no_account') }}
                 <TextLink :href="route('register')" :tabindex="5"> {{ trans('auth.link.register') }}</TextLink>
             </div>
+
+            <p class="text-center text-xs text-muted-foreground">
+                Al iniciar sesión aceptas el tratamiento de datos según nuestra
+                <a href="/privacidad" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-foreground">
+                    Política de Privacidad (Ley N.º 29733)
+                </a>.
+            </p>
         </form>
 
     </AuthBase>
