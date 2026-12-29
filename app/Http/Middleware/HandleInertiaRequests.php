@@ -52,6 +52,8 @@ class HandleInertiaRequests extends Middleware
             // Dati per Vue I18n
             'locale' => app()->getLocale(),
 
+            'docs_url' => config('app.docs_url', 'https://kondomanager.com/docs/index.html'),
+
             // Traducciones de interfaz administrables desde base de datos, según el idioma activo
             'ui_traducciones' => fn () => \App\Models\TraduccionInterfaz::mapa(app()->getLocale()),
 

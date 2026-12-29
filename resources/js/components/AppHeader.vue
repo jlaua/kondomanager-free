@@ -160,7 +160,7 @@ const mainNavItems = computed<NavItem[]>(() => [
 const rightNavItems = computed(() =>
     [
         // Il collegamento al codice sta nel piede della pagina (decisione 573).
-        { type: 'link', title: trans('appHeader.documentation'), href: 'https://kondomanager.com/docs/index.html', icon: BookText, external: true },
+        { type: 'link', title: trans('appHeader.documentation'), href: (page.props.docs_url as string) || 'https://kondomanager.com/docs/index.html', icon: BookText, external: true },
         ...(apreLeImpostazioni.value ? [{
             type: 'link',
             title: trans('appHeader.settings'),

@@ -31,6 +31,8 @@ return [
 
     'version' => env('APP_VERSION', '1.12.0'),
 
+    'docs_url' => env('DOCS_URL', 'https://kondomanager.com/docs/index.html'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

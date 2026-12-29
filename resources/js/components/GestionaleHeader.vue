@@ -156,7 +156,7 @@ const rightNavItems: LinkItem[] = [
     {
         type: 'link',
         title: 'Documentación',
-        href: 'https://kondomanager.com/docs/index.html',
+        href: (page.props.docs_url as string) || 'https://kondomanager.com/docs/index.html',
         icon: BookText,
         external: true,
     },

@@ -72,7 +72,7 @@ const { generateRoute } = usePermission();
               </span>
               <span>
                 Lee la
-                <a href="https://www.kondomanager.com/docs" target="_blank" class="font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]">
+                <a :href="($page.props.docs_url as string) || 'https://kondomanager.com/docs/index.html'" target="_blank" class="font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]">
                   Documentación <span class="ml-1 inline-block">↗</span>
                 </a>
               </span>
