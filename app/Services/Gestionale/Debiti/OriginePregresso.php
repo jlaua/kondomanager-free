@@ -72,12 +72,12 @@ final class OriginePregresso
      */
     public static function fraseRitardo(int $giorni, bool $anzianitaNonNota): string
     {
-        $unita = $giorni === 1 ? 'giorno' : 'giorni';
+        $unita = $giorni === 1 ? 'día' : 'días';
         if (! $anzianitaNonNota) {
-            return "in ritardo di {$giorni} {$unita}";
+            return "con {$giorni} {$unita} de atraso";
         }
 
-        return $giorni > 0 ? "ritardo massimo noto: {$giorni} {$unita}; " . self::FRASE_ANZIANITA_NON_NOTA : self::FRASE_ANZIANITA_NON_NOTA;
+        return $giorni > 0 ? "atraso máximo conocido: {$giorni} {$unita}; " . self::FRASE_ANZIANITA_NON_NOTA : self::FRASE_ANZIANITA_NON_NOTA;
     }
 
     /**

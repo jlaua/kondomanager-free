@@ -1948,6 +1948,9 @@ class MamboTopDossDemoSeeder extends Seeder
                 if (! Storage::disk('local')->exists($d['path'])) {
                     Storage::disk('local')->put($d['path'], $pdfMinimo);
                 }
+                @chmod(Storage::disk('local')->path('demo'), 0755);
+                @chmod(Storage::disk('local')->path('demo/mambo-top-doss'), 0755);
+                @chmod(Storage::disk('local')->path($d['path']), 0644);
             } catch (\Throwable) {
                 // Continuar aunque el disco no permita escritura en entornos de prueba
             }

@@ -28,56 +28,43 @@ use Illuminate\Support\Str;
 final class TipiDeiCompiti
 {
     /** Il pulsante dei compiti senza una pagina loro: apre «Fatto» del menu del compito. */
-    public const FATTO = 'Segna come fatto';
+    public const FATTO = 'Marcar como hecho';
 
     /** @var array<string, array{nome: string, azione: string, pagina: bool, rotta?: string, della_voce?: string, nell_esercizio?: bool, parametri?: array<string, string>}> */
     public const TIPI = [
-        'verifica_pagamento' => ['nome' => 'Bonifici segnalati', 'azione' => 'Registra l\'incasso', 'pagina' => true],
-        'controllo_incassi' => ['nome' => 'Verifica incassi', 'azione' => 'Registra gli incassi', 'pagina' => true],
-        'emissione_rata' => ['nome' => 'Emissione rate', 'azione' => 'Emetti la rata', 'pagina' => true],
-        'emissione_rata_sopravvenienza' => ['nome' => 'Rate per una sopravvenienza', 'azione' => 'Crea il piano rate', 'pagina' => true],
-        'pagamento_fornitore' => ['nome' => 'Fornitori da pagare', 'azione' => 'Paga la fattura', 'pagina' => true],
-        'scoperto_documentato' => ['nome' => 'Quote non assegnate', 'azione' => 'Assegna le quote', 'pagina' => true],
-        'gia_versato_acconto_dichiarato' => ['nome' => 'Acconti da registrare', 'azione' => 'Registra la fattura', 'pagina' => true],
-        // Il debito ereditato verso un fornitore che i pregressi chiesti ai condòmini non coprono: lo scoperto è proprio la parte che nessuna rata chiede, e le rate
-        // scadute non lo recuperano. Si ripiana con un piano straordinario nell'esercizio della pregressa se è aperto, altrimenti in quello di oggi, dove la
-        // pagina dice perché lì non si prepara (Coda 743); senza un esercizio aperto, «Segna come fatto». Il collegamento salvato nel compito non conta.
-        'pianifica_ripianamento_deficit' => ['nome' => 'Deficit da recuperare', 'azione' => 'Prepara il piano di ripianamento', 'pagina' => true,
+        'verifica_pagamento' => ['nome' => 'Pagos reportados', 'azione' => 'Registrar cobro', 'pagina' => true],
+        'controllo_incassi' => ['nome' => 'Verificar cobros', 'azione' => 'Registrar cobros', 'pagina' => true],
+        'emissione_rata' => ['nome' => 'Emisión de cuotas', 'azione' => 'Emitir cuota', 'pagina' => true],
+        'emissione_rata_sopravvenienza' => ['nome' => 'Cuotas extraordinarias', 'azione' => 'Crear plan de cuotas', 'pagina' => true],
+        'pagamento_fornitore' => ['nome' => 'Proveedores por pagar', 'azione' => 'Pagar factura', 'pagina' => true],
+        'scoperto_documentato' => ['nome' => 'Cuotas sin asignar', 'azione' => 'Asignar cuotas', 'pagina' => true],
+        'gia_versato_acconto_dichiarato' => ['nome' => 'Anticipos por registrar', 'azione' => 'Registrar factura', 'pagina' => true],
+        'pianifica_ripianamento_deficit' => ['nome' => 'Déficit por recuperar', 'azione' => 'Preparar plan de recuperación', 'pagina' => true,
             'rotta' => 'admin.gestionale.esercizi.piani-rate.create', 'nell_esercizio' => true, 'parametri' => ['tipo' => 'straordinario']],
-        'segnalazione_guasto' => ['nome' => 'Segnalazioni', 'azione' => 'Apri la segnalazione', 'pagina' => true],
-        'commento' => ['nome' => 'Commenti', 'azione' => 'Rispondi al commento', 'pagina' => true],
-        'allegato' => ['nome' => 'Allegati da approvare', 'azione' => 'Approva gli allegati', 'pagina' => true],
-        // Ciò che aspetta un'approvazione (decisioni 445 e 449): un compito per elemento; il testo della prossima azione lo dice il compito (`meta.azione`) e il
-        // collegamento è la pagina filtrata sull'elemento (`meta.action_url`).
-        'da_moderare' => ['nome' => 'Da moderare', 'azione' => 'Modera i commenti', 'pagina' => true],
-        // La ritenuta d'acconto da versare con l'F24: la scrivono i promemoria delle ritenute (`versamento_ritenuta`, `PromemoriaDelleRitenute`) e il condominio
-        // di prova (`f24`). È la stessa cosa: un nome solo, e la pagina «Ritenute e F24» del condominio, dove si prepara la delega e si registra il versamento.
-        // Il promemoria di una delega (Coda 718) porta alla scheda della delega, con «Apri la delega» ({@see azione()}).
-        'versamento_ritenuta' => ['nome' => 'Ritenute da versare', 'azione' => 'Prepara l\'F24', 'pagina' => true, 'rotta' => 'admin.gestionale.f24.index'],
-        'f24' => ['nome' => 'Ritenute da versare', 'azione' => 'Prepara l\'F24', 'pagina' => true, 'rotta' => 'admin.gestionale.f24.index'],
-        'scadenza' => ['nome' => 'Scadenze', 'azione' => self::FATTO, 'pagina' => false],
-        // Chi ha versato più della sua quota di una voce: la pagina «Già versato» della voce dice l'eccedenza di ogni persona («in eccesso») ed è dove il
-        // versato si corregge; con le eccedenze su più voci, o senza il dettaglio, l'elenco del già versato. La pagina del piano, salvata nel compito, non la dice.
-        'eccedenza_gia_versato_rilevata' => ['nome' => 'Eccedenze del già versato', 'azione' => 'Controlla il già versato', 'pagina' => true,
+        'segnalazione_guasto' => ['nome' => 'Incidencias', 'azione' => 'Abrir incidencia', 'pagina' => true],
+        'commento' => ['nome' => 'Comentarios', 'azione' => 'Responder comentario', 'pagina' => true],
+        'allegato' => ['nome' => 'Adjuntos por aprobar', 'azione' => 'Aprobar adjuntos', 'pagina' => true],
+        'da_moderare' => ['nome' => 'Por moderar', 'azione' => 'Moderar comentarios', 'pagina' => true],
+        'versamento_ritenuta' => ['nome' => 'Retenciones por pagar', 'azione' => 'Preparar retención', 'pagina' => true, 'rotta' => 'admin.gestionale.f24.index'],
+        'f24' => ['nome' => 'Retenciones por pagar', 'azione' => 'Preparar retención', 'pagina' => true, 'rotta' => 'admin.gestionale.f24.index'],
+        'scadenza' => ['nome' => 'Vencimientos', 'azione' => self::FATTO, 'pagina' => false],
+        'eccedenza_gia_versato_rilevata' => ['nome' => 'Excedentes de pagos previos', 'azione' => 'Revisar excedente', 'pagina' => true,
             'rotta' => 'admin.gestionale.contributi.index', 'della_voce' => 'admin.gestionale.contributi.edit'],
-        'convocazione_urgenza' => ['nome' => 'Assemblee da convocare', 'azione' => self::FATTO, 'pagina' => false],
-        'ratifica_sforo' => ['nome' => 'Ratifiche in assemblea', 'azione' => self::FATTO, 'pagina' => false],
+        'convocazione_urgenza' => ['nome' => 'Asambleas por convocar', 'azione' => self::FATTO, 'pagina' => false],
+        'ratifica_sforo' => ['nome' => 'Ratificaciones en asamblea', 'azione' => self::FATTO, 'pagina' => false],
         'agenda' => ['nome' => 'Agenda', 'azione' => self::FATTO, 'pagina' => false],
-        'promemoria' => ['nome' => 'Promemoria', 'azione' => self::FATTO, 'pagina' => false],
-        'scadenza_rata_condomino' => ['nome' => 'Rate dei condòmini', 'azione' => self::FATTO, 'pagina' => false],
-        // Le assemblee (Coda 679, R10, §4.6). Il memo: «Mettilo nell'ordine del giorno del 15/12» se un'assemblea è in preparazione,
-        // altrimenti «Prepara l'assemblea» con il punto già spuntato (la prossima azione la calcola il memo); la convocazione salva la sua pagina nel compito.
-        'memo_assemblea' => ['nome' => 'Da portare in assemblea', 'azione' => 'Prepara l\'assemblea', 'pagina' => true],
-        'spedire_convocazione' => ['nome' => 'Convocazioni da spedire', 'azione' => 'Spedisci la convocazione', 'pagina' => true],
-        'ricevute_mancanti' => ['nome' => 'Ricevute mancanti', 'azione' => 'Registra la consegna', 'pagina' => true],
-        'nuovo_titolare_non_convocato' => ['nome' => 'Nuovi titolari da convocare', 'azione' => 'Manda la convocazione', 'pagina' => true],
-        // Il verbale e la sala: la pagina del verbale o della sala, salvata nel compito.
-        'registrare_verbale' => ['nome' => 'Verbali da registrare', 'azione' => 'Apri il verbale', 'pagina' => true],
-        'trasmettere_verbale' => ['nome' => 'Verbali da trasmettere', 'azione' => 'Trasmetti il verbale', 'pagina' => true],
-        'riaprire_sala' => ['nome' => 'Sale da riaprire', 'azione' => 'Apri la sala', 'pagina' => true],
-        'sala_in_corso' => ['nome' => 'Assemblee ancora in corso', 'azione' => 'Apri la sala', 'pagina' => true],
-        'due_versioni' => ['nome' => 'Due versioni da scegliere', 'azione' => 'Scegli la versione', 'pagina' => true],
-        'da_decidere_in_sala' => ['nome' => 'Da decidere in sala', 'azione' => 'Apri la sala', 'pagina' => true],
+        'promemoria' => ['nome' => 'Recordatorios', 'azione' => self::FATTO, 'pagina' => false],
+        'scadenza_rata_condomino' => ['nome' => 'Cuotas de propietarios', 'azione' => self::FATTO, 'pagina' => false],
+        'memo_assemblea' => ['nome' => 'Para llevar a asamblea', 'azione' => 'Preparar asamblea', 'pagina' => true],
+        'spedire_convocazione' => ['nome' => 'Convocatorias por enviar', 'azione' => 'Enviar convocatoria', 'pagina' => true],
+        'ricevute_mancanti' => ['nome' => 'Cargos pendientes', 'azione' => 'Registrar entrega', 'pagina' => true],
+        'nuovo_titolare_non_convocato' => ['nome' => 'Nuevos titulares por convocar', 'azione' => 'Enviar convocatoria', 'pagina' => true],
+        'registrare_verbale' => ['nome' => 'Actas por registrar', 'azione' => 'Abrir acta', 'pagina' => true],
+        'trasmettere_verbale' => ['nome' => 'Actas por enviar', 'azione' => 'Enviar acta', 'pagina' => true],
+        'riaprire_sala' => ['nome' => 'Salas por reabrir', 'azione' => 'Abrir sala', 'pagina' => true],
+        'sala_in_corso' => ['nome' => 'Asambleas en curso', 'azione' => 'Abrir sala', 'pagina' => true],
+        'due_versioni' => ['nome' => 'Versiones por elegir', 'azione' => 'Elegir versión', 'pagina' => true],
+        'da_decidere_in_sala' => ['nome' => 'Por decidir en sala', 'azione' => 'Abrir sala', 'pagina' => true],
         // Il seguito delle delibere: la cosa da fare dopo una delibera, con l'azione mirata («Crea il piano straordinario», «Registra la dispensa», «Scrivi
         // la regola», «Avvisa i condòmini»; la calcola la cosa), e la delibera respinta che chiede «Riproponi in assemblea» o «Chiudi con il motivo».
         'delibera_da_eseguire' => ['nome' => 'Delibere da eseguire', 'azione' => 'Apri la delibera', 'pagina' => true],
@@ -290,22 +277,20 @@ final class TipiDeiCompiti
         $insieme = fn (...$parti) => implode(' · ', array_values(array_filter($parti, fn ($p) => $p !== null && $p !== '')));
 
         $riga = match ($tipo) {
-            'emissione_rata', 'controllo_incassi' => isset($m['numero_rata']) ? $insieme('Rata ' . $m['numero_rata'], $euro($m['totale_rata'] ?? null)) : '',
+            'emissione_rata', 'controllo_incassi' => isset($m['numero_rata']) ? $insieme('Cuota ' . $m['numero_rata'], $euro($m['totale_rata'] ?? null)) : '',
             'verifica_pagamento' => $insieme($persona, $euro($m['importo_dichiarato'] ?? null)),
-            'pagamento_fornitore' => $insieme(! empty($m['numero_documento']) ? 'Fattura n. ' . $m['numero_documento'] : 'Fattura in scadenza', $euro($m['importo'] ?? null)),
-            // Il promemoria di una delega («Delega del 16/06/2026 · 2 ritenute · € 32,00») o delle ritenute senza delega («2 ritenute senza delega · € 32,00 ·
-            // con il cumulo si versano entro il 16/06/2026», Coda 718); quello di un pagamento delle versioni di prima, e il condominio di prova, come prima.
+            'pagamento_fornitore' => $insieme(! empty($m['numero_documento']) ? 'Factura n.º ' . $m['numero_documento'] : 'Factura por vencer', $euro($m['importo'] ?? null)),
             'versamento_ritenuta', 'f24' => PromemoriaDelleRitenute::sotto($m)
-                ?? $insieme(! empty($m['fornitore']) ? 'Ritenuta di ' . $m['fornitore'] : 'Ritenuta d\'acconto', $euro($m['importo'] ?? null)),
+                ?? $insieme(! empty($m['fornitore']) ? 'Retención de ' . $m['fornitore'] : 'Retención', $euro($m['importo'] ?? null)),
             'scoperto_documentato' => $insieme($c['piano_rate_nome'] ?? null, $euro($c['importo_cents'] ?? null)),
             'eccedenza_gia_versato_rilevata' => $insieme($c['piano_rate_nome'] ?? null, $euro($c['totale_cents'] ?? null)),
             'gia_versato_acconto_dichiarato' => $insieme($c['conto_nome'] ?? null, $euro($c['importo_cents'] ?? null)),
-            'pianifica_ripianamento_deficit' => \App\Services\Gestionale\RipianamentoDelDeficit::sottoDelCompito($compito), // la cifra di oggi, come la pagina
+            'pianifica_ripianamento_deficit' => \App\Services\Gestionale\RipianamentoDelDeficit::sottoDelCompito($compito),
             'memo_assemblea' => (string) ($m['riga'] ?? ''),
-            'emissione_rata_sopravvenienza' => $insieme('Sopravvenienza', $m['fornitore'] ?? null),
+            'emissione_rata_sopravvenienza' => $insieme('Gasto imprevisto', $m['fornitore'] ?? null),
             'da_moderare' => CompitoDaModerare::sotto($m),
-            'commento' => isset($m['contatore']) ? $insieme(((int) $m['contatore'] === 1 ? '1 commento nuovo' : (int) $m['contatore'] . ' commenti nuovi'), $m['ultimo_autore'] ?? null) : '',
-            'allegato' => isset($m['contatore']) ? $insieme(((int) $m['contatore'] === 1 ? '1 allegato da approvare' : (int) $m['contatore'] . ' allegati da approvare'), $m['ultimo_autore'] ?? null) : '',
+            'commento' => isset($m['contatore']) ? $insieme(((int) $m['contatore'] === 1 ? '1 comentario nuevo' : (int) $m['contatore'] . ' comentarios nuevos'), $m['ultimo_autore'] ?? null) : '',
+            'allegato' => isset($m['contatore']) ? $insieme(((int) $m['contatore'] === 1 ? '1 adjunto por aprobar' : (int) $m['contatore'] . ' adjuntos por aprobar'), $m['ultimo_autore'] ?? null) : '',
             default => '',
         };
 

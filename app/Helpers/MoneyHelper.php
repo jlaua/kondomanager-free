@@ -32,14 +32,28 @@ class MoneyHelper
         return (int) round((float) $clean * 100);
     }
 
+    public static function currencySymbol(): string
+    {
+        try {
+            $symbol = app(\App\Settings\RegionalTaxSettings::class)->moneda_simbolo;
+
+            return is_string($symbol) && trim($symbol) !== '' ? trim($symbol) : 'S/';
+        } catch (\Throwable) {
+            return 'S/';
+        }
+    }
+
     public static function format(int $cents, bool $withSymbol = true): string
     {
+        $symbol = $withSymbol ? self::currencySymbol() : '';
+
         if ($cents === 0) {
-            return $withSymbol ? '€ 0,00' : '0,00';
+            return $withSymbol ? "{$symbol} 0.00" : '0.00';
         }
-        
-        $formatted = number_format($cents / 100, 2, ',', '.');
-        return $withSymbol ? "€ {$formatted}" : $formatted;
+
+        $formatted = number_format($cents / 100, 2, '.', ',');
+
+        return $withSymbol ? "{$symbol} {$formatted}" : $formatted;
     }
     
     // Utile per il frontend (edit form)

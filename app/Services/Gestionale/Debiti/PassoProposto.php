@@ -79,7 +79,7 @@ final class PassoProposto
     /** I giorni prima della data dei sei mesi da cui la data è «vicina». */
     public const GIORNI_VICINA = 60;
 
-    public const FRASE_NESSUNA_LETTERA = 'Nessuna lettera.';
+    public const FRASE_NESSUNA_LETTERA = 'Sin recordatorio enviado.';
 
     /** I passi verso il legale, che la dispensa toglie sempre. */
     private const LEGALI = [self::DIFFIDA, self::FASCICOLO];

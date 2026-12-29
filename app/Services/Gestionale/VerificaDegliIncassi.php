@@ -48,8 +48,8 @@ class VerificaDegliIncassi
         foreach ($rate->reject(fn (Rata $r) => in_array((int) $r->id, $giaFatte, true)) as $rata) {
             $compito = InboxService::createTask(
                 tipo: EventoTipo::CONTROLLO_INCASSI,
-                title: "Verifica incassi - Rata {$rata->numero_rata} ({$condominio->nome})",
-                description: "Controlla l'estratto conto per verificare gli incassi relativi alla rata n. {$rata->numero_rata}.",
+                title: "Verificar cobros - Cuota {$rata->numero_rata} ({$condominio->nome})",
+                description: "Revisa el estado de cuenta para verificar los cobros correspondientes a la cuota n.º {$rata->numero_rata}.",
                 scadenza: $rata->data_scadenza->copy()->addDays(4)->setTime(9, 0),
                 createdByUserId: $creataDa,
                 condominioId: $condominio->id,

@@ -52,7 +52,7 @@ watch([stato, dataDa, dataA], applyFilters)
 // 'annullata' è il valore reale in DB (StornoIncassoRateAction), ma per
 // l'amministratore "Stornata" è il termine corretto: è lui che ha cliccato
 // "Storna" per arrivarci.
-const statoLabels: Record<string, string> = { annullata: 'Stornata', fuori_ordine: 'Fuori ordine, non dichiarata' }
+const statoLabels: Record<string, string> = { registrata: 'Confirmado', annullata: 'Anulado', fuori_ordine: 'Fuera de orden, sin declarar' }
 // Maiuscola solo all'inizio: «Fuori ordine, non dichiarata», non «Fuori Ordine, Non Dichiarata».
 const statoLabel = (s: string) => statoLabels[s] ?? (s.charAt(0).toUpperCase() + s.slice(1))
 
@@ -60,7 +60,7 @@ const statoLabel = (s: string) => statoLabels[s] ?? (s.charAt(0).toUpperCase() +
 const daEmettere = computed(() => page.props.ricevute_mancanti?.numero ?? 0)
 const fraseDaEmettere = computed(() => {
   const dal = (page.props.ricevute_mancanti?.dal ?? '').split('-').reverse().join('/')
-  return `Ricevute mai emesse dei versamenti dal ${dal} a oggi. La pagina «Ricevute» si apre su queste.`
+  return `Recibos aún no emitidos de pagos registrados desde el ${dal} hasta hoy. La página «Recibos» se abre en estos.`
 })
 
 const isFiltered = computed(() => !!(globalFilter.value || stato.value || dataDa.value || dataA.value))
@@ -84,7 +84,7 @@ const resetFilter = () => {
           <Search class="h-4 w-4" />
         </div>
         <Input
-          placeholder="Filtra per nome..."
+          placeholder="Filtrar por nombre..."
           v-model="globalFilter"
           class="pl-9 h-8 w-[200px] lg:w-[250px]"
         />
@@ -93,7 +93,7 @@ const resetFilter = () => {
       <!-- Stato -->
       <Select v-model="stato">
         <SelectTrigger class="h-8 w-[140px] text-xs style-chooser">
-          <SelectValue placeholder="Stato" />
+          <SelectValue placeholder="Estado" />
         </SelectTrigger>
         <SelectContent position="popper" :style="{ minWidth: 'var(--reka-select-trigger-width)' }">
           <SelectItem v-for="s in page.props.stati" :key="s" :value="s" class="whitespace-nowrap">
@@ -114,8 +114,8 @@ const resetFilter = () => {
         class="h-8 px-2 lg:px-3 text-slate-500 hover:text-slate-700"
       >
         <X class="h-4 w-4 mr-1 lg:mr-2" />
-        <span class="hidden lg:inline">Azzera filtri</span>
-        <span class="inline lg:hidden">Azzera</span>
+        <span class="hidden lg:inline">Limpiar filtros</span>
+        <span class="inline lg:hidden">Limpiar</span>
       </Button>
 
     </div>
@@ -133,9 +133,9 @@ const resetFilter = () => {
               data-azione="ricevute"
             >
               <FileText class="w-3.5 h-3.5" />
-              Ricevute
+              Recibos
               <span v-if="daEmettere > 0" class="whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-900/50 dark:text-amber-200" data-testid="ricevute-da-emettere">
-                {{ daEmettere }} da emettere
+                {{ daEmettere }} por emitir
               </span>
             </Link>
           </Button>
@@ -152,7 +152,7 @@ const resetFilter = () => {
           data-azione="altro-incasso"
         >
           <Plus class="w-3.5 h-3.5 text-emerald-600" />
-          Altro incasso
+          Otro cobro
         </Link>
     </Button>
 

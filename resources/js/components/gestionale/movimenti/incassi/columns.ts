@@ -18,7 +18,7 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
   // ── 1. RIFERIMENTO: Protocollo + Date accorpati ────────────────────
   {
     accessorKey: 'numero_protocollo',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Riferimento' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Referencia' }),
     enableSorting: false,
     size: 130,
     cell: ({ row }) => {
@@ -42,7 +42,7 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
        * ⚠️ **Non ordinabile.** «Soggetto» è una relazione risolta a video riga per riga: senza scegliere la chiave non ha un ordine.
        */
       enableSorting: false,
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Soggetto' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Titular' }),
     size: 180,
     cell: ({ row }) => {
       const pagante      = row.original.pagante || { principale: 'Sconosciuto', altri_count: 0, lista_completa: '', ruolo: '' }
@@ -88,7 +88,7 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
   // ── 3. DESCRIZIONE (invariata) ─────────────────────────────────────
   {
     accessorKey: 'causale',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Descrizione' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Descripción' }),
     size: 240,
     cell: ({ row }) => {
       const gestione   = row.original.gestione_nome || 'Generica'
@@ -180,7 +180,7 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
        * ⚠️ **Non ordinabile.** «Importo» è un totale ricomposto dalle righe della scrittura, non un campo.
        */
       enableSorting: false,
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Importo' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Importe' }),
     size: 150,
     cell: ({ row }) => {
       const formatted = row.original.importo_totale_formatted
@@ -220,19 +220,19 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
   // ── 5. STATO (invariato) ───────────────────────────────────────────
   {
     accessorKey: 'stato',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Stato' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Estado' }),
     size: 110,
     cell: ({ row }) => {
       const stato = row.getValue('stato') as string
 
       const config: Record<string, { label: string; class: string; icon: any }> = {
         registrata: {
-          label: 'Confermato',
+          label: 'Confirmado',
           class: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900',
           icon: CheckCircle,
         },
         annullata: {
-          label: 'Stornato',
+          label: 'Anulado',
           class: 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900',
           icon: RotateCcw,
         },

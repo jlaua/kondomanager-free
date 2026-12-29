@@ -55,8 +55,8 @@ const { generateRoute } = usePermission();
 
 const breadcrumbs = computed<Breadcrumb[]>(() => [
     { title: 'Dashboard', href: route('admin.gestionale.index', { condominio: props.condominio.id }) },
-    { title: 'Incassi', href: route(generateRoute('gestionale.movimenti-rate.index'), { condominio: props.condominio.id }) },
-    { title: 'Nuovo incasso' },
+    { title: 'Cobros', href: route(generateRoute('gestionale.movimenti-rate.index'), { condominio: props.condominio.id }) },
+    { title: 'Nuevo cobro' },
 ]);
 
 const mostraGuida = ref(false);
@@ -78,20 +78,20 @@ const mostraGuida = ref(false);
  */
 const pageGuides = [
     {
-        title: 'Persona o immobile',
-        description: 'Per immobile la riga somma tutti gli intestatari: il pagante lo scegli in «Intestatario della ricevuta».',
+        title: 'Persona o unidad',
+        description: 'Por unidad, la fila suma a todos los titulares: el pagador se elige en «Titular del recibo».',
         icon: User,
         colorVariant: 'blue' as const
     },
     {
-        title: 'Automatico o manuale',
-        description: 'In automatico l\'importo parte dalla rata più vecchia; in manuale «Importo versato» segue le righe.',
+        title: 'Automático o manual',
+        description: 'En automático el importe se aplica desde la cuota más antigua; en manual «Importe abonado» sigue las filas.',
         icon: ArrowRightLeft,
         colorVariant: 'amber' as const
     },
     {
-        title: 'Il credito si applica a mano',
-        description: 'Nessun credito viene usato finché non premi «Usa credito», salvo i due casi spiegati nella guida.',
+        title: 'El saldo a favor se aplica manualmente',
+        description: 'No se descuenta saldo a favor hasta que presiones «Usar saldo a favor», salvo los casos explicados en la guía.',
         icon: Wallet,
         colorVariant: 'emerald' as const
     },
@@ -1333,7 +1333,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <Head title="Nuovo incasso rate" />
+    <Head title="Nuevo cobro de cuotas" />
 
     <GestionaleLayout>
         <!--
@@ -1375,20 +1375,14 @@ onMounted(async () => {
                     per ripetere due cose già scritte a dieci centimetri di distanza.
                 -->
                 <PageHeaderGuide
-                    page-title="Nuovo incasso rate"
+                    page-title="Nuevo cobro de cuotas"
                     :guides="pageGuides"
                     :breadcrumbs="(breadcrumbs as any)"
                     :back-url="route(generateRoute('gestionale.movimenti-rate.index'), { condominio: props.condominio.id })"
-                    back-text="Indietro"
+                    back-text="Volver"
                 >
                     <template #actions>
-                        <!--
-                            «Guida completa» e non «Guida»: è il nome che usa
-                            `FatturaRegisterNew`, la pagina di riferimento, e distingue questo
-                            pannello dalle tre schede qui sotto — che sono anch'esse una guida,
-                            ma di un'altra scala.
-                        -->
-                        <PulsanteGuida testo="Guida completa" @click="mostraGuida = true" />
+                        <PulsanteGuida testo="Guía completa" @click="mostraGuida = true" />
                     </template>
                 </PageHeaderGuide>
             </div>
@@ -1421,13 +1415,13 @@ onMounted(async () => {
                                     <User class="w-3.5 h-3.5 mr-1.5"/> Persona
                                 </button>
                                 <button @click="toggleSearchMode('immobile')" class="flex items-center justify-center py-1 text-xs font-medium rounded-md transition-all" :class="searchMode === 'immobile' ? 'bg-white text-primary shadow-sm font-bold' : 'text-slate-500 hover:text-slate-700'">
-                                    <Building class="w-3.5 h-3.5 mr-1.5"/> Immobile
+                                    <Building class="w-3.5 h-3.5 mr-1.5"/> Unidad
                                 </button>
                             </div>
 
                             <div class="mt-2">
                                 <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">
-                                    {{ searchMode === 'persona' ? 'Seleziona anagrafica' : 'Seleziona unità immobiliare' }}
+                                    {{ searchMode === 'persona' ? 'Seleccionar persona' : 'Seleccionar unidad inmobiliaria' }}
                                 </Label>
 
                                 <v-select
@@ -1437,7 +1431,7 @@ onMounted(async () => {
                                     label="nome"
                                     :reduce="(c: any) => c.id"
                                     class="w-full bg-white text-sm"
-                                    placeholder="Cerca per nome o cognome..."
+                                    placeholder="Buscar por nombre o apellido..."
                                 >
                                     <template #option="{ nome, indirizzo, codice_fiscale }">
                                         <div class="flex flex-col py-0.5">
@@ -1601,7 +1595,7 @@ onMounted(async () => {
                             `text-lg`, che restano.
                         -->
                         <div>
-                            <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Importo versato</Label>
+                            <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Importe abonado</Label>
                             <MoneyInput
                                 id="importo_totale"
                                 v-model="form.importo_totale"
@@ -1614,7 +1608,7 @@ onMounted(async () => {
 
                         <div class="space-y-2">
                             <div>
-                                <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Risorsa finanziaria</Label>
+                                <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Cuenta / Caja destino</Label>
                                 <v-select
                                     :options="risorse"
                                     v-model="form.cassa_id"
@@ -1622,7 +1616,7 @@ onMounted(async () => {
                                     :reduce="(c: any) => c.id"
                                     class="w-full bg-white text-sm shadow-sm"
                                     @update:modelValue="form.clearErrors('cassa_id')"
-                                    placeholder="Dove versi i soldi?"
+                                    placeholder="¿Dónde ingresa el dinero?"
                                 >
                                     <template #option="{ nome, tipo, conto_corrente }">
                                         <div class="flex flex-col py-0.5">
@@ -1643,15 +1637,15 @@ onMounted(async () => {
 
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Data versamento</Label>
+                                    <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Fecha de pago</Label>
                                     <Input type="date" v-model="form.data_pagamento" class="h-9 text-sm border-slate-200 shadow-sm"/>
                                     <InputError :message="form.errors.data_pagamento" class="mt-1" />
                                 </div>
                                 <div>
-                                    <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Causale</Label>
+                                    <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Concepto</Label>
                                     <div class="relative">
                                         <FileText class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"/>
-                                        <Input placeholder="Es. Bonifico" v-model="form.descrizione" class="pl-8 h-9 text-sm shadow-sm border-slate-200"/>
+                                        <Input placeholder="Ej. Transferencia BCP" v-model="form.descrizione" class="pl-8 h-9 text-sm shadow-sm border-slate-200"/>
                                     </div>
                                 </div>
                             </div>
@@ -1659,27 +1653,27 @@ onMounted(async () => {
                             <div>
                                 <!-- Decisione 30.12: con rate di più gestioni e il filtro vuoto, la gestione dell'incasso la sceglie l'amministratore. -->
                                 <div v-if="mostraSceltaGestioneIncasso" class="mb-2">
-                                    <Label class="text-[11px] uppercase text-amber-700 font-bold tracking-wider mb-1 block">Gestione dell'incasso</Label>
+                                    <Label class="text-[11px] uppercase text-amber-700 font-bold tracking-wider mb-1 block">Gestión del cobro</Label>
                                     <v-select
                                         :options="gestioniPagate"
                                         v-model="form.gestione_incasso_id"
                                         label="nome"
                                         :reduce="(g: any) => g.id"
                                         class="w-full bg-white text-sm"
-                                        placeholder="Scegli la gestione"
+                                        placeholder="Elige la gestión"
                                         @update:modelValue="form.clearErrors('gestione_id')"
                                     />
-                                    <p class="mt-1 text-[11px] leading-snug text-amber-700">L'incasso paga rate di più gestioni: scegli a quale va. Con il filtro qui sotto paghi una gestione sola.</p>
+                                    <p class="mt-1 text-[11px] leading-snug text-amber-700">El cobro cubre cuotas de varias gestiones: elige a cuál corresponde. Con el filtro de abajo pagas una sola gestión.</p>
                                     <InputError :message="form.errors.gestione_id" class="mt-1" />
                                 </div>
-                                <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Gestione (filtro)</Label>
+                                <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Gestión (filtro)</Label>
                                 <v-select
                                     :options="gestioni"
                                     v-model="form.gestione_id"
                                     label="nome"
                                     :reduce="(g: any) => g.id"
                                     class="w-full bg-slate-50 text-sm focus-within:bg-white transition-colors"
-                                    placeholder="Tutte"
+                                    placeholder="Todas"
                                 >
                                     <template #option="{ nome, tipo }">
                                         <div class="flex items-center justify-between py-0.5">
@@ -1822,7 +1816,7 @@ onMounted(async () => {
                             </div>
                         </dl>
                         <div data-testid="totale-allocato" class="flex justify-between items-center text-xs mb-2 px-1">
-                            <span class="text-slate-600 dark:text-slate-300 font-semibold">Totale allocato</span>
+                            <span class="text-slate-600 dark:text-slate-300 font-semibold">Total asignado</span>
                             <span class="font-bold text-slate-800 dark:text-slate-100 text-sm">{{ spaccatoAllocato ? euroDaCentesimi(spaccatoAllocato.totale) : euro(totalAllocato) }}</span>
                         </div>
                         <Button
@@ -1830,10 +1824,10 @@ onMounted(async () => {
                             :disabled="form.processing || verificandoOrdine || senzaRighe || !form.pagante_id || !!sceltaMancante"
                             class="w-full h-11 bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md transition-all text-sm"
                         >
-                            <CheckCircle2 class="w-4 h-4 mr-2" /> Conferma incasso
+                            <CheckCircle2 class="w-4 h-4 mr-2" /> Confirmar cobro
                         </Button>
                         <p v-if="senzaRighe" data-testid="motivo-senza-righe" class="mt-2 px-1 text-center text-xs leading-snug text-amber-700 dark:text-amber-300">
-                            Scegli almeno una rata da pagare, o il debito ereditato da coprire.
+                            Elige al menos una cuota a pagar o un saldo pendiente por cubrir.
                         </p>
                     </div>
                 </div>
@@ -1862,11 +1856,11 @@ onMounted(async () => {
                     <div class="bg-white rounded-xl border shadow-sm flex flex-col flex-1 min-h-0 overflow-hidden">
                         <div class="p-3 border-b bg-gray-50 flex justify-between items-center shrink-0">
                             <div class="flex items-center gap-3">
-                                <h3 class="font-semibold text-gray-900 text-sm">Ripartizione debito</h3>
-                                <Badge v-if="rateList.length" variant="secondary" class="bg-white border text-gray-600 text-[10px]">{{ rateList.length }} Rate</Badge>
+                                <h3 class="font-semibold text-gray-900 text-sm">Distribución del saldo</h3>
+                                <Badge v-if="rateList.length" variant="secondary" class="bg-white border text-gray-600 text-[10px]">{{ rateList.length }} Cuotas</Badge>
                             </div>
                             <div v-if="rateList.length" class="flex items-center gap-2 text-xs">
-                                <span class="text-gray-500">Debito Totale:</span>
+                                <span class="text-gray-500">Deuda total:</span>
                                 <span class="font-bold text-gray-900 mr-2">{{ euro(totaleDebito) }}</span>
                                 <ArrowRight class="w-3 h-3 text-gray-300" />
                                 <div class="flex items-center gap-1 px-2 py-0.5 rounded border transition-colors shadow-sm" :class="bilancioFinale.class">
@@ -1879,8 +1873,8 @@ onMounted(async () => {
                         <div class="px-3 py-2 border-b bg-gray-50/50 flex justify-between items-center shrink-0">
                             <div class="flex items-center gap-4">
                                 <div class="flex items-center bg-white border rounded-md px-1 py-0.5 h-7 shadow-sm cursor-pointer select-none" @click="toggleMode">
-                                    <div class="px-2 py-0.5 rounded text-[10px] font-bold transition-all uppercase" :class="mode === 'auto' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-gray-400 hover:text-gray-600'">Automatico</div>
-                                    <div class="px-2 py-0.5 rounded text-[10px] font-bold transition-all uppercase" :class="mode === 'manual' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-gray-400 hover:text-gray-600'">Manuale</div>
+                                    <div class="px-2 py-0.5 rounded text-[10px] font-bold transition-all uppercase" :class="mode === 'auto' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-gray-400 hover:text-gray-600'">Automático</div>
+                                    <div class="px-2 py-0.5 rounded text-[10px] font-bold transition-all uppercase" :class="mode === 'manual' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-gray-400 hover:text-gray-600'">Manual</div>
                                 </div>
 
                                 <div class="flex items-center gap-2 ml-2 border-l pl-4">
@@ -1890,18 +1884,16 @@ onMounted(async () => {
                                         v-model="showOnlyOverdue"
                                         class="w-3.5 h-3.5 text-primary border-gray-300 rounded focus:ring-primary cursor-pointer"
                                     >
-                                    <!-- Le scadute sono quelle con la scadenza passata, emesse o no (decisione 218): il badge «Scaduta» c'è solo sulle emesse,
-                                         e il titolo lo dice. -->
-                                    <label for="toggle-scadute" title="Le rate con la scadenza passata, anche quelle non ancora emesse" class="text-[10px] font-bold uppercase text-slate-500 cursor-pointer select-none">
-                                        Mostra scadute
+                                    <label for="toggle-scadute" title="Cuotas con fecha de vencimiento pasada, emitidas o no" class="text-[10px] font-bold uppercase text-slate-500 cursor-pointer select-none">
+                                        Mostrar vencidas
                                     </label>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2" v-if="rateList.length">
-                                <Button size="sm" variant="ghost" @click="resetAllocation" class="h-7 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 px-2"><RotateCcw class="w-3 h-3 mr-1"/> Resetta</Button>
+                                <Button size="sm" variant="ghost" @click="resetAllocation" class="h-7 text-xs text-gray-500 hover:text-red-600 hover:bg-red-50 px-2"><RotateCcw class="w-3 h-3 mr-1"/> Limpiar</Button>
                                 <div class="h-3 w-px bg-gray-300 mx-1"></div>
-                                <Button size="sm" variant="outline" @click="pagaScadute" title="Le rate con la scadenza passata, anche quelle non ancora emesse, e gli interessi e le spese addebitati già scaduti o che scadono oggi" class="h-7 text-xs bg-white border-gray-200 text-gray-600">Paga scadute</Button>
-                                <Button size="sm" variant="outline" @click="pagaTutto" class="h-7 text-xs bg-white border-gray-200 text-gray-600">Paga tutto</Button>
+                                <Button size="sm" variant="outline" @click="pagaScadute" title="Cuotas con fecha de vencimiento pasada" class="h-7 text-xs bg-white border-gray-200 text-gray-600">Pagar vencidas</Button>
+                                <Button size="sm" variant="outline" @click="pagaTutto" class="h-7 text-xs bg-white border-gray-200 text-gray-600">Pagar todo</Button>
                             </div>
                         </div>
 
@@ -2223,8 +2215,8 @@ onMounted(async () => {
                             <div v-else class="flex flex-col items-center justify-center h-full text-slate-400 space-y-4 py-12 bg-slate-50/30">
                                 <div class="p-4 bg-white rounded-full shadow-sm border border-slate-100"><ArrowRightLeft class="w-8 h-8 opacity-20" /></div>
                                 <div class="text-center">
-                                    <p class="font-medium text-sm text-slate-500">Nessuna rata visualizzata</p>
-                                    <p class="text-xs text-slate-400 mt-1">Seleziona un condomino o un immobile per iniziare</p>
+                                    <p class="font-medium text-sm text-slate-500">Sin cuotas mostradas</p>
+                                    <p class="text-xs text-slate-400 mt-1">Selecciona una persona o unidad para comenzar</p>
                                 </div>
                             </div>
 
@@ -2265,15 +2257,15 @@ onMounted(async () => {
                     >
                         <div class="p-3 border-b border-slate-700 flex justify-between items-center bg-slate-800/50 shrink-0">
                             <h3 class="font-semibold text-sm flex items-center">
-                                <Receipt class="w-4 h-4 mr-2 text-emerald-400"/> Anteprima registrazione
+                                <Receipt class="w-4 h-4 mr-2 text-emerald-400"/> Vista previa del registro
                             </h3>
                             <div class="flex gap-4 text-xs">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400">Allocato:</span>
+                                    <span class="text-slate-400">Asignado:</span>
                                     <span class="font-bold text-emerald-400">{{ spaccatoAllocato ? euroDaCentesimi(spaccatoAllocato.totale) : euro(totalAllocato) }}</span>
                                 </div>
                                 <div v-if="form.eccedenza > 0" class="flex items-center gap-1.5">
-                                    <span class="text-slate-400">Eccedenza:</span>
+                                    <span class="text-slate-400">Excedente:</span>
                                     <span class="font-bold text-blue-400">{{ euro(form.eccedenza) }}</span>
                                 </div>
                             </div>

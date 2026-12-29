@@ -106,10 +106,10 @@ const table = useVueTable({
           <EmptyMedia variant="icon" class="bg-emerald-50/50 dark:bg-emerald-900/20 text-emerald-500">
             <Wallet class="w-8 h-8" />
           </EmptyMedia>
-          <EmptyTitle>Nessun incasso trovato</EmptyTitle>
+          <EmptyTitle>No se encontraron cobros</EmptyTitle>
           <EmptyDescription>
-            Non ci sono movimenti in entrata che corrispondono ai criteri. <br>
-            Registra un nuovo incasso o modifica i filtri di ricerca.
+            No hay movimientos de ingreso que coincidan con los filtros seleccionados. <br>
+            Registra un nuevo cobro o ajusta los criterios de búsqueda.
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

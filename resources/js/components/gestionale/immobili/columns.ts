@@ -81,7 +81,7 @@ export function getColumns(condominio: Building): ColumnDef<Immobile>[] {
   return [
     {
       accessorKey: 'nome',
-      header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Unità Immobiliare' }),
+      header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Unidad Inmobiliaria' }),
       cell: ({ row }) => {
         const immobile = row.original
         
@@ -114,7 +114,7 @@ export function getColumns(condominio: Building): ColumnDef<Immobile>[] {
                   // Sostituito group-hover:text-slate-500 con group-hover:text-indigo-500
                   class: 'text-[10px] text-slate-400 leading-none truncate uppercase tracking-widest flex items-center gap-1 group-hover:text-indigo-500 transition-colors'
               }, [
-                  `Visualizza Interno ${immobile.interno || '-'}`,
+                  `Ver Unidad ${immobile.interno || '-'}`,
                   // Sostituito text-primary/60 con text-indigo-500/60
                   h(ArrowRight, { class: 'w-3 h-3 animate-pulse text-indigo-500/60' })
               ]),
