@@ -1513,12 +1513,15 @@ class MamboTopDossDemoSeeder extends Seeder
                 ]);
             }
 
-            // Si ya existe un Plan de Cuentas / Presupuesto con cuentas, no duplicar movimientos
+            // Si ya existe un Plan de Cuentas / Presupuesto con cuentas, no duplicar cuotas ni cobros,
+            // pero sí asegurar las 3 facturas demo de proveedores si aún no se registraron.
             $pianoContoExistente = PianoConto::where('condominio_id', $condominio->id)
                 ->where('gestione_id', $gestione->id)
                 ->first();
 
             if ($pianoContoExistente && $pianoContoExistente->conti()->exists()) {
+                $this->seedFacturasDemoIdempotente($condominio, $esercizio, $gestione, $pianoContoExistente, $fornitori, $adminUser);
+
                 return;
             }
 
@@ -1674,52 +1677,7 @@ class MamboTopDossDemoSeeder extends Seeder
                 }
 
                 // 5. Facturas de proveedores (para poblar egresos, libro diario y rendición)
-                $fatturaService = app(FatturaPassivaService::class);
-                $facturasDemo = [
-                    [
-                        'fornitore' => 'vigilancia',
-                        'voce' => 'vigilancia',
-                        'numero' => 'F001-0001420',
-                        'descrizione' => 'Servicio de vigilancia 24/7 — Mes en curso',
-                        'imponibile' => 4500.00,
-                    ],
-                    [
-                        'fornitore' => 'limpieza',
-                        'voce' => 'limpieza',
-                        'numero' => 'F002-0000815',
-                        'descrizione' => 'Limpieza integral de torres y áreas verdes',
-                        'imponibile' => 1800.00,
-                    ],
-                    [
-                        'fornitore' => 'ascensores',
-                        'voce' => 'ascensores',
-                        'numero' => 'F001-0003109',
-                        'descrizione' => 'Mantenimiento preventivo mensual de 6 ascensores',
-                        'imponibile' => 1200.00,
-                    ],
-                ];
-
-                foreach ($facturasDemo as $f) {
-                    $fatturaService->registraFattura([
-                        'fornitore_id' => $fornitori[$f['fornitore']]->id,
-                        'esercizio_id' => $esercizio->id,
-                        'gestione_id' => $gestione->id,
-                        'tipo_documento' => 'fattura',
-                        'numero_documento' => $f['numero'],
-                        'data_documento' => now()->subDays(22)->format('Y-m-d'),
-                        'data_scadenza' => now()->addDays(8)->format('Y-m-d'),
-                        'modalita_pagamento' => 'bonifico',
-                        'descrizione' => $f['descrizione'],
-                        'righe' => [
-                            [
-                                'conto_id' => $voci[$f['voce']]->id,
-                                'descrizione' => $f['descrizione'],
-                                'imponibile' => $f['imponibile'],
-                                'aliquota_iva' => 18,
-                            ],
-                        ],
-                    ], $condominio);
-                }
+                $this->seedFacturasDemoIdempotente($condominio, $esercizio, $gestione, $pianoConto, $fornitori, $adminUser);
             } finally {
                 if ($prevUser) {
                     Auth::setUser($prevUser);
@@ -1729,6 +1687,92 @@ class MamboTopDossDemoSeeder extends Seeder
             }
         } catch (\Throwable $e) {
             $this->command?->warn('Contabilidad demo parcialmente omitida: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Registra de forma idempotente las 3 facturas demo de proveedores contra el plan de cuentas.
+     *
+     * @param  array<string, Fornitore>  $fornitori
+     */
+    private function seedFacturasDemoIdempotente(
+        Condominio $condominio,
+        \App\Models\Esercizio $esercizio,
+        \App\Models\Gestione $gestione,
+        PianoConto $pianoConto,
+        array $fornitori,
+        User $adminUser
+    ): void {
+        $prevUser = Auth::user();
+        Auth::setUser($adminUser);
+
+        try {
+            $fatturaService = app(FatturaPassivaService::class);
+            $facturasDemo = [
+                [
+                    'fornitore' => 'vigilancia',
+                    'voce_nome' => 'Servicio de Vigilancia 24/7',
+                    'numero' => 'F001-0001420',
+                    'descrizione' => 'Servicio de vigilancia 24/7 — Mes en curso',
+                    'imponibile' => 4500.00,
+                ],
+                [
+                    'fornitore' => 'limpieza',
+                    'voce_nome' => 'Limpieza de Áreas Comunes y Jardines',
+                    'numero' => 'F002-0000815',
+                    'descrizione' => 'Limpieza integral de torres y áreas verdes',
+                    'imponibile' => 1800.00,
+                ],
+                [
+                    'fornitore' => 'ascensores',
+                    'voce_nome' => 'Mantenimiento Preventivo de Ascensores',
+                    'numero' => 'F001-0003109',
+                    'descrizione' => 'Mantenimiento preventivo mensual de 6 ascensores',
+                    'imponibile' => 1200.00,
+                ],
+            ];
+
+            foreach ($facturasDemo as $f) {
+                $yaExiste = DB::table('fatture_passive')
+                    ->where('condominio_id', $condominio->id)
+                    ->where('numero_documento', $f['numero'])
+                    ->exists();
+
+                if ($yaExiste) {
+                    continue;
+                }
+
+                $voce = $pianoConto->conti()->where('nome', $f['voce_nome'])->first();
+                if (! $voce) {
+                    continue;
+                }
+
+                $fatturaService->registraFattura([
+                    'fornitore_id' => $fornitori[$f['fornitore']]->id,
+                    'esercizio_id' => $esercizio->id,
+                    'gestione_id' => $gestione->id,
+                    'tipo_documento' => 'fattura',
+                    'numero_documento' => $f['numero'],
+                    'data_documento' => now()->subDays(22)->format('Y-m-d'),
+                    'data_scadenza' => now()->addDays(8)->format('Y-m-d'),
+                    'modalita_pagamento' => 'bonifico',
+                    'descrizione' => $f['descrizione'],
+                    'righe' => [
+                        [
+                            'conto_id' => $voce->id,
+                            'descrizione' => $f['descrizione'],
+                            'imponibile' => $f['imponibile'],
+                            'aliquota_iva' => 18,
+                        ],
+                    ],
+                ], (int) $condominio->id);
+            }
+        } finally {
+            if ($prevUser) {
+                Auth::setUser($prevUser);
+            } else {
+                Auth::logout();
+            }
         }
     }
 
@@ -2084,15 +2128,15 @@ class MamboTopDossDemoSeeder extends Seeder
             ];
 
             $opciones = [];
-            foreach ($opcionesDef as $orden => [$texto, $detalle]) {
+            foreach ($opcionesDef as $orden => [$titulo, $descripcion]) {
                 $opciones[$orden] = AsambleaVotacionOpcion::updateOrCreate(
                     [
                         'votacion_id' => $votacion->id,
                         'orden' => $orden,
                     ],
                     [
-                        'texto' => $texto,
-                        'detalle' => $detalle,
+                        'titulo' => $titulo,
+                        'descripcion' => $descripcion,
                     ]
                 );
             }
