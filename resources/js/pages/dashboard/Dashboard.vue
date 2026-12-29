@@ -10,7 +10,7 @@ import { Head, Link, router, usePage, InfiniteScroll } from '@inertiajs/vue3';
 import { oggiLocale, piuGiorni } from '@/lib/giorno';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { House, TriangleAlert, CalendarClock, HardDrive, Bell, ArrowRight, AlertCircle, Mail, X, Check, Loader2, Heart } from 'lucide-vue-next';
+import { House, TriangleAlert, CalendarClock, HardDrive, Bell, ArrowRight, AlertCircle, Building2, X } from 'lucide-vue-next';
 import SegnalazioniList from '@/components/segnalazioni/SegnalazioniList.vue';
 import ComunicazioniList from '@/components/comunicazioni/ComunicazioniList.vue';
 import DocumentiList from '@/components/documenti/DocumentiList.vue';
@@ -68,81 +68,38 @@ const props = defineProps<{
     pianificatore?: DatiAvvisoPianificatore | null;
 }>()
 
-// ─── LOGICA NEWSLETTER AVANZATA ───
-const showNewsletterBanner = ref(false);
-const isSubscribing = ref(false);
-const isSuccess = ref(false);
+// ─── BANNER DE ADMINISTRACIÓN DEL CONDOMINIO (descartable) ───
+const showAdminWelcomeBanner = ref(false);
 
-// ─── LOGICA PATREON BANNER ───
-const showPatreonBanner = ref(false);
-
-const userEmail = computed(() => (page.props.auth as any).user?.email);
-const isDemo = computed(() => (page.props as any).is_demo || false);
+const authUser = computed(() => (page.props.auth as any)?.user ?? null);
+const restrictedCondominioId = computed<number | null>(() => authUser.value?.restricted_condominio_id ?? null);
+const restrictedCondominioName = computed<string | null>(() => authUser.value?.restricted_condominio_name ?? null);
+const isReadOnlyDemo = computed<boolean>(() => Boolean(authUser.value?.is_read_only_demo));
 
 onMounted(() => {
-    // Rimuoviamo la vecchia chiave se esiste per evitare conflitti
-    localStorage.removeItem('hide_kondomanager_newsletter');
+    const hideUntil = localStorage.getItem('hide_condominio_welcome_banner_until');
+    const shouldHide = hideUntil && Date.now() < parseInt(hideUntil, 10);
 
-    // Leggi la data di scadenza dal localStorage
-    const hideUntil = localStorage.getItem('hide_kondomanager_newsletter_until');
-    
-    // Controlla se il banner deve restare nascosto
-    const shouldHide = hideUntil && Date.now() < parseInt(hideUntil);
-
-    if (!isDemo.value && !shouldHide) {
-        showNewsletterBanner.value = true;
-    }
-
-    // --- Patreon ---
-    const patreonHideUntil = localStorage.getItem('hide_kondomanager_patreon_until');
-    const shouldHidePatreon = patreonHideUntil && Date.now() < parseInt(patreonHideUntil);
-
-    if (!isDemo.value && !shouldHidePatreon) {
-        showPatreonBanner.value = true;
+    if (!shouldHide) {
+        showAdminWelcomeBanner.value = true;
     }
 });
 
-const closeBanner = () => {
-    showNewsletterBanner.value = false;
-    
-    // Nascondi per 30 giorni (Snooze)
+const closeAdminWelcomeBanner = () => {
+    showAdminWelcomeBanner.value = false;
     const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000;
-    const hideUntilDate = Date.now() + thirtyDaysInMs;
-    localStorage.setItem('hide_kondomanager_newsletter_until', hideUntilDate.toString());
+    localStorage.setItem('hide_condominio_welcome_banner_until', (Date.now() + thirtyDaysInMs).toString());
 };
 
-const closePatreonBanner = () => {
-    showPatreonBanner.value = false;
-    
-    // Nascondi per 30 giorni (Snooze)
-    const thirtyDaysInMs = 30 * 24 * 60 * 60 * 1000;
-    const hideUntilDate = Date.now() + thirtyDaysInMs;
-    localStorage.setItem('hide_kondomanager_patreon_until', hideUntilDate.toString());
-};
+const openPrimaryCondominio = () => {
+    if (restrictedCondominioId.value) {
+        router.visit(route('admin.gestionale.index', { condominio: restrictedCondominioId.value }));
+        return;
+    }
 
-const subscribe = () => {
-    isSubscribing.value = true;
-
-    router.post(route('admin.newsletter.subscribe'), {}, {
-        onSuccess: () => {
-            isSuccess.value = true;
-            
-            // Nascondi per 10 anni (Chiusura definitiva)
-            const tenYearsInMs = 10 * 365 * 24 * 60 * 60 * 1000;
-            localStorage.setItem('hide_kondomanager_newsletter_until', (Date.now() + tenYearsInMs).toString());
-            
-            // Attendi 2.5 secondi per far leggere il messaggio e chiudi dolcemente
-            setTimeout(() => {
-                showNewsletterBanner.value = false;
-            }, 2500);
-        },
-        onFinish: () => {
-            isSubscribing.value = false;
-        },
-        preserveScroll: true
-    });
+    router.visit(route('condomini.index'));
 };
-// ──────────────────────────────────
+// ──────────────────────────────────────────────────────────────
 
 const storagePercent = computed(() => {
     if (!props.stats.storage.total_bytes) return null;
@@ -215,88 +172,49 @@ const navigateToDocumenti = () => {
             <!-- Il pianificatore fermo: in cima, prima di ogni altro riquadro, finché non riparte. -->
             <AvvisoPianificatore v-if="pianificatore" :avviso="pianificatore" />
 
-            <!-- ── BANNERS CONTAINER ── -->
-            <div class="flex flex-col gap-3">
-                <!-- ── NEWSLETTER BANNER ── -->
-            <div v-if="showNewsletterBanner" class="relative overflow-hidden rounded-xl bg-gradient-to-r from-blue-700 to-indigo-800 p-3 pr-12 md:pr-14 shadow-sm flex flex-col xl:flex-row items-start xl:items-center justify-between gap-5 transition-all">
-                <div class="absolute -right-10 -top-10 opacity-10 pointer-events-none">
-                    <Mail class="w-40 h-40" />
+            <!-- ── BANNER DE ADMINISTRACIÓN DEL CONDOMINIO ── -->
+            <div v-if="showAdminWelcomeBanner" class="relative overflow-hidden rounded-xl bg-gradient-to-r from-slate-800 via-blue-900 to-indigo-900 p-4 pr-12 md:pr-14 shadow-sm flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4 transition-all">
+                <div class="absolute -right-8 -top-8 opacity-10 pointer-events-none">
+                    <Building2 class="w-36 h-36 text-white" />
                 </div>
-                
-                <div class="flex items-center gap-4 relative z-10">
-                    <div class="bg-white/20 p-2.5 rounded-lg shrink-0">
-                        <Mail class="w-6 h-6 text-white" />
+
+                <div class="flex items-start sm:items-center gap-4 relative z-10">
+                    <div class="bg-white/15 p-2.5 rounded-lg shrink-0">
+                        <Building2 class="w-6 h-6 text-white" />
                     </div>
                     <div>
-                        <h3 class="font-bold text-white text-sm">Mantente un paso adelante y al día</h3>
-                        <p class="text-blue-100 text-xs mt-0.5 max-w-2xl">
-                            Suscríbete al boletín para recibir por adelantado las actualizaciones técnicas, el acceso a nuevos módulos y todas las novedades sobre el futuro desarrollo de KondoManager.
+                        <h3 class="font-bold text-white text-sm">
+                            <template v-if="isReadOnlyDemo && restrictedCondominioName">
+                                Bienvenido al entorno demostrativo — {{ restrictedCondominioName }}
+                            </template>
+                            <template v-else>
+                                Gestión integral de tu condominio en un solo lugar
+                            </template>
+                        </h3>
+                        <p class="text-blue-100/90 text-xs mt-1 max-w-2xl leading-relaxed">
+                            Supervisa la contabilidad, cuotas, morosidad, medidores de agua, reservas de áreas comunes, control de visitas, paquetería, comunicados, asambleas y votaciones electrónicas desde un único panel.
                         </p>
-                        <p class="text-blue-200/80 text-[10px] mt-2 font-medium">
-                            Las comunicaciones se enviarán a la dirección: <strong class="text-white">{{ userEmail }}</strong>
-                        </p>
                     </div>
                 </div>
-                
-                <div class="flex flex-col items-start xl:items-end gap-2 relative z-10 w-full xl:w-auto shrink-0">
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                        
-                        <button 
-                            @click="subscribe" 
-                            :disabled="isSubscribing || isSuccess"
-                            class="px-4 py-2 rounded-md text-xs h-8 whitespace-nowrap font-bold transition-all flex items-center justify-center min-w-[140px]"
-                            :class="isSuccess ? 'bg-emerald-400 text-emerald-950' : 'bg-white text-blue-800 hover:bg-blue-50 disabled:opacity-50'"
-                        >
-                            <span v-if="isSubscribing" class="animate-pulse">Activando...</span>
-                            <span v-else-if="isSuccess" class="flex items-center gap-1.5">
-                                <Check class="w-3.5 h-3.5" /> ¡Listo!
-                            </span>
-                            <span v-else>Activar notificaciones</span>
-                        </button>
 
-                    </div>
-                    <p class="text-[9px] text-white text-left xl:text-right max-w-xs leading-tight">
-                        Al hacer clic en "Activar notificaciones", aceptas recibir actualizaciones. <br>Puedes cancelar la suscripción en cualquier momento.
-                    </p>
-                </div>
-
-                <button @click="closeBanner" class="absolute top-2 right-2 p-1.5 text-white/50 hover:text-white transition-colors rounded-md hover:bg-white/10 z-20">
-                    <X class="w-4 h-4" />
-                </button>
-            </div>
-            <!-- ───────────────────────── -->
-
-            <!-- ── PATREON BANNER ── -->
-            <div v-if="showPatreonBanner" class="relative overflow-hidden rounded-xl bg-gradient-to-r from-orange-500/10 via-red-500/10 to-rose-500/10 border border-orange-200/50 dark:border-orange-500/20 p-3 pr-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all hover:shadow-sm">
-                
-                <div class="absolute -right-12 -top-12 opacity-[0.04] dark:opacity-10 text-orange-600 dark:text-orange-400 pointer-events-none">
-                    <Heart class="w-52 h-52" />
-                </div>
-
-                <div class="flex items-center gap-3 relative z-10">
-                    <div class="bg-orange-500/20 p-2 rounded-lg shrink-0">
-                        <Heart class="w-6 h-6 text-orange-600 dark:text-orange-400" />
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm">¡Únete a quienes han decidido contribuir!</h3>
-                        <div class="text-slate-600 dark:text-slate-400 text-xs mt-0.5 space-y-1">
-                            <p>KondoManager crece gracias a su comunidad. Apoya el software libre y open source.</p>
-                            <p class="text-[10px] text-slate-500 italic">
-                                Nota: si prefieres hacer una donación única en lugar de una suscripción mensual, puedes activar una suscripción y cancelarla justo después de registrarte.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <a href="https://www.patreon.com/KondoManager" target="_blank" class="shrink-0 w-full sm:w-auto relative z-10">
-                    <Button size="sm" class="h-8 text-xs bg-orange-600 hover:bg-orange-700 text-white font-bold gap-1.5 w-full sm:w-auto border-none shadow-sm">
-                        Apóyanos en Patreon <ArrowRight class="w-3.5 h-3.5" />
+                <div class="relative z-10 w-full xl:w-auto shrink-0">
+                    <Button
+                        size="sm"
+                        class="h-8 text-xs bg-white text-slate-900 hover:bg-blue-50 font-bold gap-1.5 w-full sm:w-auto border-none shadow-sm"
+                        @click="openPrimaryCondominio"
+                    >
+                        {{ restrictedCondominioId ? 'Abrir Gestionale del condominio' : 'Ir a mis condominios' }}
+                        <ArrowRight class="w-3.5 h-3.5" />
                     </Button>
-                </a>
-                
-                <button @click="closePatreonBanner" class="absolute top-2 right-2 p-1.5 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors rounded-md hover:bg-slate-200/50 dark:hover:bg-slate-700/50 z-20">
+                </div>
+
+                <button
+                    @click="closeAdminWelcomeBanner"
+                    class="absolute top-2.5 right-2.5 p-1.5 text-white/50 hover:text-white transition-colors rounded-md hover:bg-white/10 z-20"
+                    title="Ocultar aviso"
+                >
                     <X class="w-4 h-4" />
                 </button>
-            </div>
             </div>
             <!-- ───────────────────────── -->
 
