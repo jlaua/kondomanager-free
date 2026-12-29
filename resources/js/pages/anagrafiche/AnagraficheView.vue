@@ -85,7 +85,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 const pageGuides = [
   {
     title: 'Contactos y dirección',
-    description: 'Dirección, teléfonos y correos electrónicos de la persona; «Cómo se convoca» indica el medio de convocatoria y el día en que comunicó su correo certificado (PEC). El botón «Editar» abre el formulario para actualizarlos.',
+    description: 'Dirección, teléfonos y correos electrónicos de la persona; «Cómo se convoca» indica el medio de convocatoria y la fecha en que registró su correo formal. El botón «Editar» abre el formulario para actualizarlos.',
     icon: Contact,
     colorVariant: 'blue' as const,
   },
@@ -330,7 +330,7 @@ function etichettaRuolo(tipologia: string | null): string {
                     <span class="text-sm text-slate-800 dark:text-slate-200">{{ mezzoDellaPersona ?? 'Lo propone el programa según los datos' }}</span>
                   </div>
                   <div class="px-5 py-3.5">
-                    <span class="block mb-1 text-xs text-slate-500 dark:text-slate-400">PEC comunicada por la persona el</span>
+                    <span class="block mb-1 text-xs text-slate-500 dark:text-slate-400">Correo formal declarado el</span>
                     <span class="text-sm text-slate-800 dark:text-slate-200 tabular-nums">{{ pecComunicataIl ? giornoItaliano(pecComunicataIl) : 'no registrado' }}</span>
                   </div>
                   <!-- Le assemblee della persona stanno nella linguetta «Assemblee» (decisione 651); qui una riga e il collegamento. -->

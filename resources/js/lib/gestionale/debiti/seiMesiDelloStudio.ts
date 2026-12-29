@@ -69,13 +69,13 @@ export const FRASE_RENDICONTI = 'La legge chiede di convocare l\'assemblea che a
     + 'l\'assemblea è convocata.';
 export const FRASE_VUOTO_STUDIO = 'Nessun condominio ha rate scadute da seguire per i sei mesi.';
 /** La colonna e il cassetto dell'Action inbox. */
-export const TITOLO_COLONNA = 'Sei mesi per agire';
-export const DESCRIZIONE_CASSETTO = 'Una riga per esercizio di ogni condominio con qualcuno da seguire. Le date più vicine prima; si calcolano a ogni apertura.';
-export const SEZIONE_ADESSO = 'Da seguire adesso';
-export const SEZIONE_AVANTI = 'Più avanti';
-export const FRASE_NIENTE_ADESSO = 'Nessuna rata da seguire entro 60 giorni.';
-export const FRASE_NIENTE_ADESSO_CASSETTO = 'Nessuna data passata o entro 60 giorni.';
-export const FRASE_NORMA_CARD = 'Art. 1129 e 1130 c.c.';
+export const TITOLO_COLONNA = 'Seguimiento de cobranza';
+export const DESCRIZIONE_CASSETTO = 'Una fila por ejercicio de cada condominio con cuotas pendientes de seguimiento. Las fechas más cercanas primero.';
+export const SEZIONE_ADESSO = 'Por atender ahora';
+export const SEZIONE_AVANTI = 'Más adelante';
+export const FRASE_NIENTE_ADESSO = 'No hay cuotas por dar seguimiento en los próximos 60 días.';
+export const FRASE_NIENTE_ADESSO_CASSETTO = 'No hay fechas vencidas ni en los próximos 60 días.';
+export const FRASE_NORMA_CARD = 'Seguimiento de cobranza';
 /** Le colonne delle righe dei sei mesi, e quelle del cassetto delle persone. */
 export const COLONNE_STUDIO = ['Data', 'Condominio', 'Non versato', 'Stato', 'Prossima azione'] as const;
 export const COLONNE_PERSONE_STUDIO = ['Persona', 'Non versato'] as const;
@@ -118,7 +118,7 @@ export function testoPiuAvanti(avanti: ReadonlyArray<{ data: string; condominio:
     if (!avanti.length) return '';
     const n = quantiCondomini(avanti);
 
-    return n === 1 ? `1 condominio più avanti, il ${giorno(avanti[0].data)}` : `${n} condomini più avanti, il primo il ${giorno(avanti[0].data)}`;
+    return n === 1 ? `1 condominio más adelante, el ${giorno(avanti[0].data)}` : `${n} condominios más adelante, el primero el ${giorno(avanti[0].data)}`;
 }
 
 /** «Più avanti · 19 condomini». */

@@ -42,7 +42,7 @@ export interface EsercizioDellaStampa { id: number; nome: string; dal: string; a
 export const nomeDelMenuEsercizio = (e: EsercizioDellaStampa): string => `${e.nome} · ${e.stato}`;
 
 /** La frase sotto il conto quando non ci sono righe: la stessa che il server dà se si prova a stampare lo stesso. */
-export const FRASE_NESSUNA_RIGA = 'Nessuna riga con questi filtri: non c\'è niente da stampare.';
+export const FRASE_NESSUNA_RIGA = 'No hay registros con estos filtros: no hay nada que imprimir.';
 
 /** Le date di un esercizio come le manda il server (`2026-01-01T00:00:00.000000Z`, o `2026-01-01`) in un periodo; nessuno senza le due date. */
 export function periodoDellEsercizio(esercizio: { data_inizio?: string | null; data_fine?: string | null } | null | undefined): Periodo | null {
@@ -59,7 +59,7 @@ export interface ContestoDelPeriodo { oggi: string; esercizio: Periodo | null; m
 export const RIGHE_PER_PAGINA = [20, 50, 100];
 
 /** La frase sotto «Al» quando il giorno viene prima di quello di «Dal»: la stessa del server. */
-export const ERRORE_AL_PRIMA_DI_DAL = '«Al» viene prima di «Dal»: scegli un giorno uguale o successivo.';
+export const ERRORE_AL_PRIMA_DI_DAL = '«Hasta» es anterior a «Desde»: elige una fecha igual o posterior.';
 
 const due = (n: number) => String(n).padStart(2, '0');
 
@@ -75,16 +75,16 @@ export function meseIntero(mese: string): Periodo {
 export function etichettaDellEsercizio(esercizio: Periodo): string {
     const [da, a] = [esercizio.dal.slice(0, 4), esercizio.al.slice(0, 4)];
 
-    return `L'esercizio ${da === a ? da : `${da}/${a}`}`;
+    return `Ejercicio ${da === a ? da : `${da}/${a}`}`;
 }
 
 /** Le scorciatoie del periodo, nell'ordine della bozza: «L'esercizio» solo con un esercizio (il registro del condominio). */
 export function scorciatoie(esercizio: Periodo | null): { id: Scorciatoia; nome: string }[] {
     return [
-        { id: 'mese', nome: 'Questo mese' },
+        { id: 'mese', nome: 'Este mes' },
         ...(esercizio ? [{ id: 'esercizio' as const, nome: etichettaDellEsercizio(esercizio) }] : []),
-        { id: 'inizio', nome: 'Dall\'inizio' },
-        { id: 'date', nome: 'Scegli le date' },
+        { id: 'inizio', nome: 'Desde el inicio' },
+        { id: 'date', nome: 'Elegir fechas' },
     ];
 }
 
@@ -149,17 +149,17 @@ const SU_CHE_COSA: Record<string, string> = {
 
 /** «134 righe», «1 riga», con le cifre all'italiana. */
 export function testoRighe(n: number): string {
-    return n === 1 ? '1 riga' : `${numero(n)} righe`;
+    return n === 1 ? '1 fila' : `${numero(n)} filas`;
 }
 
-/** «Pagina 2 di 7». */
+/** «Página 2 de 7». */
 export function testoPagina(pagina: number, pagine: number): string {
-    return `Pagina ${numero(pagina)} di ${numero(Math.max(1, pagine))}`;
+    return `Página ${numero(pagina)} de ${numero(Math.max(1, pagine))}`;
 }
 
 /** «dal 01/01/2026 al 31/12/2026». */
 export function testoDelPeriodo(p: Periodo): string {
-    return `dal ${giornoItaliano(p.dal)} al ${giornoItaliano(p.al)}`;
+    return `del ${giornoItaliano(p.dal)} al ${giornoItaliano(p.al)}`;
 }
 
 /**

@@ -76,25 +76,25 @@ export const FASCE_DEL_GRAFICO: Fascia[] = ['oltre_90', 'da_31_a_90', 'ultimi_30
 
 /** Le etichette delle barre su due righe, per intero. */
 const ETICHETTE_SU_DUE_RIGHE: Record<string, [string, string]> = {
-    oltre_90: ['oltre 90', 'giorni fa'],
-    da_31_a_90: ['da 31 a 90', 'giorni fa'],
-    ultimi_30: ['ultimi', '30 giorni'],
-    prossimi_7: ['prossimi', '7 giorni'],
-    fra_8_e_30: ['fra 8 e', '30 giorni'],
+    oltre_90: ['hace más de', '90 días'],
+    da_31_a_90: ['de 31 a 90', 'días'],
+    ultimi_30: ['últimos', '30 días'],
+    prossimi_7: ['próximos', '7 días'],
+    fra_8_e_30: ['entre 8 y', '30 días'],
 };
 
 /** Il nome di una barra scelta come filtro, sopra l'elenco. */
 const NOMI_DELLE_FASCE: Record<string, string> = {
-    oltre_90: 'Oltre 90 giorni fa', da_31_a_90: 'Da 31 a 90 giorni', ultimi_30: 'Ultimi 30 giorni', prossimi_7: 'Prossimi 7 giorni', fra_8_e_30: 'Fra 8 e 30 giorni',
+    oltre_90: 'Más de 90 días', da_31_a_90: 'De 31 a 90 días', ultimi_30: 'Últimos 30 días', prossimi_7: 'Próximos 7 días', fra_8_e_30: 'Entre 8 y 30 días',
 };
 
 /** Le barre nella descrizione per chi non vede il grafico, e nel riquadro al passaggio del mouse. */
 const FRASI_DESCRIZIONE: Record<string, string> = {
-    oltre_90: 'scaduti da oltre 90 giorni', da_31_a_90: 'da 31 a 90 giorni', ultimi_30: 'negli ultimi 30 giorni', prossimi_7: 'nei prossimi 7 giorni', fra_8_e_30: 'fra 8 e 30 giorni',
+    oltre_90: 'vencidas hace más de 90 días', da_31_a_90: 'de 31 a 90 días', ultimi_30: 'en los últimos 30 días', prossimi_7: 'en los próximos 7 días', fra_8_e_30: 'entre 8 y 30 días',
 };
 const FRASI_RIQUADRO: Record<string, string> = {
-    oltre_90: 'scaduti da oltre 90 giorni', da_31_a_90: 'scaduti da 31 a 90 giorni', ultimi_30: 'scaduti negli ultimi 30 giorni', prossimi_7: 'nei prossimi 7 giorni',
-    fra_8_e_30: 'fra 8 e 30 giorni',
+    oltre_90: 'vencidas hace más de 90 días', da_31_a_90: 'vencidas hace 31 a 90 días', ultimi_30: 'vencidas en los últimos 30 días', prossimi_7: 'en los próximos 7 días',
+    fra_8_e_30: 'entre 8 y 30 días',
 };
 
 /** Una cifra all'italiana, con il punto anche nelle quattro cifre («1.250»: `toLocaleString('it-IT')` scrive «1250»). */
@@ -105,12 +105,12 @@ export const giornoItaliano = (g: string | null): string => (g ? g.slice(0, 10).
 
 /** La frase della card «Scaduti»: il giorno del più vecchio. */
 export function testoScaduti(c: Pick<Conteggi, 'scaduti' | 'piu_vecchio'>): string {
-    return c.scaduti > 0 && c.piu_vecchio ? `il più vecchio del ${giornoItaliano(c.piu_vecchio)}` : 'nessun compito scaduto';
+    return c.scaduti > 0 && c.piu_vecchio ? `el más antiguo del ${giornoItaliano(c.piu_vecchio)}` : 'ninguna tarea vencida';
 }
 
 /** La frase della card «Prossimi 7 giorni»: quanti poi entro 30. */
 export function testoSettimana(c: Pick<Conteggi, 'entro_30'>): string {
-    return c.entro_30 > 0 ? `poi ${numero(c.entro_30)} entro 30 giorni` : 'nessuno fra 8 e 30 giorni';
+    return c.entro_30 > 0 ? `luego ${numero(c.entro_30)} en 30 días` : 'ninguna entre 8 y 30 días';
 }
 
 /** I giorni della riga: «hace 322 días», «desde ayer», «hoy», «mañana», «en 12 días». */
@@ -161,7 +161,7 @@ const ASPETTI: Record<string, { icona: string; colore: string }> = {
 const ASPETTO_DI_SERIE = { icona: 'scadenza', colore: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' };
 export const aspettoDelTipo = (tipo: string): { icona: string; colore: string } => ASPETTI[tipo] ?? ASPETTO_DI_SERIE;
 
-const TITOLI_DEI_GRUPPI: Record<Gruppo, string> = { da_decidere: 'Da decidere', scaduti: 'Scaduti', segnalazioni: 'Segnalazioni aperte', bonifici: 'Bonifici da verificare', da_moderare: 'Da moderare', avanti: 'Più avanti' };
+const TITOLI_DEI_GRUPPI: Record<Gruppo, string> = { da_decidere: 'Por decidir', scaduti: 'Vencidas', segnalazioni: 'Incidencias abiertas', bonifici: 'Pagos por verificar', da_moderare: 'Por moderar', avanti: 'Más adelante' };
 export const titoloDelGruppo = (g: Gruppo): string => TITOLI_DEI_GRUPPI[g];
 
 export type VoceDellElenco = { tipo: 'gruppo'; gruppo: Gruppo; titolo: string; numero: number } | { tipo: 'riga'; riga: RigaCompito };
@@ -201,8 +201,8 @@ export function testoEAltri(gruppo: Gruppo, quanti: number): string {
  * La data della riga: il giorno del compito, e per una segnalazione il giorno in cui è stata aperta («aperta il 22/02/2026»), perché una segnalazione non
  * ha una scadenza; per ciò che è da decidere o da moderare il giorno da cui aspetta («dal 16/11/2026»), grigio come i giorni.
  */
-export const testoDellaData = (r: Pick<RigaCompito, 'gruppo' | 'giorno'>): string => (r.gruppo === 'segnalazioni' ? `aperta il ${giornoItaliano(r.giorno)}`
-    : r.gruppo === 'da_moderare' || r.gruppo === 'da_decidere' ? `dal ${giornoItaliano(r.giorno)}` : giornoItaliano(r.giorno));
+export const testoDellaData = (r: Pick<RigaCompito, 'gruppo' | 'giorno'>): string => (r.gruppo === 'segnalazioni' ? `abierta el ${giornoItaliano(r.giorno)}`
+    : r.gruppo === 'da_moderare' || r.gruppo === 'da_decidere' ? `desde el ${giornoItaliano(r.giorno)}` : giornoItaliano(r.giorno));
 
 /** In fondo all'elenco: «Mostrati 9 di 113». */
 /**
@@ -212,12 +212,12 @@ export const testoDellaData = (r: Pick<RigaCompito, 'gruppo' | 'giorno'>): strin
 export const eDelSito = (url: string): boolean => url.startsWith('/') && !url.startsWith('//');
 
 /** «Mostra altri 15», o quanti ne mancano se sono meno: con 18 compiti e 15 mostrati, «Mostra altri 3». */
-export const testoMostraAltri = (mostrati: number, di: number): string => `Mostra altri ${numero(Math.max(1, Math.min(15, di - mostrati)))}`;
+export const testoMostraAltri = (mostrati: number, di: number): string => `Mostrar ${numero(Math.max(1, Math.min(15, di - mostrati)))} más`;
 
 /** «e un altro tipo», «e altri 4 tipi»: i tipi oltre le 8 barre del grafico «Per tipo». */
-export const testoAltriTipi = (n: number): string => (n === 1 ? 'e un altro tipo' : `e altri ${numero(n)} tipi`);
+export const testoAltriTipi = (n: number): string => (n === 1 ? 'y 1 tipo más' : `y ${numero(n)} tipos más`);
 
-export const testoMostrati = (mostrati: number, di: number): string => `${mostrati === 1 ? 'Mostrato' : 'Mostrati'} ${numero(mostrati)} di ${numero(di)}`;
+export const testoMostrati = (mostrati: number, di: number): string => `Mostrando ${numero(mostrati)} de ${numero(di)}`;
 
 /** I parametri dell'indirizzo: senza i vuoti e senza l'ordine di serie. */
 export function parametri(f: Pick<Filtri, 'quando' | 'tipo' | 'cerca' | 'ordine' | 'condominio_id'> & Pick<Partial<Filtri>, 'mie'>): Record<string, string | number> {
@@ -255,9 +255,9 @@ export const LE_MIE = 'Le mie';
  * più riceverla lo dice come la scheda della segnalazione.
  */
 export function testoAssegnata(a: Assegnata): string {
-    if (a.nome === null) return 'non assegnata';
-    if (a.te) return 'assegnata a te';
-    return `assegnata a ${a.nome}`;
+    if (a.nome === null) return 'sin asignar';
+    if (a.te) return 'asignada a ti';
+    return `asignada a ${a.nome}`;
 }
 export const FRASE_NON_ATTIVO = 'non ha più accesso al pannello';
 
@@ -429,16 +429,16 @@ export function testoFuoriDalGrafico(fuori: Grafici['fuori']): string {
     const segnalazioni = fuori.segnalazioni ?? 0;
     const daModerare = fuori.da_moderare ?? 0;
     const parti: string[] = [];
-    if (daDecidere > 0) parti.push(`${piuCompiti(daDecidere)} da decidere`);
-    if (segnalazioni > 0) parti.push(`${numero(segnalazioni)} ${segnalazioni === 1 ? 'segnalazione aperta' : 'segnalazioni aperte'}`);
-    if (fuori.bonifici > 0) parti.push(`${numero(fuori.bonifici)} ${fuori.bonifici === 1 ? 'bonifico da verificare' : 'bonifici da verificare'}`);
-    if (daModerare > 0) parti.push(`${piuCompiti(daModerare)} da moderare`);
-    if (fuori.oltre_30 > 0) parti.push(`${piuCompiti(fuori.oltre_30)} fra più di 30 giorni`);
+    if (daDecidere > 0) parti.push(`${numero(daDecidere)} por decidir`);
+    if (segnalazioni > 0) parti.push(`${numero(segnalazioni)} ${segnalazioni === 1 ? 'incidencia abierta' : 'incidencias abiertas'}`);
+    if (fuori.bonifici > 0) parti.push(`${numero(fuori.bonifici)} ${fuori.bonifici === 1 ? 'pago por verificar' : 'pagos por verificar'}`);
+    if (daModerare > 0) parti.push(`${numero(daModerare)} por moderar`);
+    if (fuori.oltre_30 > 0) parti.push(`${numero(fuori.oltre_30)} a más de 30 días`);
     if (!parti.length) return '';
-    const verbo = daDecidere + segnalazioni + fuori.bonifici + daModerare + fuori.oltre_30 === 1 ? 'Non è' : 'Non sono';
-    const elenco = parti.length === 1 ? parti[0] : `${parti.slice(0, -1).join(', ')} e ${parti[parti.length - 1]}`;
+    const verbo = daDecidere + segnalazioni + fuori.bonifici + daModerare + fuori.oltre_30 === 1 ? 'No aparece' : 'No aparecen';
+    const elenco = parti.length === 1 ? parti[0] : `${parti.slice(0, -1).join(', ')} y ${parti[parti.length - 1]}`;
 
-    return `${verbo} nel grafico: ${elenco}.`;
+    return `${verbo} en el gráfico: ${elenco}.`;
 }
 
 /** La riga sotto il titolo del grafico per età: parla dei compiti con una scadenza. */

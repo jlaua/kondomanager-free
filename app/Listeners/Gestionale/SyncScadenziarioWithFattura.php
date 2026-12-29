@@ -48,11 +48,11 @@ class SyncScadenziarioWithFattura implements ShouldQueue
                 'meta->type'                => 'pagamento_fornitore',
             ],
             [
-                'title'       => "Pagare {$fornitore->ragione_sociale} ({$condominio->nome})",
+                'title'       => "Pagar {$fornitore->ragione_sociale} ({$condominio->nome})",
                 'start_time'  => $start,
                 'end_time'    => $start->copy()->addHour(),
                 'created_by'  => $userId,
-                'description' => "Scadenza fattura n. {$fattura->numero_documento}.\n Importo netto: ". MoneyHelper::format($fattura->netto_a_pagare),
+                'description' => "Vencimiento factura n.º {$fattura->numero_documento}.\n Importe neto: ". MoneyHelper::format($fattura->netto_a_pagare),
                 'category_id' => $catAdmin->id,
                 'visibility'  => VisibilityStatus::HIDDEN->value ?? 'hidden',
                 'is_approved' => true,
@@ -64,7 +64,7 @@ class SyncScadenziarioWithFattura implements ShouldQueue
                     'importo'          => $fattura->netto_a_pagare,
                     'fornitore'        => $fornitore->ragione_sociale,
                     'numero_documento' => $fattura->numero_documento,
-                    'titolo_azione'    => 'Registra pagamento',
+                    'titolo_azione'    => 'Registrar pago',
                     'action_url'       => route('admin.gestionale.pagamenti-fornitori.create', [
                         'condominio' => $condominio->id,
                         'fattura_id' => $fattura->id,

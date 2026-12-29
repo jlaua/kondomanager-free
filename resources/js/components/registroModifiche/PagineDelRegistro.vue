@@ -41,7 +41,7 @@ const freccia = 'h-8 w-8 p-0 dark:border-slate-700 dark:bg-slate-900';
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400" data-testid="paginazione">
         <span class="mr-auto tabular-nums" data-testid="conto-righe">{{ testoRighe(totale) }}</span>
         <div class="flex items-center gap-2" data-testid="righe-per-pagina">
-            <span class="whitespace-nowrap">Righe per pagina</span>
+            <span class="whitespace-nowrap">Filas por página</span>
             <div class="menu-campo w-[76px] text-xs text-slate-700 dark:text-slate-300">
                 <v-select :model-value="perPagina" :options="misure" :clearable="false" :searchable="false" class="w-full" @update:model-value="cambiaMisura" />
             </div>

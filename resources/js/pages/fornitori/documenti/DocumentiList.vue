@@ -33,27 +33,27 @@ const page = usePage<{ flash: { message?: Flash } }>();
 const flashMessage = computed(() => page.props.flash.message);
 
 const breadcrumbs = computed<BreadcrumbItem[]>(() => [
-  { title: 'Fornitori', href: route(generateRoute('fornitori.index')) },
+  { title: 'Proveedores', href: route(generateRoute('fornitori.index')) },
   { title: props.fornitore.ragione_sociale, href: generatePath('fornitori/:fornitore', { fornitore: props.fornitore.id }) },
-  { title: 'Documenti', href: '#' }
+  { title: 'Documentos', href: '#' }
 ]);
 
 const pageGuides = [
   {
-    title: 'Archivio Documentale',
-    description: 'Gestisci tutti i documenti relativi al fornitore come contratti, preventivi e certificazioni.',
+    title: 'Archivo documental',
+    description: 'Gestiona todos los documentos relacionados con el proveedor, como contratos, presupuestos y certificaciones.',
     icon: FileText,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Validità e Scadenze',
-    description: 'Tieni sotto controllo le scadenze di documenti importanti per la compliance.',
+    title: 'Vigencia y vencimientos',
+    description: 'Mantén bajo control las fechas de vencimiento de documentos importantes para el cumplimiento.',
     icon: ShieldCheck,
     colorVariant: 'amber' as const
   },
   {
-    title: 'Condivisione',
-    description: 'Carica e condividi in modo sicuro i documenti necessari per la gestione.',
+    title: 'Compartir documentos',
+    description: 'Carga y comparte de forma segura los documentos necesarios para la gestión.',
     icon: UploadCloud,
     colorVariant: 'emerald' as const
   }
@@ -64,7 +64,7 @@ const pageGuides = [
 <template>
 
   <AppLayout>
-    <Head title="Documenti fornitore" />
+    <Head title="Documentos del proveedor" />
 
     <div class="px-6 py-8 space-y-4">
       <div v-if="flashMessage" class="mb-6">
@@ -72,13 +72,13 @@ const pageGuides = [
       </div>
 
       <PageHeaderGuide
-        :page-title="`Documenti: ${fornitore.ragione_sociale}`"
-        page-subtitle="Gestisci i documenti allegati per questo fornitore"
+        :page-title="`Documentos: ${fornitore.ragione_sociale}`"
+        page-subtitle="Gestiona los documentos adjuntos de este proveedor"
         :guides="pageGuides"
         :breadcrumbs="breadcrumbs"
         :video-url="null"
         :back-url="generatePath('fornitori/:fornitore', { fornitore: fornitore.id })"
-        back-text="Torna ai dettagli"
+        back-text="Volver a detalles"
       />
 
       <div class="w-full">

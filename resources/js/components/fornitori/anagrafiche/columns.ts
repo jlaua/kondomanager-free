@@ -13,7 +13,7 @@ import type { Fornitore } from '@/types/fornitori'
 export const createColumns = (fornitore: Fornitore): ColumnDef<AnagraficaFornitore>[] => [
   {
     accessorKey: 'nome',
-    header: 'Nome',
+    header: 'Nombre',
     cell: ({ row }) => {
       const anagrafica = row.original 
       return h('span', { class: 'capitalize font-bold' }, anagrafica.nome)
@@ -21,7 +21,7 @@ export const createColumns = (fornitore: Fornitore): ColumnDef<AnagraficaFornito
   },
   {
     accessorKey: 'indirizzo',
-    header: 'Indirizzo',
+    header: 'Dirección',
     cell: ({ row }) => {
       const anagrafica = row.original 
       return h('span', { class: 'capitalize' }, anagrafica.indirizzo)
@@ -29,7 +29,7 @@ export const createColumns = (fornitore: Fornitore): ColumnDef<AnagraficaFornito
   },
   {
     accessorKey: 'pivot.ruolo',
-    header: 'Ruolo',
+    header: 'Rol',
     cell: ({ row }) => {
       const anagrafica = row.original 
       return h('div', { class: 'capitalize flex space-x-2 items-center' }, [
@@ -45,7 +45,7 @@ export const createColumns = (fornitore: Fornitore): ColumnDef<AnagraficaFornito
   },
   {
     accessorKey: 'user_id',
-    header: 'Accesso login',
+    header: 'Acceso al portal',
     cell: ({ row }) => {
       const anagrafica = row.original 
       const hasAccess = anagrafica.user_id !== null
@@ -54,7 +54,7 @@ export const createColumns = (fornitore: Fornitore): ColumnDef<AnagraficaFornito
         h(hasAccess ? CheckCircle2 : XCircle, { 
           class: hasAccess ? 'h-4 w-4 text-green-600' : 'h-4 w-4 text-red-600' 
         }),
-        h('span', hasAccess ? 'Attivo' : 'Non attivo')
+        h('span', hasAccess ? 'Activo' : 'Inactivo')
       ]);
     },
   },

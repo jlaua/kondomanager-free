@@ -2035,40 +2035,40 @@ onMounted(async () => {
 
                                                     <span v-if="parseResiduoQuota(r.residuo) < 0"
                                                         class="inline-flex items-center text-[9px] font-bold text-blue-600 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded w-fit uppercase tracking-tighter"
-                                                        title="Su questa riga c'è un credito che puoi usare con «Usa credito».">
-                                                        <CheckCircle2 class="w-2.5 h-2.5 mr-1" /> Credito Attivo
+                                                        title="Esta fila tiene un saldo a favor que puedes aplicar con «Usar saldo a favor».">
+                                                        <CheckCircle2 class="w-2.5 h-2.5 mr-1" /> Saldo a favor
                                                     </span>
 
                                                     <template v-else>
                                                         <span v-if="!r.is_emitted || Number(r.is_emitted) === 0"
                                                             class="inline-flex items-center text-[9px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded w-fit uppercase tracking-tighter"
-                                                            title="Questa rata non ha ancora generato una scrittura contabile">
-                                                            <AlertCircle class="w-2.5 h-2.5 mr-1" /> No emissione
+                                                            title="Esta cuota aún no ha generado un asiento contable">
+                                                            <AlertCircle class="w-2.5 h-2.5 mr-1" /> No emitida
                                                         </span>
 
                                                         <span v-else-if="!r.is_published || Number(r.is_published) === 0"
                                                             class="inline-flex items-center text-[9px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded w-fit uppercase tracking-tighter"
-                                                            title="Rata emessa contabilmente ma attualmente nascosta ai condòmini">
-                                                            <Lock class="w-2.5 h-2.5 mr-1" /> Silenziosa
+                                                            title="Cuota emitida contablemente pero actualmente oculta para los residentes">
+                                                            <Lock class="w-2.5 h-2.5 mr-1" /> Oculta
                                                         </span>
 
                                                         <span v-else
                                                             class="inline-flex items-center text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded w-fit uppercase tracking-tighter">
-                                                            <CheckCircle2 class="w-2.5 h-2.5 mr-1" /> Emessa
+                                                            <CheckCircle2 class="w-2.5 h-2.5 mr-1" /> Emitida
                                                         </span>
                                                     </template>
 
                                                     <span v-if="r.scaduta && r.is_emitted && parseResiduoQuota(r.residuo) > 0"
                                                         class="text-[9px] text-red-500 font-bold uppercase flex items-center bg-red-50 border border-red-100 w-fit px-1.5 py-0.5 rounded tracking-tighter">
-                                                        <AlertCircle class="w-2.5 h-2.5 mr-1"/> Scaduta
+                                                        <AlertCircle class="w-2.5 h-2.5 mr-1"/> Vencida
                                                     </span>
                                                 </div>
 
                                             </div>
                                         </td>
                                         <td class="p-3 align-top">
-                                            <div class="text-xs font-bold text-gray-800 mb-0.5">{{ r.descrizione }}</div>
-                                            <div v-if="(r.in_accordo ?? 0) > 0" class="text-[10px] text-sky-700 font-medium" data-testid="parte-nell-accordo">nell'accordo di rientro: {{ euro(r.in_accordo ?? 0) }}</div>
+                                            <div class="text-xs font-bold text-gray-800 mb-0.5">{{ r.descrizione?.replace(/^Rata\s+n\.\s*/i, 'Cuota n.º ') }}</div>
+                                            <div v-if="(r.in_accordo ?? 0) > 0" class="text-[10px] text-sky-700 font-medium" data-testid="parte-nell-accordo">en acuerdo de pago: {{ euro(r.in_accordo ?? 0) }}</div>
 
                                             <div class="text-[11px] text-blue-600 font-medium flex items-center gap-1 max-w-[200px]" :title="r.intestatari_full || r.intestatario">
                                                 <User class="w-3 h-3 opacity-70 shrink-0"/>
@@ -2086,8 +2086,8 @@ onMounted(async () => {
 
                                                             <TooltipContent side="bottom" class="bg-slate-900 border-slate-700 text-slate-200 p-4 w-80 shadow-2xl rounded-lg z-[100]">
                                                                 <div class="text-[10px] font-bold text-slate-400 mb-3 uppercase tracking-wider border-b border-slate-700 pb-1 text-center">
-                                                                    <span v-if="parseResiduoQuota(r.residuo) < 0">Dettaglio Credito</span>
-                                                                    <span v-else>Analisi Debito</span>
+                                                                    <span v-if="parseResiduoQuota(r.residuo) < 0">Detalle de saldo a favor</span>
+                                                                    <span v-else>Detalle de deuda</span>
                                                                 </div>
                                                                 <ul class="space-y-4">
                                                                     <li v-for="(dett, idx) in r.dettaglio_quote" :key="idx" class="text-[11px]">

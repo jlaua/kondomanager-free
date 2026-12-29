@@ -87,7 +87,7 @@ class EventoResource extends JsonResource
             'end_time'        => $this->end_time,
             'occurs_at_human' => Carbon::parse($occursAt)->diffForHumans(),
             'occurs'          => $this->occurs_at,
-            'occurs_at'       => Carbon::parse($occursAt)->format('d/m/Y \a\l\l\e H:i'),
+            'occurs_at'       => Carbon::parse($occursAt)->format('d/m/Y \a \l\a\s H:i'),
             'updated_at'      => $this->updated_at,
             
             // Relazioni

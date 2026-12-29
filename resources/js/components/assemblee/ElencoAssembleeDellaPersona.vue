@@ -54,7 +54,7 @@ const TONI: Record<string, string> = {
 <template>
     <div data-testid="elenco-assemblee">
         <p v-if="elenco.length === 0" class="px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-300" data-testid="nessuna-assemblea">
-            Nessuna assemblea per questi filtri.
+            No hay asambleas para estos filtros.
         </p>
         <template v-else>
             <div class="hidden grid-cols-[minmax(0,1fr)_minmax(0,12rem)_9rem_2rem] gap-3 border-b border-slate-200/80 px-4 py-2 text-xs font-medium text-slate-500 dark:border-slate-700/50 dark:text-slate-400 sm:grid">

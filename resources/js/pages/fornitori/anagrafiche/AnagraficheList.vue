@@ -28,27 +28,27 @@ const page = usePage<{ flash: { message?: Flash } }>();
 const flashMessage = computed(() => page.props.flash.message);
 
 const breadcrumbs: BreadcrumbItem[] = [
-  { title: 'Fornitori', href: route(generateRoute('fornitori.index')) },
+  { title: 'Proveedores', href: route(generateRoute('fornitori.index')) },
   { title: props.fornitore.ragione_sociale, href: generatePath('fornitori/:fornitore', { fornitore: props.fornitore.id }) },
-  { title: 'Rappresentanti', href: '#' }
+  { title: 'Representantes', href: '#' }
 ];
 
 const pageGuides = [
   {
-    title: 'Rappresentanti aziendali',
-    description: 'Gestisci i contatti diretti dell\'azienda. Questi saranno i tuoi interlocutori per richieste e interventi.',
+    title: 'Representantes de la empresa',
+    description: 'Gestiona los contactos directos de la empresa. Serán tus interlocutores para solicitudes e intervenciones.',
     icon: Users,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Amministrazione',
-    description: 'Puoi definire contatti specifici per questioni contabili e amministrative.',
+    title: 'Administración',
+    description: 'Puedes definir contactos específicos para asuntos contables y administrativos.',
     icon: Phone,
     colorVariant: 'amber' as const
   },
   {
-    title: 'Accesso Portale',
-    description: 'Verifica quali rappresentanti hanno le credenziali per accedere al sistema e interagire in autonomia.',
+    title: 'Acceso al portal',
+    description: 'Verifica qué representantes cuentan con credenciales para acceder al sistema e interactuar de forma autónoma.',
     icon: Key,
     colorVariant: 'emerald' as const
   }
@@ -58,7 +58,7 @@ const pageGuides = [
 
 <template>
   <AppLayout>
-    <Head title="Elenco rappresentanti fornitore" />
+    <Head title="Lista de representantes del proveedor" />
 
     <div class="px-6 py-8 space-y-4">
       <div v-if="flashMessage" class="mb-6">
@@ -66,13 +66,13 @@ const pageGuides = [
       </div>
 
       <PageHeaderGuide
-        :page-title="`Rappresentanti: ${fornitore.ragione_sociale}`"
-        page-subtitle="Gestisci i rappresentanti di questo fornitore e il ruolo di ciascuno"
+        :page-title="`Representantes: ${fornitore.ragione_sociale}`"
+        page-subtitle="Gestiona los representantes de este proveedor y el rol de cada uno"
         :guides="pageGuides"
         :breadcrumbs="breadcrumbs"
         :video-url="null"
         :back-url="generatePath('fornitori/:fornitore', { fornitore: fornitore.id })"
-        back-text="Torna ai dettagli"
+        back-text="Volver a detalles"
       />
 
       <div class="w-full">

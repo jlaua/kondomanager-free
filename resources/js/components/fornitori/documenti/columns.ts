@@ -44,8 +44,8 @@ export const createColumns = (fornitore: Fornitore): ColumnDef<Documento>[] => [
       };
 
       const tooltip = documento.is_approved
-        ? 'Approvato - clicca per rimuovere approvazione'
-        : 'Non approvato - clicca per approvare';
+        ? 'Aprobado - haz clic para quitar aprobación'
+        : 'No aprobado - haz clic para aprobar';
     
       // L'approvazione cambia il documento: chiede «Modifica anagrafiche», come la sua rotta (`FornitorePolicy::update`), e
       // «Approva documenti archivio», il permesso dell'interruttore.
@@ -86,7 +86,7 @@ export const createColumns = (fornitore: Fornitore): ColumnDef<Documento>[] => [
   },
   {
     id: 'size',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Dimensione' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Tamaño' }),
     cell: ({ row }) => {
       const size = row.original.file_size;
       return h('span', { class: 'text-xs text-slate-500 font-medium' }, size ? formatBytes(size, 1, true) : 'N/D');
@@ -94,22 +94,22 @@ export const createColumns = (fornitore: Fornitore): ColumnDef<Documento>[] => [
   },
   {
     id: 'created_at',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Caricato il' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Subido el' }),
     cell: ({ row }) => {
       const date = row.original.created_at;
-      // The API returns diffForHumans() e.g., '2 ore fa'
+      // The API returns diffForHumans() e.g., 'hace 2 horas'
       // If it's a valid date string we format it, otherwise we just print the string as is.
       const isValid = date && !isNaN(new Date(date).getTime());
       return h('span', { class: 'text-xs text-slate-500 font-medium' }, 
         isValid 
-          ? new Intl.DateTimeFormat('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date)) 
+          ? new Intl.DateTimeFormat('es-PE', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date)) 
           : (date || 'N/D')
       );
     }
   },
   {
     accessorKey: 'is_published',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Visibilità' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Visibilidad' }),
     cell: ({ row }) => {
       const value = Boolean(row.getValue('is_published'));
       const stato = publishedConstants.find(p => p.value === value);
