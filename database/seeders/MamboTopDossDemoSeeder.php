@@ -487,22 +487,31 @@ class MamboTopDossDemoSeeder extends Seeder
 
         $anagraficas = [];
         foreach ($directorio as $interno => [$rol, $nombre, $email, $dni, $celular, $nacimiento]) {
-            $anagrafica = Anagrafica::updateOrCreate(
-                ['email' => $email],
-                [
-                    'user_id' => $interno === '309C' ? $residentUser->id : null,
-                    'nome' => $nombre,
-                    'indirizzo' => "Av. Guardia Civil Sur 325, {$unidades[$interno]->nome}, Santiago de Surco, Lima",
-                    'codice_fiscale' => $dni,
-                    'tipologia_documento' => 'id_card',
-                    'numero_documento' => $dni,
-                    'luogo_nascita' => 'Lima',
-                    'data_nascita' => $nacimiento,
-                    'telefono' => '01 4450100',
-                    'cellulare' => $celular,
-                    'note' => "Propietario ficticio de demostración para la unidad {$interno}.",
-                ]
-            );
+            $anagrafica = Anagrafica::query()
+                ->where('email', $email)
+                ->orWhere('codice_fiscale', $dni)
+                ->first();
+
+            $attrs = [
+                'email' => $email,
+                'user_id' => $interno === '309C' ? $residentUser->id : null,
+                'nome' => $nombre,
+                'indirizzo' => "Av. Guardia Civil Sur 325, {$unidades[$interno]->nome}, Santiago de Surco, Lima",
+                'codice_fiscale' => $dni,
+                'tipologia_documento' => 'id_card',
+                'numero_documento' => $dni,
+                'luogo_nascita' => 'Lima',
+                'data_nascita' => $nacimiento,
+                'telefono' => '01 4450100',
+                'cellulare' => $celular,
+                'note' => "Propietario ficticio de demostración para la unidad {$interno}.",
+            ];
+
+            if ($anagrafica) {
+                $anagrafica->fill($attrs)->save();
+            } else {
+                $anagrafica = Anagrafica::create($attrs);
+            }
 
             $anagrafica->condomini()->syncWithoutDetaching([$condominio->id]);
 
@@ -535,22 +544,31 @@ class MamboTopDossDemoSeeder extends Seeder
         ];
 
         foreach ($inquilinos as $interno => [$nombre, $email, $dni, $celular, $nacimiento]) {
-            $inq = Anagrafica::updateOrCreate(
-                ['email' => $email],
-                [
-                    'user_id' => null,
-                    'nome' => $nombre,
-                    'indirizzo' => "Av. Guardia Civil Sur 325, {$unidades[$interno]->nome}, Santiago de Surco, Lima",
-                    'codice_fiscale' => $dni,
-                    'tipologia_documento' => 'id_card',
-                    'numero_documento' => $dni,
-                    'luogo_nascita' => 'Lima',
-                    'data_nascita' => $nacimiento,
-                    'telefono' => '01 4450100',
-                    'cellulare' => $celular,
-                    'note' => "Inquilino ficticio de demostración para la unidad {$interno}.",
-                ]
-            );
+            $inq = Anagrafica::query()
+                ->where('email', $email)
+                ->orWhere('codice_fiscale', $dni)
+                ->first();
+
+            $attrsInq = [
+                'email' => $email,
+                'user_id' => null,
+                'nome' => $nombre,
+                'indirizzo' => "Av. Guardia Civil Sur 325, {$unidades[$interno]->nome}, Santiago de Surco, Lima",
+                'codice_fiscale' => $dni,
+                'tipologia_documento' => 'id_card',
+                'numero_documento' => $dni,
+                'luogo_nascita' => 'Lima',
+                'data_nascita' => $nacimiento,
+                'telefono' => '01 4450100',
+                'cellulare' => $celular,
+                'note' => "Inquilino ficticio de demostración para la unidad {$interno}.",
+            ];
+
+            if ($inq) {
+                $inq->fill($attrsInq)->save();
+            } else {
+                $inq = Anagrafica::create($attrsInq);
+            }
 
             $inq->condomini()->syncWithoutDetaching([$condominio->id]);
 
@@ -1425,10 +1443,17 @@ class MamboTopDossDemoSeeder extends Seeder
 
         $fornitori = [];
         foreach ($definiciones as $clave => $attrs) {
-            $fornitori[$clave] = Fornitore::updateOrCreate(
-                ['email' => $attrs['email']],
-                $attrs
-            );
+            $forn = Fornitore::query()
+                ->where('email', $attrs['email'])
+                ->orWhere('partita_iva', $attrs['partita_iva'])
+                ->first();
+
+            if ($forn) {
+                $forn->fill($attrs)->save();
+                $fornitori[$clave] = $forn;
+            } else {
+                $fornitori[$clave] = Fornitore::create($attrs);
+            }
         }
 
         return $fornitori;
