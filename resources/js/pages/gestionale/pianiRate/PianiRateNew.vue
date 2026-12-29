@@ -156,20 +156,20 @@ const apriGuida = (scheda?: string) => { schedaGuida.value = scheda; mostraGuida
 
 const pageGuides = computed(() => [
   {
-    title: 'Informazioni Base',
-    description: "Definisci il nome del piano e la gestione contabile di competenza.",
+    title: 'Información base',
+    description: 'Define el nombre del plan y la gestión contable correspondiente.',
     icon: List,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Saldi Pregressi',
-    description: "Scegli se creare una Rata 0 per i debiti precedenti o spalmarli sul nuovo piano.",
+    title: 'Saldos anteriores',
+    description: 'Elige si crear una Cuota 0 para deudas previas o distribuirlas en el nuevo plan.',
     icon: Wallet,
     colorVariant: 'amber' as const
   },
   {
-    title: 'Scadenze',
-    description: "Imposta numero di rate, giorni di scadenza e genera il piano automaticamente.",
+    title: 'Vencimientos',
+    description: 'Define el número de cuotas, el día de vencimiento y genera el cronograma automáticamente.',
     icon: CalendarDays,
     colorVariant: 'emerald' as const
   }
@@ -558,8 +558,8 @@ const isPianoIntegrativo = computed(() =>
   form.tipo === 'ordinario' && (isDashboardContextValid.value || !!props.hasPianoEsistente)
 )
 /** Decisione 510: le due schede dicono che cosa mettono a rate, non la natura della gestione (decisione 11). */
-const SCHEDA_DALLE_VOCI = 'Dalle voci del preventivo';
-const SCHEDA_FUORI_PREVENTIVO = 'Spese fuori preventivo';
+const SCHEDA_DALLE_VOCI = 'Desde partidas del presupuesto';
+const SCHEDA_FUORI_PREVENTIVO = 'Gastos fuera de presupuesto';
 
 /** Coda 686 (e): il piano che verrebbe a € 0,00, detto prima di salvare. */
 const pianoAZero = computed(() => motivoPianoAZero({
@@ -1081,27 +1081,22 @@ const submit = () => {
 </script>
 
 <template>
-  <Head title="Crea nuovo piano rate" />
+  <Head title="Crear nuevo plan de cuotas" />
 
   <GestionaleLayout>
     <div class="px-6 py-8 space-y-6">
 
       <PageHeaderGuide
-        page-title="Nuovo piano rate"
-        :page-subtitle="`Generazione scadenze per l'esercizio: ${props.esercizio.nome}`"
+        page-title="Nuevo plan de cuotas"
+        :page-subtitle="`Generación de vencimientos para el ejercicio: ${props.esercizio.nome}`"
         :guides="pageGuides"
         :breadcrumbs="breadcrumbs"
         :back-url="props.ritorno?.url ?? generatePath('gestionale/:condominio/esercizi/:esercizio/piani-rate', { condominio: props.condominio.id, esercizio: props.esercizio.id })"
-        :back-text="props.ritorno?.testo ?? 'Torna all\'elenco'"
+        :back-text="props.ritorno?.testo ?? 'Volver al listado'"
       >
         <template #actions>
-          <!--
-            Le tre card in cima dicono DOVE sono le cose; la guida dice quale scegliere e
-            perché — il tipo di piano, i tre metodi per i saldi, il calendario. È la pagina
-            con più combinazioni del gestionale, e nessuna di quelle scelte è ovvia.
-          -->
           <Button variant="outline" class="h-9 gap-2 font-medium shadow-sm" @click="mostraGuida = true">
-            <BookOpen class="h-4 w-4" /> Guida
+            <BookOpen class="h-4 w-4" /> Guía
           </Button>
         </template>
       </PageHeaderGuide>
@@ -1159,8 +1154,8 @@ const submit = () => {
                       class="w-4 h-4 mt-0.5 text-blue-600 border-slate-300 focus:ring-blue-600 disabled:cursor-not-allowed" />
               </div>
               <p class="text-xs leading-relaxed flex-1" :class="form.tipo === 'ordinario' ? 'text-blue-700/80 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400'">
-                Le voci del piano dei conti della gestione: il preventivo di inizio anno, i suoi sforamenti, le voci di una gestione straordinaria.
-                <template v-if="isPianoIntegrativo"> Si aggiunge al piano già creato per questa gestione.</template>
+                Las partidas del presupuesto de la gestión: el presupuesto anual de mantenimiento, sus ajustes o las partidas de una gestión extraordinaria.
+                <template v-if="isPianoIntegrativo"> Se agrega al plan ya creado para esta gestión.</template>
               </p>
               <p v-if="isOrdinarioDisabled" id="tipo-ordinario-non-disponibile" class="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
                   <Info class="w-3 h-3 shrink-0" /> Non disponibile: il tipo è già stato determinato in base alla voce da finanziare.
@@ -1178,7 +1173,7 @@ const submit = () => {
                       :aria-describedby="isStraordinarioDisabled ? 'tipo-straordinario-non-disponibile' : undefined"
                       class="w-4 h-4 mt-0.5 text-amber-600 border-slate-300 focus:ring-amber-600 disabled:cursor-not-allowed" />
               </div>
-              <p class="text-xs leading-relaxed flex-1" :class="form.tipo === 'straordinario' ? 'text-amber-700/80 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'">Le fatture con una riga «Fuori preventivo» o addebitata a una sola unità, con la delibera o l'urgenza (art. 1135 c.c.).</p>
+              <p class="text-xs leading-relaxed flex-1" :class="form.tipo === 'straordinario' ? 'text-amber-700/80 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'">Facturas registradas como «Fuera de presupuesto» o cargadas a una sola unidad por acuerdo de junta o urgencia.</p>
               <p v-if="isStraordinarioDisabled" id="tipo-straordinario-non-disponibile" class="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
                   <Info class="w-3 h-3 shrink-0" /> Non disponibile: il tipo è già stato determinato in base alla voce da finanziare.
               </p>
@@ -1208,17 +1203,17 @@ const submit = () => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Configurazione iniziale</CardTitle>
-            <CardDescription>Definisci il nome e la gestione di riferimento del piano rate.</CardDescription>
+            <CardTitle class="text-base font-semibold">Configuración inicial</CardTitle>
+            <CardDescription>Define el nombre y la gestión de referencia del plan de cuotas.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="space-y-2">
-                <Label for="nome">Nome identificativo</Label>
+                <Label for="nome">Nombre identificativo</Label>
                 <Input 
                     id="nome" 
                     v-model="form.nome" 
-                    placeholder="es. Ordinario 2026" 
+                    placeholder="ej. Mantenimiento Mensual 2026" 
                     class="mt-1 bg-white dark:bg-slate-950" 
                     v-on:focus="form.clearErrors('nome')"
                 />
@@ -1226,7 +1221,7 @@ const submit = () => {
               </div>
 
               <div class="space-y-2">
-                <Label for="gestione_id">Gestione di riferimento</Label>
+                <Label for="gestione_id">Gestión de referencia</Label>
                 <v-select
                   class="mt-1 bg-white dark:bg-slate-950 text-sm"
                   id="gestione_id"
@@ -1234,7 +1229,7 @@ const submit = () => {
                   label="nome"
                   v-model="form.gestione_id"
                   :reduce="g => g.id"
-                  placeholder="Seleziona gestione..."
+                  placeholder="Seleccionar gestión..."
                   @update:modelValue="form.clearErrors('gestione_id')"
                 />
                 <InputError :message="form.errors.gestione_id" />
@@ -1242,12 +1237,12 @@ const submit = () => {
             </div>
 
             <div class="space-y-2">
-              <Label for="descrizione">Descrizione / Note esterne</Label>
+              <Label for="descrizione">Descripción / Notas externas</Label>
               <Textarea
                 id="descrizione"
                 class="mt-1 w-full min-h-[80px] resize-none bg-white dark:bg-slate-950"
                 v-model="form.descrizione"
-                placeholder="Dettagli visibili nei documenti generati..."
+                placeholder="Detalles visibles en los recibos y documentos generados..."
               />
             </div>
           </CardContent>
@@ -1255,43 +1250,16 @@ const submit = () => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Saldi pregressi</CardTitle>
-            <CardDescription>Gestisci eventuali debiti o crediti dell'anno precedente.</CardDescription>
+            <CardTitle class="text-base font-semibold">Saldos anteriores</CardTitle>
+            <CardDescription>Gestiona eventuales deudas o saldos a favor del ejercicio anterior.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
 
             <!-- ── BANNER DINAMICO per gestione ─────────────────────────────── -->
             <div v-if="!saldoInfo.is_primo_anno">
-
-              <!--
-                Non aver ancora scelto la gestione NON è un problema, ed è l'unico stato di
-                questa card che non lo è. Finiva nello stesso riquadro ambra con il triangolo
-                di allarme usato per il blocco vero — «un'altra gestione ha già consumato il
-                saldo» — perché il server, al primo caricamento, riusa `applicabile: false`
-                per dire due cose diverse: «non si può» e «non lo so ancora».
-
-                A chi apre la pagina la differenza non arriva: vede un avviso arancione prima
-                ancora di aver toccato qualcosa, e si chiede cosa abbia sbagliato.
-              -->
-              <!--
-                I due stati in cui non c'è niente da decidere — non hai ancora scelto la
-                gestione, oppure i saldi sono già in un altro piano — sono una RIGA, non un
-                riquadro. La card ha già titolo e sottotitolo: metterci dentro un box bordato
-                per dire che non c'è nulla da fare è una scatola dentro una scatola, e pesa
-                più dello stato in cui invece c'è da scegliere.
-
-                E non sono ambra. Nessuno dei due è un problema: il secondo in particolare è
-                la situazione normale dal secondo piano dell'anno in poi. Il triangolo
-                arancione diceva «hai sbagliato qualcosa» a chi non aveva sbagliato niente.
-
-                Nascondere del tutto sarebbe stato peggio: il testo del secondo caso risponde
-                alla domanda che l'amministratore si farebbe comunque — «perché non vedo
-                nessun saldo?» — e gli dice come averne. Un'assenza non spiegata si scambia
-                per un dato mancante.
-              -->
               <p v-if="!form.gestione_id" class="flex items-start gap-2 text-sm text-slate-500 dark:text-slate-400">
                 <Info class="w-4 h-4 shrink-0 mt-0.5 text-slate-400" />
-                <span>Scegli la gestione di riferimento qui sopra: i debiti e i crediti dell'anno precedente compariranno qui.</span>
+                <span>Selecciona primero la gestión de referencia arriba: las deudas y saldos a favor del ejercicio anterior aparecerán aquí.</span>
               </p>
 
               <p v-else-if="!saldoInfo.applicabile" class="flex items-start gap-2 text-sm text-slate-500 dark:text-slate-400">
@@ -1496,8 +1464,8 @@ const submit = () => {
 
         <Card v-if="form.tipo === 'ordinario' && !props.precompilato" data-testid="scelta-delle-voci" class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Budget e capitoli di spesa</CardTitle>
-            <CardDescription>Scegli quali voci di spesa includere nel piano rate e con quali importi.</CardDescription>
+            <CardTitle class="text-base font-semibold">Presupuesto y partidas de gasto</CardTitle>
+            <CardDescription>Elige qué partidas del presupuesto incluir en el plan de cuotas y con qué importes.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             
@@ -1505,21 +1473,21 @@ const submit = () => {
               <Info class="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
               <div class="text-sm text-blue-900 dark:text-blue-100 space-y-2 leading-relaxed">
                 <p>
-                  <strong class="font-bold text-blue-950 dark:text-white">Emissione globale (Default):</strong> 
-                  Se lasci il campo sottostante vuoto, il piano include <strong>le voci del bilancio di questa gestione</strong> che non sono già in un altro piano rate di questo esercizio.
+                  <strong class="font-bold text-blue-950 dark:text-white">Emisión global (Por defecto):</strong> 
+                  Si dejas el campo de abajo vacío, el plan incluye <strong>todas las partidas del presupuesto de esta gestión</strong> que aún no estén en otro plan de cuotas de este ejercicio.
                 </p>
                 <p data-testid="emissione-globale-voce-in-parte">
-                  Una voce che un altro piano chiede solo in parte non la prende: la pagina del piano la mostra fra le voci scoperte, con la cifra che resta.
+                  Si una partida ya fue cobrada parcialmente en otro plan, la página del plan te mostrará el monto pendiente por cubrir.
                 </p>
                 <p>
-                  <strong class="font-bold text-blue-950 dark:text-white">Emissione parziale:</strong> 
-                  Seleziona specifiche voci dal menu per creare un piano rate mirato (es. solo Riscaldamento). Una volta selezionate, potrai anche <strong>richiedere un importo parziale</strong> per ogni voce rispetto al budget totale.
+                  <strong class="font-bold text-blue-950 dark:text-white">Emisión parcial:</strong> 
+                  Selecciona partidas específicas del menú para crear un plan enfocado (ej. solo Gas Común o Internet). Una vez seleccionadas, podrás <strong>solicitar un importe parcial</strong> respecto al presupuesto total.
                 </p>
               </div>
             </div>
 
             <div>
-              <Label :class="{ 'opacity-50': !form.gestione_id }" class="mb-1.5 block">Voci di bilancio incluse (lascia vuoto per includere tutte le voci libere in questo esercizio)</Label>
+              <Label :class="{ 'opacity-50': !form.gestione_id }" class="mb-1.5 block">Partidas de presupuesto incluidas (déjalo vacío para incluir todas las partidas disponibles en este ejercicio)</Label>
               <v-select
                 multiple
                 v-model="form.capitoli_ids"
@@ -1528,7 +1496,7 @@ const submit = () => {
                 :reduce="c => c.id"
                 :disabled="!form.gestione_id || isLoadingCapitoli"
                 :selectable="(option: Capitolo) => !option.disabled"
-                :placeholder="!form.gestione_id ? 'Seleziona prima una gestione...' : 'Ricerca e seleziona capitoli (opzionale)...'"
+                :placeholder="!form.gestione_id ? 'Selecciona primero una gestión...' : 'Buscar y seleccionar partidas (opcional)...'"
                 class="bg-white dark:bg-slate-950 text-sm"
               >
                 <template #spinner>
@@ -2061,35 +2029,24 @@ const submit = () => {
 
         <Card class="border-dashed shadow-sm bg-slate-50/50 dark:bg-slate-900/20">
           <CardHeader class="pb-3 border-b border-dashed mb-4">
-            <CardTitle class="text-base font-semibold">Piano scadenze</CardTitle>
-            <CardDescription>Genera il calendario per la riscossione delle quote.</CardDescription>
+            <CardTitle class="text-base font-semibold">Cronograma de vencimientos</CardTitle>
+            <CardDescription>Genera el calendario para el cobro de las cuotas.</CardDescription>
           </CardHeader>
           <CardContent class="space-y-6">
             
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div>
-                <Label for="numero_rate">Numero Rate *</Label>
+                <Label for="numero_rate">Número de cuotas *</Label>
                 <Input id="numero_rate" v-model.number="form.numero_rate" class="mt-1 bg-white dark:bg-slate-950" />
                 <InputError :message="form.errors.numero_rate" />
               </div>
               <div v-if="!usingByDay">
-                <Label for="giorno_scadenza">Giorno del mese</Label>
+                <Label for="giorno_scadenza">Día del mes</Label>
                 <Input id="giorno_scadenza" v-model.number="form.giorno_scadenza" class="mt-1 bg-white dark:bg-slate-950" />
               </div>
-              <!--
-                La data di partenza si SUGGERISCE nel segnaposto, non si scrive nel campo:
-                compilarla la trasformerebbe al primo salvataggio in una scelta esplicita che
-                nessuno ha fatto, e il piano smetterebbe di seguire la gestione.
-              -->
               <div>
-                <!--
-                  La spiegazione sta in un HoverCard e non sotto il campo, come per «Metodo di
-                  distribuzione» qui accanto: tre campi affiancati di cui uno solo con due
-                  righe di testo sotto sbilanciano la riga, e l'icona informativa è
-                  l'affordance che questa pagina insegna già.
-                -->
                 <div class="flex items-center gap-2">
-                  <Label for="data_prima_scadenza">Prima scadenza</Label>
+                  <Label for="data_prima_scadenza">Primer vencimiento</Label>
                   <HoverCard>
                     <HoverCardTrigger as-child>
                       <button type="button" class="cursor-pointer">
@@ -2132,7 +2089,7 @@ const submit = () => {
               <div v-if="!props.precompilato" class="flex items-center pt-6">
                  <div class="flex items-center gap-2">
                   <Checkbox id="genera_subito" v-model="form.genera_subito" />
-                  <Label for="genera_subito" class="cursor-pointer font-medium text-sm">Genera calcolo scadenze subito</Label>
+                  <Label for="genera_subito" class="cursor-pointer font-medium text-sm">Generar cálculo de vencimientos ahora</Label>
                 </div>
               </div>
             </div>
@@ -2142,7 +2099,7 @@ const submit = () => {
             <div>
               <div class="flex items-center gap-2 mb-4">
                 <Checkbox id="recurrenceToggle" v-model="showRecurrence" />
-                <Label for="recurrenceToggle" class="cursor-pointer font-medium text-sm text-primary">Abilita regole di ricorrenza avanzate (Opzionale)</Label>
+                <Label for="recurrenceToggle" class="cursor-pointer font-medium text-sm text-primary">Habilitar reglas de recurrencia avanzadas (Opcional)</Label>
               </div>
 
               <div v-if="showRecurrence" class="bg-blue-50/40 border border-blue-100 p-4 rounded-lg space-y-4">
@@ -2203,12 +2160,9 @@ const submit = () => {
             :href="props.ritorno?.url ?? generatePath('gestionale/:condominio/esercizi/:esercizio/piani-rate', { condominio: props.condominio.id, esercizio: props.esercizio.id })"
             class="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-6 text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
           >
-            Annulla
+            Cancelar
           </Link>
 
-          <!-- Coda 686 (b): senza una fattura scelta il pulsante non manda una richiesta destinata al rifiuto, e la scritta dice perché (non è un pulsante
-               spento muto: resta raggiungibile da tastiera, e chi lo legge sa che cosa manca). P9 della Fase 1-bis della beta.12: la frase a dimensione
-               normale e con la maiuscola solo all'inizio; «Salva piano rate» resta nella forma dei pulsanti di salvataggio del gestionale. -->
           <Button type="submit" :disabled="form.processing || competenzeConErrori"
                   :aria-disabled="senzaFattureScelte ? 'true' : undefined" data-pulsante="salva"
                   class="h-9 px-8 shadow-md gap-2"
@@ -2217,7 +2171,7 @@ const submit = () => {
                     : 'text-[10px] font-bold uppercase tracking-widest'">
             <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
             <Plus v-else-if="!senzaFattureScelte" class="h-4 w-4" />
-            {{ senzaFattureScelte ? 'Scegli almeno una fattura per salvare' : 'Salva piano rate' }}
+            {{ senzaFattureScelte ? 'Elige al menos una factura para guardar' : 'Guardar plan de cuotas' }}
           </Button>
         </div>
 

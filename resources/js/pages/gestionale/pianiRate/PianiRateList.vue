@@ -51,40 +51,39 @@ const esisteUnEsercizioAperto = computed(() => props.esercizi.some((e) => e.stat
 // Configurazione della guida per i Piani Rate
 const pageGuides = computed(() => [
   {
-    title: 'Emissione Rate',
-    description: 'Pianifica le scadenze per la riscossione delle quote. Puoi creare piani rateizzati per la gestione ordinaria o per fondi straordinari.',
+    title: 'Emisión de cuotas',
+    description: 'Planifica los vencimientos para el cobro de las cuotas. Puedes crear planes mensuales o periódicos para el mantenimiento ordinario o fondos extraordinarios.',
     icon: CalendarDays,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Piani Integrativi',
-    description: 'Se devi richiedere fondi aggiuntivi in corso d\'anno, crea un piano rate integrativo e associalo al Piano dei Conti esistente.',
+    title: 'Planes integrativos',
+    description: 'Si necesitas recaudar fondos adicionales durante el año, crea un plan de cuotas complementario asociado al presupuesto vigente.',
     icon: Layers,
     colorVariant: 'amber' as const
   },
   {
-    title: 'Gestione Saldi Pregressi',
-    description: 'Consigliamo di isolare il "Saldo Iniziale" dell\'anno precedente in una rata separata. Questa best practice è fondamentale per gestire i subentri in modo impeccabile.',
+    title: 'Gestión de saldos anteriores',
+    description: 'Recomendamos aislar el "Saldo Inicial" del ejercicio anterior en una cuota separada para gestionar cambios de propietarios de forma ordenada.',
     icon: Coins,
     colorVariant: 'emerald' as const,
-    // Il titolo sembra un accesso: porta davvero ai saldi iniziali (Coda 349).
     ...(esisteUnEsercizioAperto.value
-      ? { link: { label: 'Vai ai saldi iniziali', href: generatePath('gestionale/:condominio/saldi', { condominio: props.condominio.id }) } }
+      ? { link: { label: 'Ir a saldos iniciales', href: generatePath('gestionale/:condominio/saldi', { condominio: props.condominio.id }) } }
       : {})
   }
 ]);
 </script>
 
 <template>
-  <Head title="Elenco piani rate" />
+  <Head title="Planes de cuotas" />
 
   <GestionaleLayout>
   
     <div class="px-6 py-8 space-y-3">
       
       <PageHeaderGuide
-        page-title="Piani rate"
-        page-subtitle="Configura i flussi di incasso. Definisci il numero di rate, le scadenze e gli importi da richiedere ai condòmini."
+        page-title="Planes de cuotas"
+        page-subtitle="Configura los ciclos de recaudación. Define el número de cuotas, los vencimientos y los importes a cobrar a los propietarios."
         :guides="pageGuides"
         :breadcrumbs="headerBreadcrumbs"
         :video-url="null /* 'https://youtube.com/...' */"

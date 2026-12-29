@@ -22,7 +22,7 @@ const { euro } = useCurrencyFormatter({ fromCents: true });
 export const createColumns = (condominio: Building, esercizio: Esercizio): ColumnDef<PianoRate>[] => [
 {
     accessorKey: 'nome',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Denominazione' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Nombre' }),
     cell: ({ row }) => {
       const pianoRate = row.original
       const stato = pianoRate.stato 
@@ -58,15 +58,15 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
                 // BADGE STATO (Dinamico)
                 stato ? h('span', { 
                     class: `px-1.5 py-0.5 text-[9px] font-bold uppercase border rounded-md ${colorClasses}` 
-                }, stato) : null,
+                }, isApprovato ? 'Aprobado' : (stato === 'bozza' ? 'Borrador' : stato)) : null,
 
                 // BADGE SALDI (Sempre Amber per contrasto)
                 hasSaldi ? h('span', { 
                     class: 'inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-bold uppercase bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 rounded-md border border-amber-200 dark:border-amber-800',
-                    title: 'Questo piano include i saldi dell\'anno precedente'
+                    title: 'Este plan incluye saldos del ejercicio anterior'
                 }, [
                     h(Wallet, { class: 'w-2.5 h-2.5' }),
-                    'Saldi Inclusi'
+                    'Saldos incluidos'
                 ]) : null,
 
                 h('span', {
@@ -87,7 +87,7 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
             h('span', { 
                 class: 'text-[10px] font-semibold text-slate-400 leading-none truncate uppercase tracking-widest flex items-center gap-1 group-hover:text-primary transition-colors mt-2' 
             }, [
-                isApprovato ? 'Gestisci Scadenze' : 'Gestisci Piano Rate',
+                isApprovato ? 'Gestionar vencimientos' : 'Gestionar plan de cuotas',
                 h(ArrowRight, { class: 'w-3 h-3 text-slate-400 group-hover:text-primary' })
             ])
         ])
@@ -103,16 +103,14 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
        * manderebbe l'amministratore in un errore di validazione al primo clic.
        */
       enableSorting: false,
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Emissione' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Emisión' }),
     cell: ({ row }) => {
       const pianoRate = row.original
       
       return h('div', { class: 'flex flex-col' }, [
-        // `numero_rate` è quello configurato e **non conta la Rata 0**: su un piano con i saldi
-        // assorbiti l'elenco diceva «1 Rate» mentre le rate emesse erano due.
         h('span', { class: 'text-sm font-medium text-slate-700 dark:text-slate-300' },
-          pianoRate.has_saldi ? `${pianoRate.numero_rate} Rate + Rata 0` : `${pianoRate.numero_rate} Rate`),
-        h('span', { class: 'text-xs text-slate-500' }, `Dal ${new Date(pianoRate.data_inizio).toLocaleDateString('it-IT')}`)
+          pianoRate.has_saldi ? `${pianoRate.numero_rate} cuotas + Cuota 0` : `${pianoRate.numero_rate} cuotas`),
+        h('span', { class: 'text-xs text-slate-500' }, `Desde ${new Date(pianoRate.data_inizio).toLocaleDateString('es-PE')}`)
       ])
     },
   },
@@ -133,7 +131,7 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
      * L'intestazione non cambia da una riga all'altra: per un piano di sole spese «Da ripartire» è la stessa cifra di prima. Quando ci
      * sono entrate una seconda riga dice da dove viene.
      */
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Da ripartire' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Por prorratear' }),
     cell: ({ row }) => {
       const daRipartire = row.original.totale_da_ripartire || 0;
       const spese = row.original.totale_spese || 0;
@@ -142,14 +140,14 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
       return h('div', { class: 'flex flex-col' }, [
         h('span', { class: 'font-bold text-sm text-slate-700 dark:text-slate-300' }, euro(daRipartire)),
         entrate > 0
-          ? h('span', { class: 'text-xs text-slate-500' }, `spese ${euro(spese)}, entrate ${euro(entrate)}`)
+          ? h('span', { class: 'text-xs text-slate-500' }, `gastos ${euro(spese)}, ingresos ${euro(entrate)}`)
           : null,
       ]);
     },
   },
   {
     accessorKey: 'gestione',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Gestione' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Gestión' }),
     cell: ({ row }) => {
       const nomeGestione = row.original.gestione?.nome;
       

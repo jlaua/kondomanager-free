@@ -1451,45 +1451,45 @@ onMounted(async () => {
                                     <v-select
                                         :options="immobili"
                                         v-model="selectedImmobileId"
-                                        :getOptionLabel="(i: any) => [i.interno ? `Int. ${i.interno}` : (i.nome || 'Unità'), i.descrizione].filter(Boolean).join(' - ')"
+                                        :getOptionLabel="(i: any) => [i.interno ? `Unidad ${i.interno}` : (i.nome || 'Unidad'), i.descrizione].filter(Boolean).join(' - ')"
                                         :reduce="(i: any) => i.id"
                                         class="w-full bg-white text-sm"
-                                        placeholder="Cerca per interno, nome o descrizione..."
+                                        placeholder="Buscar por número, nombre o descripción..."
                                     >
                                         <template #option="{ interno, descrizione, nome }">
                                             <div class="flex flex-col py-0.5">
                                                 <span class="font-medium text-sm text-slate-800">
-                                                    {{ interno ? `Interno ${interno}` : (nome || 'Unità') }}
+                                                    {{ interno ? `Unidad ${interno}` : (nome || 'Unidad') }}
                                                     <span v-if="descrizione" class="text-slate-500 font-normal">- {{ descrizione }}</span>
                                                 </span>
-                                                <span class="text-[11px] text-slate-400 truncate">{{ nome || 'Unità immobiliare' }}</span>
+                                                <span class="text-[11px] text-slate-400 truncate">{{ nome || 'Unidad inmobiliaria' }}</span>
                                             </div>
                                         </template>
                                     
                                     <template #no-options>
-                                        <span class="text-[12px] text-slate-500">Nessun risultato per questa ricerca.</span>
+                                        <span class="text-[12px] text-slate-500">No se encontraron resultados.</span>
                                     </template>
                                 </v-select>
 
                                     <div>
-                                        <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Intestatario della ricevuta</Label>
+                                        <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Titular del recibo</Label>
                                         <v-select
                                             :options="condomini"
                                             v-model="form.pagante_id"
                                             label="nome"
                                             :reduce="(c: any) => c.id"
                                             class="w-full bg-white text-sm"
-                                            placeholder="A chi intesterai il pagamento?"
+                                            placeholder="¿A nombre de quién se emite el pago?"
                                         >
                                             <template #option="{ nome, indirizzo, codice_fiscale }">
                                                 <div class="flex flex-col py-0.5">
                                                     <span class="font-medium text-sm text-slate-800">{{ nome }}</span>
-                                                    <span class="text-[11px] text-slate-400 truncate">{{ indirizzo || codice_fiscale || 'Nessun dettaglio aggiuntivo' }}</span>
+                                                    <span class="text-[11px] text-slate-400 truncate">{{ indirizzo || codice_fiscale || 'Sin detalle adicional' }}</span>
                                                 </div>
                                             </template>
                                         
                                     <template #no-options>
-                                        <span class="text-[12px] text-slate-500">Nessun risultato per questa ricerca.</span>
+                                        <span class="text-[12px] text-slate-500">No se encontraron resultados.</span>
                                     </template>
                                 </v-select>
                                     </div>
