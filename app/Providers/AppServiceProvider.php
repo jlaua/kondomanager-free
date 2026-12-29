@@ -52,6 +52,9 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->suppressReadonlyTouchWarning();
 
+        // Segregación automática por condominio para cuentas restringidas (ej. usuario demo solo lectura).
+        \App\Support\DemoCondominioScope::register();
+
         // Il compito «da moderare» dell'Action inbox segue i modelli, da qualunque pagina cambino (decisioni 445 e 449).
         \App\Services\Gestionale\Inbox\ModerazioneNellInbox::registra();
 

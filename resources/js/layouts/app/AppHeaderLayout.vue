@@ -7,6 +7,7 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
 import AppContent from '@/components/AppContent.vue';
 import AppHeader from '@/components/AppHeader.vue';
 import AppShell from '@/components/AppShell.vue';
+import DemoReadOnlyBanner from '@/components/DemoReadOnlyBanner.vue';
 import type { BreadcrumbItemType } from '@/types';
 import Footer from '@/components/Footer.vue';
 
@@ -21,6 +22,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <AppShell class="flex-col">
+        <DemoReadOnlyBanner />
         <AppHeader :breadcrumbs="breadcrumbs" />
         <AppContent>
             <slot />

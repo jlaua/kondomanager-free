@@ -59,7 +59,7 @@ class DueFattoriPerIlPannello
     {
         $user = Auth::user();
 
-        if (! $user instanceof User || ! self::obbligatoria()) {
+        if (! $user instanceof User || ! self::obbligatoria() || $user->isReadOnlyDemo()) {
             return $next($request);
         }
 

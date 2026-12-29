@@ -12,6 +12,7 @@ use App\Http\Middleware\CheckSuspendedUser;
 use App\Http\Middleware\ConfermaPasswordRecente;
 use App\Http\Middleware\CheckUserRegistration;
 use App\Http\Middleware\DueFattoriPerIlPannello;
+use App\Http\Middleware\EnforceDemoRestrictions;
 use App\Http\Middleware\EnsureAutoUpdateEnabled;
 use App\Http\Middleware\EnsureCondominioHasEsercizio;
 use App\Http\Middleware\EnsureTwoFactorChallengeSession;
@@ -93,6 +94,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // installer.
         $middleware->web(append: [
             CheckSuspendedUser::class,
+            EnforceDemoRestrictions::class,
             // La pagina di attesa a chi non è amministratore mentre un aggiornamento non è finito (Coda 760 (2)).
             SitoFermoDuranteLAggiornamento::class,
             CheckForPendingUpdates::class,

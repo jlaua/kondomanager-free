@@ -32,6 +32,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'suspended_at',
         'email_verified_at',
+        'restricted_condominio_id',
+        'is_read_only_demo',
     ];
 
     /**
@@ -55,6 +57,8 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
             'password' => 'hashed',
+            'restricted_condominio_id' => 'integer',
+            'is_read_only_demo' => 'boolean',
         ];
     }
 
@@ -130,6 +134,31 @@ class User extends Authenticatable implements MustVerifyEmail
     public function suspended(): bool
     {
         return !is_null($this->suspended_at);
+    }
+
+    /**
+     * Condominio al que está restringida la vista de este usuario (si aplica).
+     */
+    public function restrictedCondominio()
+    {
+        return $this->belongsTo(Condominio::class, 'restricted_condominio_id');
+    }
+
+    /**
+     * Devuelve el ID del condominio restringido o null si el usuario tiene acceso global.
+     */
+    public function restrictedCondominioId(): ?int
+    {
+        return $this->restricted_condominio_id ? (int) $this->restricted_condominio_id : null;
+    }
+
+    /**
+     * Indica si el usuario navega en modo demostración de solo lectura.
+     */
+    public function isReadOnlyDemo(): bool
+    {
+        return (bool) $this->is_read_only_demo
+            || $this->hasRole(\App\Enums\Role::DEMO_VIEWER->value);
     }
 
     /**

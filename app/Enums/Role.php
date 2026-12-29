@@ -18,6 +18,7 @@ enum Role: string
 {
     case AMMINISTRATORE = 'amministratore';
     case COLLABORATORE = 'collaboratore';
+    case DEMO_VIEWER = 'demo_viewer';
     case FORNITORE = 'fornitore';
     case UTENTE = 'utente';
 
@@ -49,6 +50,7 @@ enum Role: string
         return match ($this) {
             self::AMMINISTRATORE => 'Questo è il ruolo di default amministratore',
             self::COLLABORATORE => 'Questo è il ruolo di default collaboratore',
+            self::DEMO_VIEWER => 'Rol de demostración en modo solo lectura con acceso de vista a todos los módulos',
             self::FORNITORE => 'Questo è il ruolo di default fornitore',
             self::UTENTE => 'Questo è il ruolo di default utente',
         };
@@ -120,6 +122,22 @@ enum Role: string
                 // una riunione di carta; «Registra il verbale sottoscritto» lo dà l'amministratore, se vuole.
                 PermissionEnum::VIEW_ASSEMBLEE,
                 PermissionEnum::MANAGE_ASSEMBLEE,
+            ],
+
+            self::DEMO_VIEWER => [
+                PermissionEnum::ACCESS_ADMIN_PANEL,
+                PermissionEnum::VIEW_CONDOMINI,
+                PermissionEnum::VIEW_ANAGRAFICHE,
+                PermissionEnum::VIEW_COMUNICAZIONI,
+                PermissionEnum::VIEW_COMMENTS_COMUNICAZIONI,
+                PermissionEnum::VIEW_ATTACHMENTS_COMUNICAZIONI,
+                PermissionEnum::VIEW_SEGNALAZIONI,
+                PermissionEnum::VIEW_COMMENTS_SEGNALAZIONI,
+                PermissionEnum::VIEW_ATTACHMENTS_SEGNALAZIONI,
+                PermissionEnum::VIEW_ARCHIVE_DOCUMENTS,
+                PermissionEnum::VIEW_EVENTS,
+                PermissionEnum::VIEW_STORIA_SCHEDE,
+                PermissionEnum::VIEW_ASSEMBLEE,
             ],
 
             self::FORNITORE => [

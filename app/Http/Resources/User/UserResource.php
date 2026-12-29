@@ -19,13 +19,18 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'                 => $this->id,
-            'name'               => $this->name,
-            'email'              => $this->email,
-            'suspended_at'       => $this->suspended_at,
-            'email_verified_at'  => $this->email_verified_at,
-            'roles'              => $this->getRoleNames(),
-            'permissions'        => $this->getAllPermissions()->pluck('name'),
+            'id'                        => $this->id,
+            'name'                      => $this->name,
+            'email'                     => $this->email,
+            'suspended_at'              => $this->suspended_at,
+            'email_verified_at'         => $this->email_verified_at,
+            'roles'                     => $this->getRoleNames(),
+            'permissions'               => $this->getAllPermissions()->pluck('name'),
+            'is_read_only_demo'         => $this->isReadOnlyDemo(),
+            'restricted_condominio_id'  => $this->restrictedCondominioId(),
+            'restricted_condominio_name' => $this->restricted_condominio_id
+                ? $this->restrictedCondominio?->nome
+                : null,
         ];
     }
 }
