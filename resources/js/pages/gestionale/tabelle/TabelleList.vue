@@ -36,7 +36,7 @@ const columns = computed(() => getColumns(props.condominio).map((c) => {
   if (!('accessorKey' in c) || c.accessorKey !== 'nome' || typeof c.cell !== 'function') return c;
   const cella = c.cell;
   return { ...c, cell: (ctx: Parameters<typeof cella>[0]) => (props.gruppi ?? []).includes(ctx.row.original.id)
-    ? h('div', { class: 'flex items-start gap-2' }, [cella(ctx), h('span', { class: [BADGE, CLASSI_DEL_BADGE.blu, 'mt-2'], 'data-testid': 'badge-di-un-gruppo' }, 'Di un gruppo')])
+    ? h('div', { class: 'flex items-start gap-2' }, [cella(ctx), h('span', { class: [BADGE, CLASSI_DEL_BADGE.blu, 'mt-2'], 'data-testid': 'badge-di-un-gruppo' }, 'De un grupo')])
     : cella(ctx) };
 }));
 
@@ -52,20 +52,20 @@ const headerBreadcrumbs = computed(() => [
 // Configurazione della guida
 const pageGuides = [
   {
-    title: 'Motore di Riparto',
-    description: 'Le tabelle millesimali definiscono le regole matematiche di suddivisione delle spese tra le unità immobiliari del condominio.',
+    title: 'Motor de reparto',
+    description: 'Las tablas de participación definen las reglas matemáticas de distribución de los gastos entre las unidades inmobiliarias del condominio.',
     icon: PieChart,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Riparto sul Totale Reale',
-    description: 'Il motore ripartisce sempre il 100% della spesa sul totale effettivo dei millesimi della tabella — anche quando non è esattamente 1000 (unità rimosse, arrotondamenti approvati in assemblea): nessun euro perso o duplicato.',
+    title: 'Reparto sobre total real',
+    description: 'El motor distribuye siempre el 100 % del gasto sobre el total efectivo de las alícuotas de la tabla — incluso cuando no suma exactamente 1000: ningún sol perdido ni duplicado.',
     icon: Scale,
     colorVariant: 'emerald' as const
   },
   {
-    title: 'Ripartizione Mista',
-    description: 'Crea tabelle specifiche per scale, ascensori, riscaldamento o lastrico solare per gestire le ripartizioni di spesa più complesse.',
+    title: 'Reparto mixto',
+    description: 'Crea tablas específicas por torres, ascensores, partes iguales o áreas comunes para gestionar distribuciones de gastos más complejas.',
     icon: TableProperties,
     colorVariant: 'amber' as const
   }

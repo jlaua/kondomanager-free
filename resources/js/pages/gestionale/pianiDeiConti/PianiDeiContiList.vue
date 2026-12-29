@@ -43,20 +43,20 @@ const headerBreadcrumbs = computed(() => [
 // Configurazione della guida per QUESTA specifica pagina
 const pageGuides = [
   {
-    title: 'Struttura 1 a 1',
-    description: 'Ogni gestione ha un solo Piano dei Conti. Tutte le voci di spesa di competenza devono risiedere qui.',
+    title: 'Estructura 1 a 1',
+    description: 'Cada gestión tiene un solo Plan de Cuentas. Todas las partidas de gasto correspondientes deben residir aquí.',
     icon: Layers,
     colorVariant: 'blue' as const
   },
   {
-    title: 'Piani Integrativi',
-    description: 'Per aggiungere nuove spese, aggiorna il piano esistente creando un piano rate integrativo. Non creare un nuovo piano dei conti.',
+    title: 'Planes integrativos',
+    description: 'Para agregar nuevos gastos, actualiza el plan existente creando un plan de cuotas complementario. No crees un nuevo plan de cuentas.',
     icon: Plus,
     colorVariant: 'amber' as const
   },
   {
-    title: 'Casi Straordinari',
-    description: 'Crea una nuova Gestione (es. Lavori Straordinari) solo se devi gestire fondi e rendicontazioni separati da quella ordinaria.',
+    title: 'Casos extraordinarios',
+    description: 'Crea una nueva Gestión (ej. Obras Extraordinarias) solo si necesitas manejar fondos y rendiciones separadas de la ordinaria.',
     icon: FolderSync,
     colorVariant: 'emerald' as const
   }
@@ -72,8 +72,8 @@ const pageGuides = [
     <div class="px-6 py-8 space-y-4">
 
       <PageHeaderGuide
-         page-title="Piani dei conti"
-        page-subtitle="Configura la struttura delle voci di spesa (preventivo) per organizzare il budget delle gestioni del condominio."
+         page-title="Planes de cuentas"
+        page-subtitle="Configura la estructura de partidas de gasto (presupuesto) para organizar el presupuesto de las gestiones del condominio."
         :guides="pageGuides"
         :breadcrumbs="headerBreadcrumbs"
         :video-url="null /* 'https://youtube.com/...' */"

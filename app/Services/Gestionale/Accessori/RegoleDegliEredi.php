@@ -55,72 +55,61 @@ final class RegoleDegliEredi
     ];
 
     /** La descrizione della sezione, nella pagina «Recupero dei crediti» (decisione 494 (1)). */
-    public const DESCRIZIONE = 'Quando un condòmino muore e il suo debito passa agli eredi. Valgono per ogni successione; nella successione le puoi cambiare per quella sola.';
+    public const DESCRIZIONE = 'Cuando un propietario fallece y su deuda pasa a los herederos. Aplican a cada sucesión y pueden ajustarse individualmente en cada caso.';
 
     /**
-     * Il titolo, la riga «Adesso: …» acceso e spento, e la «i» con il caso di Ettore Fabbri: la rata di aprile da € 300,00 scaduta il 30/04/2026, il decesso
-     * il 17/11/2026, gli eredi Elena e Marco al 50 %, il 2 % l'anno.
+     * Il titolo, la riga «Ahora: …» acceso e spento, e la «i» con un ejemplo práctico.
      *
      * @var array<string, array{titolo: string, acceso: string, spento: string, esempio: string}>
      */
     public const TESTI = [
         'interessi_sugli_interessi' => [
-            'titolo' => 'Interessi anche sugli interessi già addebitati al defunto',
-            'acceso' => 'Adesso: gli eredi pagano gli interessi anche sugli interessi e sulle spese già addebitati al defunto.',
-            'spento' => 'Adesso: gli eredi pagano gli interessi solo sul capitale delle rate (art. 1283 c.c.).',
-            'esempio' => 'Per esempio: Ettore doveva la rata di aprile, € 300,00, e € 1,20 di interessi già addebitati. Spento (di serie) Elena e Marco contano gli '
-                . 'interessi sui € 300,00, € 150,00 a testa; acceso anche sui € 1,20, finché non li versano.',
+            'titolo' => 'Intereses también sobre intereses ya cargados al titular fallecido',
+            'acceso' => 'Ahora: los herederos pagan intereses también sobre los intereses y gastos ya cargados al titular fallecido.',
+            'spento' => 'Ahora: los herederos pagan intereses solo sobre el capital de las cuotas.',
+            'esempio' => 'Por ejemplo: si existía una cuota vencida de S/ 300.00 y S/ 1.20 de intereses ya cargados, desactivado (por defecto) solo se calculan intereses sobre los S/ 300.00; activado también sobre los S/ 1.20.',
         ],
         'dal_decesso' => [
-            'titolo' => 'Partono dal giorno del decesso',
-            'acceso' => 'Adesso: gli interessi degli eredi partono dal giorno del decesso.',
-            'spento' => 'Adesso: gli interessi degli eredi partono dal giorno dopo il decesso.',
-            'esempio' => 'Per esempio: Ettore muore il 17/11/2026. Acceso (di serie) gli interessi di Elena e Marco partono il 17/11; spento il 18/11, e il 17/11 non li '
-                . 'conta nessuno.',
+            'titolo' => 'Comienzan desde el día del fallecimiento',
+            'acceso' => 'Ahora: los intereses de los herederos comienzan desde el día del fallecimiento.',
+            'spento' => 'Ahora: los intereses de los herederos comienzan al día siguiente del fallecimiento.',
+            'esempio' => 'Por ejemplo: si el fallecimiento ocurre el 17/11/2026, activado (por defecto) los intereses corren desde el 17/11; desactivado, desde el 18/11.',
         ],
-        // E3 della seconda prova della beta.12: la scelta usa il campo «Interessi dopo la scadenza» delle regole del recupero (`giorni_decorrenza`), non la
-        // «Tolleranza prima del sollecito»: le parole dicono il campo vero. Le cifre non cambiano.
         'tolleranza_rata_nuova' => [
-            'titolo' => 'Il debito ereditato ha gli «Interessi dopo la scadenza» della rata nuova',
-            'acceso' => 'Adesso: il debito ereditato si ferma alla scadenza della rata nuova che lo porta: i giorni di «Interessi dopo la scadenza» valgono anche per lui, come per una rata nuova.',
-            'spento' => 'Adesso: il debito ereditato conta anche i giorni di «Interessi dopo la scadenza» della rata nuova, perché era già in ritardo.',
-            'esempio' => 'Per esempio: la rata nuova di Elena e Marco scade il 31/03/2027, e nelle regole del recupero «Interessi dopo la scadenza» è 10 giorni. Spento (di '
-                . 'serie) il debito ereditato conta fino al 10/04, € 1,19 a testa; acceso fino al 31/03, € 1,11 a testa. La «Tolleranza prima del sollecito» non c\'entra.',
+            'titolo' => 'La deuda heredada aplica los días de «Intereses tras el vencimiento» de la nueva cuota',
+            'acceso' => 'Ahora: la deuda heredada se detiene al vencimiento de la nueva cuota que la incluye, aplicando los mismos días de gracia.',
+            'spento' => 'Ahora: la deuda heredada también cuenta los días de «Intereses tras el vencimiento» de la nueva cuota, pues ya estaba en mora.',
+            'esempio' => 'Por ejemplo: si la nueva cuota vence el 31/03/2027 y el plazo de gracia es de 10 días, desactivado cuenta hasta el 10/04; activado se detiene el 31/03.',
         ],
         'rata_per_rata' => [
-            'titolo' => 'Su più rate, scende rata per rata',
-            'acceso' => 'Adesso: se il piano divide il debito ereditato su più rate, ogni parte smette di contare quando entra nella sua rata.',
-            'spento' => 'Adesso: se il piano divide il debito ereditato su più rate, smette di contare tutto alla prima rata.',
-            'esempio' => 'Per esempio: il piano 2027 divide i € 300,00 di Ettore su quattro rate. Acceso (di serie) ogni parte conta fino alla sua rata; spento tutto il '
-                . 'debito smette di contare alla prima rata, e le parti delle rate dopo aspettano la loro.',
+            'titolo' => 'En varias cuotas, se descuenta cuota por cuota',
+            'acceso' => 'Ahora: si el plan divide la deuda heredada en varias cuotas, cada parte deja de generar intereses al ingresar a su cuota.',
+            'spento' => 'Ahora: si el plan divide la deuda heredada en varias cuotas, toda la deuda deja de generar intereses en la primera cuota.',
+            'esempio' => 'Por ejemplo: si la deuda de S/ 300.00 se divide en cuatro cuotas, activado cada tramo cuenta hasta su propia cuota; desactivado todo se detiene en la primera.',
         ],
         'versamento_prima' => [
-            'titolo' => 'Un versamento dell\'erede copre prima il debito ereditato',
-            'acceso' => 'Adesso: un versamento dell\'erede copre prima il debito ereditato.',
-            'spento' => 'Adesso: un versamento dell\'erede copre prima le sue rate, e il debito ereditato per ultimo.',
-            'esempio' => 'Per esempio: Elena versa € 150,00 il 20/11/2026, prima che il debito sia in una sua rata. Acceso (di serie) il versamento copre prima il debito '
-                . 'ereditato e i suoi interessi si fermano dal 21/11, € 0,03; spento copre prima le sue rate.',
+            'titolo' => 'Un pago del heredero cubre primero la deuda heredada',
+            'acceso' => 'Ahora: un pago del heredero cubre primero la deuda heredada.',
+            'spento' => 'Ahora: un pago del heredero cubre primero sus propias cuotas y la deuda heredada al final.',
+            'esempio' => 'Por ejemplo: si el heredero abona S/ 150.00 antes de que la deuda entre en una cuota, activado cubre primero la deuda heredada; desactivado cubre primero sus cuotas.',
         ],
         'anche_accordo' => [
-            'titolo' => 'Anche il debito dell\'accordo di rientro in regola',
-            'acceso' => 'Adesso: dal decesso gli eredi pagano gli interessi anche sul debito dell\'accordo di rientro del defunto, che era in regola.',
-            'spento' => 'Adesso: il debito dell\'accordo di rientro del defunto resta senza interessi finché non è in una rata degli eredi.',
-            'esempio' => 'Per esempio: Ettore aveva un accordo di rientro in regola sui € 300,00. Acceso (di serie) dal 17/11 Elena e Marco contano gli interessi anche '
-                . 'su quel debito; spento quella parte resta senza interessi finché non entra in una loro rata.',
+            'titolo' => 'También la deuda de un acuerdo de pago al día',
+            'acceso' => 'Ahora: desde el fallecimiento los herederos pagan intereses también sobre la deuda de un acuerdo de pago que estaba al día.',
+            'spento' => 'Ahora: la deuda del acuerdo de pago del titular fallecido queda sin intereses hasta ingresar a una cuota de los herederos.',
+            'esempio' => 'Por ejemplo: si existía un acuerdo de pago vigente y al día, activado genera intereses desde el fallecimiento; desactivado permanece sin intereses hasta su nueva cuota.',
         ],
         'buco_continuano' => [
-            'titolo' => 'Con «continuano a suo nome», gli eredi coprono il buco fino alla scadenza',
-            'acceso' => 'Adesso: con «continuano a suo nome», dall\'emissione alla scadenza della rata nuova gli interessi li contano gli eredi.',
-            'spento' => 'Adesso: con «continuano a suo nome», fra l\'emissione e la scadenza della rata nuova gli interessi non li conta nessuno, e la successione lo dice.',
-            'esempio' => 'Per esempio: con «continuano a suo nome» Ettore conta fino all\'emissione della rata nuova, il 15/01/2027, che scade il 31/03/2027. Spento (di '
-                . 'serie) dal 16/01 al 31/03 nessuno li conta, € 1,23 sui € 300,00; acceso li contano Elena e Marco.',
+            'titolo' => 'Con «continúan a su nombre», los herederos cubren el tramo hasta el vencimiento',
+            'acceso' => 'Ahora: con «continúan a su nombre», entre la emisión y el vencimiento de la nueva cuota los intereses los asumen los herederos.',
+            'spento' => 'Ahora: con «continúan a su nombre», entre la emisión y el vencimiento de la nueva cuota no se calculan intereses.',
+            'esempio' => 'Por ejemplo: entre la emisión de la nueva cuota (15/01/2027) y su vencimiento (31/03/2027), desactivado nadie genera intereses; activado los asumen los herederos.',
         ],
         'interessi_defunto_agli_eredi' => [
-            'titolo' => 'Gli interessi del defunto registrati dopo vanno agli eredi',
-            'acceso' => 'Adesso: gli interessi del defunto fino al decesso, registrati dopo la successione, passano agli eredi per quota.',
-            'spento' => 'Adesso: gli interessi del defunto fino al decesso, registrati dopo la successione, restano a suo nome («eredi di …»).',
-            'esempio' => 'Per esempio: gli interessi di Ettore dal 01/05 al 16/11/2026, € 3,29, registrati dopo la successione. Acceso (di serie) passano a Elena e Marco, '
-                . 'metà ciascuno, come gli interessi già addebitati prima del decesso; spento restano a nome di Ettore, e la sua posizione chiusa si riapre.',
+            'titolo' => 'Los intereses del titular registrados después pasan a los herederos',
+            'acceso' => 'Ahora: los intereses del titular hasta el fallecimiento, registrados después de la sucesión, pasan a los herederos según su participación.',
+            'spento' => 'Ahora: los intereses del titular hasta el fallecimiento, registrados después de la sucesión, permanecen a su nombre («herederos de …»).',
+            'esempio' => 'Por ejemplo: los intereses devengados hasta el fallecimiento pero registrados después de la sucesión se reparten entre los herederos si está activado.',
         ],
     ];
 

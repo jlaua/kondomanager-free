@@ -35,10 +35,10 @@ export interface PeriodoDate {
 export const STAGIONE_RISCALDAMENTO = { inizio: '10-15', fine: '04-15' } as const;
 
 export const ETICHETTE_PRESET: Record<PresetCompetenza, string> = {
-    gestione: 'Periodo della gestione',
-    esercizio: 'Tutto l’esercizio',
-    stagione: 'Stagione di riscaldamento (15/10 – 15/04)',
-    manuale: 'Date a mano',
+    gestione: 'Periodo de la gestión',
+    esercizio: 'Todo el ejercicio',
+    stagione: 'Temporada estacional (15/10 – 15/04)',
+    manuale: 'Fechas manuales',
 };
 
 /** Il periodo dell'esercizio come tratto, null se manca una data. */

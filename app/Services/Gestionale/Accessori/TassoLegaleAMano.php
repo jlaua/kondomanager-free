@@ -101,7 +101,7 @@ final class TassoLegaleAMano
     /** Come la tabella del tasso legale dice un anno che manca: fino al 15 dicembre dell'anno prima il decreto può non esserci ancora; dopo, manca al programma. */
     public static function fraseAnnoMancante(int $anno, string $oggi): string
     {
-        return $oggi <= ($anno - 1) . '-12-15' ? 'non ancora: il decreto esce entro il 15 dicembre ' . ($anno - 1) : 'non ancora nel programma';
+        return $oggi <= ($anno - 1) . '-12-15' ? 'aún no disponible: se publica a fin de año (' . ($anno - 1) . ')' : 'aún no registrado en el sistema';
     }
 
     /** «Il tasso legale del 2027, 2,25 %, è scritto a mano: da Mario Rossi il 16/12/2026, con la fonte «D.M. …».» Per la proposta degli interessi. */

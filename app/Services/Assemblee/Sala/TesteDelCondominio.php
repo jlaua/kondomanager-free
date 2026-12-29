@@ -89,8 +89,8 @@ final class TesteDelCondominio
      */
     public static function adesso(array $una, array $due, array $nomiDelleUnita, bool $conIMillesimi): array
     {
-        $quanti = fn (array $teste) => count($teste) === 1 ? '1 condòmino' : count($teste) . ' condòmini';
-        $unitaDi = fn (array $ids) => TesteDellaSala::elenco(array_map(fn ($u) => $nomiDelleUnita[(int) $u] ?? ('unità ' . $u), $ids));
+        $quanti = fn (array $teste) => count($teste) === 1 ? '1 propietario' : count($teste) . ' propietarios';
+        $unitaDi = fn (array $ids) => TesteDellaSala::elenco(array_map(fn ($u) => $nomiDelleUnita[(int) $u] ?? ('unidad ' . $u), $ids));
         foreach ($una as $testa) {
             $dentro = array_values(array_filter($due, fn ($d) => array_diff($d['unita'], $testa['unita']) === []));
             $sola = collect($dentro)->first(fn ($d) => count($d['persone']) === 1);
@@ -98,19 +98,19 @@ final class TesteDelCondominio
             if (count($dentro) < 2 || $sola === null || $insieme === null) {
                 continue;
             }
-            $millesimi = $conIMillesimi ? ', con ' . ContiDellaSala::millesimi((int) $testa['millesimi']) . ' millesimi' : '';
+            $millesimi = $conIMillesimi ? ', con ' . ContiDellaSala::millesimi((int) $testa['millesimi']) . ' alícuotas' : '';
 
             return [
-                'una_testa' => 'Adesso: una testa. ' . $testa['nome'] . ' contano una volta' . $millesimi . ' (' . $unitaDi($testa['unita']) . '); il condominio ha '
+                'una_testa' => 'Ahora: un voto. ' . $testa['nome'] . ' cuentan una sola vez' . $millesimi . ' (' . $unitaDi($testa['unita']) . '); el condominio tiene '
                     . $quanti($una) . '.',
-                'due_teste' => 'Adesso: due teste. ' . $sola['nome'] . ' per l\'' . $unitaDi($sola['unita']) . ', e l\'' . $unitaDi($insieme['unita'])
-                    . ' a parte con il suo rappresentante; il condominio ha ' . $quanti($due) . '. Se a rappresentare l\'' . $unitaDi($insieme['unita']) . ' è '
-                    . $sola['nome'] . ', conta per due.',
+                'due_teste' => 'Ahora: dos votos. ' . $sola['nome'] . ' por ' . $unitaDi($sola['unita']) . ', y ' . $unitaDi($insieme['unita'])
+                    . ' aparte con su representante; el condominio tiene ' . $quanti($due) . '. Si quien representa ' . $unitaDi($insieme['unita']) . ' es '
+                    . $sola['nome'] . ', cuenta por dos.',
             ];
         }
-        $uguale = 'In questo condominio nessuno ha un\'unità da solo e un\'altra in comproprietà: le due scelte contano allo stesso modo, ' . $quanti($una) . '.';
+        $uguale = 'En este condominio nadie tiene una unidad individual y otra en copropiedad: ambas opciones cuentan igual, ' . $quanti($una) . '.';
 
-        return ['una_testa' => 'Adesso: una testa. ' . $uguale, 'due_teste' => 'Adesso: due teste. ' . $uguale];
+        return ['una_testa' => 'Ahora: un voto. ' . $uguale, 'due_teste' => 'Ahora: dos votos. ' . $uguale];
     }
 
     /**

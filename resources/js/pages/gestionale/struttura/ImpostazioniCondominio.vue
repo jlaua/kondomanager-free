@@ -73,25 +73,25 @@ const suggerisce = computed({
 const RIGHE = [
     {
         chiave: 'salita' as const,
-        titolo: 'Una rata nuova non fa tornare indietro',
-        esempio: 'Per esempio: a ottobre hai mandato un sollecito per le rate fino a settembre, il termine è passato, e a novembre scade una rata nuova.',
-        spiegazione: 'Acceso: dopo una lettera le rate che scadono dopo non fanno tornare indietro la prossima azione; dopo il sollecito la diffida, dopo la diffida il fascicolo per il legale. Spento: per le rate scadute dopo la lettera il programma suggerisce di nuovo la stessa lettera.',
-        acceso: 'Adesso: con un sollecito di ottobre, il termine passato e una rata nuova a novembre, il programma suggerisce «Manda la diffida», che chiede anche la rata nuova.',
-        spento: 'Adesso: con un sollecito di ottobre, il termine passato e una rata nuova a novembre, il programma suggerisce «Manda un sollecito» per la rata nuova.',
+        titolo: 'Una cuota nueva no hace retroceder el seguimiento',
+        esempio: 'Por ejemplo: en octubre enviaste un recordatorio por las cuotas hasta septiembre, venció el plazo y en noviembre vence una cuota nueva.',
+        spiegazione: 'Activado: tras enviar una carta, las nuevas cuotas vencidas no hacen retroceder la siguiente acción (tras el recordatorio viene la notificación formal y luego el expediente legal). Desactivado: para las cuotas vencidas después, el sistema sugiere volver a enviar el mismo recordatorio.',
+        acceso: 'Ahora: con un recordatorio de octubre vencido y una cuota nueva en noviembre, el sistema sugiere «Enviar notificación formal», incluyendo también la cuota nueva.',
+        spento: 'Ahora: con un recordatorio de octubre vencido y una cuota nueva en noviembre, el sistema sugiere «Enviar recordatorio» por la cuota nueva.',
     },
     {
         chiave: 'azione' as const,
-        titolo: 'Il programma suggerisce la prossima azione',
-        esempio: 'Per esempio: nel riquadro «Sei mesi per agire» della dashboard del condominio, accanto a ogni persona con rate scadute.',
-        spiegazione: 'Acceso: ogni persona ha un pulsante con l\'azione suggerita, e le altre nel menu accanto. Spento: ogni persona ha «Scegli l\'azione», con tutte le azioni e nessuna evidenziata.',
-        acceso: 'Adesso: per Rossi, con il sollecito spedito e il termine passato, c\'è il pulsante «Manda la diffida», con la freccia per le altre azioni.',
-        spento: 'Adesso: per Rossi c\'è «Scegli l\'azione», con tutte le azioni possibili e nessuna evidenziata.',
+        titolo: 'El sistema sugiere la próxima acción',
+        esempio: 'Por ejemplo: en el bloque «Seguimiento de cobranza» del panel del condominio, junto a cada persona con cuotas vencidas.',
+        spiegazione: 'Activado: cada persona muestra un botón con la acción sugerida y las demás opciones en el menú contiguo. Desactivado: cada persona muestra «Elegir acción» con todas las opciones sin destacar ninguna.',
+        acceso: 'Ahora: con un recordatorio enviado y el plazo vencido, aparece el botón «Enviar notificación formal» con el menú para las demás acciones.',
+        spento: 'Ahora: aparece «Elegir acción» con todas las acciones posibles y ninguna destacada.',
     },
 ];
 
 const acceso = (chiave: 'salita' | 'azione') => (chiave === 'salita' ? salitaAvanti.value : suggerisce.value);
-/** «Adesso: …» con l'interruttore com'è; acceso è la scelta di serie, e lo dice. */
-const adesso = (r: (typeof RIGHE)[number]) => (acceso(r.chiave) ? `${r.acceso} Di serie.` : r.spento);
+/** «Ahora: …» con l'interruttore com'è; acceso è la scelta di serie, e lo dice. */
+const adesso = (r: (typeof RIGHE)[number]) => (acceso(r.chiave) ? `${r.acceso} Por defecto.` : r.spento);
 
 function salva() {
     if (!cambiate.value || inCorso.value) return;
@@ -107,8 +107,8 @@ const unaTesta = ref(props.assemblee?.teste === 'una_testa');
 const testeCambiate = computed(() => props.assemblee !== undefined && unaTesta.value !== (props.assemblee.teste === 'una_testa'));
 const testeFerme = computed(() => !props.puo_modificare || !!props.assemblee?.ferma);
 const testeInCorso = ref(false);
-const ESEMPIO_TESTE = 'Per esempio: Moretti Franco ha l\'Int. 11 da solo e l\'Int. 10 a metà con Moretti Elisa. Due teste, di serie: Franco per l\'Int. 11, e l\'Int. 10 a parte; una testa: contano una volta, con le due unità.';
-const adessoDelleTeste = computed(() => (!props.assemblee ? '' : unaTesta.value ? props.assemblee.adesso.una_testa : `${props.assemblee.adesso.due_teste} Di serie.`));
+const ESEMPIO_TESTE = 'Por ejemplo: si un propietario tiene el Dpto. 101 a título individual y el Dpto. 102 en copropiedad. Dos votos por defecto: uno por el Dpto. 101 y otro aparte para el Dpto. 102; un solo voto: cuenta una sola vez con ambas unidades.';
+const adessoDelleTeste = computed(() => (!props.assemblee ? '' : unaTesta.value ? props.assemblee.adesso.una_testa : `${props.assemblee.adesso.due_teste} Por defecto.`));
 function salvaLeTeste() {
     if (!testeCambiate.value || testeInCorso.value || testeFerme.value) return;
     testeInCorso.value = true;
@@ -122,9 +122,9 @@ function salvaLeTeste() {
 const mostraGuida = ref(false);
 
 const pageGuides = [
-    { title: 'Valgono solo qui', description: 'Ogni condominio ha le sue impostazioni: cambiarle qui non tocca gli altri condomini né le impostazioni generali dello studio.', icon: Building2, colorVariant: 'blue' as const },
-    { title: 'Suggerimenti, non azioni', description: 'Le scelte cambiano che cosa il programma ti suggerisce nel riquadro «Sei mesi per agire». Nessuna lettera parte da sola: la scelta resta tua.', icon: Lightbulb, colorVariant: 'amber' as const },
-    { title: 'Di serie', description: 'Senza toccare niente i due interruttori sono accesi: «Una rata nuova non fa tornare indietro» e «Il programma suggerisce la prossima azione». Li cambi quando vuoi, con «Salva».', icon: Settings2, colorVariant: 'emerald' as const },
+    { title: 'Solo para este condominio', description: 'Cada condominio tiene su propia configuración: los cambios aquí no afectan a otros condominios ni a los ajustes generales.', icon: Building2, colorVariant: 'blue' as const },
+    { title: 'Sugerencias, no envíos automáticos', description: 'Estas opciones definen qué sugiere el sistema en el bloque «Seguimiento de cobranza». Ninguna carta se envía sola: la decisión siempre es tuya.', icon: Lightbulb, colorVariant: 'amber' as const },
+    { title: 'Por defecto', description: 'Ambos interruptores vienen activados de fábrica: «Una cuota nueva no hace retroceder el seguimiento» y «El sistema sugiere la próxima acción». Puedes cambiarlos cuando quieras.', icon: Settings2, colorVariant: 'emerald' as const },
 ];
 
 const breadcrumbs = computed(() => [
@@ -160,10 +160,10 @@ const breadcrumbs = computed(() => [
 
                         <!-- Il recupero dei crediti -->
                         <section class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 rounded-xl shadow-sm p-6 lg:p-8 text-sm" data-testid="sezione-recupero">
-                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Il recupero dei crediti</h3>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Cobranzas y moras</h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-3xl" data-testid="descrizione-sezione">
-                                Come il programma legge le lettere già mandate e che cosa ti suggerisce per le persone con rate scadute, nel riquadro «Sei mesi per agire»
-                                della dashboard del condominio. In tutti e due i modi una rata ancora nella tolleranza del condominio non cambia la prossima azione.
+                                Cómo interpreta el sistema las cartas ya enviadas y qué te sugiere para los propietarios con cuotas vencidas en el bloque «Seguimiento de cobranza»
+                                del panel del condominio. En ambos modos, una cuota aún dentro del periodo de tolerancia no altera la siguiente acción.
                             </p>
 
                             <div class="mt-6 space-y-4">
@@ -202,23 +202,23 @@ const breadcrumbs = computed(() => [
 
                             <div class="mt-6 flex flex-col gap-2 border-t border-slate-100 pt-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
                                 <p class="text-xs text-slate-500 dark:text-slate-400">
-                                    <template v-if="puo_modificare">Valgono solo per questo condominio, da quando salvi.</template>
-                                    <template v-else>Le cambia chi può modificare il condominio.</template>
+                                    <template v-if="puo_modificare">Aplica solo para este condominio desde el momento en que guardas.</template>
+                                    <template v-else>Solo puede modificarlas quien tenga permisos para editar el condominio.</template>
                                 </p>
                                 <Button v-if="puo_modificare" size="sm" class="h-9 w-full sm:w-auto" :disabled="!cambiate || inCorso" data-testid="salva" @click="salva">
-                                    <Loader2 v-if="inCorso" class="mr-1 h-4 w-4 animate-spin" /> Salva
+                                    <Loader2 v-if="inCorso" class="mr-1 h-4 w-4 animate-spin" /> Guardar
                                 </Button>
                             </div>
                         </section>
 
                         <!-- Le assemblee: le teste nel caso misto -->
                         <section v-if="assemblee" class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 rounded-xl shadow-sm p-6 lg:p-8 text-sm" data-testid="sezione-assemblee">
-                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Le assemblee</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-3xl">Come la sala conta le teste di questo condominio. Vale solo qui.</p>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Asambleas</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-3xl">Cómo cuenta la sala los votos por persona en este condominio. Aplica solo aquí.</p>
                             <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border rounded-lg p-4 dark:border-slate-800" data-testid="riga-teste">
                                 <div class="flex-1">
                                     <div class="flex items-center gap-1.5 mb-1">
-                                        <label for="interruttore-teste" class="block text-sm font-medium leading-none text-slate-900 dark:text-white" data-testid="titolo-teste">Una testa sola per chi ha anche una comproprietà</label>
+                                        <label for="interruttore-teste" class="block text-sm font-medium leading-none text-slate-900 dark:text-white" data-testid="titolo-teste">Un solo voto para quien también tiene una copropiedad</label>
                                         <TooltipProvider :delay-duration="200">
                                             <Tooltip>
                                                 <TooltipTrigger as-child>
@@ -231,22 +231,22 @@ const breadcrumbs = computed(() => [
                                             </Tooltip>
                                         </TooltipProvider>
                                     </div>
-                                    <p class="text-sm text-muted-foreground">Spento, di serie: due teste, la persona per le sue unità e l'unità in comproprietà a parte. Acceso: una testa.</p>
+                                    <p class="text-sm text-muted-foreground">Desactivado (por defecto): dos votos, la persona por sus unidades individuales y la unidad en copropiedad aparte. Activado: un solo voto.</p>
                                     <p class="mt-2 rounded-md bg-slate-50 px-2.5 py-1.5 text-xs leading-snug text-slate-700 dark:bg-slate-800/50 dark:text-slate-300" data-testid="adesso-teste">{{ adessoDelleTeste }}</p>
-                                    <p v-if="assemblee.ferma" class="mt-2 text-xs text-amber-800 dark:text-amber-300" data-testid="ferma-teste">{{ assemblee.ferma }} La sala conta con la regola fermata all'apertura.</p>
+                                    <p v-if="assemblee.ferma" class="mt-2 text-xs text-amber-800 dark:text-amber-300" data-testid="ferma-teste">{{ assemblee.ferma }} La sala cuenta con la regla fijada al inicio.</p>
                                 </div>
                                 <Switch id="interruttore-teste" v-model="unaTesta" :disabled="testeFerme" data-testid="interruttore-teste" />
                             </div>
                             <ul class="mt-4 list-disc space-y-0.5 pl-4 text-xs text-slate-600 dark:text-slate-400" data-testid="da-sapere">
-                                <li>Le comunioni nate da titoli diversi restano distinte anche nell'assemblea: chi ha un'unità da solo e un'altra in comproprietà conta due volte, una per titolo.</li>
-                                <li>Una persona, una testa; un'unità in comproprietà, un rappresentante (art. 67 c. 2 disp. att.).</li>
-                                <li>Di serie due teste. Se il regolamento del condominio ha una regola sua, una testa sola, accendi l'interruttore.</li>
-                                <li>Il cambio resta nel registro delle modifiche.</li>
+                                <li>Las copropiedades originadas por títulos distintos se contabilizan por separado en la asamblea: quien tiene una unidad individual y otra en copropiedad cuenta dos veces, una por cada título.</li>
+                                <li>Cada propietario representa un voto; cada unidad en copropiedad designa un representante común.</li>
+                                <li>Por defecto son dos votos. Si el reglamento interno del condominio establece un solo voto por persona, activa el interruptor.</li>
+                                <li>El cambio queda registrado en el historial de modificaciones.</li>
                             </ul>
                             <div class="mt-6 flex flex-col gap-2 border-t border-slate-100 pt-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Vale solo per questo condominio, da quando salvi.</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Aplica solo para este condominio desde el momento en que guardas.</p>
                                 <Button v-if="puo_modificare" size="sm" class="h-9 w-full sm:w-auto" :disabled="!testeCambiate || testeInCorso || testeFerme" data-testid="salva-teste" @click="salvaLeTeste">
-                                    <Loader2 v-if="testeInCorso" class="mr-1 h-4 w-4 animate-spin" /> Salva
+                                    <Loader2 v-if="testeInCorso" class="mr-1 h-4 w-4 animate-spin" /> Guardar
                                 </Button>
                             </div>
                         </section>

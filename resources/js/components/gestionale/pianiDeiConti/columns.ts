@@ -58,7 +58,7 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
             h('span', { 
                 class: 'text-[10px] font-semibold text-slate-400 leading-none truncate uppercase tracking-widest flex items-center gap-1 group-hover:text-indigo-500 transition-colors mt-2' 
             }, [
-                'Visualizza struttura',
+                'Ver estructura',
                 h(ArrowRight, { class: 'w-3 h-3 text-indigo-400/60' })
             ])
         ])
@@ -87,7 +87,7 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
        * manderebbe l'amministratore in un errore di validazione al primo clic.
        */
       enableSorting: false,
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Budget & Composizione' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Presupuesto y composición' }),
     cell: ({ row }) => {
       // «Preventivo» è la somma delle sole voci di spesa; le voci di entrata hanno la loro riga.
       const totale = row.original.importo_totale ?? 0;
@@ -99,10 +99,10 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
         h('span', { class: 'text-sm font-bold text-slate-700 dark:text-slate-300' }, euro(totale)),
         h('span', { class: 'text-[10px] text-slate-500 flex items-center gap-1 uppercase tracking-tight' }, [
             h(Layers, { class: 'w-3 h-3' }),
-            vociDiEntrata > 0 ? `${capitoliCount} voci (${vociDiEntrata} di entrata)` : `${capitoliCount} voci di spesa`
+            vociDiEntrata > 0 ? `${capitoliCount} partidas (${vociDiEntrata} de ingreso)` : `${capitoliCount} partidas de gasto`
         ]),
         vociDiEntrata > 0
-          ? h('span', { class: 'text-xs text-slate-500' }, `Entrate ${euro(entrate)}`)
+          ? h('span', { class: 'text-xs text-slate-500' }, `Ingresos ${euro(entrate)}`)
           : null,
       ]);
     },
@@ -110,7 +110,7 @@ export const createColumns = (condominio: Building, esercizio: Esercizio): Colum
   {
     // --- NUOVA COLONNA: Data di creazione ---
     accessorKey: 'data_creazione',
-    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Data creazione' }),
+    header: ({ column }) => h(DataTableColumnHeader, { column, title: 'Fecha de creación' }),
     cell: ({ row }) => {
         return h('div', { class: 'flex items-center gap-2 text-slate-500 dark:text-slate-400' }, [
             h(CalendarClock, { class: 'w-3.5 h-3.5' }),

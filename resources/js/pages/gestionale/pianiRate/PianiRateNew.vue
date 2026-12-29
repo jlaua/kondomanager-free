@@ -1121,17 +1121,16 @@ const submit = () => {
             <AlertTriangle class="w-5 h-5" />
           </div>
           <div>
-            <h4 class="font-black text-sm uppercase tracking-wide">Risoluzione scoperto</h4>
+            <h4 class="font-black text-sm uppercase tracking-wide">Resolución de monto pendiente</h4>
             <!-- Il testo segue la strada: lo sforo di una voce di preventivo non ha fatture nel carrello (il carrello
                  esiste solo sullo straordinario), e dirlo mandava a cercare un riquadro che non c'è. -->
             <p v-if="form.tipo === 'straordinario'" class="text-xs mt-1 text-amber-800/80 leading-relaxed">
-              Il programma ha precompilato questo piano per finanziare le spese scoperte rilevate nella dashboard.
-              Le fatture sono già nel carrello qui in basso: inserisci la causale e procedi.
+              El sistema ha precompletado este plan para financiar los gastos pendientes detectados en el panel.
+              Las facturas ya están seleccionadas abajo: ingresa el concepto y continúa.
             </p>
             <p v-else class="text-xs mt-1 text-amber-800/80 leading-relaxed">
-              Il programma ha precompilato questo piano per lo sforo di preventivo rilevato nella dashboard: la voce
-              sforata è già selezionata fra le voci di bilancio qui in basso, con l'importo dello sforo come importo
-              da richiedere. Controlla, dai un nome al piano e procedi.
+              El sistema ha precompletado este plan por el excedente presupuestal detectado en el panel: la partida
+              excedida ya está seleccionada entre las partidas de abajo con el monto por cubrir. Revisa, asigna un nombre al plan y continúa.
             </p>
           </div>
         </div>
@@ -1147,7 +1146,7 @@ const submit = () => {
               <div class="flex items-start justify-between w-full mb-3">
                   <div class="flex flex-wrap items-center gap-2">
                     <div class="font-black text-sm" data-scheda="dalle-voci" :class="form.tipo === 'ordinario' ? 'text-blue-800 dark:text-blue-200' : 'text-slate-700 dark:text-slate-200'">{{ SCHEDA_DALLE_VOCI }}</div>
-                    <span v-if="isPianoIntegrativo" class="text-[11px] font-semibold rounded-md px-1.5 py-0.5 bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-900/40 dark:text-blue-200 dark:border-blue-800">Rata integrativa</span>
+                    <span v-if="isPianoIntegrativo" class="text-[11px] font-semibold rounded-md px-1.5 py-0.5 bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-900/40 dark:text-blue-200 dark:border-blue-800">Cuota complementaria</span>
                   </div>
                   <input type="radio" v-model="form.tipo" value="ordinario" :disabled="isOrdinarioDisabled"
                       :aria-describedby="isOrdinarioDisabled ? 'tipo-ordinario-non-disponibile' : undefined"
@@ -1158,7 +1157,7 @@ const submit = () => {
                 <template v-if="isPianoIntegrativo"> Se agrega al plan ya creado para esta gestión.</template>
               </p>
               <p v-if="isOrdinarioDisabled" id="tipo-ordinario-non-disponibile" class="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
-                  <Info class="w-3 h-3 shrink-0" /> Non disponibile: il tipo è già stato determinato in base alla voce da finanziare.
+                  <Info class="w-3 h-3 shrink-0" /> No disponible: el tipo ya fue determinado según la partida a financiar.
               </p>
           </label>
           <label class="flex flex-col p-5 rounded-xl border transition-all relative"
@@ -1175,14 +1174,14 @@ const submit = () => {
               </div>
               <p class="text-xs leading-relaxed flex-1" :class="form.tipo === 'straordinario' ? 'text-amber-700/80 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'">Facturas registradas como «Fuera de presupuesto» o cargadas a una sola unidad por acuerdo de junta o urgencia.</p>
               <p v-if="isStraordinarioDisabled" id="tipo-straordinario-non-disponibile" class="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
-                  <Info class="w-3 h-3 shrink-0" /> Non disponibile: il tipo è già stato determinato in base alla voce da finanziare.
+                  <Info class="w-3 h-3 shrink-0" /> No disponible: el tipo ya fue determinado según la partida a financiar.
               </p>
           </label>
         </div>
         <!-- Decisione 510: la riga sotto le schede. Sul forum un amministratore aveva scelto lo straordinario per una spesa registrata sulla voce di una gestione straordinaria:
              il criterio non è la natura della spesa, è come è registrata la fattura. La «i» lo dice con i due casi. -->
         <div class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed" data-testo="riga-sotto-le-schede">
-          <span>Le spese registrate su una voce del piano dei conti, anche di una gestione straordinaria, si mettono a rate con «{{ SCHEDA_DALLE_VOCI }}».</span>
+          <span>Los gastos registrados en una partida del plan de cuentas, incluso de una gestión extraordinaria, se fraccionan con «{{ SCHEDA_DALLE_VOCI }}».</span>
           <HoverCard>
             <HoverCardTrigger as-child>
               <button type="button" class="cursor-pointer shrink-0" aria-label="Un esempio delle due schede">
@@ -1505,38 +1504,38 @@ const submit = () => {
                 <template #option="option: Capitolo">
                   <div :class="{ 'opacity-50 grayscale': option.disabled }" class="flex justify-between w-full items-center py-1">
                     <div class="flex flex-col">
-                      <span :class="{ 'font-bold text-slate-800': option.nome.startsWith('[') }">{{ option.nome }}</span>
-                      <span class="text-[10px] text-slate-500">Budget: {{ euro(option.importo_totale) }}</span>
+                      <span :class="{ 'font-bold text-slate-800': option.nome.startsWith('[') }">{{ option.nome.replace(/^\[CAPITOLO\]\s*/i, '[CAPÍTULO] ') }}</span>
+                      <span class="text-[10px] text-slate-500">Presupuesto: {{ euro(option.importo_totale) }}</span>
                     </div>
                     <div class="flex items-center">
                       <span v-if="option.tipo === 'entrata'"
                             class="text-[10px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-md font-bold uppercase ml-2 border border-sky-200"
-                            title="Le entrate si sottraggono alle spese">
-                        Entrata
+                            title="Los ingresos se descuentan de los gastos">
+                        Ingreso
                       </span>
                       <!-- Una voce di spesa scritta con il meno non è «Esaurito»: un piano nuovo non la addebita. La nota del server dice perché. -->
                       <span v-if="option.spesa_negativa"
                             class="flex items-center gap-1 text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-md font-bold uppercase ml-2 border border-amber-200"
                             :title="option.note">
-                        <Ban class="w-3 h-3" /> Importo negativo
+                        <Ban class="w-3 h-3" /> Importe negativo
                       </span>
 
                       <span v-else-if="option.is_sforo"
                             class="flex items-center gap-1 text-[10px] bg-rose-100 text-rose-600 px-2 py-0.5 rounded-md font-bold uppercase ml-2 border border-rose-200">
-                        <TrendingDown class="w-3 h-3" /> Sforo: {{ euro(option.residuo) }}
+                        <TrendingDown class="w-3 h-3" /> Excedente: {{ euro(option.residuo) }}
                       </span>
 
                       <span v-else-if="option.disabled"
                             class="flex items-center gap-1 text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-md font-bold uppercase ml-2 border border-red-200">
-                        <Ban class="w-3 h-3" /> Esaurito
+                        <Ban class="w-3 h-3" /> Agotado
                       </span>
 
                       <!-- Coda 73: questa voce ha ceduto budget con Sposta Spesa — il residuo
                            mostrato qui è quello che rientrerebbe scegliendola. -->
                       <span v-else-if="option.da_sposta_spesa"
                             class="flex items-center gap-1 text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-md font-bold uppercase ml-2 border border-indigo-200"
-                            title="Questa voce ha ceduto budget con Sposta Spesa in un altro piano">
-                        <ArrowRightLeft class="w-3 h-3" /> Da Sposta Spesa: {{ euro(option.residuo) }}
+                            title="Esta partida transfirió presupuesto desde otro plan">
+                        <ArrowRightLeft class="w-3 h-3" /> Transferido: {{ euro(option.residuo) }}
                       </span>
 
                       <span v-else
@@ -1551,7 +1550,7 @@ const submit = () => {
 
             <div v-if="capitoliDettaglio.length > 0" class="border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm">
               <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
-                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2"><List class="w-4 h-4" /> Ripartizione manuale voci</span>
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2"><List class="w-4 h-4" /> Distribución manual de partidas</span>
                 <span class="text-sm font-bold text-primary bg-white px-3 py-1 rounded border shadow-sm">{{ totaleSelezionatoFormatted }}</span>
               </div>
               <div class="divide-y divide-slate-100 max-h-[350px] overflow-y-auto">
@@ -1560,10 +1559,10 @@ const submit = () => {
                     <div class="flex-1 min-w-0">
                       <div class="font-medium text-sm text-slate-900 truncate">{{ cap.nome }}</div>
                       <div class="text-xs text-slate-500 mt-1 flex items-center gap-2">
-                        <span class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">Budget totale: {{ euro(cap.importo_totale) }}</span>
+                        <span class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">Presupuesto total: {{ euro(cap.importo_totale) }}</span>
                         <span class="text-slate-300">|</span>
                         <span :class="{ 'text-green-700 bg-green-50': (cap.residuo - parseMoney(cap.importo_da_usare)) >= 0, 'text-red-600 bg-red-50': (cap.residuo - parseMoney(cap.importo_da_usare)) < 0 }" class="px-1.5 py-0.5 rounded font-medium transition-colors">
-                            Residuo: {{ euro(cap.residuo - parseMoney(cap.importo_da_usare)) }}
+                            Saldo disponible: {{ euro(cap.residuo - parseMoney(cap.importo_da_usare)) }}
                         </span>
                       </div>
                     </div>
@@ -1578,12 +1577,12 @@ const submit = () => {
                           :class="{ 'border-red-500 bg-red-50 text-red-700': parseMoney(cap.importo_da_usare) > cap.residuo }" 
                         />
                       </div>
-                      <div class="w-40 sm:w-56"><Input v-model="cap.note" placeholder="Note (es. Acconto invernale)..." class="h-9 text-xs" /></div>
+                      <div class="w-40 sm:w-56"><Input v-model="cap.note" placeholder="Notas (ej. Cuota servicio común)..." class="h-9 text-xs" /></div>
                       <button @click="rimuoviCapitolo(cap.id)" type="button" class="text-slate-400 hover:text-red-500 p-2"><Trash2 class="w-4 h-4" /></button>
                     </div>
                   </div>
                   <div v-if="parseMoney(cap.importo_da_usare) > cap.residuo" class="text-[11px] text-red-600 mt-2 flex items-center gap-1 font-medium bg-red-50 p-1.5 rounded">
-                    <AlertTriangle class="w-3 h-3" /> Attenzione: L'importo richiesto supera il residuo disponibile a bilancio.
+                    <AlertTriangle class="w-3 h-3" /> Atención: El importe solicitado supera el saldo disponible en el presupuesto.
                   </div>
                 </div>
               </div>
@@ -1592,29 +1591,28 @@ const submit = () => {
             <!-- Competenza delle voci (B2, S6, decisione 20): sempre, anche quando il piano include tutto -->
             <div v-if="vociPerCompetenza.length > 0" class="border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm">
               <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex flex-col gap-1">
-                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2"><CalendarRange class="w-4 h-4" /> Competenza delle voci</span>
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2"><CalendarRange class="w-4 h-4" /> Vigencia de las partidas</span>
                 <p class="text-[11px] text-slate-500 leading-relaxed">
-                  Il periodo su cui ogni voce matura: decide i giorni quando un'unità cambia titolare durante l'anno. Il default è il
-                  periodo della gestione<template v-if="basePiano"> ({{ descriviTratti([basePiano]) }})</template>; il riscaldamento di
-                  solito matura sulla sua stagione, non su tutto l'anno. Le voci lasciate sulla base non scrivono nulla.
-                  <template v-if="form.capitoli_ids.length === 0"> Qui ci sono i capitoli: una competenza sul capitolo vale per tutte le sue voci.</template>
+                  Periodo en que devenga cada partida: determina los días cuando una unidad cambia de propietario o inquilino durante el año. Por defecto se aplica el
+                  periodo de la gestión<template v-if="basePiano"> ({{ descriviTratti([basePiano]) }})</template>. Las partidas dejadas por defecto no requieren configuración adicional.
+                  <template v-if="form.capitoli_ids.length === 0"> Aquí se muestran los capítulos: la vigencia de un capítulo aplica a todas sus partidas.</template>
                 </p>
                 <div v-if="mostraFiltroCompetenza" class="relative mt-2">
                   <Search class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input v-model="filtroVociCompetenza" type="search" placeholder="Cerca una voce per nome…"
+                  <input v-model="filtroVociCompetenza" type="search" placeholder="Buscar una partida por nombre…"
                          class="h-8 w-full sm:max-w-xs rounded-md border border-slate-200 bg-white pl-8 pr-2 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-primary" />
-                  <span v-if="filtroVociCompetenza.trim() !== ''" class="ml-2 text-[11px] text-slate-500">{{ vociPerCompetenzaVisibili.length }} su {{ vociPerCompetenza.length }}</span>
+                  <span v-if="filtroVociCompetenza.trim() !== ''" class="ml-2 text-[11px] text-slate-500">{{ vociPerCompetenzaVisibili.length }} de {{ vociPerCompetenza.length }}</span>
                 </div>
               </div>
               <div class="divide-y divide-slate-100 max-h-[400px] overflow-y-auto">
-                <div v-if="vociPerCompetenzaVisibili.length === 0" class="p-4 text-xs text-slate-500">Nessuna voce con questo nome.</div>
+                <div v-if="vociPerCompetenzaVisibili.length === 0" class="p-4 text-xs text-slate-500">No hay partidas con este nombre.</div>
                 <div v-for="voce in vociPerCompetenzaVisibili" :key="voce.id" class="p-3 hover:bg-slate-50 transition-colors">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex-1 min-w-0">
                       <div class="font-medium text-sm text-slate-900 truncate">{{ voce.nome }}</div>
                       <div class="text-[11px] mt-1" :class="competenzaDi(voce.id).preset === 'gestione' ? 'text-slate-400' : 'text-primary font-medium'">
-                        {{ competenzaDi(voce.id).preset === 'gestione' ? (basePiano ? descriviTratti([basePiano]) : 'periodo della gestione') : descriviTratti(trattiDiVoce(voce.id)) }}
-                        <span v-if="competenzaDi(voce.id).fonte" class="text-slate-400 font-normal"> · come nel piano «{{ competenzaDi(voce.id).fonte }}»</span>
+                        {{ competenzaDi(voce.id).preset === 'gestione' ? (basePiano ? descriviTratti([basePiano]) : 'periodo de la gestión') : descriviTratti(trattiDiVoce(voce.id)) }}
+                        <span v-if="competenzaDi(voce.id).fonte" class="text-slate-400 font-normal"> · igual que en el plan «{{ competenzaDi(voce.id).fonte }}»</span>
                       </div>
                     </div>
                     <div class="shrink-0 w-full sm:w-72">
@@ -1625,7 +1623,7 @@ const submit = () => {
                         :reduce="(o: { value: PresetCompetenza }) => o.value"
                         :clearable="false"
                         :searchable="false"
-                        :aria-label="`Competenza della voce ${voce.nome}`"
+                        :aria-label="`Vigencia de la partida ${voce.nome}`"
                         class="bg-white dark:bg-slate-950 text-xs"
                         :class="{ 'text-slate-400': competenzaDi(voce.id).preset === 'gestione' }"
                         @update:modelValue="(p: PresetCompetenza) => cambiaPreset(voce.id, p)"
@@ -1635,13 +1633,13 @@ const submit = () => {
 
                   <div v-if="competenzaDi(voce.id).preset === 'manuale'" class="mt-3 space-y-2">
                     <div v-for="(t, i) in competenzaDi(voce.id).manuali" :key="i" class="flex flex-wrap items-center gap-2">
-                      <span class="text-[11px] text-slate-500 w-14">Tratto {{ i + 1 }}</span>
+                      <span class="text-[11px] text-slate-500 w-14">Tramo {{ i + 1 }}</span>
                       <Input type="date" v-model="t.dal" class="h-9 w-40 text-xs" />
                       <span class="text-slate-400 text-xs">–</span>
                       <Input type="date" v-model="t.al" :min="t.dal || undefined" class="h-9 w-40 text-xs" />
                       <button type="button" @click="togliTratto(voce.id, i)" class="text-slate-400 hover:text-red-500 p-1" :disabled="competenzaDi(voce.id).manuali.length === 1"><Trash2 class="w-4 h-4" /></button>
                     </div>
-                    <button v-if="competenzaDi(voce.id).manuali.length < 6" type="button" @click="aggiungiTratto(voce.id)" class="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"><Plus class="w-3 h-3" /> Aggiungi un tratto</button>
+                    <button v-if="competenzaDi(voce.id).manuali.length < 6" type="button" @click="aggiungiTratto(voce.id)" class="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"><Plus class="w-3 h-3" /> Agregar tramo</button>
                   </div>
 
                   <p v-if="erroreDiVoce(voce.id)" class="text-[11px] text-red-600 mt-2 flex items-center gap-1 font-medium bg-red-50 p-1.5 rounded">

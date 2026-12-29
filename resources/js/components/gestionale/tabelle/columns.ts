@@ -51,7 +51,7 @@ export function getColumns(condominio: Building): ColumnDef<Tabella>[] {
                   }, tabella.nome),
                   h('span', {
                       class: 'text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 shrink-0'
-                  }, tabella.quota || 'millesimi')
+                  }, tabella.quota === 'quote' ? 'ALÍCUOTAS' : (tabella.quota || 'ALÍCUOTAS'))
               ]),
 
               // Riga 2: Descrizione 
@@ -124,7 +124,7 @@ export function getColumns(condominio: Building): ColumnDef<Tabella>[] {
           h('div', { class: 'flex items-center justify-center w-6 h-6 rounded bg-slate-100 dark:bg-slate-800 text-slate-500' }, [
             h(Home, { class: 'w-3.5 h-3.5' })
           ]),
-          h('span', { class: 'text-sm font-medium text-slate-700 dark:text-slate-300' }, `${count} unità`)
+          h('span', { class: 'text-sm font-medium text-slate-700 dark:text-slate-300' }, `${count} ${count === 1 ? 'unidad' : 'unidades'}`)
         ]);
       }
     },
@@ -144,7 +144,7 @@ export function getColumns(condominio: Building): ColumnDef<Tabella>[] {
             }` 
           }, [
             h('span', { class: `w-1.5 h-1.5 rounded-full ${isInUso ? 'bg-emerald-500' : 'bg-slate-400'}` }),
-            isInUso ? 'In uso' : 'Orfana'
+            isInUso ? 'En uso' : 'Sin usar'
           ])
         ]);
       }

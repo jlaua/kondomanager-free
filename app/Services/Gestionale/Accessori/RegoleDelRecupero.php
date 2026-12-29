@@ -33,10 +33,10 @@ final class RegoleDelRecupero
     public const FRASE_DOMANDA_GIUDIZIALE = 'Dopo la domanda giudiziale il tasso è un altro (art. 1284 c. 4 c.c.): gli interessi di una causa li quantifica il legale.';
 
     /** La fonte di un tratto con il tasso legale scritto a mano dallo studio, per un anno che il programma non ha ancora. */
-    public const FONTE_LEGALE_A_MANO = 'tasso legale scritto a mano';
+    public const FONTE_LEGALE_A_MANO = 'tasa legal registrada manualmente';
 
     /** Che cosa vale senza nessuna regola. */
-    public const FRASE_SENZA_REGOLE = 'Senza una regola vale la legge: il tasso legale dell\'anno (artt. 1224, 1282 e 1284 c.c.), dal giorno dopo la scadenza.';
+    public const FRASE_SENZA_REGOLE = 'Sin una regla personalizada aplica la tasa legal del año, desde el día siguiente al vencimiento.';
 
     /** @return Collection<int, RegolaRecupero> le regole del condominio, dalla più vecchia */
     public function delCondominio(int $condominioId): Collection
@@ -81,7 +81,7 @@ final class RegoleDelRecupero
             }
             $legale = self::tassoLegale($giorno);
             if ($legale !== null) {
-                return ['tasso_e4' => $legale, 'etichetta' => self::percentuale($legale), 'fonte' => 'tasso legale', 'regola_id' => $id];
+                return ['tasso_e4' => $legale, 'etichetta' => self::percentuale($legale), 'fonte' => 'tasa legal', 'regola_id' => $id];
             }
             $anno = (int) substr($giorno, 0, 4);
             $ultimo ??= TassoLegaleAMano::ultimoAnnoDelProgramma();
@@ -175,7 +175,7 @@ final class RegoleDelRecupero
     {
         $t = self::tassoAl($regole)($giorno);
 
-        return is_string($t) ? null : $t['etichetta'] . ' annuo, ' . ($t['fonte'] === self::FONTE_LEGALE_A_MANO ? 'tasso legale' : $t['fonte']);
+        return is_string($t) ? null : $t['etichetta'] . ' anual, ' . ($t['fonte'] === self::FONTE_LEGALE_A_MANO ? 'tasa legal' : $t['fonte']);
     }
 
     /** «1,60 %», «0,05 %», «3,125 %»: due decimali almeno, quattro al più; lo spazio prima del «%» non va a capo. */

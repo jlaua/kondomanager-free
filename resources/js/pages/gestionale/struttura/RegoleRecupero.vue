@@ -157,9 +157,9 @@ function togliTasso(anno: number) {
 
 
 const pageGuides = [
-    { title: 'A che cosa servono', description: 'Il tasso degli interessi di mora, i giorni dopo la scadenza da cui decorrono, i giorni di tolleranza prima di sollecitare e il termine di serie delle lettere, come li dice il regolamento del condominio. Li legge la proposta degli interessi, e i suggerimenti dell\'elenco «Rate scadute».', icon: Percent, colorVariant: 'blue' as const },
-    { title: 'Senza una regola', description: 'Vale la legge: il tasso legale dell\'anno (artt. 1224, 1282 e 1284 c.c.), dal giorno dopo la scadenza. Un tasso diverso si scrive con la sua fonte: il regolamento, una delibera, altro.', icon: CalendarClock, colorVariant: 'amber' as const },
-    { title: 'La storia', description: 'Una regola vale dal suo giorno al giorno prima della regola dopo, e non si riscrive: per cambiarla ne scrivi una nuova. Gli interessi già registrati non cambiano; una regola che nessun interesse ha usato si elimina.', icon: History, colorVariant: 'emerald' as const },
+    { title: 'Para qué sirven', description: 'La tasa de intereses moratorios, los días después del vencimiento desde los cuales aplican, los días de tolerancia antes de enviar recordatorios y el plazo estándar de las cartas, según el reglamento del condominio.', icon: Percent, colorVariant: 'blue' as const },
+    { title: 'Sin regla personalizada', description: 'Se aplica la tasa legal vigente del año desde el día siguiente al vencimiento. Una tasa distinta se registra indicando su fuente: reglamento interno, acuerdo de junta u otro.', icon: CalendarClock, colorVariant: 'amber' as const },
+    { title: 'Historial de reglas', description: 'Cada regla rige desde su fecha de inicio hasta el día anterior a la regla siguiente y no se sobrescribe: para cambiarla, crea una nueva. Los intereses ya registrados no se alteran; una regla sin uso puede eliminarse.', icon: History, colorVariant: 'emerald' as const },
 ];
 
 const breadcrumbs = computed(() => [
@@ -196,16 +196,16 @@ const breadcrumbs = computed(() => [
                         <div class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 rounded-xl shadow-sm p-6 lg:p-8" data-testid="di-oggi">
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div>
-                                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Oggi</h3>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">La regola che vale il {{ giorno(oggi) }}.</p>
+                                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Hoy</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Regla vigente al {{ giorno(oggi) }}.</p>
                                 </div>
                                 <!-- Coda 736: i criteri del recupero in assemblea, dalla regola di oggi o, senza regole, con il testo scritto. -->
                                 <PulsanteDaPortareInAssemblea v-if="conLaDelibera" :condominio-id="condominio.id" :origine-tipo="di_oggi !== null ? 'regola_recupero' : null"
                                     :origine-id="di_oggi" :testo="di_oggi !== null ? null : CRITERI" forma="riga" />
                             </div>
                             <p class="text-[13px] mt-4">
-                                <span class="font-bold text-slate-900 dark:text-white">Tasso degli interessi di mora:</span>
-                                <span class="text-slate-700 dark:text-slate-300 ml-1">{{ tasso_di_oggi ?? 'il tasso legale dell\'anno non è ancora nel programma' }}</span>
+                                <span class="font-bold text-slate-900 dark:text-white">Tasa de interés moratorio:</span>
+                                <span class="text-slate-700 dark:text-slate-300 ml-1">{{ tasso_di_oggi ?? 'la tasa legal del año aún no está registrada en el sistema' }}</span>
                             </p>
                             <p v-if="di_oggi === null" class="text-[13px] text-slate-600 dark:text-slate-400 mt-1" data-testid="senza-regole">{{ frase_senza_regole }}</p>
                         </div>
@@ -213,8 +213,8 @@ const breadcrumbs = computed(() => [
                         <!-- La storia -->
                         <div class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 rounded-xl shadow-sm overflow-hidden">
                             <div class="p-6 lg:p-8 pb-3">
-                                <h3 class="text-base font-bold text-slate-900 dark:text-white">Le regole del condominio</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dalla più recente. Ognuna vale fino al giorno prima di quella sopra.</p>
+                                <h3 class="text-base font-bold text-slate-900 dark:text-white">Reglas del condominio</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">De la más reciente a la más antigua. Cada una rige hasta el día anterior a la superior.</p>
                             </div>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800/60">
                                 <div v-for="r in regole" :key="r.id" class="px-6 lg:px-8 py-3 text-[13px] space-y-1" data-testid="regola">
@@ -229,7 +229,7 @@ const breadcrumbs = computed(() => [
                                     <p class="text-xs text-slate-500">{{ testoDellaRegola(r) }}<template v-if="r.creata_da"> Scritta da {{ r.creata_da }}.</template></p>
                                     <p v-if="r.avviso" class="text-xs text-amber-800 dark:text-amber-300" data-testid="avviso">{{ r.avviso }}</p>
                                 </div>
-                                <p v-if="!regole.length" class="px-6 lg:px-8 py-4 text-sm text-slate-500 italic" data-testid="nessuna-regola">Nessuna regola scritta: {{ frase_senza_regole.charAt(0).toLowerCase() + frase_senza_regole.slice(1) }}</p>
+                                <p v-if="!regole.length" class="px-6 lg:px-8 py-4 text-sm text-slate-500 italic" data-testid="nessuna-regola">Sin reglas registradas: {{ frase_senza_regole.charAt(0).toLowerCase() + frase_senza_regole.slice(1) }}</p>
                             </div>
                         </div>
 
@@ -335,25 +335,25 @@ const breadcrumbs = computed(() => [
                                 <InteressiDegliEredi v-model="scelteEredi" :voci="interessi_eredi.voci" :modificabile="puo_modificare_eredi" prefisso="condominio-eredi" />
                             </div>
                             <div v-if="puo_modificare_eredi" class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
-                                <span v-if="!erediCambiate" class="text-xs text-slate-500 dark:text-slate-400" data-testid="eredi-niente-da-salvare">Cambia una scelta per salvarla.</span>
-                                <Button :disabled="!erediCambiate" data-testid="salva-eredi" @click="salvaEredi">Salva le scelte degli eredi</Button>
+                                <span v-if="!erediCambiate" class="text-xs text-slate-500 dark:text-slate-400" data-testid="eredi-niente-da-salvare">Cambia una opción para guardar.</span>
+                                <Button :disabled="!erediCambiate" data-testid="salva-eredi" @click="salvaEredi">Guardar opciones de sucesiones</Button>
                             </div>
-                            <p v-else class="mt-3 text-xs text-slate-500 dark:text-slate-400" data-testid="eredi-sola-lettura">Le cambia chi può modificare il condominio.</p>
+                            <p v-else class="mt-3 text-xs text-slate-500 dark:text-slate-400" data-testid="eredi-sola-lettura">Solo puede modificarlas quien tenga permisos para editar el condominio.</p>
                         </div>
 
                         <!-- Il tasso legale -->
                         <div class="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 rounded-xl shadow-sm p-6 lg:p-8" data-testid="tabella-legale">
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div class="min-w-0 flex-1">
-                                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Il tasso legale</h3>
+                                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Tasa de interés legal</h3>
                                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-3xl">
-                                        Dal 1° gennaio di ogni anno (art. 1284 c.c.), lo stesso per tutti i condomini. Il tasso di un anno nuovo entra nel programma con un
-                                        aggiornamento; intanto chi gestisce le impostazioni generali lo può scrivere a mano, con il decreto e la Gazzetta Ufficiale. Se poi il
-                                        programma ha una cifra diversa, vale quella del programma. Per un anno senza tasso la proposta degli interessi si ferma.
+                                        Vigente desde el 1 de enero de cada año, igual para todos los condominios. La tasa de un nuevo año se incorpora mediante
+                                        actualización del sistema; mientras tanto, quien administra la configuración general puede registrarla manualmente con su norma
+                                        de referencia. Si el sistema incorpora una cifra distinta, prevalece la del sistema.
                                     </p>
                                 </div>
                                 <Button v-if="puo_scrivere_tasso_legale && anni_mancanti.length" size="sm" variant="outline" data-testid="scrivi-tasso-legale"
-                                    @click="apriTasso(anni_mancanti[anni_mancanti.length - 1].anno)">Scrivi il tasso di un anno che manca</Button>
+                                    @click="apriTasso(anni_mancanti[anni_mancanti.length - 1].anno)">Registrar tasa de un año pendiente</Button>
                             </div>
 
                             <div class="mt-4 divide-y divide-slate-100 dark:divide-slate-800/60 text-[13px]">
