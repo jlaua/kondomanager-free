@@ -469,20 +469,25 @@ class MamboTopDossDemoSeeder extends Seeder
             $condominio->forceFill(['tabella_proprieta_id' => $tabella->id])->saveQuietly();
         }
 
+        // Corrige cualquier fila previa con typo en tipologia
+        DB::table('anagrafica_immobile')
+            ->where('tipologia', 'propietario')
+            ->update(['tipologia' => 'proprietario']);
+
         // Directorio completo de propietarios e inquilinos ficticios en las 12 unidades
         $directorio = [
-            '101A' => ['propietario', 'Mariana Castillo Huerta', 'propietario.101a@mambotopdoss.pe.test', '41101101', '999000101', '1984-03-11'],
-            '202A' => ['propietario', 'Roberto Quispe Navarro', 'propietario.202a@mambotopdoss.pe.test', '41202202', '999000202', '1979-08-22'],
-            '504A' => ['propietario', 'Valeria Morales Ríos', 'propietario.504a@mambotopdoss.pe.test', '41504504', '999000504', '1988-11-04'],
-            '801A' => ['propietario', 'Fernando Delgado Campos', 'propietario.801a@mambotopdoss.pe.test', '41801801', '999000801', '1975-01-19'],
-            '304B' => ['propietario', 'Patricia Vargas León', 'propietario.304b@mambotopdoss.pe.test', '42304304', '999000304', '1982-06-30'],
-            '608B' => ['propietario', 'Andrés Salazar Pinedo', 'propietario.608b@mambotopdoss.pe.test', '42608608', '999000608', '1980-09-15'],
-            '902B' => ['propietario', 'Claudia Herrera Soto', 'propietario.902b@mambotopdoss.pe.test', '42902902', '999000902', '1991-04-27'],
-            '309C' => ['propietario', 'Carlos Mendoza Paredes', 'residente.309c@mambotopdoss.pe.test', '40123456', '999000309', '1986-05-14'],
-            '805C' => ['propietario', 'Luciana Paredes Gómez', 'propietario.805c@mambotopdoss.pe.test', '43805805', '999000805', '1983-12-08'],
-            '1201C' => ['propietario', 'Eduardo Flores Chumpitaz', 'propietario.1201c@mambotopdoss.pe.test', '43120120', '999001201', '1977-07-03'],
-            '1610C' => ['propietario', 'Gabriela Torres Espinoza', 'propietario.1610c@mambotopdoss.pe.test', '43161016', '999001610', '1985-10-12'],
-            'Minimarket' => ['propietario', 'Inversiones Surco Market S.A.C.', 'minimarket@mambotopdoss.pe.test', '20609988776', '999009001', '2019-02-01'],
+            '101A' => ['proprietario', 'Mariana Castillo Huerta', 'propietario.101a@mambotopdoss.pe.test', '41101101', '999000101', '1984-03-11'],
+            '202A' => ['proprietario', 'Roberto Quispe Navarro', 'propietario.202a@mambotopdoss.pe.test', '41202202', '999000202', '1979-08-22'],
+            '504A' => ['proprietario', 'Valeria Morales Ríos', 'propietario.504a@mambotopdoss.pe.test', '41504504', '999000504', '1988-11-04'],
+            '801A' => ['proprietario', 'Fernando Delgado Campos', 'propietario.801a@mambotopdoss.pe.test', '41801801', '999000801', '1975-01-19'],
+            '304B' => ['proprietario', 'Patricia Vargas León', 'propietario.304b@mambotopdoss.pe.test', '42304304', '999000304', '1982-06-30'],
+            '608B' => ['proprietario', 'Andrés Salazar Pinedo', 'propietario.608b@mambotopdoss.pe.test', '42608608', '999000608', '1980-09-15'],
+            '902B' => ['proprietario', 'Claudia Herrera Soto', 'propietario.902b@mambotopdoss.pe.test', '42902902', '999000902', '1991-04-27'],
+            '309C' => ['proprietario', 'Carlos Mendoza Paredes', 'residente.309c@mambotopdoss.pe.test', '40123456', '999000309', '1986-05-14'],
+            '805C' => ['proprietario', 'Luciana Paredes Gómez', 'propietario.805c@mambotopdoss.pe.test', '43805805', '999000805', '1983-12-08'],
+            '1201C' => ['proprietario', 'Eduardo Flores Chumpitaz', 'propietario.1201c@mambotopdoss.pe.test', '43120120', '999001201', '1977-07-03'],
+            '1610C' => ['proprietario', 'Gabriela Torres Espinoza', 'propietario.1610c@mambotopdoss.pe.test', '43161016', '999001610', '1985-10-12'],
+            'Minimarket' => ['proprietario', 'Inversiones Surco Market S.A.C.', 'minimarket@mambotopdoss.pe.test', '20609988776', '999009001', '2019-02-01'],
         ];
 
         $anagraficas = [];
@@ -1744,14 +1749,14 @@ class MamboTopDossDemoSeeder extends Seeder
                 'reference' => 'COM-MTD-2026-02',
                 'subject' => 'Recordatorio de horarios para mudanzas y trabajos internos',
                 'description' => '<p>Recordamos que las mudanzas y trabajos con ruido están permitidos únicamente de <strong>lunes a viernes de 08:30 a 17:30</strong> y sábados de 09:00 a 13:00, previa coordinación en portería con 48 horas de anticipación.</p>',
-                'priority' => 'normale',
+                'priority' => 'media',
                 'is_featured' => false,
             ],
             [
                 'reference' => 'COM-MTD-2026-03',
                 'subject' => 'Nuevo módulo digital de reserva de parrillas, SUM y cocheras de visita',
                 'description' => '<p>Ya se encuentra habilitado en el portal de residentes el módulo de reservas en línea para las 9 estaciones de parrilla, las Salas SUM de Torre A y Torre C, y las 8 cocheras de visita.</p>',
-                'priority' => 'normale',
+                'priority' => 'media',
                 'is_featured' => true,
             ],
             [
@@ -1793,7 +1798,7 @@ class MamboTopDossDemoSeeder extends Seeder
             [
                 'subject' => 'Luminaria LED parpadeando en pasadizo piso 3 — Torre C',
                 'description' => 'Se reporta que la luminaria ubicada frente al ascensor del piso 3 en Torre C presenta parpadeo intermitente desde anoche.',
-                'priority' => 'normale',
+                'priority' => 'media',
                 'stato' => 'in lavorazione',
                 'is_resolved' => false,
                 'comentario' => 'El técnico electricista revisó el driver LED y procederá con el reemplazo mañana a las 10:00 a. m.',
@@ -1817,7 +1822,7 @@ class MamboTopDossDemoSeeder extends Seeder
             [
                 'subject' => 'Sensor de barrera vehicular en sótano 1 demora en levantar',
                 'description' => 'Al ingresar por la rampa principal, la barrera tarda unos 5 segundos adicionales en detectar la tarjeta.',
-                'priority' => 'normale',
+                'priority' => 'media',
                 'stato' => 'in lavorazione',
                 'is_resolved' => false,
                 'comentario' => 'Se programó recalibración del lector RFID con el proveedor de seguridad.',
