@@ -46,8 +46,8 @@ export function usePaymentDistribution() {
     
     const getBilancioFinale = (totaleDebito: number, importoTotale: number): BilancioFinale => {
         const differenza = totaleDebito - importoTotale;
-        if (differenza > 0.01) return { label: 'Residuo:', value: differenza, class: 'text-red-600 bg-red-50 border-red-200' };
-        else if (differenza < -0.01) return { label: 'Credito:', value: Math.abs(differenza), class: 'text-emerald-600 bg-emerald-50 border-emerald-200' };
+        if (differenza > 0.01) return { label: 'Saldo pendiente:', value: differenza, class: 'text-red-600 bg-red-50 border-red-200' };
+        else if (differenza < -0.01) return { label: 'Saldo a favor:', value: Math.abs(differenza), class: 'text-emerald-600 bg-emerald-50 border-emerald-200' };
         else return { label: 'Saldo:', value: 0, class: 'text-gray-600 bg-gray-50 border-gray-200' };
     };
 

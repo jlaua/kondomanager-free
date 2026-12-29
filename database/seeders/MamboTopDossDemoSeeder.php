@@ -469,6 +469,38 @@ class MamboTopDossDemoSeeder extends Seeder
             $condominio->forceFill(['tabella_proprieta_id' => $tabella->id])->saveQuietly();
         }
 
+        // Segunda tabla: Partes Iguales (valor 1 por unidad), ideal para servicios comunes como Internet común
+        $tabellaPartesIguales = Tabella::updateOrCreate(
+            [
+                'condominio_id' => $condominio->id,
+                'nome' => 'Partes Iguales',
+            ],
+            [
+                'tipo' => 'standard',
+                'quota' => 'quote',
+                'numero_decimali' => 2,
+                'descrizione' => 'Distribución equitativa en partes iguales entre todas las unidades del condominio (ej. Internet común).',
+                'attiva' => true,
+                'created_by' => $adminUser->id,
+                'updated_by' => $adminUser->id,
+            ]
+        );
+
+        foreach ($definiciones as $interno => $_def) {
+            QuotaTabella::updateOrCreate(
+                [
+                    'tabella_id' => $tabellaPartesIguales->id,
+                    'immobile_id' => $unidades[$interno]->id,
+                ],
+                [
+                    'valore' => 1.00,
+                    'escluso' => false,
+                    'created_by' => $adminUser->id,
+                    'updated_by' => $adminUser->id,
+                ]
+            );
+        }
+
         // Corrige cualquier fila previa con typo en tipologia
         DB::table('anagrafica_immobile')
             ->where('tipologia', 'propietario')
@@ -1520,6 +1552,7 @@ class MamboTopDossDemoSeeder extends Seeder
                 ->first();
 
             if ($pianoContoExistente && $pianoContoExistente->conti()->exists()) {
+                $this->seedServiciosComunesIdempotente($condominio, $pianoContoExistente, $tabella);
                 $this->seedFacturasDemoIdempotente($condominio, $esercizio, $gestione, $pianoContoExistente, $fornitori, $adminUser);
 
                 return;
@@ -1591,6 +1624,8 @@ class MamboTopDossDemoSeeder extends Seeder
                 'energia' => $crearVoce($capMantenimiento, 'Energía Áreas Comunes y Electrobombas', 960000, ['proprietario' => 100], 'costi_servizi'),
                 'admin' => $crearVoce($capMantenimiento, 'Honorarios de Administración', 1800000, ['proprietario' => 100], 'compensi_professionisti'),
             ];
+
+            $this->seedServiciosComunesIdempotente($condominio, $pianoConto, $tabella);
 
             // 3. Plan de Cuotas Ordinarias (4 cuotas), aprobado y emitido
             $pianoRate = PianoRate::create([
@@ -1687,6 +1722,97 @@ class MamboTopDossDemoSeeder extends Seeder
             }
         } catch (\Throwable $e) {
             $this->command?->warn('Contabilidad demo parcialmente omitida: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Agrega de forma idempotente el capítulo «Servicios Comunes (Internet y Gas)» con las
+     * partidas de Internet común (prorrateado en Partes Iguales) y Gas común (prorrateado por Alícuotas).
+     */
+    private function seedServiciosComunesIdempotente(
+        Condominio $condominio,
+        PianoConto $pianoConto,
+        Tabella $tabellaAlicuotas
+    ): void {
+        $tabellaPartesIguales = Tabella::where('condominio_id', $condominio->id)
+            ->where('nome', 'Partes Iguales')
+            ->first() ?? $tabellaAlicuotas;
+
+        $capServicios = Conto::firstOrCreate(
+            [
+                'piano_conto_id' => $pianoConto->id,
+                'is_capitolo' => true,
+                'nome' => 'Servicios Comunes (Internet y Gas)',
+            ],
+            [
+                'parent_id' => null,
+                'tipo' => 'spesa',
+                'importo' => 0,
+            ]
+        );
+
+        $contoContabileServicios = ContoContabile::where('condominio_id', $condominio->id)
+            ->where('ruolo', 'costi_servizi')
+            ->value('id');
+
+        $partidas = [
+            [
+                'nome' => 'Internet Común (Fibra Óptica / Áreas Comunes)',
+                'importo' => 480000, // S/ 4,800.00 al año (S/ 400.00/mes)
+                'tabella' => $tabellaPartesIguales,
+                'ripartizioni' => ['proprietario' => 50, 'inquilino' => 50],
+            ],
+            [
+                'nome' => 'Gas Común (Áreas Comunes y Parrillas)',
+                'importo' => 360000, // S/ 3,600.00 al año (S/ 300.00/mes)
+                'tabella' => $tabellaAlicuotas,
+                'ripartizioni' => ['proprietario' => 50, 'inquilino' => 50],
+            ],
+        ];
+
+        foreach ($partidas as $p) {
+            $conto = Conto::firstOrCreate(
+                [
+                    'piano_conto_id' => $pianoConto->id,
+                    'is_capitolo' => false,
+                    'nome' => $p['nome'],
+                ],
+                [
+                    'parent_id' => $capServicios->id,
+                    'tipo' => 'spesa',
+                    'importo' => $p['importo'],
+                    'conto_contabile_id' => $contoContabileServicios,
+                ]
+            );
+
+            $assoc = DB::table('conto_tabella_millesimale')
+                ->where('conto_id', $conto->id)
+                ->where('tabella_id', $p['tabella']->id)
+                ->first();
+
+            $assocId = $assoc
+                ? (int) $assoc->id
+                : DB::table('conto_tabella_millesimale')->insertGetId([
+                    'conto_id' => $conto->id,
+                    'tabella_id' => $p['tabella']->id,
+                    'coefficiente' => 100,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+            foreach ($p['ripartizioni'] as $soggetto => $porcentaje) {
+                DB::table('conto_tabella_ripartizioni')->updateOrInsert(
+                    [
+                        'conto_tabella_millesimale_id' => $assocId,
+                        'soggetto' => $soggetto,
+                    ],
+                    [
+                        'percentuale' => $porcentaje,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]
+                );
+            }
         }
     }
 

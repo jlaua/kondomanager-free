@@ -79,7 +79,7 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
         // Coda 167: il versamento l'ha fatto un'altra persona per conto di questa posizione. A capo e non troncato (R18):
         // un nome lungo coi puntini non dice più chi ha versato.
         versatoDa
-          ? h('span', { class: 'text-xs text-sky-700 dark:text-sky-300 leading-tight break-words' }, `Versato da ${versatoDa}`)
+          ? h('span', { class: 'text-xs text-sky-700 dark:text-sky-300 leading-tight break-words' }, `Pagado por ${versatoDa}`)
           : null,
       ].filter(Boolean))
     },
@@ -97,8 +97,8 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
       const haCredito  = dettagli.some((d: any) => d.tipo === 'credito')
 
       const riassuntoRate = dettagli.length > 0
-        ? `${rateUniche} ${rateUniche === 1 ? 'rata' : 'rate'}` + (haCredito ? ' · credito usato' : '')
-        : 'Acconto / Generico'
+        ? `${rateUniche} ${rateUniche === 1 ? 'cuota' : 'cuotas'}` + (haCredito ? ' · saldo a favor usado' : '')
+        : 'Anticipo / Genérico'
 
       const gestioneBadge = h('span', {
         class: 'inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-md uppercase tracking-wider whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shrink-0 max-w-[200px]',
@@ -121,9 +121,9 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
               h(HoverCardContent, { class: 'w-64 p-0 shadow-xl border-gray-200 dark:border-slate-800 z-50', side: 'top', align: 'start', sideOffset: 5 }, {
                 default: () => h('div', { class: 'flex flex-col' }, [
                   h('div', { class: 'px-3 py-2 bg-gray-50 dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 rounded-t-md flex items-center justify-between' }, [
-                    h('span', { class: 'text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider' }, 'Dettaglio Copertura'),
+                    h('span', { class: 'text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider' }, 'Detalle de cobertura'),
                     (haCredito && dettagli.some((d: any) => d.tipo === 'contanti'))
-                      ? h('span', { class: 'text-[9px] bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 px-1.5 py-0.5 rounded-full font-semibold' }, 'Misto')
+                      ? h('span', { class: 'text-[9px] bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 px-1.5 py-0.5 rounded-full font-semibold' }, 'Mixto')
                       : null,
                   ]),
                   h('div', { class: 'p-2 space-y-1.5' },
@@ -138,19 +138,18 @@ export const createColumns = (condominioId: number): ColumnDef<Incasso>[] => [
                           }),
                           h('div', { class: 'flex flex-col' }, [
                             h('span', { class: 'font-medium text-gray-700 dark:text-slate-200' },
-                              `Rata n.${rata.numero}` + (rata.immobile ? ` · ${rata.immobile}` : '') // `immobile` è già l'etichetta («Int. 3» o il nome)
+                              `Cuota n.º ${rata.numero}` + (rata.immobile ? ` · ${rata.immobile}` : '')
                             ),
                             h('span', { class: 'text-[9px] text-gray-400 dark:text-slate-400' }, rata.scadenza),
-                            // Coda 167 (R6): la rata di chi ha versato che riceve la parte in più.
                             rata.credito_di
-                              ? h('span', { class: 'text-[9px] text-sky-700 dark:text-sky-400' }, `parte in più, sulla rata di ${rata.credito_di}`)
+                              ? h('span', { class: 'text-[9px] text-sky-700 dark:text-sky-400' }, `excedente en cuota de ${rata.credito_di}`)
                               : null,
                           ]),
                         ]),
                         h('div', { class: 'flex flex-col items-end gap-0.5' }, [
                           h('span', { class: `font-bold ${isCredito ? 'text-blue-600' : 'text-emerald-600'}` }, rata.importo_formatted),
                           h('span', { class: `text-[9px] font-semibold uppercase tracking-wide ${isCredito ? 'text-blue-400' : 'text-emerald-400'}` },
-                            isCredito ? 'Credito' : 'Contanti'
+                            isCredito ? 'Saldo a favor' : 'Efectivo'
                           ),
                         ]),
                       ])

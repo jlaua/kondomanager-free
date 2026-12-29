@@ -1499,23 +1499,23 @@ onMounted(async () => {
 
                         <!-- Coda 167, beta.40: chi ha versato, se non è la posizione scelta sopra. -->
                         <div v-if="form.pagante_id">
-                            <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Versato da</Label>
+                            <Label class="text-[11px] uppercase text-slate-500 font-bold tracking-wider mb-1 block">Pagado por</Label>
                             <v-select
                                 :options="personeVersatoDa"
                                 v-model="form.versato_da_id"
                                 label="nome"
                                 :reduce="(p: any) => p.id"
                                 class="w-full bg-white text-sm"
-                                placeholder="La stessa persona"
+                                placeholder="La misma persona"
                             >
                                 <template #option="{ nome, indirizzo, codice_fiscale }">
                                     <div class="flex flex-col py-0.5">
                                         <span class="font-medium text-sm text-slate-800">{{ nome }}</span>
-                                        <span class="text-[11px] text-slate-400 truncate">{{ indirizzo || codice_fiscale || 'Nessun dettaglio aggiuntivo' }}</span>
+                                        <span class="text-[11px] text-slate-400 truncate">{{ indirizzo || codice_fiscale || 'Sin detalle adicional' }}</span>
                                     </div>
                                 </template>
                                 <template #no-options>
-                                    <span class="text-[12px] text-slate-500">Nessuna persona del condominio corrisponde alla ricerca.</span>
+                                    <span class="text-[12px] text-slate-500">Ninguna persona del condominio coincide con la búsqueda.</span>
                                 </template>
                             </v-select>
                             <p v-if="versatoDa && conVersatoDa" class="mt-1 text-[11px] leading-snug text-sky-800">
@@ -1977,7 +1977,7 @@ onMounted(async () => {
 
                             <div v-if="rateList.length > 0 && !hasSaldoPregressoInLista" class="bg-emerald-50/80 border-b border-emerald-100 px-3 py-2 flex items-center text-emerald-700 shrink-0">
                                 <CheckCircle2 class="w-4 h-4 mr-2 text-emerald-500" />
-                                <span class="text-[11px] font-medium">Situazione pregressa regolare. Procedi con l'incasso delle rate ordinarie.</span>
+                                <span class="text-[11px] font-medium">Sin deuda anterior. Procede con el cobro de las cuotas ordinarias.</span>
                             </div>
 
                             <div v-if="spaccatoCreditoDisponibile.length > 0" class="bg-blue-50/80 px-3 py-2 flex items-center gap-2 text-blue-700 shrink-0 flex-wrap" :class="domandaFraGestioni ? 'border-b border-blue-100/0' : 'border-b border-blue-100'">
@@ -2019,10 +2019,10 @@ onMounted(async () => {
                             <table v-if="rateList.length" class="w-full text-sm border-collapse">
                                 <thead class="bg-white sticky top-0 z-10 shadow-sm text-[10px] uppercase text-gray-400 font-bold tracking-wider">
                                     <tr>
-                                        <th class="p-3 pl-4 text-left bg-gray-50/95 backdrop-blur border-b border-gray-100">Scadenza</th>
-                                        <th class="p-3 text-left bg-gray-50/95 backdrop-blur border-b border-gray-100">Rata / Intestatario</th>
-                                        <th class="p-3 text-right bg-gray-50/95 backdrop-blur border-b border-gray-100">Residuo</th>
-                                        <th class="p-3 pr-4 text-right bg-gray-50/95 backdrop-blur border-b border-gray-100 w-[140px]">Importo</th>
+                                        <th class="p-3 pl-4 text-left bg-gray-50/95 backdrop-blur border-b border-gray-100">Vencimiento</th>
+                                        <th class="p-3 text-left bg-gray-50/95 backdrop-blur border-b border-gray-100">Cuota / Titular</th>
+                                        <th class="p-3 text-right bg-gray-50/95 backdrop-blur border-b border-gray-100">Saldo pendiente</th>
+                                        <th class="p-3 pr-4 text-right bg-gray-50/95 backdrop-blur border-b border-gray-100 w-[140px]">Importe</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-50">
