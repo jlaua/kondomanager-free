@@ -1365,10 +1365,10 @@ class MamboTopDossDemoSeeder extends Seeder
      */
     private function seedProveedoresDemo(Condominio $condominio): array
     {
-        $catSeguridad = CategoriaFornitore::firstOrCreate(['nome' => 'Vigilancia y Seguridad']);
-        $catLimpieza = CategoriaFornitore::firstOrCreate(['nome' => 'Limpieza y Jardinería']);
-        $catAscensores = CategoriaFornitore::firstOrCreate(['nome' => 'Ascensores y Electromecánica']);
-        $catServicios = CategoriaFornitore::firstOrCreate(['nome' => 'Electricidad y Gasfitería']);
+        $catSeguridad = CategoriaFornitore::firstOrCreate(['name' => 'Vigilancia y Seguridad']);
+        $catLimpieza = CategoriaFornitore::firstOrCreate(['name' => 'Limpieza y Jardinería']);
+        $catAscensores = CategoriaFornitore::firstOrCreate(['name' => 'Ascensores y Electromecánica']);
+        $catServicios = CategoriaFornitore::firstOrCreate(['name' => 'Electricidad y Gasfitería']);
 
         $definiciones = [
             'vigilancia' => [
