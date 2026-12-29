@@ -1761,8 +1761,9 @@ class MamboTopDossDemoSeeder extends Seeder
                         [
                             'conto_id' => $voce->id,
                             'descrizione' => $f['descrizione'],
-                            'imponibile' => $f['imponibile'],
+                            'importo_imponibile' => $f['imponibile'],
                             'aliquota_iva' => 18,
+                            'is_sopravvenienza' => false,
                         ],
                     ],
                 ], (int) $condominio->id);
