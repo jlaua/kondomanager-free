@@ -14,10 +14,12 @@ defineProps<Props>();
 </script>
 
 <template>
-    <div class="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-        <AppLogoIcon class="size-5 fill-current text-white dark:text-black" />
+    <div class="flex items-center gap-2">
+        <div class="flex aspect-square size-9 items-center justify-center rounded-lg border border-border bg-white p-0.5 shadow-xs">
+            <AppLogoIcon className="size-8" />
+        </div>
+        <div class="hidden sm:grid text-left leading-tight">
+            <span class="truncate text-sm font-bold text-primary">La Quinta de Kuro</span>
+        </div>
     </div>
-   <!--  <div class="ml-1 grid flex-1 text-left text-sm">
-        <span class="mb-0.5 truncate font-semibold leading">KondoManager</span>
-    </div> -->
 </template>

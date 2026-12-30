@@ -12,9 +12,9 @@ Additional terms under AGPL-3.0 section 7(b) and 7(c) apply: see the NOTICE file
 
         <title data-inertia>{{ config('app.name', 'Laravel') }}</title>
 
-        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
-        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/la-quinta-de-kuro-logo.png') }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/la-quinta-de-kuro-logo.png') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/la-quinta-de-kuro-logo.png') }}">
 
         @routes
         @vite(['resources/js/app.ts'])

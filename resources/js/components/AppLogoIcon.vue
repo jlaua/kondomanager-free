@@ -18,18 +18,10 @@ defineProps<Props>();
 </script>
 
 <template>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 42" :class="className" v-bind="$attrs">
-        <text
-            x="50%"
-            y="50%"
-            dominant-baseline="middle"
-            text-anchor="middle"
-            font-size="28"
-            font-family="Arial, sans-serif"
-            fill="currentColor"
-            font-weight="bold"
-        >
-            Km
-        </text>
-    </svg>
+    <img
+        src="/images/la-quinta-de-kuro-logo.png"
+        alt="La Quinta de Kuro"
+        :class="['object-contain', className]"
+        v-bind="$attrs"
+    />
 </template>
