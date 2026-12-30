@@ -32,20 +32,20 @@ const stessoGiorno = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() &
 /** «3 giorni», «1 ora», «25 minuti»: quanto tempo è passato, arrotondato per difetto, mai meno di un minuto. */
 export function daQuanto(dal: Date, adesso: Date = new Date()): string {
     const minuti = Math.max(1, Math.floor((adesso.getTime() - dal.getTime()) / 60000));
-    if (minuti < 60) return minuti === 1 ? '1 minuto' : `${minuti} minuti`;
+    if (minuti < 60) return minuti === 1 ? '1 minuto' : `${minuti} minutos`;
     const ore = Math.floor(minuti / 60);
-    if (ore < 24) return ore === 1 ? '1 ora' : `${ore} ore`;
+    if (ore < 24) return ore === 1 ? '1 hora' : `${ore} horas`;
     const giorni = Math.floor(ore / 24);
-    return giorni === 1 ? '1 giorno' : `${giorni} giorni`;
+    return giorni === 1 ? '1 día' : `${giorni} días`;
 }
 
-/** «da oggi, 09:10», «da ieri, 18:40», «dal 30/11, 18:40». */
+/** «desde hoy, 09:10», «desde ayer, 18:40», «desde el 30/11, 18:40». */
 export function daQuando(dal: Date, adesso: Date = new Date()): string {
     const ieri = new Date(adesso);
     ieri.setDate(ieri.getDate() - 1);
-    if (stessoGiorno(dal, adesso)) return `da oggi, ${ora(dal)}`;
-    if (stessoGiorno(dal, ieri)) return `da ieri, ${ora(dal)}`;
-    return `dal ${due(dal.getDate())}/${due(dal.getMonth() + 1)}, ${ora(dal)}`;
+    if (stessoGiorno(dal, adesso)) return `desde hoy, ${ora(dal)}`;
+    if (stessoGiorno(dal, ieri)) return `desde ayer, ${ora(dal)}`;
+    return `desde el ${due(dal.getDate())}/${due(dal.getMonth() + 1)}, ${ora(dal)}`;
 }
 
 const PULSANTI: Record<Rimedio, string | null> = {
@@ -93,19 +93,19 @@ export function testiDellAvviso(avviso: AvvisoPianificatore, adesso: Date = new 
 export function conCheCosaGira(sorgente: string | null): string | null {
     switch (sorgente) {
         case 'system':
-            return 'con il cron del server';
+            return 'con el cron del servidor';
         case 'webhook':
             return 'con cron-job.org';
         case 'richiesta':
-            return 'con il pianificatore interno';
+            return 'con el programador interno';
         default:
             return null;
     }
 }
 
-/** «40 secondi fa», «3 minuti fa», «2 giorni fa». */
+/** «hace 40 segundos», «hace 3 minutos», «hace 2 días». */
 export function quantoFa(quando: Date, adesso: Date = new Date()): string {
     const secondi = Math.max(0, Math.floor((adesso.getTime() - quando.getTime()) / 1000));
-    if (secondi < 60) return secondi === 1 ? '1 secondo fa' : `${secondi} secondi fa`;
-    return `${daQuanto(quando, adesso)} fa`;
+    if (secondi < 60) return secondi === 1 ? 'hace 1 segundo' : `hace ${secondi} segundos`;
+    return `hace ${daQuanto(quando, adesso)}`;
 }

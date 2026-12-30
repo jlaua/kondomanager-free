@@ -8,7 +8,7 @@ namespace App\Settings;
 
 class PrintSettings extends ImpostazioniDelRegistro
 {
-    public ?string $nota_legale_stampe = 'Professione esercitata ai sensi della legge 14 gennaio 2013, n.4';
+    public ?string $nota_legale_stampe = 'Administración de condominios — Ley N.º 27157 y D.L. N.º 1568 (Perú)';
     public ?string $firma_stampe_path = null;
 
     /**

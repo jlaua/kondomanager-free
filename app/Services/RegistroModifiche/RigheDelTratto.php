@@ -138,7 +138,7 @@ final class RigheDelTratto
         $riepilogo = $prima !== null ? $prima['riepilogo'] : $descrizione->riepilogo($modello, $azione);
         $contaDati = $riepilogo === null;
         if ($riepilogo === null && in_array($evento, ['creata', 'eliminata'], true) && $campi !== []) {
-            $riepilogo = 'Con ' . count($campi) . (count($campi) === 1 ? ' dato.' : ' dati.');
+            $riepilogo = 'Con ' . count($campi) . (count($campi) === 1 ? ' dato.' : ' datos.');
         }
 
         $riga = [
@@ -170,7 +170,7 @@ final class RigheDelTratto
                     array_push($soggetti, ...($legame['soggetti'] ?? []));
                 }
                 if ($contaDati && $riga['campi'] !== []) {
-                    $riga['riepilogo'] = 'Con ' . count($riga['campi']) . (count($riga['campi']) === 1 ? ' dato.' : ' dati.');
+                    $riga['riepilogo'] = 'Con ' . count($riga['campi']) . (count($riga['campi']) === 1 ? ' dato.' : ' datos.');
                 }
 
                 return $riga + ['condomini' => $descrizione->condomini($modello), 'soggetti' => $soggetti];
@@ -262,7 +262,7 @@ final class RigheDelTratto
             }
             $riepilogo = 'Scrittura annullata: ' . $causale;
         } else {
-            $riepilogo = ($azione === 'creata' ? 'Scrittura registrata: ' : 'Scrittura eliminata: ') . $causale;
+            $riepilogo = ($azione === 'creata' ? 'Asiento registrado: ' : 'Asiento eliminado: ') . $causale;
         }
 
         $gesto = Gesto::su('contabilita', 'scrittura_contabile', (int) $scrittura->getKey(), 'Scrittura' . ($protocollo !== '' ? ' prot. ' . $protocollo : ''))

@@ -218,15 +218,15 @@ class ImpostazioniGeneraliController extends Controller
                 'chiave' => 'indirizzo',
                 'a_posto' => ! $indirizzoLocale,
                 'frase' => $indirizzoLocale
-                    ? 'L\'indirizzo «'.$host.'» non si raggiunge da fuori: i link nelle email non si aprono.'
-                    : 'L\'indirizzo «'.$host.'» si raggiunge da internet.',
+                    ? 'La dirección «'.$host.'» no es accesible desde internet: los enlaces en los correos no se abrirán.'
+                    : 'La dirección «'.$host.'» es accesible desde internet.',
                 'azione' => null,
             ],
             [
                 'chiave' => 'posta',
                 'a_posto' => ! $postaSpenta,
-                'frase' => $postaSpenta ? 'La posta non parte: manca il server di posta.' : 'La posta ha il suo server.',
-                'azione' => $postaSpenta ? ['etichetta' => 'Configura la posta', 'url' => route('impostazioni.mail')] : null,
+                'frase' => $postaSpenta ? 'El correo no se envía: falta configurar el servidor de correo.' : 'El correo tiene su servidor configurado.',
+                'azione' => $postaSpenta ? ['etichetta' => 'Configurar correo', 'url' => route('impostazioni.mail')] : null,
             ],
             self::controlloDelPianificatore(),
             self::controlloDellaCoda(),

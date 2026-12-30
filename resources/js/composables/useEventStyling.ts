@@ -69,7 +69,7 @@ export function useEventStyling() {
                     bgColor: 'bg-red-50 dark:bg-red-900/20', 
                     borderColor: 'border-red-200 dark:border-red-800', 
                     icon: AlertTriangle, 
-                    label: 'Scaduto e da emettere' 
+                    label: 'Vencida y por emitir' 
                 };
             }
             return { 
@@ -77,7 +77,7 @@ export function useEventStyling() {
                 bgColor: 'bg-blue-50 dark:bg-blue-900/20', 
                 borderColor: 'border-blue-200 dark:border-blue-800', 
                 icon: ArrowUpFromLine, 
-                label: 'Da emettere' 
+                label: 'Por emitir' 
             };
         }
 
@@ -88,7 +88,7 @@ export function useEventStyling() {
                     bgColor: 'bg-red-50 dark:bg-red-900/20', 
                     borderColor: 'border-red-200 dark:border-red-800', 
                     icon: AlertCircle, 
-                    label: 'Verifica urgente' 
+                    label: 'Verificación urgente' 
                 };
             }
             return { 
@@ -96,7 +96,7 @@ export function useEventStyling() {
                 bgColor: 'bg-purple-50 dark:bg-purple-900/20', 
                 borderColor: 'border-purple-200 dark:border-purple-800', 
                 icon: ArrowDownToLine, 
-                label: 'Verifica incassi' 
+                label: 'Verificar cobros' 
             };
         }
 
@@ -109,7 +109,7 @@ export function useEventStyling() {
                 bgColor: 'bg-red-50 dark:bg-red-900/20', 
                 borderColor: 'border-red-200 dark:border-red-800', 
                 icon: XCircle, 
-                label: 'Rifiutato' 
+                label: 'Rechazado' 
             };
         }
         
@@ -120,7 +120,7 @@ export function useEventStyling() {
                 bgColor: 'bg-emerald-50 dark:bg-emerald-900/20', 
                 borderColor: 'border-emerald-200 dark:border-emerald-800', 
                 icon: CheckCircle2, 
-                label: 'Pagato' 
+                label: 'Pagado' 
             };
         }
 
@@ -260,7 +260,7 @@ export function useEventStyling() {
                 bgColor: 'bg-red-100 dark:bg-red-900/30', 
                 borderColor: 'border-red-300 dark:border-red-700', 
                 icon: ClockAlert, 
-                label: 'Scaduta' // Cambiato da "Scaduto" a "Scaduta" (la rata)
+                label: 'Vencida'
             };
         } else if (days <= 7) {
             return { 
@@ -268,7 +268,7 @@ export function useEventStyling() {
                 bgColor: 'bg-red-50 dark:bg-red-900/20', 
                 borderColor: 'border-red-200 dark:border-red-800', 
                 icon: ClockAlert, 
-                label: `Scade tra ${days} gg` 
+                label: days === 0 ? 'Vence hoy' : (days === 1 ? 'Vence en 1 día' : `Vence en ${days} días`)
             };
         } else if (days <= 14) {
             return { 
@@ -276,7 +276,7 @@ export function useEventStyling() {
                 bgColor: 'bg-yellow-50 dark:bg-yellow-900/20', 
                 borderColor: 'border-yellow-200 dark:border-yellow-800', 
                 icon: ClockArrowUp, 
-                label: `Scade tra ${days} gg` 
+                label: `Vence en ${days} días` 
             };
         } else {
             // MODIFICA UX CONDÒMINO: Solo se la rata è EFFETTIVAMENTE emessa
@@ -285,8 +285,8 @@ export function useEventStyling() {
                     color: 'text-emerald-600 dark:text-emerald-500 font-medium', 
                     bgColor: 'bg-emerald-50 dark:bg-emerald-900/20', 
                     borderColor: 'border-emerald-200 dark:border-emerald-800', 
-                    icon: CheckCircle2, // Un bel check verde per confermare l'emissione
-                    label: 'Emessa' 
+                    icon: CheckCircle2,
+                    label: 'Emitida' 
                 };
             }
 
@@ -296,7 +296,7 @@ export function useEventStyling() {
                 bgColor: 'bg-slate-50 dark:bg-slate-900/20', 
                 borderColor: 'border-slate-200 dark:border-slate-800', 
                 icon: CalendarDays, 
-                label: `Tra ${days} giorni` 
+                label: `En ${days} días` 
             };
         }
     };

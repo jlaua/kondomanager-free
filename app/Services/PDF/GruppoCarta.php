@@ -30,12 +30,12 @@ enum GruppoCarta: string
     public function nome(): string
     {
         return match ($this) {
-            self::LETTERE => 'Lettere ai condòmini',
-            self::RICEVUTE_E_AVVISI => 'Ricevute e avvisi di compensazione',
-            self::RENDICONTO_E_ASSEMBLEA => 'Rendiconto e assemblea',
-            self::PER_LA_PERSONA => 'Estratti conto e prospetti per la persona',
-            self::REGISTRI_E_ELENCHI => 'Registri ed elenchi dello studio',
-            self::NESSUNO => 'Nessuna carta (il modello F24)',
+            self::LETTERE => 'Cartas a residentes',
+            self::RICEVUTE_E_AVVISI => 'Recibos y avisos de compensación',
+            self::RENDICONTO_E_ASSEMBLEA => 'Rendición y asamblea',
+            self::PER_LA_PERSONA => 'Estados de cuenta por residente',
+            self::REGISTRI_E_ELENCHI => 'Registros y listados administrativos',
+            self::NESSUNO => 'Sin membrete',
         };
     }
 
@@ -43,12 +43,12 @@ enum GruppoCarta: string
     public function esempi(): string
     {
         return match ($this) {
-            self::LETTERE => 'promemoria, sollecito, diffida, messa in mora',
-            self::RICEVUTE_E_AVVISI => 'la ricevuta dell\'incasso, l\'avviso di compensazione',
-            self::RENDICONTO_E_ASSEMBLEA => 'il fascicolo e le sue parti, i riparti, il preventivo, lo scadenziario del piano, il registro per l\'assemblea',
-            self::PER_LA_PERSONA => 'l\'estratto conto della persona, il foglio del conguaglio, il prospetto degli oneri accessori',
-            self::REGISTRI_E_ELENCHI => 'il libro giornale, la copia di controllo del registro, il mastrino, il libro mastro, le rate scadute, la distinta del pagamento, il rapporto dell\'importazione',
-            self::NESSUNO => 'il modello F24, che è dell\'Agenzia delle Entrate',
+            self::LETTERE => 'recordatorios, avisos de cobranza, notificaciones formales y requerimientos de pago',
+            self::RICEVUTE_E_AVVISI => 'recibo de cobro y aviso de compensación de saldo a favor',
+            self::RENDICONTO_E_ASSEMBLEA => 'rendición anual y sus anexos, repartos, presupuesto, cronograma de cuotas y registro de asamblea',
+            self::PER_LA_PERSONA => 'estado de cuenta individual, hoja de liquidación y detalle de cargos adicionales',
+            self::REGISTRI_E_ELENCHI => 'libro diario, copia de control del registro, mayor auxiliar, libro mayor, cuotas vencidas, orden de pago e informe de importación',
+            self::NESSUNO => 'documentos oficiales sin membrete propio',
         };
     }
 }

@@ -29,19 +29,19 @@ final class RegistroPerLaPagina
 {
     /** Le aree con le parole della pagina, nell'ordine dei filtri. */
     public const AREE = [
-        'persone' => 'Persone e fornitori', 'condominio' => 'Condominio e unità', 'millesimi' => 'Tabelle e millesimi', 'piani_rate' => 'Piani rate e gestioni',
-        'contabilita' => 'Contabilità', 'comunicazioni' => 'Comunicazioni', 'segnalazioni' => 'Segnalazioni', 'documenti' => 'Documenti',
-        'impostazioni' => 'Impostazioni', 'utenti' => 'Utenti e ruoli', 'agenda' => 'Agenda e compiti', 'assemblee' => 'Assemblee',
+        'persone' => 'Personas y proveedores', 'condominio' => 'Condominio y unidades', 'millesimi' => 'Tablas y alícuotas', 'piani_rate' => 'Planes de cuotas y gestiones',
+        'contabilita' => 'Contabilidad', 'comunicazioni' => 'Comunicaciones', 'segnalazioni' => 'Incidencias', 'documenti' => 'Documentos',
+        'impostazioni' => 'Configuración', 'utenti' => 'Usuarios y roles', 'agenda' => 'Agenda y tareas', 'assemblee' => 'Asambleas',
     ];
 
     /** Le azioni con le parole della pagina. */
     public const AZIONI = [
-        'creata' => 'Creata', 'modificata' => 'Modificata', 'eliminata' => 'Eliminata', 'collegata' => 'Collegata', 'scollegata' => 'Scollegata',
-        'ripristinata' => 'Ripristinata', 'gesto' => 'Un\'operazione', 'atto_utenza' => 'Un atto sulle utenze', 'oscuramento' => 'Oscuramento',
-        'ripristino_copia' => 'Ripristino di una copia', 'conservazione' => 'Conservazione',
+        'creata' => 'Creada', 'modificata' => 'Modificada', 'eliminata' => 'Eliminada', 'collegata' => 'Vinculada', 'scollegata' => 'Desvinculada',
+        'ripristinata' => 'Restaurada', 'gesto' => 'Operación', 'atto_utenza' => 'Acción de usuario', 'oscuramento' => 'Ocultamiento',
+        'ripristino_copia' => 'Restauración de copia', 'conservazione' => 'Conservación',
     ];
 
-    public const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    public const MESI = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
     /** «Tutti i mesi» nel filtro del periodo. */
     public const TUTTI = 'tutti';

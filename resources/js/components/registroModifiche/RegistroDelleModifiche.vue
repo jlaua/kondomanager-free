@@ -171,7 +171,7 @@ const pulsante = 'inline-flex h-7 w-[84px] items-center justify-center rounded-m
                                 <span class="block">{{ r.avvenuta_il.slice(0, 10) }}</span><span class="block text-xs text-slate-500 dark:text-slate-400">{{ r.avvenuta_il.slice(11) }}</span>
                             </td>
                             <td class="px-3 py-2.5">
-                                <span v-if="r.autore.tipo === 'programma'" class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-px text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">Il programma</span>
+                                <span v-if="r.autore.tipo === 'programma'" class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-px text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">El sistema</span>
                                 <template v-else>
                                     <span class="block break-words text-slate-900 dark:text-slate-100">{{ r.autore.nome }}</span>
                                     <span v-if="r.autore.ruolo" class="mt-0.5 inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-px text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300" data-testid="ruolo">{{ r.autore.ruolo }}</span>
@@ -208,8 +208,8 @@ const pulsante = 'inline-flex h-7 w-[84px] items-center justify-center rounded-m
                                 </div>
                             </td>
                             <td class="px-3 py-2.5 text-right">
-                                <a v-if="r.apri" :href="r.apri" :class="pulsante" data-testid="apri-riga">Apri</a>
-                                <button v-else-if="r.storia" type="button" :class="pulsante" data-testid="storia-riga" @click="apriStoria(r)">Storia</button>
+                                <a v-if="r.apri" :href="r.apri" :class="pulsante" data-testid="apri-riga">Abrir</a>
+                                <button v-else-if="r.storia" type="button" :class="pulsante" data-testid="storia-riga" @click="apriStoria(r)">Historial</button>
                             </td>
                         </tr>
                     </tbody>
@@ -219,7 +219,7 @@ const pulsante = 'inline-flex h-7 w-[84px] items-center justify-center rounded-m
                 <ul class="divide-y divide-slate-100 md:hidden dark:divide-slate-800" data-testid="elenco-registro">
                     <li v-for="r in righe.data" :key="`t-${r.id}`" class="space-y-1 px-4 py-3 text-sm">
                         <div class="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 dark:text-slate-400">
-                            <span class="tabular-nums">{{ r.avvenuta_il }}</span><span>·</span><span>{{ r.autore.tipo === 'programma' ? 'Il programma' : r.autore.nome }}</span>
+                            <span class="tabular-nums">{{ r.avvenuta_il }}</span><span>·</span><span>{{ r.autore.tipo === 'programma' ? 'El sistema' : r.autore.nome }}</span>
                         </div>
                         <p class="break-words font-medium text-slate-900 dark:text-slate-100">{{ r.oggetto.nome }}</p>
                         <div v-if="unCampo(r)" class="text-slate-700 dark:text-slate-300">
@@ -237,8 +237,8 @@ const pulsante = 'inline-flex h-7 w-[84px] items-center justify-center rounded-m
                             <p class="text-xs text-rose-800 dark:text-rose-300">Questa riga non ha la firma del programma: è stata aggiunta o cambiata fuori dal programma, per esempio direttamente nel database.</p>
                         </template>
                         <div class="pt-1">
-                            <a v-if="r.apri" :href="r.apri" :class="pulsante">Apri</a>
-                            <button v-else-if="r.storia" type="button" :class="pulsante" @click="apriStoria(r)">Storia</button>
+                            <a v-if="r.apri" :href="r.apri" :class="pulsante">Abrir</a>
+                            <button v-else-if="r.storia" type="button" :class="pulsante" @click="apriStoria(r)">Historial</button>
                         </div>
                     </li>
                 </ul>

@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { useEventStyling } from '@/composables/useEventStyling';
 import { useCurrencyFormatter } from '@/composables/useCurrencyFormatter'; 
 import { format, differenceInDays } from 'date-fns';
-import { it } from 'date-fns/locale';
+import { es } from 'date-fns/locale';
 import { Building2, Wallet, Banknote, CalendarDays, AlertCircle, ArrowRight, CheckCircle, AlertTriangle, Clock, XCircle, TrendingDown, Info } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 import { router } from '@inertiajs/vue3'; 
@@ -131,7 +131,7 @@ const isEmitted = computed(() => {
     return val === true || val === 1 || val === '1' || val === 'true';
 });
 
-const formatDate = (dateStr: string) => { if(!dateStr) return ''; return format(new Date(dateStr), "d MMMM yyyy", { locale: it }); };
+const formatDate = (dateStr: string) => { if(!dateStr) return ''; return format(new Date(dateStr), "d 'de' MMMM 'de' yyyy", { locale: es }); };
 
 const reportPayment = () => {
     isProcessing.value = true;

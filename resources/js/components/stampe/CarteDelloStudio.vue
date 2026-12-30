@@ -77,10 +77,10 @@ interface Scelta {
   etichetta: string
 }
 const sceltePerGruppo = computed<Scelta[]>(() => [
-  { valore: PREDEFINITA, etichetta: `La carta predefinita${predefinita.value ? ` («${predefinita.value.nome}»)` : ''}` },
+  { valore: PREDEFINITA, etichetta: `Membrete predeterminado${predefinita.value ? ` («${predefinita.value.nome}»)` : ''}` },
   ...props.carte.map((c) => ({ valore: String(c.id), etichetta: c.nome })),
 ])
-const scelteStessaPerTutti = computed<Scelta[]>(() => [{ valore: '', etichetta: 'Una carta per ogni gruppo' }, ...sceltePerGruppo.value])
+const scelteStessaPerTutti = computed<Scelta[]>(() => [{ valore: '', etichetta: 'Un membrete para cada grupo' }, ...sceltePerGruppo.value])
 const riduci = (s: Scelta) => s.valore
 
 // La scelta per gruppo, com'è arrivata: rimandata senza toccare niente è la stessa.
@@ -368,15 +368,15 @@ const elimina = (c: Carta) => {
 
     <section class="space-y-3" data-testid="carta-per-documento">
       <div>
-        <h3 class="text-sm font-medium text-gray-700 dark:text-gray-200">Quale carta per quale documento</h3>
+        <h3 class="text-sm font-medium text-gray-700 dark:text-gray-200">Qué membrete usar en cada documento</h3>
         <p class="text-sm text-muted-foreground">
-          Ogni gruppo di documenti esce con la sua carta; senza una scelta, con la carta predefinita. Il modello F24 non ha carta: è dell'Agenzia delle Entrate.
+          Cada grupo de documentos se emite con su propio membrete; sin una selección específica, se utiliza el membrete predeterminado.
         </p>
       </div>
       <p v-if="erroriScelte.carta_per_gruppo" class="text-sm text-red-500" data-testid="errore-carte-per-documento">{{ erroriScelte.carta_per_gruppo }}</p>
       <div class="grid gap-3">
         <div class="grid gap-1 sm:grid-cols-[1fr_24rem] sm:items-center" data-testid="stessa-per-tutti">
-          <span class="text-sm font-medium">La stessa per tutti</span>
+          <span class="text-sm font-medium">El mismo para todos</span>
           <v-select v-model="stessaPerTutti" :options="scelteStessaPerTutti" label="etichetta" :reduce="riduci" :clearable="false"
             :searchable="false" class="carta-menu bg-white text-sm dark:bg-slate-950" />
         </div>
@@ -392,7 +392,7 @@ const elimina = (c: Carta) => {
           </div>
         </div>
       </div>
-      <Button type="button" size="sm" data-testid="salva-carte-per-documento" @click="salvaScelte">Salva la scelta delle carte</Button>
+      <Button type="button" size="sm" data-testid="salva-carte-per-documento" @click="salvaScelte">Guardar selección de membretes</Button>
       <Alert v-if="messaggio && doveIlMessaggio === 'scelte'" :key="giroDelMessaggio" :message="messaggio.message" :type="messaggio.type" />
     </section>
   </div>

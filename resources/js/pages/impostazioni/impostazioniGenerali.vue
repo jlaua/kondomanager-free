@@ -229,7 +229,17 @@ onBeforeUnmount(() => window.clearTimeout(fineEvidenza))
  * ------------------------------------------------- */
 const opzioniLingua = computed(() => (['it', 'en', 'pt', 'es'] as SupportedLanguage[]).map((valore) => ({ valore, nome: languageLabels.value[valore].value })))
 const opzioniCondominio = computed(() => (condomini ?? []).map((c) => ({ id: String(c.id), nome: c.nome })))
-const opzioniRuolo = computed(() => (roles ?? []).map((r) => ({ nome: r.name })))
+const ETIQUETAS_ROL: Record<string, string> = {
+  amministratore: 'Administrador',
+  collaboratore: 'Colaborador',
+  demo_viewer: 'Visitante Demo',
+  fornitore: 'Proveedor',
+  utente: 'Usuario / Residente',
+}
+const opzioniRuolo = computed(() => (roles ?? []).map((r) => ({
+  nome: r.name,
+  etichetta: ETIQUETAS_ROL[r.name] ?? r.name,
+})))
 
 /* -------------------------------------------------
  * Lifecycle
@@ -485,11 +495,10 @@ const submit = () => {
 
               <div class="w-full sm:w-[240px] shrink-0">
                 <div class="menu-campo menu-impostazioni" :class="{ 'menu-errore': form.errors.default_user_role }">
-                  <v-select v-model="form.default_user_role" :options="opzioniRuolo" label="nome" :reduce="(o: { nome: string }) => o.nome"
+                  <v-select v-model="form.default_user_role" :options="opzioniRuolo" label="etichetta" :reduce="(o: { nome: string }) => o.nome"
                     :disabled="ruoloRegistrazioneBloccato" :clearable="false" :searchable="false"
                     :placeholder="trans('impostazioni.placeholder.select_role')" class="w-full bg-white text-sm dark:bg-slate-950">
-                    <!-- Nel menu l'iniziale maiuscola; il valore scelto si legge com'è scritto. -->
-                    <template #option="o"><span class="capitalize">{{ o.nome }}</span></template>
+                    <template #option="o"><span>{{ o.etichetta }}</span></template>
                   </v-select>
                 </div>
                 <p v-if="form.errors.default_user_role" class="text-sm text-red-500 mt-1">

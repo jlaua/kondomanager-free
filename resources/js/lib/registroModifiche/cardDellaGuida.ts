@@ -12,22 +12,22 @@ import type { GuideItem } from '@/components/PageHeaderGuide.vue';
 export function cardDelRegistro(delloStudio: boolean): GuideItem[] {
     return [
         {
-            title: 'Che cosa tiene',
+            title: 'Qué registra',
             description: delloStudio
-                ? 'Ogni modifica ai dati, in tutti i condomini e nello studio (utenti, ruoli, impostazioni), è una riga: chi l\'ha fatta, quando, il valore di prima e quello di dopo. Anche il programma, quando fa da solo.'
-                : 'Ogni modifica ai dati di questo condominio è una riga: chi l\'ha fatta, quando, il valore di prima e quello di dopo. Anche il programma, quando fa da solo, per esempio una pubblicazione programmata.',
+                ? 'Cada modificación de datos, en todos los condominios y en la administración (usuarios, roles, configuración), genera una fila: quién la hizo, cuándo, el valor anterior y el nuevo. También las acciones automáticas del sistema.'
+                : 'Cada modificación de datos de este condominio genera una fila: quién la hizo, cuándo, el valor anterior y el nuevo. También las acciones automáticas del sistema, como una publicación programada.',
             icon: History,
             colorVariant: 'blue',
         },
         {
-            title: 'La «Storia» e «Ripristina»',
-            description: '«Storia» mostra le modifiche di una scheda, la più recente in alto. «Ripristina» rimette il valore di prima: passa dagli stessi controlli della pagina e diventa a sua volta una riga, con il tuo nome.',
+            title: '«Historial» y «Restaurar»',
+            description: '«Historial» muestra las modificaciones de una ficha, con la más reciente arriba. «Restaurar» repone el valor anterior pasando por las mismas validaciones de la página y queda registrado a tu nombre.',
             icon: RotateCcw,
             colorVariant: 'emerald',
         },
         {
-            title: 'Nessuno la può cambiare',
-            description: 'Le righe non si modificano e non si cancellano, neanche dall\'amministratore: si tolgono da sole dopo la durata scelta. «Verifica l\'integrità» rende visibile una riga cambiata fuori dal programma; non la impedisce.',
+            title: 'Registro inmutable',
+            description: 'Las filas no se modifican ni se eliminan, ni siquiera por el administrador: se depuran automáticamente según el plazo de conservación elegido. «Verificar integridad» detecta cualquier alteración externa.',
             icon: ShieldCheck,
             colorVariant: 'amber',
         },
