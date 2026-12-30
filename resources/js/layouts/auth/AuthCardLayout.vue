@@ -16,12 +16,14 @@ defineProps<{
 </script>
 
 <template>
-    <div class="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
-        <div class="flex w-full max-w-md flex-col gap-6">
-            <Link :href="route('home')" class="flex items-center gap-2 self-center font-medium">
-                <div class="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                    <AppLogoIcon class="size-5 fill-current text-white dark:text-black" />
-                </div>
+    <div class="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
+        <div class="flex w-full max-w-md flex-col gap-5">
+            <Link :href="route('home')" class="block w-full overflow-hidden rounded-xl border border-border bg-white px-6 py-4 shadow-xs transition hover:opacity-95">
+                <img
+                    src="/images/la-quinta-de-kuro-login.png"
+                    alt="La Quinta de Kuro"
+                    class="mx-auto h-36 w-full object-contain"
+                />
             </Link>
 
             <div class="flex flex-col gap-6">

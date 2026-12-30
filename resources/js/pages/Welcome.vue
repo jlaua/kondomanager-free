@@ -15,7 +15,7 @@ const { generateRoute } = usePermission();
 <template>
   <Head title="Bienvenido" />
 
-  <div class="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] dark:bg-[#0a0a0a] lg:justify-center lg:p-8">
+  <div class="flex min-h-screen flex-col items-center bg-background p-6 text-foreground lg:justify-center lg:p-8">
     <!-- Header con Accedi / Registrati / Dashboard -->
     <header class="not-has-[nav]:hidden mb-6 w-full max-w-[335px] text-sm lg:max-w-4xl">
       <nav class="flex items-center justify-end gap-4">
@@ -93,27 +93,26 @@ const { generateRoute } = usePermission();
           <div class="flex gap-3">
             <Link
               :href="route('login')"
-              class="inline-block rounded-sm border border-black bg-[#1b1b18] px-6 py-2.5 text-sm font-medium text-white hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white"
+              class="inline-block rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
               Acceder al portal
             </Link>
           </div>
 
           <!-- Mini-footer interno alla card -->
-          <div class="mt-8 border-t border-[#1914001a] pt-5 dark:border-[#3E3E3A]">
+          <div class="mt-8 border-t border-border pt-5">
             <NotaDiLicenza />
           </div>
         </div>
 
         <!-- Logo a destra (o sopra su mobile) -->
-        <div class="relative -mb-px aspect-[335/376] w-full shrink-0 overflow-hidden rounded-t-lg bg-transparent lg:-ml-px lg:mb-0 lg:aspect-auto lg:w-[438px] lg:rounded-r-lg lg:rounded-t-none">
+        <div class="relative -mb-px flex aspect-[335/376] w-full shrink-0 items-center justify-center overflow-hidden rounded-t-lg bg-white p-8 lg:-ml-px lg:mb-0 lg:aspect-auto lg:w-[438px] lg:rounded-r-lg lg:rounded-t-none">
           <img
-            src="../../../public/2667867.png"
-            alt="KondoManager"
-            class="w-full max-w-none object-contain drop-shadow-xl"
+            src="/images/la-quinta-de-kuro-logo.png"
+            alt="La Quinta de Kuro"
+            class="max-h-[340px] w-full object-contain"
           />
-          <!-- Bordo sottile come nell'originale -->
-          <div class="pointer-events-none absolute inset-0 rounded-t-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_rgba(255,255,255,0.08)] lg:rounded-r-lg lg:rounded-t-none" />
+          <div class="pointer-events-none absolute inset-0 rounded-t-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.12)] lg:rounded-r-lg lg:rounded-t-none" />
         </div>
       </main>
     </div>
